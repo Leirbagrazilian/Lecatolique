@@ -22,7 +22,9 @@
 :root{
   --bg:#0a0908; --surface:#121110; --surface-2:#181614; --ink:#e6dcc6; --muted:#9a917f;
   --gold:#b89a5a; --gold-hi:#d4b876; --rubric:#c8463a; --line:#2c2722; --line-gold:#4a3f2a;
-  --accent:#b89a5a; --on-accent:#0a0908;
+  --accent:#a68a4e; --on-accent:#0a0908;
+  --rubric-txt:#d4574a; --nav-off:#b0a791; --ink-80:rgba(230,220,198,.8);
+  --s1:8px; --s2:14px; --s3:24px; --s4:40px;
   --lit-v:#6a3d8f; --lit-w:#e8e0cc; --lit-g:#3d7a4a; --lit-r:#b42a24; --lit-p:#c98a9e; --lit-n:#4a4540;
   --f-display:"Cormorant Garamond","EB Garamond",Georgia,serif;
   --f-body:"EB Garamond",Georgia,"Times New Roman",serif;
@@ -48,7 +50,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .wrap{max-width:760px;margin:0 auto;padding-block:0 72px;position:relative;z-index:1}
 a{color:var(--gold-hi);text-decoration-color:var(--line-gold);text-underline-offset:3px}
 a:hover{text-decoration-color:var(--gold)}
-:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 ::selection{background:var(--rubric);color:#fff}
 h1,h2,h3{font-family:var(--f-display);font-weight:600;text-wrap:balance;margin:0;line-height:1.15;letter-spacing:.01em}
 h1{font-size:clamp(1.9rem,5vw,2.55rem)}
@@ -58,24 +60,29 @@ p{margin:0}
 b{font-weight:500;color:#f1e8d4}
 .muted{color:var(--muted)}
 .small{font-size:.9rem}
-.rubrica{font-family:var(--f-caps);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rubric);font-weight:700}
+.rubrica{font-family:var(--f-caps);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rubric-txt);font-weight:700}
 .rubrica::before{content:"✠\00a0\00a0"}
 .rub{color:var(--rubric);font-weight:500}
-.stack{display:flex;flex-direction:column;gap:14px}
-.stack-lg{display:flex;flex-direction:column;gap:28px}
+.stack{display:flex;flex-direction:column;gap:var(--s2)}
+.stack-lg{display:flex;flex-direction:column;gap:var(--s3)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* Título único de cada aba: rubrica vermelha + h1 à esquerda + filete de ouro */
+.view .rubrica+h1{text-align:left}
+.view .rubrica+h1::after{content:"";display:block;width:48px;height:1px;background:var(--gold);margin-top:var(--s2)}
 
 /* Cabeçalho */
-.top{display:flex;align-items:center;justify-content:center;gap:14px;padding-block:28px 14px;text-align:center}
-.brand{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
-.brand svg{width:46px;height:46px;flex:none}
-.brand b{font-family:var(--f-caps);font-weight:700;font-size:1.05rem;letter-spacing:.32em;text-transform:uppercase;display:block;line-height:1.1;color:var(--gold-hi);padding-left:.32em}
-.brand span{font-family:var(--f-display);font-style:italic;color:var(--muted);font-size:.98rem}
+.top{display:flex;align-items:center;justify-content:center;padding-block:var(--s2);text-align:left}
+.brand{display:flex;flex-direction:row;align-items:center;gap:12px;min-height:44px;text-decoration:none;color:var(--ink)}
+.brand svg{width:34px;height:34px;flex:none}
+.brand b{font-family:var(--f-caps);font-weight:700;font-size:.95rem;letter-spacing:.28em;text-transform:uppercase;display:block;line-height:1.1;color:var(--gold-hi)}
+.brand span{display:none;font-family:var(--f-display);font-style:italic;color:var(--muted);font-size:.98rem}
+@media (min-width:700px) and (min-height:501px){.top{padding-block:var(--s3) var(--s2)}.brand svg{width:42px;height:42px}.brand span{display:block}}
 
 
 /* Fólio: página de missal com duplo filete dourado */
 .folio{background:var(--surface);border:1px solid var(--line-gold);padding:24px 24px 26px;box-shadow:inset 0 0 0 4px var(--surface),inset 0 0 0 5px var(--line)}
 .folio>.rubrica{display:block;margin-bottom:10px}
+.folio.stack>.rubrica{margin-bottom:0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .grid2>*{min-width:0}
 @media (max-width:620px){.grid2{grid-template-columns:1fr}.folio{padding:20px 18px 22px}}
@@ -84,13 +91,14 @@ b{font-weight:500;color:#f1e8d4}
 .orn-wrap::before{left:0}.orn-wrap::after{right:0}
 
 /* Frontispício */
-.hero{display:grid;grid-template-columns:190px 1fr;gap:28px;align-items:center;padding-bottom:6px}
+.hero{display:grid;grid-template-columns:190px 1fr;gap:var(--s3);align-items:center;padding-bottom:6px}
 .hero>*{min-width:0}
 .hero .fig{width:100%;max-width:190px;height:auto;display:block}
 .hero .fig-img{width:100%;max-width:190px;display:block;border:1px solid var(--line-gold);padding:4px;background:var(--surface);filter:sepia(.25) contrast(1.05)}
-@media (max-width:560px){.hero{grid-template-columns:1fr;text-align:center}.hero .fig,.hero .fig-img{max-width:150px;margin:0 auto}.hero .row{justify-content:center}}
+@media (max-width:560px){.hero{grid-template-columns:84px 1fr;gap:var(--s2);align-items:start}.hero .fig,.hero .fig-img{max-width:84px}.hero h1{font-size:1.7rem}}
+@media (max-height:500px){.hero{grid-template-columns:88px 1fr;gap:var(--s2);align-items:start}.hero .fig,.hero .fig-img{max-width:88px}}
 .date-line{font-family:var(--f-caps);font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-.pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-caps);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line-gold);padding:.4em .8em;background:transparent;color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-caps);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line-gold);padding:.4em .8em;background:transparent;color:var(--ink)}
 .sw{width:10px;height:10px;border:1px solid var(--line-gold);flex:none;display:inline-block;transform:rotate(45deg)}
 .sw-v{background:var(--lit-v)}.sw-w{background:var(--lit-w)}.sw-g{background:var(--lit-g)}.sw-r{background:var(--lit-r)}.sw-p{background:var(--lit-p)}.sw-n{background:#000;border-color:var(--muted)}
 
@@ -100,42 +108,69 @@ b{font-weight:500;color:#f1e8d4}
 
 /* Jejum */
 .fast{border:1px solid var(--line);padding:14px 16px;background:var(--surface-2)}
-.fast .lbl{font-family:var(--f-caps);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.fast .lbl{font-family:var(--f-caps);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .fast .st{font-family:var(--f-display);font-size:1.35rem;font-weight:600;margin-top:2px}
-.st.on{color:var(--rubric)}
+.st.on{color:var(--rubric-txt)}
 
 /* Roteiro do dia */
 .check{display:flex;flex-direction:column}
-.check label{display:flex;gap:14px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
-.check label:last-child{border-bottom:0}
+.check label,.check .ang-row{display:flex;gap:14px;align-items:flex-start;min-height:44px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check label:last-child,.check .ang-row:last-child{border-bottom:0}
+.check .ang-row{cursor:default;flex-wrap:wrap;align-items:center}
+.check .ang-row .t{flex:1 1 130px}
+.check .angs{display:flex;gap:6px;flex:none}
+.check .angs label{display:flex;min-height:44px;min-width:44px;padding:0 10px;gap:8px;align-items:center;border:1px solid var(--line-gold);font-family:var(--f-caps);font-size:.72rem;letter-spacing:.08em;color:var(--gold);font-variant-numeric:tabular-nums}
+.check .angs label:last-child{border-bottom:1px solid var(--line-gold)}
+.check .angs label:has(input:checked){border-color:var(--gold);color:var(--gold-hi);background:var(--surface-2)}
+.check .angs input{margin:0}
+.check label:has(input:focus-visible){outline:2px solid var(--gold-hi);outline-offset:2px}
+.check .sub{display:block;font-size:.88rem;color:var(--muted)}
+.check .h a{display:inline-flex;align-items:center;min-height:44px;margin:-10px -4px;padding:0 4px}
 .check input{appearance:none;-webkit-appearance:none;width:16px;height:16px;border:1px solid var(--gold);margin:6px 0 0;flex:none;display:grid;place-items:center;cursor:pointer;background:transparent;transform:rotate(45deg)}
 .check input:checked{background:var(--gold)}
 .check .t{flex:1;min-width:0}
-.check .h{font-family:var(--f-caps);font-size:.7rem;letter-spacing:.1em;color:var(--muted);white-space:nowrap}
+.check .h{font-family:var(--f-caps);font-size:.72rem;letter-spacing:.1em;color:var(--gold);white-space:nowrap;line-height:2}
+@media (min-width:700px){
+  .check#roteiro label{display:grid;grid-template-columns:52px 20px minmax(0,1fr);align-items:start;column-gap:14px}
+  .check#roteiro .h{order:-1}.check#roteiro input{grid-column:2}.check#roteiro .t{grid-column:3}
+  .check#roteiro .ang-row{display:grid;grid-template-columns:52px 20px minmax(0,1fr) auto;align-items:center;column-gap:14px}
+  .check#roteiro .ang-row .t{grid-column:3}.check#roteiro .angs{grid-column:4}
+  .check#roteiro .angs label{display:flex;align-items:center}
+}
 .check input:checked+.t{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line-gold)}
 
 /* Listas */
 .list{list-style:none;margin:0;padding:0}
+ol.passos{margin:0;padding-left:26px;display:flex;flex-direction:column;gap:12px}
+ol.passos li::marker{color:var(--gold);font-family:var(--f-caps);font-weight:700}
 .list li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
 .list li:last-child{border-bottom:0}
 .list li>span:first-child{min-width:0}
-.list .when{font-family:var(--f-caps);font-size:.7rem;letter-spacing:.08em;color:var(--muted);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.list .when{font-family:var(--f-caps);font-size:.72rem;letter-spacing:.08em;color:var(--muted);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 
-.links{display:flex;flex-direction:column;gap:6px}
-.links a{display:inline-flex;gap:10px;align-items:baseline}
+.links{display:flex;flex-direction:column;gap:0}
+.links a{display:inline-flex;gap:10px;align-items:center;min-height:44px}
+.list .when .rel{display:block}
+.list.datas li{align-items:center}
+@media (max-width:560px){.list.datas li{flex-direction:column;gap:2px;align-items:flex-start}.list.datas .when{text-align:left}.list.datas .when .rel{display:inline;margin-left:.7em}}
 .links a::before{content:"✠";color:var(--rubric);font-size:.75em}
 
-.initial::first-letter{font-family:var(--f-init);color:var(--rubric);float:left;font-size:3.4em;line-height:.8;padding:6px 10px 0 0}
+.initial::first-letter{font-family:var(--f-init);color:var(--rubric-txt);float:left;font-size:3em;line-height:.8;padding:6px 12px 0 0;margin-right:2px}
 
 /* Botões e segmentos */
-.btn{font-family:var(--f-caps);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line-gold);color:var(--ink);background:transparent;padding:.7em 1.1em;cursor:pointer;text-decoration:none;display:inline-block}
+.btn{font-family:var(--f-caps);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line-gold);color:var(--ink);background:transparent;padding:.7em 1.1em;min-height:44px;min-width:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 .btn:hover{border-color:var(--gold);color:var(--gold-hi)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .btn.primary:hover{background:var(--gold-hi);color:var(--on-accent)}
 .btn:disabled{opacity:.35;cursor:default}
-.seg{display:inline-flex;border:1px solid var(--line-gold);overflow:hidden;flex-wrap:wrap}
-.seg button{font-family:var(--f-caps);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;background:transparent;border:0;border-right:1px solid var(--line-gold);color:var(--muted);padding:.65em .9em;cursor:pointer}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%;max-width:520px;border:1px solid var(--line-gold);overflow:hidden}
+.seg button{font-family:var(--f-caps);font-size:.72rem;letter-spacing:.08em;line-height:1.2;text-transform:uppercase;background:transparent;border:0;border-right:1px solid var(--line-gold);color:var(--muted);padding:.5em .4em;min-height:44px;cursor:pointer}
 .seg button:last-child{border-right:0}
+.seg button:focus-visible{outline-offset:-4px}
+.seg.dias{grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-flow:row;max-width:none}
+.seg.dias button{padding:.5em 0;letter-spacing:.04em;position:relative}
+.seg.dias button.hoje-d::after{content:"";position:absolute;left:50%;bottom:6px;width:5px;height:5px;margin-left:-3px;background:var(--rubric-txt);transform:rotate(45deg)}
+.seg.dias button[aria-pressed="true"].hoje-d::after{background:var(--on-accent)}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
 
 /* Orações */
@@ -153,44 +188,54 @@ b{font-weight:500;color:#f1e8d4}
 .myst:last-child{border-bottom:0}
 .myst>*{min-width:0}
 .myst .n{font-family:var(--f-caps);font-weight:700;color:var(--rubric);font-size:1.3rem;line-height:1.3;text-align:center}
-.myst .ref{font-family:var(--f-caps);font-size:.68rem;letter-spacing:.1em;color:var(--muted)}
+.myst .ref{font-family:var(--f-caps);font-size:.72rem;letter-spacing:.1em;color:var(--muted)}
 .fruto{font-style:italic;color:var(--gold)}
+@media (max-width:560px){.myst{grid-template-columns:28px 1fr;gap:10px}.myst .n{font-size:1.1rem}}
 
 /* Terço guiado */
 .guided{border:1px solid var(--line-gold);padding:22px;background:var(--surface-2)}
-.beads{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
-.bead{width:9px;height:9px;border-radius:50%;border:1px solid var(--gold)}
+.beads{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0}
+.bead{width:9px;height:9px;border-radius:0;transform:rotate(45deg);border:1px solid var(--gold)}
 .bead.big{width:13px;height:13px}
 .bead.done{background:var(--gold)}
 .bead.cur{background:var(--rubric);border-color:var(--rubric)}
-.gstep{font-family:var(--f-caps);font-size:.7rem;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;font-variant-numeric:tabular-nums}
+.gstep{font-family:var(--f-caps);font-size:.72rem;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;font-variant-numeric:tabular-nums}
 
 /* Calendário */
 .cal-scroll{overflow-x:auto}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(40px,1fr));gap:3px;min-width:300px}
-.cal .wd{font-family:var(--f-caps);font-size:.62rem;letter-spacing:.1em;text-align:center;color:var(--muted);padding-bottom:4px}
+.cal .wd{font-family:var(--f-caps);font-size:.72rem;letter-spacing:.1em;text-align:center;color:var(--muted);padding-bottom:4px}
 .cal button{position:relative;aspect-ratio:1/1.05;max-width:100%;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:4px 3px 0;font-family:var(--f-body);font-size:1rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;overflow:hidden;font-variant-numeric:tabular-nums}
 .cal button:hover{border-color:var(--line-gold)}
 .cal button .bar{position:absolute;left:0;right:0;bottom:0;height:3px}
-.cal button .mk{font-family:var(--f-caps);font-size:.56rem;color:var(--rubric);letter-spacing:.04em;line-height:1}
-.cal button.today{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
-.cal button.sel{background:var(--surface-2);border-color:var(--rubric)}
-.cal button.sun{font-weight:500;color:var(--rubric)}
+.cal button .mk{font-family:var(--f-caps);font-size:.62rem;color:var(--rubric-txt);letter-spacing:.04em;line-height:1}
+.cal button:focus-visible{outline-offset:-3px}
+.cal button.today{border-color:var(--gold)}
+.cal button.today::before{content:"";position:absolute;left:4px;top:4px;width:6px;height:6px;background:var(--gold-hi);transform:rotate(45deg)}
+.cal button.sel{background:#2a2318;border-color:var(--gold-hi);box-shadow:inset 0 0 0 1px var(--gold-hi)}
+.cal button.sun{font-weight:500;color:var(--gold-hi)}
 .cal .empty{visibility:hidden}
-.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.88rem;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:.92rem;color:var(--ink)}
+.legend>span{display:inline-flex;align-items:center;gap:8px}
+.legend .sw{width:12px;height:12px}
+.legend .lg-hoje,.legend .lg-sel{width:12px;height:12px;display:inline-block;flex:none}
+.legend .lg-hoje{border:1px solid var(--gold);background:var(--surface)}
+.legend .lg-sel{background:#2a2318;border:1px solid var(--gold-hi)}
 
 /* Formulários */
 textarea,input[type=text],input[type=date],select{font:inherit;font-size:1rem;width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line-gold);border-radius:0;padding:10px 12px}
 textarea:focus,input:focus,select:focus{border-color:var(--gold);outline:0}
+textarea:focus-visible,input[type=text]:focus-visible,input[type=date]:focus-visible,select:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
+input[type=date],select{min-height:44px}
 textarea{min-height:110px;resize:vertical}
 .field{display:flex;flex-direction:column;gap:6px}
-.field>span{font-family:var(--f-caps);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.field>span{font-family:var(--f-caps);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .note{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px}
 .note .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.linkbtn{background:none;border:0;color:var(--rubric);font:inherit;font-size:.88rem;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+.linkbtn{background:none;border:0;color:var(--rubric-txt);font:inherit;font-size:.92rem;cursor:pointer;padding:12px 6px;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:underline;text-underline-offset:3px}
 
 .slots{display:flex;flex-wrap:wrap;gap:8px}
-.slot{width:42px;height:42px;border:1px solid var(--line-gold);background:transparent;color:var(--ink);font-family:var(--f-caps);font-size:.78rem;cursor:pointer;font-variant-numeric:tabular-nums}
+.slot{width:44px;height:44px;border:1px solid var(--line-gold);background:transparent;color:var(--ink);font-family:var(--f-caps);font-size:.78rem;cursor:pointer;font-variant-numeric:tabular-nums}
 .slot.on{background:var(--gold);border-color:var(--gold);color:var(--on-accent)}
 .bar-prog{height:4px;background:var(--line);overflow:hidden}
 .bar-prog i{display:block;height:100%;background:var(--gold)}
@@ -217,54 +262,68 @@ footer .cross{color:var(--rubric);font-style:normal}
   border-top:1px solid var(--line-gold);box-shadow:0 -1px 0 var(--bg),0 -2px 0 var(--line);
   padding:0 max(6px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(6px,env(safe-area-inset-left,0px))}
 .bottombar a,.bottombar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:62px;padding:8px 2px 7px;
-  background:none;border:0;border-top:1px solid transparent;margin-top:-1px;color:var(--muted);text-decoration:none;cursor:pointer;
-  font-family:var(--f-caps);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;-webkit-tap-highlight-color:transparent}
+  background:none;border:0;border-top:1px solid transparent;margin-top:-1px;color:var(--nav-off);text-decoration:none;cursor:pointer;
+  font-family:var(--f-caps);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;-webkit-tap-highlight-color:transparent}
 .bottombar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 .bottombar [aria-current="page"]{color:var(--gold-hi);border-top-color:var(--gold)}
-@media (min-width:700px){.bottombar a,.bottombar button{font-size:.64rem;min-height:66px}}
-dialog.sheet{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:640px;max-height:80vh;overflow:auto;
-  background:var(--surface);color:var(--ink);border:0;border-top:1px solid var(--line-gold);
+@media (min-width:700px){.bottombar a,.bottombar button{font-size:.66rem;min-height:66px}}
+/* Paisagem baixa: cabeçalho e barra inferior compactos */
+@media (max-height:500px){
+  .top{padding-block:6px}
+  .brand svg{width:28px;height:28px}.brand b{font-size:.85rem}.brand span{display:none!important}
+  .bottombar a,.bottombar button{flex-direction:row;gap:8px;min-height:48px;padding:4px 2px}
+  .bottombar svg{width:20px;height:20px}
+  .wrap{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+}
+dialog.sheet{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:640px;max-height:85vh;max-height:85dvh;overflow:auto;
+  background:var(--surface);color:var(--ink);border:0;border-top:1px solid var(--gold);box-shadow:inset 0 3px 0 var(--surface),inset 0 4px 0 var(--line-gold);
   padding:18px max(20px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
 dialog.sheet::backdrop{background:rgba(0,0,0,.65)}
 dialog.sheet .sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 dialog.sheet ul{list-style:none;margin:0;padding:0}
-dialog.sheet li a{display:grid;grid-template-columns:1fr auto;column-gap:12px;row-gap:2px;align-items:center;padding:15px 2px;border-bottom:1px solid var(--line);
+dialog.sheet li a{display:grid;grid-template-columns:1fr auto;column-gap:12px;row-gap:2px;align-items:center;min-height:56px;padding:10px 2px;border-bottom:1px solid var(--line);
   text-decoration:none;color:var(--ink);font-family:var(--f-caps);font-size:.82rem;letter-spacing:.16em;text-transform:uppercase}
 dialog.sheet li:last-child a{border-bottom:0}
 dialog.sheet li a span{grid-column:1;font-family:var(--f-display);font-style:italic;text-transform:none;letter-spacing:0;font-size:.95rem;color:var(--muted)}
 dialog.sheet li a[aria-current="page"]{color:var(--gold-hi)}
-dialog.sheet li a::after{content:"✠";color:var(--rubric);font-size:.7rem;grid-column:2;grid-row:1/span 2}
+dialog.sheet li a::after{content:"✠";color:var(--rubric-txt);font-size:.7rem;grid-column:2;grid-row:1/span 2}
 
 /* Missal */
-.mlatim{color:var(--muted);font-family:var(--f-display);font-size:1.1rem}
+.mlatim{color:var(--ink-80);font-family:var(--f-display);font-size:1.1rem}
 .mnav{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
 .mnav input{text-align:center}
-.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin:-8px 0}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:2px}
 .chips::-webkit-scrollbar{display:none}
-.chips a{flex:none;font-family:var(--f-caps);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--muted);border:1px solid var(--line-gold);padding:.55em .8em}
+.chips a{flex:none;font-family:var(--f-caps);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--muted);border:1px solid var(--line-gold);padding:.5em .9em;min-height:44px;display:inline-flex;align-items:center}
+.chips a:focus-visible{outline-offset:-3px}
 .chips a:active{color:var(--gold-hi);border-color:var(--gold)}
 .mbloco{display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}
 .mcab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:2px}
 .mcab h2{font-size:1.4rem;color:var(--gold-hi)}
-.mla{font-family:var(--f-caps);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rubric)}
-.mpos{font-family:var(--f-caps);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.mparte{font-family:var(--f-caps);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rubric);margin-top:6px}
+.mla{font-family:var(--f-caps);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rubric-txt)}
+.mpos{font-family:var(--f-caps);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.mparte{font-family:var(--f-caps);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rubric-txt);margin-top:6px}
 .mlin{line-height:1.55}
 .mlin.par{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .mlin.par>*{min-width:0}
 .ml{font-style:italic;color:#ddd3bc}
 .mlin:not(.par) .ml{font-style:normal;color:var(--ink)}
 .mp{color:var(--ink)}
-.mlin.sem .ml{color:var(--muted)}
+.mlin.sem .ml{color:var(--ink-80)}
 .ml-h{font-family:var(--f-caps);font-style:normal!important;font-size:.82rem;letter-spacing:.08em;color:var(--gold)!important}
 .ml-c{font-family:var(--f-caps);font-style:normal!important;font-weight:700;letter-spacing:.06em;color:var(--gold-hi)!important;text-align:center;padding:8px 0}
 .quem{color:var(--rubric);font-style:normal;font-weight:500}
 .cruz{color:var(--rubric);font-style:normal}
 .rub-i{color:var(--rubric);font-style:italic;font-size:.88em}
-.mrub{color:var(--rubric);font-style:italic;font-size:.9rem;line-height:1.45}
-.mrub.costume::before{content:"Costume · ";font-style:normal;font-family:var(--f-caps);font-size:.7rem;letter-spacing:.1em}
-.mcit{font-family:var(--f-caps);font-size:.68rem;letter-spacing:.08em;color:var(--muted);margin-top:4px}
+.mrub{color:var(--rubric-txt);font-style:italic;font-size:.9rem;line-height:1.45}
+.mrub.costume::before{content:"Costume · ";font-style:normal;font-family:var(--f-caps);font-size:.72rem;letter-spacing:.1em}
+.mcit{font-family:var(--f-caps);font-size:.72rem;letter-spacing:.08em;color:var(--muted);margin-top:4px}
 .msep{height:6px}
+.opts>summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;cursor:pointer;list-style:none;font-family:var(--f-caps);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.opts>summary::-webkit-details-marker{display:none}
+.opts>summary::after{content:"+";font-size:1.2rem;color:var(--gold-hi)}
+.opts[open]>summary::after{content:"\2212"}
+.opts[open]>summary{margin-bottom:var(--s1)}
 .mesp{border-left:2px solid var(--gold);padding:6px 0 6px 14px;margin:6px 0}
 @media (max-width:620px){
   .mlin.par{grid-template-columns:1fr;gap:3px}
@@ -333,6 +392,7 @@ dialog.sheet li a::after{content:"✠";color:var(--rubric);font-size:.7rem;grid-
     <section class="view" id="v-jejum" hidden></section>
     <section class="view" id="v-oracoes" hidden></section>
     <section class="view" id="v-devocoes" hidden></section>
+    <section class="view" id="v-pureza" hidden></section>
     <section class="view" id="v-caderno" hidden></section>
     <section class="view" id="v-mestres" hidden></section>
   </main>
@@ -354,6 +414,7 @@ dialog.sheet li a::after{content:"✠";color:var(--rubric);font-size:.7rem;grid-
     <li><a href="#calendario">Calendário <span>tempos e festas de 1962</span></a></li>
     <li><a href="#jejum">Jejum <span>jejum, abstinência e penitência</span></a></li>
     <li><a href="#devocoes">Devoções <span>consagração, primeiras sextas e sábados</span></a></li>
+    <li><a href="#pureza">Pureza <span>castidade e combate</span></a></li>
     <li><a href="#caderno">Caderno <span>notas para o confessor</span></a></li>
     <li><a href="#mestres">Mestres <span>Dom Lefebvre e outros</span></a></li>
   </ul>
@@ -454,7 +515,10 @@ const SANTORAL_TXT = `
 05-12|Santos Nereu, Aquileu, Domitila e Pancrácio, mártires|3|r
 05-13|São Roberto Belarmino, bispo e doutor|3|w
 05-15|São João Batista de La Salle|3|w
+05-16|Santo Ubaldo, bispo|3|w
 05-17|São Pascoal Bailão|3|w
+05-18|São Venâncio, mártir|3|r
+05-19|São Pedro Celestino, papa|3|w
 05-20|São Bernardino de Sena|3|w
 05-25|São Gregório VII, papa|3|w
 05-26|São Filipe Néri|3|w
@@ -462,24 +526,30 @@ const SANTORAL_TXT = `
 05-28|Santo Agostinho de Cantuária, bispo|3|w
 05-29|Santa Maria Madalena de Pazzi, virgem|3|w
 05-31|Realeza da Bem-aventurada Virgem Maria|2|w
+06-01|Santa Ângela Mérici, virgem|3|w
+06-04|São Francisco Caracciolo|3|w
 06-05|São Bonifácio, bispo e mártir|3|r
 06-06|São Norberto, bispo|3|w
 06-10|Santa Margarida da Escócia, rainha|3|w
 06-11|São Barnabé, apóstolo|3|r
+06-12|São João de Sahagún|3|w
 06-13|Santo Antônio de Pádua, doutor|3|w
 06-14|São Basílio Magno, bispo e doutor|3|w
+06-17|São Gregório Barbarigo, bispo|3|w
 06-18|Santo Efrém, diácono e doutor|3|w
 06-19|Santa Juliana Falconieri, virgem|3|w
 06-21|São Luís Gonzaga|3|w
 06-22|São Paulino de Nola, bispo|3|w
 06-23|Vigília de São João Batista|2|v
 06-24|Natividade de São João Batista|1|w
+06-25|São Guilherme, abade|3|w
 06-26|Santos João e Paulo, mártires|3|r
 06-28|Vigília de São Pedro e São Paulo|2|v
 06-29|São Pedro e São Paulo, apóstolos|1|r
 06-30|Comemoração de São Paulo, apóstolo|3|r
 07-01|Preciosíssimo Sangue de Nosso Senhor|1|r|L
 07-02|Visitação da Bem-aventurada Virgem Maria|2|w
+07-03|Santo Ireneu, bispo e mártir|3|r
 07-05|Santo Antônio Maria Zacaria|3|w
 07-07|Santos Cirilo e Metódio, bispos|3|w
 07-08|Santa Isabel de Portugal, rainha|3|w
@@ -487,7 +557,7 @@ const SANTORAL_TXT = `
 07-12|São João Gualberto, abade|3|w
 07-14|São Boaventura, bispo e doutor|3|w
 07-15|Santo Henrique, imperador|3|w
-07-16|Nossa Senhora do Carmo|3|w
+07-16|Nossa Senhora do Carmo|4|w
 07-18|São Camilo de Lélis|3|w
 07-19|São Vicente de Paulo|3|w
 07-20|São Jerônimo Emiliani|3|w
@@ -496,6 +566,7 @@ const SANTORAL_TXT = `
 07-23|Santo Apolinário, bispo e mártir|3|r
 07-25|São Tiago Maior, apóstolo|2|r
 07-26|Sant'Ana, Mãe da Bem-aventurada Virgem Maria|2|w
+07-28|Santos Nazário e Celso, mártires, Vítor I e Inocêncio I, papas|3|r
 07-29|Santa Marta, virgem|3|w
 07-31|Santo Inácio de Loyola|3|w
 08-01|Santos Macabeus, mártires|4|r
@@ -505,6 +576,7 @@ const SANTORAL_TXT = `
 08-06|Transfiguração de Nosso Senhor|2|w|L
 08-07|São Caetano|3|w
 08-08|São João Maria Vianney, o Cura d'Ars|3|w
+08-09|Vigília de São Lourenço|3|v
 08-10|São Lourenço, diácono e mártir|2|r
 08-12|Santa Clara, virgem|3|w
 08-14|Vigília da Assunção|2|v
@@ -524,8 +596,10 @@ const SANTORAL_TXT = `
 08-30|Santa Rosa de Lima, virgem|3|w
 08-31|São Raimundo Nonato|3|w
 09-02|Santo Estêvão da Hungria, rei|3|w
+09-03|São Pio X, papa|3|w
 09-05|São Lourenço Justiniano, bispo|3|w
 09-08|Natividade da Bem-aventurada Virgem Maria|2|w
+09-10|São Nicolau de Tolentino|3|w
 09-12|Santíssimo Nome de Maria|3|w
 09-14|Exaltação da Santa Cruz|2|r|L
 09-15|Sete Dores da Bem-aventurada Virgem Maria|2|w
@@ -559,6 +633,7 @@ const SANTORAL_TXT = `
 10-18|São Lucas, evangelista|2|r
 10-19|São Pedro de Alcântara|3|w
 10-20|São João Câncio|3|w
+10-23|Santo Antônio Maria Claret, bispo|3|w
 10-24|São Rafael Arcanjo|3|w
 10-28|Santos Simão e Judas, apóstolos|2|r
 11-01|Todos os Santos|1|w
@@ -581,7 +656,7 @@ const SANTORAL_TXT = `
 11-22|Santa Cecília, virgem e mártir|3|r
 11-23|São Clemente I, papa e mártir|3|r
 11-24|São João da Cruz, doutor|3|w
-11-25|Santa Catarina de Alexandria, virgem e mártir|4|r
+11-25|Santa Catarina de Alexandria, virgem e mártir|3|r
 11-26|São Silvestre, abade|3|w
 11-29|São Saturnino, mártir|4|r
 11-30|Santo André, apóstolo|2|r
@@ -682,7 +757,13 @@ const ORACOES = {
     la: 'Requiem aeternam dona eis, Domine, et lux perpetua luceat eis. Requiescant in pace. Amen.',
     pt: 'Dai-lhes, Senhor, o eterno descanso, e a luz perpétua os ilumine. Descansem em paz. Amém.' },
   sacerdotes: { t: 'Oração breve pelos sacerdotes',
-    pt: 'Senhor Jesus, Sumo e Eterno Sacerdote, guardai os vossos sacerdotes, e de modo especial o meu pároco, à sombra do vosso Coração. Dai-lhes fé firme, pureza de vida e amor ao Santo Sacrifício do altar. Que Nossa Senhora os proteja e os conduza. Amém.' }
+    pt: 'Senhor Jesus, Sumo e Eterno Sacerdote, guardai os vossos sacerdotes, e de modo especial o meu pároco, à sombra do vosso Coração. Dai-lhes fé firme, pureza de vida e amor ao Santo Sacrifício do altar. Que Nossa Senhora os proteja e os conduza. Amém.' },
+  saomiguel: { t: 'São Miguel Arcanjo',
+    la: "Sancte Míchaël Archángele, defénde nos in prǽlio; contra nequítiam et insídias diáboli esto præsídium. Imperet illi Deus, súpplices deprecámur: tuque, Princeps milítiæ cæléstis, sátanam aliósque spíritus malígnos, qui ad perditiónem animárum pervagántur in mundo, divína virtúte in inférnum detrúde. Amen.",
+    pt: "São Miguel Arcanjo, defendei-nos no combate; sede o nosso amparo contra a maldade e as ciladas do demônio. Ordene-lhe Deus, instantemente o pedimos; e vós, Príncipe da milícia celeste, pela virtude divina, precipitai no inferno a Satanás e aos outros espíritos malignos que andam pelo mundo para perder as almas. Amém." },
+  saojose: { t: 'São José, guarda das virgens',
+    la: 'Virginum custos et pater, sancte Ioseph, cuius fideli custodiae ipsa Innocentia Christus Iesus et Virgo virginum Maria commissa fuit: te per hoc utrumque carissimum pignus Iesum et Mariam obsecro et obtestor, ut me ab omni immunditia praeservatum, mente incontaminata, puro corde et casto corpore Iesu et Mariae semper facias castissime famulari. Amen.',
+    pt: 'Guarda e pai das virgens, São José, a cuja fiel guarda foram confiados a própria Inocência, Cristo Jesus, e a Virgem das virgens, Maria: por estes dois penhores tão queridos, Jesus e Maria, eu vos peço e suplico que, preservado de toda impureza, com a mente sem mancha, o coração puro e o corpo casto, me façais servir sempre a Jesus e a Maria em perfeita castidade. Amém.' }
 };
 
 /* Temas de meditação. Cada tema: t = título, d = descrição, ref = onde estudar. */
@@ -829,7 +910,7 @@ const same = (a, b) => diff(a, b) === 0;
 const pad = n => String(n).padStart(2, '0');
 const chave = dt => pad(dt.getMonth() + 1) + '-' + pad(dt.getDate());
 const iso = dt => dt.getFullYear() + '-' + chave(dt);
-const fromIso = s => { const [y, m, d] = s.split('-').map(Number); return D(y, m, d); };
+const fromIso = s => { const [y, m, d] = s.split('-').map(Number); const x = new Date(2000, 0, 1, 12); x.setFullYear(y, m - 1, d); return x; };   /* setFullYear: anos < 100 não viram 19xx */
 
 function pascoa(y) { /* algoritmo gregoriano anônimo */
   const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4,
@@ -895,8 +976,8 @@ const CORES = { v: 'Violeta', w: 'Branco', g: 'Verde', r: 'Vermelho', p: 'Rosa',
 const CLASSES = { 1: '1ª classe', 2: '2ª classe', 3: '3ª classe', 4: '4ª classe' };
 const ord = n => n + 'º';
 
-function tempo(dt) {
-  const y = dt.getFullYear(), k = datas(y);
+function tempo(input) {
+  const dt = noon(input), y = dt.getFullYear(), k = datas(y);
   if (dt >= k.adv1 && dt < k.natal) return { id: 'advento', nome: 'Advento', cor: 'v' };
   if (dt >= k.natal) return { id: 'natal', nome: 'Tempo do Natal', cor: 'w' };
   if (dt <= D(y, 1, 13)) return { id: 'natal', nome: dt >= D(y, 1, 6) ? 'Tempo da Epifania' : 'Tempo do Natal', cor: 'w' };
@@ -997,8 +1078,8 @@ function diaLiturgico(input) {
 /* === 4. JEJUM ======================================================== */
 /* Disciplina tradicional: Código de 1917, cân. 1250-1254 (é a única regra de jejum do app, por escolha do usuário) */
 const DIAS_DE_GUARDA_1917 = ['12-25','01-01','01-06','12-08','08-15','03-19','06-29','11-01'];
-function jejumTradicional(dt) {
-  const L = diaLiturgico(dt), k = L.k, wd = dt.getDay();
+function jejumTradicional(input) {
+  const dt = noon(input), L = diaLiturgico(dt), k = L.k, wd = dt.getDay();
   const quaresma = dt >= k.cinzas && dt < k.pascoa;
   if (wd === 0) return { jejum: false, abst: false, nota: 'Domingo: não se jejua.' };
   if (quaresma) {
@@ -1020,7 +1101,7 @@ const statusTxt = j => j.jejum && j.abst ? 'Jejum e abstinência' : j.jejum ? 'J
 /* Tudo fica no navegador (localStorage). No app real, trocar por armazenamento com backup. */
 const store = {
   get(k, d) { try { const v = localStorage.getItem('stp:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem('stp:' + k, JSON.stringify(v)); } catch (e) {} }
+  set(k, v) { try { localStorage.setItem('stp:' + k, JSON.stringify(v)); return true; } catch (e) { return false; } }
 };
 
 /* === 6. UTILIDADES =================================================== */
@@ -1029,8 +1110,11 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const rubricas = s => esc(s).replace(/℣\./g, '<span class="rub">℣.</span>').replace(/℟\./g, '<span class="rub">℟.</span>');
 const dataLonga = dt => DIAS[dt.getDay()] + ', ' + dt.getDate() + ' de ' + MESES[dt.getMonth()] + ' de ' + dt.getFullYear();
 const dataCurta = dt => dt.getDate() + ' de ' + MESES[dt.getMonth()];
-const emDias = n => n === 0 ? 'hoje' : n === 1 ? 'amanhã' : 'em ' + n + ' dias';
+const emDias = n => n === 0 ? 'hoje' : n === 1 ? 'amanhã' : n === -1 ? 'ontem' : n < 0 ? 'há ' + (-n) + ' dias' : 'em ' + n + ' dias';
 const yt = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+/* capitular só quando o texto começa por letra (nunca sobre aspas) */
+const capClasse = t => /^\p{L}/u.test(t) ? ' initial' : '';
+const quando = (d, ref) => dataCurta(d) + (d.getFullYear() !== ref.getFullYear() ? ' de ' + d.getFullYear() : '') + `<span class="rel">${emDias(diff(ref, d))}</span>`;
 const swatch = c => `<span class="sw sw-${c}" aria-hidden="true"></span>`;
 const HOJE = () => noon(new Date());
 const diaDoAno = dt => diff(D(dt.getFullYear(), 1, 1), dt);
@@ -1124,15 +1208,14 @@ function avisos(dt) {
 /* === 7. TELAS ======================================================== */
 const ROTEIRO = [
   ['oferecimento', 'Oferecimento do dia', 'manhã'],
-  ['ang6', 'Angelus', '6h'],
-  ['ang12', 'Angelus', '12h'],
+  ['ang'],
   ['terco', 'Santo Terço', ''],
   ['leitura', 'Leitura espiritual (Imitação de Cristo)', ''],
   ['meditacao', 'Meditação do tema do dia', '15 min'],
   ['sacerdotes', 'Oração pelos sacerdotes', ''],
-  ['ang18', 'Angelus', '18h'],
   ['exame', 'Exame de consciência e ato de contrição', 'noite']
 ];
+const ANGELUS = [['ang6', '6h'], ['ang12', '12h'], ['ang18', '18h']];   /* cada marcação guarda a sua chave */
 
 function renderHoje() {
   const dt = HOJE(), L = diaLiturgico(dt), jt = jejumTradicional(dt);
@@ -1143,11 +1226,20 @@ function renderHoje() {
   const ang = proximoAngelus();
   const pascal = L.tempo.id === 'pascoa' || L.tempo.id === 'pentecostes';
   const av = avisos(dt);
+  const diaDeJejum = jt.jejum || jt.abst;
+  const linhaRoteiro = ([id, t, h]) => {
+    if (id === 'ang') {
+      return `<div class="ang-row"><span class="t">${pascal ? 'Regina Caeli' : 'Angelus'}<span class="sub">Próximo: ${pad(ang.getHours())}h</span></span><div class="angs" role="group" aria-label="${pascal ? 'Regina Caeli' : 'Angelus'}: marcar 6h, 12h e 18h">${ANGELUS.map(([k, hh]) => `<label for="r-${k}"><input type="checkbox" id="r-${k}" data-id="${k}" ${marcados[k] ? 'checked' : ''}><span>${hh}</span></label>`).join('')}</div></div>`;
+    }
+    const sub = id === 'terco' ? mist.nome : id === 'leitura' ? `Livro ${imi.livro}, capítulo ${imi.cap}` : '';
+    const hh = id === 'terco' ? '<a href="#rosario">abrir</a>' : h;
+    return `<label for="r-${id}"><input type="checkbox" id="r-${id}" data-id="${id}" ${marcados[id] ? 'checked' : ''}><span class="t">${esc(t)}${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</span><span class="h">${hh}</span></label>`;
+  };
   $('#v-hoje').innerHTML = `
   <div class="stack-lg">
     <div class="hero">
       ${imgImaculadaOk ? `<img class="fig-img" src="${IMG_IMACULADA}" alt="Nossa Senhora Imaculada">` : `<svg class="fig" viewBox="0 0 300 470" role="img" aria-label="Emblema da Imaculada: coroa de doze estrelas, monograma de Maria e a lua sob os pés"><use href="#immaculata" width="300" height="470"/></svg>`}
-      <div class="stack">
+      <div class="stack" style="gap:10px">
         <div class="date-line">${dataLonga(dt)}</div>
         <h1>${esc(L.titulo)}</h1>
         ${L.secundario ? `<p class="muted"><i>${esc(L.secundario)}</i></p>` : ''}
@@ -1157,35 +1249,31 @@ function renderHoje() {
           <span class="pill">${esc(L.tempo.nome)}</span>
         </div>
         ${L.santo ? `<p class="small muted">${esc(L.santo)}</p>` : ''}
-        <p class="small muted">Devoção do dia: ${DEVOCAO_SEMANA[dt.getDay()]}. Devoção do mês: ${DEVOCAO_MES[dt.getMonth()]}.</p>
+        ${diaDeJejum ? '' : `<p class="small muted">${esc(jt.nota)}</p>`}
       </div>
     </div>
 
     ${av.map(([t, d]) => `<div class="aviso"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}
 
     <div class="folio">
-      <span class="rubrica">Jejum e abstinência hoje</span>
-      <div class="fast"><div class="lbl">Disciplina tradicional (Código de 1917)</div><div class="st ${jt.jejum || jt.abst ? 'on' : ''}">${statusTxt(jt)}</div><p class="small muted">${esc(jt.nota)}</p></div>
-      <p class="small muted" style="margin-top:10px">Penitência sugerida: <b>${esc(pen)}</b> Penitências maiores, combine com o seu confessor.</p>
+      <span class="rubrica">O que fazer hoje</span>
+      <p class="small muted" style="margin-bottom:6px">Intenção do dia: <b>${esc(intencao)}</b>. Devoção do dia: ${DEVOCAO_SEMANA[dt.getDay()]}. Devoção do mês: ${DEVOCAO_MES[dt.getMonth()]}.</p>
+      <div class="check" id="roteiro">
+        ${ROTEIRO.map(linhaRoteiro).join('')}
+      </div>
     </div>
 
-    <div class="folio">
-      <span class="rubrica">O que fazer hoje</span>
-      <p class="small muted" style="margin-bottom:6px">Próximo ${pascal ? 'Regina Caeli' : 'Angelus'}: ${pad(ang.getHours())}h. Intenção do dia: <b>${esc(intencao)}</b>.</p>
-      <div class="check" id="roteiro">
-        ${ROTEIRO.map(([id, t, h]) => {
-          const label = id.startsWith('ang') && pascal ? 'Regina Caeli' : t;
-          const extra = id === 'terco' ? ' · ' + mist.nome : id === 'leitura' ? ` · Livro ${imi.livro}, cap. ${imi.cap}` : '';
-          return `<label for="r-${id}"><input type="checkbox" id="r-${id}" data-id="${id}" ${marcados[id] ? 'checked' : ''}><span class="t">${esc(label)}${esc(extra)}</span><span class="h">${h}</span></label>`;
-        }).join('')}
-      </div>
+    <div class="folio stack">
+      <span class="rubrica">${diaDeJejum ? 'Jejum e abstinência hoje' : 'Penitência de hoje'}</span>
+      ${diaDeJejum ? `<div class="fast"><div class="lbl">Disciplina tradicional (Código de 1917)</div><div class="st on">${statusTxt(jt)}</div><p class="small muted">${esc(jt.nota)}</p></div>` : ''}
+      <p class="small muted">Penitência sugerida: <b>${esc(pen)}</b> Penitências maiores, combine com o seu confessor.</p>
     </div>
 
     <div class="folio">
       <span class="rubrica">Meditação do dia</span>
       <div class="stack">
         <h2>${esc(tema.t)}</h2>
-        <p class="initial">${esc(tema.d)}</p>
+        <p class="${capClasse(tema.d).trim()}">${esc(tema.d)}</p>
         <p class="small muted">Para estudar: ${esc(tema.ref)}</p>
         <div class="orn-wrap" aria-hidden="true">✠</div>
         <div class="links small">
@@ -1196,24 +1284,10 @@ function renderHoje() {
       </div>
     </div>
 
-    <div class="grid2">
-      <div class="folio">
-        <span class="rubrica">Terço de hoje</span>
-        <h3>${mist.nome}</h3>
-        <p class="small muted" style="margin:6px 0 12px">${mist.itens.map(m => esc(m[0])).join(' · ')}</p>
-        <a class="btn primary" href="#rosario">Rezar o terço</a>
-      </div>
-      <div class="folio">
-        <span class="rubrica">Leitura espiritual</span>
-        <h3>Imitação de Cristo</h3>
-        <p style="margin:6px 0 12px">Livro ${imi.livro}, capítulo ${imi.cap}</p>
-        <p class="small muted">Leia devagar, de preferência depois da oração da manhã.</p>
-      </div>
-    </div>
-
-    <div class="folio">
+    <div class="folio stack">
       <span class="rubrica">Próximas datas</span>
-      <ul class="list">${marcos(dt).map(([d, t]) => `<li><span>${esc(t)}</span><span class="when">${dataCurta(d)}${d.getFullYear() !== dt.getFullYear() ? ' de ' + d.getFullYear() : ''}<br>${emDias(diff(dt, d))}</span></li>`).join('')}</ul>
+      <ul class="list datas">${marcos(dt, 5).map(([d, t]) => `<li><span>${esc(t)}</span><span class="when">${quando(d, dt)}</span></li>`).join('')}</ul>
+      <div><a class="btn" href="#calendario">Ver calendário</a></div>
     </div>
   </div>`;
   $('#roteiro').addEventListener('change', e => {
@@ -1266,7 +1340,7 @@ function renderRosario() {
       <span class="rubrica">Santo Rosário</span>
       <h1>${set.nome}</h1>
       <p class="muted"><i>${set.la}</i>. Segunda e quinta: gozosos. Terça e sexta: dolorosos. Quarta, sábado e domingo: gloriosos.</p>
-      <div class="seg" role="group" aria-label="Dia da semana" id="rosDias">${DIAS.map((d, i) => `<button type="button" data-d="${i}" aria-pressed="${i === rosDia}">${d.slice(0, 3)}${i === hoje ? ' •' : ''}</button>`).join('')}</div>
+      <div class="seg dias" role="group" aria-label="Dia da semana" id="rosDias">${DIAS.map((d, i) => `<button type="button" data-d="${i}" class="${i === hoje ? 'hoje-d' : ''}" aria-pressed="${i === rosDia}"${i === hoje ? ` aria-label="${d} (hoje)"` : ''}>${d.slice(0, 3)}</button>`).join('')}</div>
       <div class="row">${segLang('langRos')}${guia == null ? '<button class="btn primary" type="button" id="gIni">Rezar passo a passo</button>' : ''}</div>
     </div>
     ${guiaHTML}
@@ -1300,7 +1374,8 @@ function renderCalendario() {
   for (let d = 1; d <= ndias; d++) {
     const dt = D(y, m + 1, d), L = diaLiturgico(dt), jt = jejumTradicional(dt);
     const mk = [jt.jejum ? 'J' : '', L.temporas ? 'T' : '', L.vigilia ? 'V' : ''].filter(Boolean).join(' ');
-    cells.push(`<button type="button" data-d="${d}" class="${same(dt, hoje) ? 'today' : ''} ${same(dt, calSel) ? 'sel' : ''} ${dt.getDay() === 0 ? 'sun' : ''}" aria-label="${d} de ${MESES[m]}: ${esc(L.titulo)}"><span>${d}</span><span class="mk">${mk}</span><span class="bar" style="background:var(--lit-${L.cor})"></span></button>`);
+    const rotulo = d + ' de ' + MESES[m] + ': ' + L.titulo + (jt.jejum && jt.abst ? ', jejum e abstinência' : jt.jejum ? ', jejum' : jt.abst ? ', abstinência' : '') + (L.temporas ? ', Quatro Têmporas' : '') + (L.vigilia ? ', vigília' : '');
+    cells.push(`<button type="button" data-d="${d}"${same(dt, hoje) ? ' aria-current="date"' : ''} class="${same(dt, hoje) ? 'today' : ''} ${same(dt, calSel) ? 'sel' : ''} ${dt.getDay() === 0 ? 'sun' : ''}" aria-label="${esc(rotulo)}"><span>${d}</span><span class="mk">${mk}</span><span class="bar" style="background:var(--lit-${L.cor})"></span></button>`);
   }
   const S = diaLiturgico(calSel), sjt = jejumTradicional(calSel);
   $('#v-calendario').innerHTML = `
@@ -1313,7 +1388,8 @@ function renderCalendario() {
       <div class="cal-scroll"><div class="cal" id="calGrid">${['D','S','T','Q','Q','S','S'].map(w => `<span class="wd">${w}</span>`).join('')}${cells.join('')}</div></div>
       <div class="legend" style="margin-top:12px">
         <span>${swatch('v')} violeta</span><span>${swatch('w')} branco</span><span>${swatch('g')} verde</span><span>${swatch('r')} vermelho</span><span>${swatch('p')} rosa</span><span>${swatch('n')} preto</span>
-        <span><b class="rub">J</b> jejum</span><span><b class="rub">T</b> Têmporas</span><span><b class="rub">V</b> vigília</span>
+        <span><b class="rub" style="color:var(--rubric-txt)">J</b> jejum</span><span><b class="rub" style="color:var(--rubric-txt)">T</b> Têmporas</span><span><b class="rub" style="color:var(--rubric-txt)">V</b> vigília</span>
+        <span><i class="lg-hoje" aria-hidden="true"></i> hoje</span><span><i class="lg-sel" aria-hidden="true"></i> selecionado</span>
       </div>
     </div>
     <div class="folio stack">
@@ -1350,14 +1426,16 @@ function renderJejum() {
       <p><b>Jejum eucarístico:</b> 3 horas sem alimentos sólidos e bebidas alcoólicas; 1 hora sem outras bebidas; a água não quebra o jejum (Pio XII, <i>Sacram Communionem</i>, 1957). Antes, desde a meia-noite.</p>
       <p class="small muted">Doença, trabalho pesado ou outra causa grave dispensam. Em caso de dúvida, e para penitências maiores, fale com o confessor.</p>
     </div>
+    <div class="grid2" style="align-items:start">
     <div class="folio">
       <span class="rubrica">Próximos dias de jejum</span>
-      <ul class="list">${prox.map(([d, jt, L]) => `<li><span><b>${esc(L.titulo)}</b><br><span class="small muted">${statusTxt(jt)}</span></span><span class="when">${dataCurta(d)}${d.getFullYear() !== hoje.getFullYear() ? ' de ' + d.getFullYear() : ''}<br>${emDias(diff(hoje, d))}</span></li>`).join('')}</ul>
+      <ul class="list datas">${prox.map(([d, jt, L]) => `<li><span><b>${esc(L.titulo)}</b><br><span class="small muted">${statusTxt(jt)}</span></span><span class="when">${quando(d, hoje)}</span></li>`).join('')}</ul>
     </div>
     <div class="folio stack">
       <span class="rubrica">Penitências para escolher</span>
       <p class="small muted">Pequenas, discretas e constantes. As maiores, só com o confessor.</p>
       <ul class="list">${PENITENCIAS.map(p => `<li><span>${esc(p)}</span></li>`).join('')}</ul>
+    </div>
     </div>
   </div>`;
 }
@@ -1441,7 +1519,137 @@ function renderDevocoes() {
   toggle('primeirasSextas', 'sSextas'); toggle('primeirosSabados', 'sSabados');
 }
 
+/* Seção discreta (menu "Mais"). Tom misericordioso; nada de contador de dias nem registro de quedas (ver CLAUDE.md). */
+const PUREZA_PROPOSITOS = [
+  ['aveM', 'Três Ave-Marias de manhã'],
+  ['olhos', 'Guarda dos olhos'],
+  ['celular', 'Celular fora do quarto à noite'],
+  ['aveN', 'Três Ave-Marias à noite'],
+  ['exame', 'Exame de consciência']
+];
+const PUREZA_VIDEOS = [
+  ['Pe. Paulo Ricardo: castidade', 'padre paulo ricardo castidade'],
+  ['Pe. Paulo Ricardo: o vício da pornografia', 'padre paulo ricardo pornografia vício'],
+  ['Pe. Leonardo Wagner: pureza', 'padre leonardo wagner castidade pureza'],
+  ['Sermões tradicionais sobre a pureza', 'sermão tradicional pureza castidade'],
+  ['Santo Cura d\'Ars: sermão sobre a pureza', 'cura d\'ars sermão pureza'],
+  ['Nossa Senhora e a pureza', 'nossa senhora pureza castidade homilia']
+];
+let tentAberto = false;
+function renderPureza() {
+  const dt = HOJE(), chaveDia = 'pureza:' + iso(dt), marcados = store.get(chaveDia, {});
+  $('#v-pureza').innerHTML = `
+  <div class="stack-lg">
+    <div class="stack"><span class="rubrica">Pureza</span><h1>Castidade e combate</h1>
+      <p class="initial">Esta luta é antiga e comum, e não define quem você é. A Igreja sempre a tratou com misericórdia e com remédios concretos: os sacramentos, a oração, a fuga das ocasiões e a ordem de vida. Quem cai e se levanta continua no combate. O que o inimigo mais quer depois de uma queda é o desânimo: não lhe dê isso.</p>
+      <div><button class="btn primary" type="button" id="pTent" aria-expanded="${tentAberto}" aria-controls="pTentacao">Em momento de tentação</button></div>
+      ${segLang('langPu')}
+    </div>
+
+    <div id="pTentacao" tabindex="-1" ${tentAberto ? '' : 'hidden'}>
+      <div class="folio stack-lg">
+        <div class="stack"><span class="rubrica">Em momento de tentação</span>
+        <ol class="passos">
+          <li><b>Levante-se e mude de lugar agora.</b> A tentação vence-se nos primeiros instantes; não se discute com ela.</li>
+          <li><b>Largue o celular</b> ou feche a tela. Saia do quarto; vá onde há gente ou luz.</li>
+          <li><b>Invoque</b> em voz baixa: <i>Jesus, Maria, José.</i> — <i>Ó Maria concebida sem pecado, rogai por nós que recorremos a vós.</i></li>
+          <li><b>Reze uma Ave-Maria</b> devagar, ou a oração a São Miguel (abaixo).</li>
+          <li><b>Ocupe o corpo</b>: caminhe, faça flexões, tome um banho frio, vá trabalhar em algo com as mãos.</li>
+          <li><b>Se puder, fale com alguém</b> de confiança: amigo, diretor espiritual.</li>
+        </ol></div>
+        ${oracaoHTML('saomiguel', LANG)}
+        ${oracaoHTML('saojose', LANG)}
+      </div>
+    </div>
+
+    <div class="folio stack">
+      <span class="rubrica">Propósitos de hoje</span>
+      <p class="small muted">Marcação discreta e opcional; zera todo dia.</p>
+      <div class="check" id="puProps">
+        ${PUREZA_PROPOSITOS.map(([id, t]) => `<label for="pu-${esc(id)}"><input type="checkbox" id="pu-${esc(id)}" data-id="${esc(id)}" ${marcados[id] ? 'checked' : ''}><span class="t">${esc(t)}</span></label>`).join('')}
+      </div>
+    </div>
+
+    <div class="folio stack">
+      <span class="rubrica">Se houve uma queda</span>
+      <ul class="list">
+        <li><span><b>Não se esconda de Deus.</b> Faça logo um ato de contrição: a contrição perfeita, por amor a Deus, com o propósito de confessar, já reconcilia a alma.</span></li>
+        <li><span><b>Confesse-se o quanto antes</b>, sem esperar "melhorar primeiro". A confissão é remédio, não prêmio.</span></li>
+        <li><span>Até a confissão, não comungue sacramentalmente; faça a <b>comunhão espiritual</b> com desejo, e volte à Missa normalmente.</span></li>
+        <li><span>Procure ver <b>o que levou à queda</b> (hora, lugar, cansaço, solidão, tédio) e anote no <a href="#caderno">Caderno</a>, para o confessor.</span></li>
+        <li><span><b>Retome o combate no mesmo dia.</b> Uma queda não apaga o caminho feito.</span></li>
+      </ul>
+    </div>
+
+    <div class="folio stack-lg">
+      <div class="stack"><span class="rubrica">Meios espirituais</span>
+      <ul class="list">
+        <li><span><b>Confissão frequente</b>, de preferência com um confessor fixo, que conheça a sua luta.</span></li>
+        <li><span><b>Missa e Comunhão</b> em estado de graça; nos dias sem Missa, comunhão espiritual.</span></li>
+        <li><span><b>As Três Ave-Marias</b>, de manhã e à noite, pedindo a pureza. É uma devoção tradicional muito recomendada por Santo Afonso de Ligório. Depois de cada uma (ou no fim): <i>Por vossa pura e imaculada Conceição, ó Maria, tornai puro o meu corpo e santa a minha alma.</i></span></li>
+        <li><span><b>O Rosário</b> diário (<a href="#rosario">abrir o terço</a>) e a <b>Consagração a Nossa Senhora</b> de São Luís de Montfort (<a href="#devocoes">Devoções</a>).</span></li>
+        <li><span><b>O Anjo da Guarda e São Miguel</b>: invocá-los na hora da tentação.</span></li>
+        <li><span><b>Confraria da Milícia Angélica</b>: uma associação dominicana pela castidade, sob a proteção de Santo Tomás de Aquino, com o cordão de Santo Tomás. É opcional, e quem quiser deve se informar com um sacerdote ou com os dominicanos.</span></li>
+        <li><span><b>Exame de consciência</b> diário à noite (<a href="#oracoes">Orações</a>), breve, sem escrúpulo.</span></li>
+      </ul></div>
+      ${oracaoHTML('saojose', LANG)}
+    </div>
+
+    <div class="folio stack">
+      <span class="rubrica">Meios práticos</span>
+      <ul class="list">
+        <li><span><b>Guarda dos olhos</b>: desviar o olhar logo, na rua e na tela, sem ficar "conferindo".</span></li>
+        <li><span><b>O celular dorme fora do quarto.</b> À noite e sozinho é a hora mais perigosa.</span></li>
+        <li><span><b>Filtro de conteúdo</b> no celular e no computador, de preferência com a senha guardada por outra pessoa.</span></li>
+        <li><span><b>Nada de navegar sem propósito</b>: rede social e vídeo curto sem fim costumam abrir a porta.</span></li>
+        <li><span><b>Conheça os seus gatilhos.</b> Fome, raiva, solidão, cansaço e tédio são comuns, e grupos de recuperação os resumem na sigla em inglês <i>HALT</i>. Quando aparecer um deles, cuide dele antes que vire tentação.</span></li>
+        <li><span><b>Ordem de vida</b>: dormir na hora, exercício físico, trabalho bem feito, amizades verdadeiras. A ociosidade é mãe dos vícios.</span></li>
+        <li><span><b>Prestação de contas</b>: um amigo de confiança ou o diretor espiritual, com quem você fala com franqueza.</span></li>
+      </ul>
+    </div>
+
+    <div class="folio stack">
+      <span class="rubrica">Penitência moderada</span>
+      <p>Pequenas renúncias oferecidas pela pureza: um jejum leve, um doce a menos, o banho frio, levantar na hora.</p>
+      <p class="small muted">Penitências maiores, combine com o seu confessor.</p>
+    </div>
+
+    <div class="folio stack">
+      <span class="rubrica">Quando parece compulsivo</span>
+      <p>Se a luta for muito frequente, ou parecer fora de controle apesar dos meios espirituais, procure também <b>ajuda profissional</b>. Um psicólogo de confiança, de preferência católico, ajuda a tratar as causas (ansiedade, solidão, hábito). Há também grupos de apoio de doze passos, como os <b>Sexólicos Anônimos</b> (com grupos no Brasil). Isso não substitui a graça: coopera com ela.</p>
+    </div>
+
+    <div class="folio stack">
+      <span class="rubrica">Homilias e pregações</span>
+      <div class="links small">${PUREZA_VIDEOS.map(([r, q]) => `<a href="${esc(yt(q))}" target="_blank" rel="noopener">${esc(r)}</a>`).join('')}</div>
+      <p class="small muted">Os links abrem uma busca; escolha a pregação. O app não reproduz falas dessas pessoas.</p>
+    </div>
+
+    <div class="folio stack">
+      <span class="rubrica">Leituras</span>
+      <ul class="list">
+        <li><span><i>Imitação de Cristo</i>, livro I, cap. 13: "Da resistência às tentações".</span></li>
+        <li><span>São Francisco de Sales, <i>Filoteia</i> (Introdução à vida devota), parte III, caps. 12 e 13: sobre a castidade.</span></li>
+        <li><span>Lourenço Scupoli, <i>O Combate Espiritual</i>: o capítulo sobre o combate à impureza.</span></li>
+        <li><span>Escritura: 1Cor 10,13 · Mt 5,8 · Sl 50(51),12 · 1Cor 6,19-20 · Mt 26,41 · 2Cor 12,9.</span></li>
+      </ul>
+    </div>
+  </div>`;
+  ligarLang('langPu', renderPureza);
+  const tent = $('#pTent'), bloco = $('#pTentacao');
+  tent.addEventListener('click', () => {
+    tentAberto = !tentAberto;
+    bloco.hidden = !tentAberto; tent.setAttribute('aria-expanded', String(tentAberto));
+    if (tentAberto) { bloco.scrollIntoView({ block: 'start' }); bloco.focus({ preventScroll: true }); }
+  });
+  $('#puProps').addEventListener('change', e => {
+    const id = e.target.dataset.id; if (!id) return;
+    const m = store.get(chaveDia, {}); m[id] = e.target.checked; store.set(chaveDia, m);
+  });
+}
+
 let apagar = null;
+const rascunho = { tipo: 'Dúvida', texto: '' };   /* texto ainda não salvo: sobrevive a re-renderizações */
 function renderCaderno() {
   const notas = store.get('notas', []);
   $('#v-caderno').innerHTML = `
@@ -1451,7 +1659,8 @@ function renderCaderno() {
     <form class="folio stack" id="fNota">
       <label class="field" for="nTipo"><span>Tipo</span>
         <select id="nTipo"><option>Dúvida</option><option>Para a confissão</option><option>Direção espiritual</option><option>Luz da oração</option><option>Propósito</option></select></label>
-      <label class="field" for="nTexto"><span>Anotação</span><textarea id="nTexto" required placeholder="Escreva aqui..."></textarea></label>
+      <label class="field" for="nTexto"><span>Anotação</span><textarea id="nTexto" required placeholder="Escreva aqui...">${esc(rascunho.texto)}</textarea></label>
+      <p class="small" id="nErro" role="alert" hidden>Não foi possível guardar neste navegador.</p>
       <div><button class="btn primary" type="submit">Guardar anotação</button></div>
     </form>
     <div class="folio stack">
@@ -1461,12 +1670,16 @@ function renderCaderno() {
         <div>${apagar === i ? `<span class="small">Apagar mesmo? </span><button class="linkbtn" type="button" data-sim="${i}">Sim, apagar</button> · <button class="linkbtn" type="button" data-nao="1">Cancelar</button>` : `<button class="linkbtn" type="button" data-del="${i}">Apagar</button>`}</div></div>`).join('')}
     </div>
   </div>`;
+  $('#nTipo').value = rascunho.tipo;
+  $('#nTipo').addEventListener('change', e => { rascunho.tipo = e.target.value; });
+  $('#nTexto').addEventListener('input', e => { rascunho.texto = e.target.value; });
   $('#fNota').addEventListener('submit', e => {
     e.preventDefault();
     const texto = $('#nTexto').value.trim(); if (!texto) return;
     const h = HOJE(), arr = store.get('notas', []);
     arr.unshift({ tipo: $('#nTipo').value, texto, data: dataCurta(h) + ' de ' + h.getFullYear() });
-    store.set('notas', arr); apagar = null; renderCaderno();
+    if (!store.set('notas', arr)) { $('#nErro').hidden = false; return; }   /* mantém o rascunho */
+    rascunho.texto = ''; apagar = null; renderCaderno();
   });
   if (!cadernoLigado) {
     cadernoLigado = true;
@@ -1507,10 +1720,11 @@ function renderMestres() {
 }
 
 /* === 8. ROTEADOR ===================================================== */
-const VIEWS = { hoje: renderHoje, missa: renderMissa, rosario: renderRosario, calendario: renderCalendario, jejum: renderJejum, oracoes: renderOracoes, devocoes: renderDevocoes, caderno: renderCaderno, mestres: renderMestres };
-const MAIS = ['calendario', 'jejum', 'devocoes', 'caderno', 'mestres'];
-let vistaAtual = null;
+const VIEWS = { hoje: renderHoje, missa: renderMissa, rosario: renderRosario, calendario: renderCalendario, jejum: renderJejum, oracoes: renderOracoes, devocoes: renderDevocoes, pureza: renderPureza, caderno: renderCaderno, mestres: renderMestres };
+const MAIS = ['calendario', 'jejum', 'devocoes', 'pureza', 'caderno', 'mestres'];
+let vistaAtual = null, diaDaTela = null;
 function rota() {
+  diaDaTela = iso(HOJE());
   const h = (location.hash || '#hoje').slice(1), v = VIEWS[h] ? h : 'hoje';
   document.querySelectorAll('.view').forEach(s => { s.hidden = s.id !== 'v-' + v; });
   document.querySelectorAll('.bottombar a, #maisSheet a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
@@ -1557,6 +1771,12 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 }
 
 window.addEventListener('hashchange', rota);
+/* Ao voltar ao app em outro dia, atualiza a tela (a data só era calculada ao desenhar) */
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || diaDaTela === null || iso(HOJE()) === diaDaTela) return;
+  calMes = null; calSel = null; rosDia = null; guia = null;
+  rota();
+});
 rota();
 </script>
 </body>

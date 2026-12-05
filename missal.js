@@ -15,7 +15,7 @@ function carregarMissal() {
   const get = n => fetch('data/missal/' + n + '.json').then(r => { if (!r.ok) throw new Error(n + ': ' + r.status); return r.json(); });
   const opcional = n => get(n).catch(() => ({}));
   MISSAL.carregando = Promise.all([get('la-tempora'), get('la-sancti'), get('la-ordo'), get('kalendarium'), get('ordinario'), opcional('pt-tempora'), opcional('pt-sancti')])
-    .then(([t, s, lo, k, o, pt, ps]) => { MISSAL.la = { T: t, S: s }; MISSAL.laOrdo = lo; MISSAL.kal = k; MISSAL.ordo = o; MISSAL.pt = { T: pt, S: ps }; })
+    .then(([t, s, lo, k, o, pt, ps]) => { MISSAL.erro = null; MISSAL.la = { T: t, S: s }; MISSAL.laOrdo = lo; MISSAL.kal = k; MISSAL.ordo = o; MISSAL.pt = { T: pt, S: ps }; })
     .catch(e => { MISSAL.erro = e; MISSAL.carregando = null; throw e; });
   return MISSAL.carregando;
 }
@@ -26,7 +26,8 @@ let missaDia = null;                                   /* data escolhida (null =
 let MLANG = null;                                      /* la | pt | ambos */
 let mModo = null;                                      /* completa | proprio */
 let mRub = null;                                       /* mostrar rubricas */
-let mOpcao = {};                                       /* escolha entre várias Missas no mesmo dia */
+let mOpcao = {};
+let mOptAberto = false;                                /* painel "Opções" aberto */                                       /* escolha entre várias Missas no mesmo dia */
 function lerPreferenciasMissa() {
   if (MLANG !== null) return;
   MLANG = store.get('missaLang', 'ambos'); mModo = store.get('missaModo', 'completa'); mRub = store.get('missaRub', true);
@@ -78,6 +79,7 @@ function missasDoDia(dt) {
     return uma('T', tk);
   }
   if (kal && LA.S[kal.a]) return uma('S', kal.a);
+  if (dt.getMonth() === 11 && dt.getDate() >= 26) return uma('T', 'Nat1-0');   /* Oitava do Natal: qualquer dia sem festa própria */
   const dom = add(dt, -dt.getDay());
   const dk = chaveTempora(dom);
   return dk && LA.T[dk] ? uma('T', dk) : uma('T', 'Pent24-0');
@@ -309,9 +311,12 @@ function renderMissa() {
   lerPreferenciasMissa();
   const el = $('#v-missa');
   if (!MISSAL.la) {
+    const falhou = !!MISSAL.erro;
     el.innerHTML = `<div class="stack-lg"><div class="stack"><span class="rubrica">Missal Romano de 1962</span><h1>Abrindo o missal…</h1>
-      <p class="muted">${MISSAL.erro ? 'Não foi possível carregar o missal. Abra o app uma vez com internet para guardá-lo no aparelho.' : 'Na primeira vez, o missal é baixado e guardado para funcionar sem internet.'}</p></div></div>`;
-    if (!MISSAL.erro) carregarMissal().then(() => { if (!$('#v-missa').hidden) renderMissa(); }).catch(() => { if (!$('#v-missa').hidden) renderMissa(); });
+      <p class="muted">${falhou ? 'Não foi possível carregar o missal. Abra o app uma vez com internet para guardá-lo no aparelho.' : 'Na primeira vez, o missal é baixado e guardado para funcionar sem internet.'}</p>
+      ${falhou ? '<div><button class="btn" type="button" id="mRetry">Tentar de novo</button></div>' : ''}</div></div>`;
+    if (falhou) $('#mRetry').addEventListener('click', () => { MISSAL.erro = null; renderMissa(); });
+    else carregarMissal().then(() => { if (!$('#v-missa').hidden) renderMissa(); }).catch(() => { if (!$('#v-missa').hidden) renderMissa(); });
     return;
   }
   const dt = missaDia || HOJE();
@@ -340,6 +345,8 @@ function renderMissa() {
       <div class="row"><span class="pill">${swatch(L.cor)} ${CORES[L.cor]}</span><span class="pill">${CLASSES[m.c] || CLASSES[L.classe]}</span><span class="pill">${dataCurta(dt)}${dt.getFullYear() !== hoje.getFullYear() ? ' de ' + dt.getFullYear() : ''}</span></div>
       ${L.santo ? `<p class="small muted">${esc(L.santo)}</p>` : ''}
     </div>
+    ${temPT ? '' : '<div class="aviso"><p>O Próprio desta Missa ainda está só em latim.</p></div>'}
+    ${chave(dt) === '10-12' ? '<div class="aviso"><p>A Missa própria de Nossa Senhora Aparecida (Brasil) não está incluída; abaixo, a Missa do dia.</p></div>' : ''}
 
     <div class="folio stack">
       <div class="mnav">
@@ -353,11 +360,15 @@ function renderMissa() {
       </div>
       ${op.opcoes.length > 1 ? `<div class="seg" role="group" aria-label="Escolha da Missa" id="mOp">${op.opcoes.map((o, i) => `<button type="button" data-i="${i}" aria-pressed="${o === sel}">${esc(o.rotulo)}</button>`).join('')}</div>` : ''}
       <div class="seg" role="group" aria-label="Idioma" id="mLang">${[['la', 'Latim'], ['pt', 'Português'], ['ambos', 'Lado a lado']].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${MLANG === v}">${l}</button>`).join('')}</div>
-      <div class="row">
-        <div class="seg" role="group" aria-label="O que mostrar" id="mModo">${[['completa', 'Missa inteira'], ['proprio', 'Só o Próprio']].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${mModo === v}">${l}</button>`).join('')}</div>
-        <button class="btn" type="button" id="mRub" aria-pressed="${mRub}">${mRub ? 'Rubricas: sim' : 'Rubricas: não'}</button>
-      </div>
-      <p class="small muted">${esc(MISSAL.ordo.aviso)}${temPT ? '' : ' <span class="rub">O Próprio desta Missa ainda está só em latim.</span>'}${c.triduo ? ' Neste dia a liturgia é própria e vem inteira abaixo, na ordem: não se usa o Ordinário.' : ''}</p>
+      <details class="opts" id="mOpts" ${mOptAberto ? 'open' : ''}>
+        <summary>Opções</summary>
+        <div class="stack">
+          <div class="seg" role="group" aria-label="O que mostrar" id="mModo">${[['completa', 'Missa inteira'], ['proprio', 'Só o Próprio']].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${mModo === v}">${l}</button>`).join('')}</div>
+          <div><button class="btn" type="button" id="mRub" aria-pressed="${mRub}">${mRub ? 'Rubricas: sim' : 'Rubricas: não'}</button></div>
+          <p class="small muted">${esc(MISSAL.ordo.aviso)}</p>
+        </div>
+      </details>
+      ${c.triduo ? '<p class="small muted">Neste dia a liturgia é própria e vem inteira abaixo, na ordem: não se usa o Ordinário.</p>' : ''}
     </div>
 
     <nav class="chips" aria-label="Partes da Missa">${indice.map(([id, t]) => `<a href="#missa" data-alvo="${id}">${t}</a>`).join('')}</nav>
@@ -378,12 +389,13 @@ function renderMissa() {
   seg('mOp', b => { mOpcao[chaveDia] = +b.dataset.i; renderMissa(); });
   seg('mLang', b => { MLANG = b.dataset.v; store.set('missaLang', MLANG); renderMissa(); });
   seg('mModo', b => { mModo = b.dataset.v; store.set('missaModo', mModo); renderMissa(); });
+  $('#mOpts').addEventListener('toggle', e => { mOptAberto = e.target.open; });
   $('#mRub').addEventListener('click', () => { mRub = !mRub; store.set('missaRub', mRub); renderMissa(); });
   el.querySelector('.chips').addEventListener('click', e => {
     const a = e.target.closest('a[data-alvo]'); if (!a) return;
     e.preventDefault();
     const alvo = document.getElementById(a.dataset.alvo);
-    if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (alvo) alvo.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   });
   ligarEmCasa(dt);
 }
