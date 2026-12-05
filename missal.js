@@ -26,7 +26,8 @@ let missaDia = null;                                   /* data escolhida (null =
 let MLANG = null;                                      /* la | pt | ambos */
 let mModo = null;                                      /* completa | proprio */
 let mRub = null;                                       /* mostrar rubricas */
-let mOpcao = {};                                       /* escolha entre várias Missas no mesmo dia */
+let mOpcao = {};
+let mOptAberto = false;                                /* painel "Opções" aberto */                                       /* escolha entre várias Missas no mesmo dia */
 function lerPreferenciasMissa() {
   if (MLANG !== null) return;
   MLANG = store.get('missaLang', 'ambos'); mModo = store.get('missaModo', 'completa'); mRub = store.get('missaRub', true);
@@ -344,6 +345,7 @@ function renderMissa() {
       <div class="row"><span class="pill">${swatch(L.cor)} ${CORES[L.cor]}</span><span class="pill">${CLASSES[m.c] || CLASSES[L.classe]}</span><span class="pill">${dataCurta(dt)}${dt.getFullYear() !== hoje.getFullYear() ? ' de ' + dt.getFullYear() : ''}</span></div>
       ${L.santo ? `<p class="small muted">${esc(L.santo)}</p>` : ''}
     </div>
+    ${temPT ? '' : '<div class="aviso"><p>O Próprio desta Missa ainda está só em latim.</p></div>'}
     ${chave(dt) === '10-12' ? '<div class="aviso"><p>A Missa própria de Nossa Senhora Aparecida (Brasil) não está incluída; abaixo, a Missa do dia.</p></div>' : ''}
 
     <div class="folio stack">
@@ -358,11 +360,15 @@ function renderMissa() {
       </div>
       ${op.opcoes.length > 1 ? `<div class="seg" role="group" aria-label="Escolha da Missa" id="mOp">${op.opcoes.map((o, i) => `<button type="button" data-i="${i}" aria-pressed="${o === sel}">${esc(o.rotulo)}</button>`).join('')}</div>` : ''}
       <div class="seg" role="group" aria-label="Idioma" id="mLang">${[['la', 'Latim'], ['pt', 'Português'], ['ambos', 'Lado a lado']].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${MLANG === v}">${l}</button>`).join('')}</div>
-      <div class="row">
-        <div class="seg" role="group" aria-label="O que mostrar" id="mModo">${[['completa', 'Missa inteira'], ['proprio', 'Só o Próprio']].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${mModo === v}">${l}</button>`).join('')}</div>
-        <button class="btn" type="button" id="mRub" aria-pressed="${mRub}">${mRub ? 'Rubricas: sim' : 'Rubricas: não'}</button>
-      </div>
-      <p class="small muted">${esc(MISSAL.ordo.aviso)}${temPT ? '' : ' <span class="rub">O Próprio desta Missa ainda está só em latim.</span>'}${c.triduo ? ' Neste dia a liturgia é própria e vem inteira abaixo, na ordem: não se usa o Ordinário.' : ''}</p>
+      <details class="opts" id="mOpts" ${mOptAberto ? 'open' : ''}>
+        <summary>Opções</summary>
+        <div class="stack">
+          <div class="seg" role="group" aria-label="O que mostrar" id="mModo">${[['completa', 'Missa inteira'], ['proprio', 'Só o Próprio']].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${mModo === v}">${l}</button>`).join('')}</div>
+          <div><button class="btn" type="button" id="mRub" aria-pressed="${mRub}">${mRub ? 'Rubricas: sim' : 'Rubricas: não'}</button></div>
+          <p class="small muted">${esc(MISSAL.ordo.aviso)}</p>
+        </div>
+      </details>
+      ${c.triduo ? '<p class="small muted">Neste dia a liturgia é própria e vem inteira abaixo, na ordem: não se usa o Ordinário.</p>' : ''}
     </div>
 
     <nav class="chips" aria-label="Partes da Missa">${indice.map(([id, t]) => `<a href="#missa" data-alvo="${id}">${t}</a>`).join('')}</nav>
@@ -383,12 +389,13 @@ function renderMissa() {
   seg('mOp', b => { mOpcao[chaveDia] = +b.dataset.i; renderMissa(); });
   seg('mLang', b => { MLANG = b.dataset.v; store.set('missaLang', MLANG); renderMissa(); });
   seg('mModo', b => { mModo = b.dataset.v; store.set('missaModo', mModo); renderMissa(); });
+  $('#mOpts').addEventListener('toggle', e => { mOptAberto = e.target.open; });
   $('#mRub').addEventListener('click', () => { mRub = !mRub; store.set('missaRub', mRub); renderMissa(); });
   el.querySelector('.chips').addEventListener('click', e => {
     const a = e.target.closest('a[data-alvo]'); if (!a) return;
     e.preventDefault();
     const alvo = document.getElementById(a.dataset.alvo);
-    if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (alvo) alvo.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   });
   ligarEmCasa(dt);
 }
