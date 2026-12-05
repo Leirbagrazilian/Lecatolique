@@ -116,6 +116,8 @@ b{font-weight:500;color:#f1e8d4}
 
 /* Listas */
 .list{list-style:none;margin:0;padding:0}
+ol.passos{margin:0;padding-left:26px;display:flex;flex-direction:column;gap:12px}
+ol.passos li::marker{color:var(--gold);font-family:var(--f-caps);font-weight:700}
 .list li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
 .list li:last-child{border-bottom:0}
 .list li>span:first-child{min-width:0}
@@ -333,6 +335,7 @@ dialog.sheet li a::after{content:"✠";color:var(--rubric);font-size:.7rem;grid-
     <section class="view" id="v-jejum" hidden></section>
     <section class="view" id="v-oracoes" hidden></section>
     <section class="view" id="v-devocoes" hidden></section>
+    <section class="view" id="v-pureza" hidden></section>
     <section class="view" id="v-caderno" hidden></section>
     <section class="view" id="v-mestres" hidden></section>
   </main>
@@ -354,6 +357,7 @@ dialog.sheet li a::after{content:"✠";color:var(--rubric);font-size:.7rem;grid-
     <li><a href="#calendario">Calendário <span>tempos e festas de 1962</span></a></li>
     <li><a href="#jejum">Jejum <span>jejum, abstinência e penitência</span></a></li>
     <li><a href="#devocoes">Devoções <span>consagração, primeiras sextas e sábados</span></a></li>
+    <li><a href="#pureza">Pureza <span>castidade e combate</span></a></li>
     <li><a href="#caderno">Caderno <span>notas para o confessor</span></a></li>
     <li><a href="#mestres">Mestres <span>Dom Lefebvre e outros</span></a></li>
   </ul>
@@ -454,7 +458,10 @@ const SANTORAL_TXT = `
 05-12|Santos Nereu, Aquileu, Domitila e Pancrácio, mártires|3|r
 05-13|São Roberto Belarmino, bispo e doutor|3|w
 05-15|São João Batista de La Salle|3|w
+05-16|Santo Ubaldo, bispo|3|w
 05-17|São Pascoal Bailão|3|w
+05-18|São Venâncio, mártir|3|r
+05-19|São Pedro Celestino, papa|3|w
 05-20|São Bernardino de Sena|3|w
 05-25|São Gregório VII, papa|3|w
 05-26|São Filipe Néri|3|w
@@ -462,24 +469,30 @@ const SANTORAL_TXT = `
 05-28|Santo Agostinho de Cantuária, bispo|3|w
 05-29|Santa Maria Madalena de Pazzi, virgem|3|w
 05-31|Realeza da Bem-aventurada Virgem Maria|2|w
+06-01|Santa Ângela Mérici, virgem|3|w
+06-04|São Francisco Caracciolo|3|w
 06-05|São Bonifácio, bispo e mártir|3|r
 06-06|São Norberto, bispo|3|w
 06-10|Santa Margarida da Escócia, rainha|3|w
 06-11|São Barnabé, apóstolo|3|r
+06-12|São João de Sahagún|3|w
 06-13|Santo Antônio de Pádua, doutor|3|w
 06-14|São Basílio Magno, bispo e doutor|3|w
+06-17|São Gregório Barbarigo, bispo|3|w
 06-18|Santo Efrém, diácono e doutor|3|w
 06-19|Santa Juliana Falconieri, virgem|3|w
 06-21|São Luís Gonzaga|3|w
 06-22|São Paulino de Nola, bispo|3|w
 06-23|Vigília de São João Batista|2|v
 06-24|Natividade de São João Batista|1|w
+06-25|São Guilherme, abade|3|w
 06-26|Santos João e Paulo, mártires|3|r
 06-28|Vigília de São Pedro e São Paulo|2|v
 06-29|São Pedro e São Paulo, apóstolos|1|r
 06-30|Comemoração de São Paulo, apóstolo|3|r
 07-01|Preciosíssimo Sangue de Nosso Senhor|1|r|L
 07-02|Visitação da Bem-aventurada Virgem Maria|2|w
+07-03|Santo Ireneu, bispo e mártir|3|r
 07-05|Santo Antônio Maria Zacaria|3|w
 07-07|Santos Cirilo e Metódio, bispos|3|w
 07-08|Santa Isabel de Portugal, rainha|3|w
@@ -487,7 +500,7 @@ const SANTORAL_TXT = `
 07-12|São João Gualberto, abade|3|w
 07-14|São Boaventura, bispo e doutor|3|w
 07-15|Santo Henrique, imperador|3|w
-07-16|Nossa Senhora do Carmo|3|w
+07-16|Nossa Senhora do Carmo|4|w
 07-18|São Camilo de Lélis|3|w
 07-19|São Vicente de Paulo|3|w
 07-20|São Jerônimo Emiliani|3|w
@@ -496,6 +509,7 @@ const SANTORAL_TXT = `
 07-23|Santo Apolinário, bispo e mártir|3|r
 07-25|São Tiago Maior, apóstolo|2|r
 07-26|Sant'Ana, Mãe da Bem-aventurada Virgem Maria|2|w
+07-28|Santos Nazário e Celso, mártires, Vítor I e Inocêncio I, papas|3|r
 07-29|Santa Marta, virgem|3|w
 07-31|Santo Inácio de Loyola|3|w
 08-01|Santos Macabeus, mártires|4|r
@@ -505,6 +519,7 @@ const SANTORAL_TXT = `
 08-06|Transfiguração de Nosso Senhor|2|w|L
 08-07|São Caetano|3|w
 08-08|São João Maria Vianney, o Cura d'Ars|3|w
+08-09|Vigília de São Lourenço|3|v
 08-10|São Lourenço, diácono e mártir|2|r
 08-12|Santa Clara, virgem|3|w
 08-14|Vigília da Assunção|2|v
@@ -524,8 +539,10 @@ const SANTORAL_TXT = `
 08-30|Santa Rosa de Lima, virgem|3|w
 08-31|São Raimundo Nonato|3|w
 09-02|Santo Estêvão da Hungria, rei|3|w
+09-03|São Pio X, papa|3|w
 09-05|São Lourenço Justiniano, bispo|3|w
 09-08|Natividade da Bem-aventurada Virgem Maria|2|w
+09-10|São Nicolau de Tolentino|3|w
 09-12|Santíssimo Nome de Maria|3|w
 09-14|Exaltação da Santa Cruz|2|r|L
 09-15|Sete Dores da Bem-aventurada Virgem Maria|2|w
@@ -559,6 +576,7 @@ const SANTORAL_TXT = `
 10-18|São Lucas, evangelista|2|r
 10-19|São Pedro de Alcântara|3|w
 10-20|São João Câncio|3|w
+10-23|Santo Antônio Maria Claret, bispo|3|w
 10-24|São Rafael Arcanjo|3|w
 10-28|Santos Simão e Judas, apóstolos|2|r
 11-01|Todos os Santos|1|w
@@ -581,7 +599,7 @@ const SANTORAL_TXT = `
 11-22|Santa Cecília, virgem e mártir|3|r
 11-23|São Clemente I, papa e mártir|3|r
 11-24|São João da Cruz, doutor|3|w
-11-25|Santa Catarina de Alexandria, virgem e mártir|4|r
+11-25|Santa Catarina de Alexandria, virgem e mártir|3|r
 11-26|São Silvestre, abade|3|w
 11-29|São Saturnino, mártir|4|r
 11-30|Santo André, apóstolo|2|r
@@ -682,7 +700,10 @@ const ORACOES = {
     la: 'Requiem aeternam dona eis, Domine, et lux perpetua luceat eis. Requiescant in pace. Amen.',
     pt: 'Dai-lhes, Senhor, o eterno descanso, e a luz perpétua os ilumine. Descansem em paz. Amém.' },
   sacerdotes: { t: 'Oração breve pelos sacerdotes',
-    pt: 'Senhor Jesus, Sumo e Eterno Sacerdote, guardai os vossos sacerdotes, e de modo especial o meu pároco, à sombra do vosso Coração. Dai-lhes fé firme, pureza de vida e amor ao Santo Sacrifício do altar. Que Nossa Senhora os proteja e os conduza. Amém.' }
+    pt: 'Senhor Jesus, Sumo e Eterno Sacerdote, guardai os vossos sacerdotes, e de modo especial o meu pároco, à sombra do vosso Coração. Dai-lhes fé firme, pureza de vida e amor ao Santo Sacrifício do altar. Que Nossa Senhora os proteja e os conduza. Amém.' },
+  saojose: { t: 'São José, guarda das virgens',
+    la: 'Virginum custos et pater, sancte Ioseph, cuius fideli custodiae ipsa Innocentia Christus Iesus et Virgo virginum Maria commissa fuit: te per hoc utrumque carissimum pignus Iesum et Mariam obsecro et obtestor, ut me ab omni immunditia praeservatum, mente incontaminata, puro corde et casto corpore Iesu et Mariae semper facias castissime famulari. Amen.',
+    pt: 'Guarda e pai das virgens, São José, a cuja fiel guarda foram confiados a própria Inocência, Cristo Jesus, e a Virgem das virgens, Maria: por estes dois penhores tão queridos, Jesus e Maria, eu vos peço e suplico que, preservado de toda impureza, com a mente sem mancha, o coração puro e o corpo casto, me façais servir sempre a Jesus e a Maria em perfeita castidade. Amém.' }
 };
 
 /* Temas de meditação. Cada tema: t = título, d = descrição, ref = onde estudar. */
@@ -829,7 +850,7 @@ const same = (a, b) => diff(a, b) === 0;
 const pad = n => String(n).padStart(2, '0');
 const chave = dt => pad(dt.getMonth() + 1) + '-' + pad(dt.getDate());
 const iso = dt => dt.getFullYear() + '-' + chave(dt);
-const fromIso = s => { const [y, m, d] = s.split('-').map(Number); return D(y, m, d); };
+const fromIso = s => { const [y, m, d] = s.split('-').map(Number); const x = new Date(2000, 0, 1, 12); x.setFullYear(y, m - 1, d); return x; };   /* setFullYear: anos < 100 não viram 19xx */
 
 function pascoa(y) { /* algoritmo gregoriano anônimo */
   const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4,
@@ -895,8 +916,8 @@ const CORES = { v: 'Violeta', w: 'Branco', g: 'Verde', r: 'Vermelho', p: 'Rosa',
 const CLASSES = { 1: '1ª classe', 2: '2ª classe', 3: '3ª classe', 4: '4ª classe' };
 const ord = n => n + 'º';
 
-function tempo(dt) {
-  const y = dt.getFullYear(), k = datas(y);
+function tempo(input) {
+  const dt = noon(input), y = dt.getFullYear(), k = datas(y);
   if (dt >= k.adv1 && dt < k.natal) return { id: 'advento', nome: 'Advento', cor: 'v' };
   if (dt >= k.natal) return { id: 'natal', nome: 'Tempo do Natal', cor: 'w' };
   if (dt <= D(y, 1, 13)) return { id: 'natal', nome: dt >= D(y, 1, 6) ? 'Tempo da Epifania' : 'Tempo do Natal', cor: 'w' };
@@ -997,8 +1018,8 @@ function diaLiturgico(input) {
 /* === 4. JEJUM ======================================================== */
 /* Disciplina tradicional: Código de 1917, cân. 1250-1254 (é a única regra de jejum do app, por escolha do usuário) */
 const DIAS_DE_GUARDA_1917 = ['12-25','01-01','01-06','12-08','08-15','03-19','06-29','11-01'];
-function jejumTradicional(dt) {
-  const L = diaLiturgico(dt), k = L.k, wd = dt.getDay();
+function jejumTradicional(input) {
+  const dt = noon(input), L = diaLiturgico(dt), k = L.k, wd = dt.getDay();
   const quaresma = dt >= k.cinzas && dt < k.pascoa;
   if (wd === 0) return { jejum: false, abst: false, nota: 'Domingo: não se jejua.' };
   if (quaresma) {
@@ -1020,7 +1041,7 @@ const statusTxt = j => j.jejum && j.abst ? 'Jejum e abstinência' : j.jejum ? 'J
 /* Tudo fica no navegador (localStorage). No app real, trocar por armazenamento com backup. */
 const store = {
   get(k, d) { try { const v = localStorage.getItem('stp:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem('stp:' + k, JSON.stringify(v)); } catch (e) {} }
+  set(k, v) { try { localStorage.setItem('stp:' + k, JSON.stringify(v)); return true; } catch (e) { return false; } }
 };
 
 /* === 6. UTILIDADES =================================================== */
@@ -1029,7 +1050,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const rubricas = s => esc(s).replace(/℣\./g, '<span class="rub">℣.</span>').replace(/℟\./g, '<span class="rub">℟.</span>');
 const dataLonga = dt => DIAS[dt.getDay()] + ', ' + dt.getDate() + ' de ' + MESES[dt.getMonth()] + ' de ' + dt.getFullYear();
 const dataCurta = dt => dt.getDate() + ' de ' + MESES[dt.getMonth()];
-const emDias = n => n === 0 ? 'hoje' : n === 1 ? 'amanhã' : 'em ' + n + ' dias';
+const emDias = n => n === 0 ? 'hoje' : n === 1 ? 'amanhã' : n === -1 ? 'ontem' : n < 0 ? 'há ' + (-n) + ' dias' : 'em ' + n + ' dias';
 const yt = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
 const swatch = c => `<span class="sw sw-${c}" aria-hidden="true"></span>`;
 const HOJE = () => noon(new Date());
@@ -1300,7 +1321,8 @@ function renderCalendario() {
   for (let d = 1; d <= ndias; d++) {
     const dt = D(y, m + 1, d), L = diaLiturgico(dt), jt = jejumTradicional(dt);
     const mk = [jt.jejum ? 'J' : '', L.temporas ? 'T' : '', L.vigilia ? 'V' : ''].filter(Boolean).join(' ');
-    cells.push(`<button type="button" data-d="${d}" class="${same(dt, hoje) ? 'today' : ''} ${same(dt, calSel) ? 'sel' : ''} ${dt.getDay() === 0 ? 'sun' : ''}" aria-label="${d} de ${MESES[m]}: ${esc(L.titulo)}"><span>${d}</span><span class="mk">${mk}</span><span class="bar" style="background:var(--lit-${L.cor})"></span></button>`);
+    const rotulo = d + ' de ' + MESES[m] + ': ' + L.titulo + (jt.jejum && jt.abst ? ', jejum e abstinência' : jt.jejum ? ', jejum' : jt.abst ? ', abstinência' : '') + (L.temporas ? ', Quatro Têmporas' : '') + (L.vigilia ? ', vigília' : '');
+    cells.push(`<button type="button" data-d="${d}"${same(dt, hoje) ? ' aria-current="date"' : ''} class="${same(dt, hoje) ? 'today' : ''} ${same(dt, calSel) ? 'sel' : ''} ${dt.getDay() === 0 ? 'sun' : ''}" aria-label="${esc(rotulo)}"><span>${d}</span><span class="mk">${mk}</span><span class="bar" style="background:var(--lit-${L.cor})"></span></button>`);
   }
   const S = diaLiturgico(calSel), sjt = jejumTradicional(calSel);
   $('#v-calendario').innerHTML = `
@@ -1441,7 +1463,136 @@ function renderDevocoes() {
   toggle('primeirasSextas', 'sSextas'); toggle('primeirosSabados', 'sSabados');
 }
 
+/* Seção discreta (menu "Mais"). Tom misericordioso; nada de contador de dias nem registro de quedas (ver CLAUDE.md). */
+const PUREZA_PROPOSITOS = [
+  ['aveM', 'Três Ave-Marias de manhã'],
+  ['olhos', 'Guarda dos olhos'],
+  ['celular', 'Celular fora do quarto à noite'],
+  ['aveN', 'Três Ave-Marias à noite'],
+  ['exame', 'Exame de consciência']
+];
+const PUREZA_VIDEOS = [
+  ['Pe. Paulo Ricardo: castidade', 'padre paulo ricardo castidade'],
+  ['Pe. Paulo Ricardo: o vício da pornografia', 'padre paulo ricardo pornografia vício'],
+  ['Pe. Leonardo Wagner: pureza', 'padre leonardo wagner castidade pureza'],
+  ['Sermões tradicionais sobre a pureza', 'sermão tradicional pureza castidade'],
+  ['Santo Cura d\'Ars: sermão sobre a pureza', 'cura d\'ars sermão pureza'],
+  ['Nossa Senhora e a pureza', 'nossa senhora pureza castidade homilia']
+];
+let tentAberto = false;
+function renderPureza() {
+  const dt = HOJE(), chaveDia = 'pureza:' + iso(dt), marcados = store.get(chaveDia, {});
+  $('#v-pureza').innerHTML = `
+  <div class="stack-lg">
+    <div class="stack"><span class="rubrica">Pureza</span><h1>Castidade e combate</h1>
+      <p class="initial">Esta luta é antiga e comum, e não define quem você é. A Igreja sempre a tratou com misericórdia e com remédios concretos: os sacramentos, a oração, a fuga das ocasiões e a ordem de vida. Quem cai e se levanta continua no combate. O que o inimigo mais quer depois de uma queda é o desânimo: não lhe dê isso.</p>
+      <div><button class="btn primary" type="button" id="pTent" aria-expanded="${tentAberto}" aria-controls="pTentacao">Em momento de tentação</button></div>
+      ${segLang('langPu')}
+    </div>
+
+    <div id="pTentacao" tabindex="-1" ${tentAberto ? '' : 'hidden'}>
+      <div class="folio stack-lg">
+        <div class="stack"><span class="rubrica">Em momento de tentação</span>
+        <ol class="passos">
+          <li><b>Levante-se e mude de lugar agora.</b> A tentação vence-se nos primeiros instantes; não se discute com ela.</li>
+          <li><b>Largue o celular</b> ou feche a tela. Saia do quarto; vá onde há gente ou luz.</li>
+          <li><b>Invoque</b> em voz baixa: <i>Jesus, Maria, José.</i> — <i>Ó Maria concebida sem pecado, rogai por nós que recorremos a vós.</i></li>
+          <li><b>Reze uma Ave-Maria</b> devagar, ou a oração a São Miguel.</li>
+          <li><b>Ocupe o corpo</b>: caminhe, faça flexões, tome um banho frio, vá trabalhar em algo com as mãos.</li>
+          <li><b>Se puder, fale com alguém</b> de confiança: amigo, diretor espiritual.</li>
+        </ol></div>
+        ${oracaoHTML('saojose', LANG)}
+      </div>
+    </div>
+
+    <div class="folio stack">
+      <span class="rubrica">Propósitos de hoje</span>
+      <p class="small muted">Marcação discreta e opcional; zera todo dia.</p>
+      <div class="check" id="puProps">
+        ${PUREZA_PROPOSITOS.map(([id, t]) => `<label for="pu-${esc(id)}"><input type="checkbox" id="pu-${esc(id)}" data-id="${esc(id)}" ${marcados[id] ? 'checked' : ''}><span class="t">${esc(t)}</span></label>`).join('')}
+      </div>
+    </div>
+
+    <div class="folio stack">
+      <span class="rubrica">Se houve uma queda</span>
+      <ul class="list">
+        <li><span><b>Não se esconda de Deus.</b> Faça logo um ato de contrição: a contrição perfeita, por amor a Deus, com o propósito de confessar, já reconcilia a alma.</span></li>
+        <li><span><b>Confesse-se o quanto antes</b>, sem esperar "melhorar primeiro". A confissão é remédio, não prêmio.</span></li>
+        <li><span>Até a confissão, não comungue sacramentalmente; faça a <b>comunhão espiritual</b> com desejo, e volte à Missa normalmente.</span></li>
+        <li><span>Procure ver <b>o que levou à queda</b> (hora, lugar, cansaço, solidão, tédio) e anote no <a href="#caderno">Caderno</a>, para o confessor.</span></li>
+        <li><span><b>Retome o combate no mesmo dia.</b> Uma queda não apaga o caminho feito.</span></li>
+      </ul>
+    </div>
+
+    <div class="folio stack-lg">
+      <div class="stack"><span class="rubrica">Meios espirituais</span>
+      <ul class="list">
+        <li><span><b>Confissão frequente</b>, de preferência com um confessor fixo, que conheça a sua luta.</span></li>
+        <li><span><b>Missa e Comunhão</b> em estado de graça; nos dias sem Missa, comunhão espiritual.</span></li>
+        <li><span><b>As Três Ave-Marias</b>, de manhã e à noite, pedindo a pureza. É uma devoção tradicional muito recomendada por Santo Afonso de Ligório. Depois de cada uma (ou no fim): <i>Por vossa pura e imaculada Conceição, ó Maria, tornai puro o meu corpo e santa a minha alma.</i></span></li>
+        <li><span><b>O Rosário</b> diário (<a href="#rosario">abrir o terço</a>) e a <b>Consagração a Nossa Senhora</b> de São Luís de Montfort (<a href="#devocoes">Devoções</a>).</span></li>
+        <li><span><b>O Anjo da Guarda e São Miguel</b>: invocá-los na hora da tentação.</span></li>
+        <li><span><b>Confraria da Milícia Angélica</b>: uma associação dominicana pela castidade, sob a proteção de Santo Tomás de Aquino, com o cordão de Santo Tomás. É opcional, e quem quiser deve se informar com um sacerdote ou com os dominicanos.</span></li>
+        <li><span><b>Exame de consciência</b> diário à noite (<a href="#oracoes">Orações</a>), breve, sem escrúpulo.</span></li>
+      </ul></div>
+      ${oracaoHTML('saojose', LANG)}
+    </div>
+
+    <div class="folio stack">
+      <span class="rubrica">Meios práticos</span>
+      <ul class="list">
+        <li><span><b>Guarda dos olhos</b>: desviar o olhar logo, na rua e na tela, sem ficar "conferindo".</span></li>
+        <li><span><b>O celular dorme fora do quarto.</b> À noite e sozinho é a hora mais perigosa.</span></li>
+        <li><span><b>Filtro de conteúdo</b> no celular e no computador, de preferência com a senha guardada por outra pessoa.</span></li>
+        <li><span><b>Nada de navegar sem propósito</b>: rede social e vídeo curto sem fim costumam abrir a porta.</span></li>
+        <li><span><b>Conheça os seus gatilhos.</b> Fome, raiva, solidão, cansaço e tédio são comuns, e grupos de recuperação os resumem na sigla em inglês <i>HALT</i>. Quando aparecer um deles, cuide dele antes que vire tentação.</span></li>
+        <li><span><b>Ordem de vida</b>: dormir na hora, exercício físico, trabalho bem feito, amizades verdadeiras. A ociosidade é mãe dos vícios.</span></li>
+        <li><span><b>Prestação de contas</b>: um amigo de confiança ou o diretor espiritual, com quem você fala com franqueza.</span></li>
+      </ul>
+    </div>
+
+    <div class="folio stack">
+      <span class="rubrica">Penitência moderada</span>
+      <p>Pequenas renúncias oferecidas pela pureza: um jejum leve, um doce a menos, o banho frio, levantar na hora.</p>
+      <p class="small muted">Penitências maiores, combine com o seu confessor.</p>
+    </div>
+
+    <div class="folio stack">
+      <span class="rubrica">Quando parece compulsivo</span>
+      <p>Se a luta for muito frequente, ou parecer fora de controle apesar dos meios espirituais, procure também <b>ajuda profissional</b>. Um psicólogo de confiança, de preferência católico, ajuda a tratar as causas (ansiedade, solidão, hábito). Há também grupos de apoio de doze passos, como os <b>Sexólicos Anônimos</b> (com grupos no Brasil). Isso não substitui a graça: coopera com ela.</p>
+    </div>
+
+    <div class="folio stack">
+      <span class="rubrica">Homilias e pregações</span>
+      <div class="links small">${PUREZA_VIDEOS.map(([r, q]) => `<a href="${esc(yt(q))}" target="_blank" rel="noopener">${esc(r)}</a>`).join('')}</div>
+      <p class="small muted">Os links abrem uma busca; escolha a pregação. O app não reproduz falas dessas pessoas.</p>
+    </div>
+
+    <div class="folio stack">
+      <span class="rubrica">Leituras</span>
+      <ul class="list">
+        <li><span><i>Imitação de Cristo</i>, livro I, cap. 13: "Da resistência às tentações".</span></li>
+        <li><span>São Francisco de Sales, <i>Filoteia</i> (Introdução à vida devota), parte III, caps. 12 e 13: sobre a castidade.</span></li>
+        <li><span>Lourenço Scupoli, <i>O Combate Espiritual</i>: o capítulo sobre o combate à impureza.</span></li>
+        <li><span>Escritura: 1Cor 10,13 · Mt 5,8 · Sl 50(51),12 · 1Cor 6,19-20 · Mt 26,41 · 2Cor 12,9.</span></li>
+      </ul>
+    </div>
+  </div>`;
+  ligarLang('langPu', renderPureza);
+  const tent = $('#pTent'), bloco = $('#pTentacao');
+  tent.addEventListener('click', () => {
+    tentAberto = !tentAberto;
+    bloco.hidden = !tentAberto; tent.setAttribute('aria-expanded', String(tentAberto));
+    if (tentAberto) { bloco.scrollIntoView({ block: 'start' }); bloco.focus({ preventScroll: true }); }
+  });
+  $('#puProps').addEventListener('change', e => {
+    const id = e.target.dataset.id; if (!id) return;
+    const m = store.get(chaveDia, {}); m[id] = e.target.checked; store.set(chaveDia, m);
+  });
+}
+
 let apagar = null;
+const rascunho = { tipo: 'Dúvida', texto: '' };   /* texto ainda não salvo: sobrevive a re-renderizações */
 function renderCaderno() {
   const notas = store.get('notas', []);
   $('#v-caderno').innerHTML = `
@@ -1451,7 +1602,8 @@ function renderCaderno() {
     <form class="folio stack" id="fNota">
       <label class="field" for="nTipo"><span>Tipo</span>
         <select id="nTipo"><option>Dúvida</option><option>Para a confissão</option><option>Direção espiritual</option><option>Luz da oração</option><option>Propósito</option></select></label>
-      <label class="field" for="nTexto"><span>Anotação</span><textarea id="nTexto" required placeholder="Escreva aqui..."></textarea></label>
+      <label class="field" for="nTexto"><span>Anotação</span><textarea id="nTexto" required placeholder="Escreva aqui...">${esc(rascunho.texto)}</textarea></label>
+      <p class="small" id="nErro" role="alert" hidden>Não foi possível guardar neste navegador.</p>
       <div><button class="btn primary" type="submit">Guardar anotação</button></div>
     </form>
     <div class="folio stack">
@@ -1461,12 +1613,16 @@ function renderCaderno() {
         <div>${apagar === i ? `<span class="small">Apagar mesmo? </span><button class="linkbtn" type="button" data-sim="${i}">Sim, apagar</button> · <button class="linkbtn" type="button" data-nao="1">Cancelar</button>` : `<button class="linkbtn" type="button" data-del="${i}">Apagar</button>`}</div></div>`).join('')}
     </div>
   </div>`;
+  $('#nTipo').value = rascunho.tipo;
+  $('#nTipo').addEventListener('change', e => { rascunho.tipo = e.target.value; });
+  $('#nTexto').addEventListener('input', e => { rascunho.texto = e.target.value; });
   $('#fNota').addEventListener('submit', e => {
     e.preventDefault();
     const texto = $('#nTexto').value.trim(); if (!texto) return;
     const h = HOJE(), arr = store.get('notas', []);
     arr.unshift({ tipo: $('#nTipo').value, texto, data: dataCurta(h) + ' de ' + h.getFullYear() });
-    store.set('notas', arr); apagar = null; renderCaderno();
+    if (!store.set('notas', arr)) { $('#nErro').hidden = false; return; }   /* mantém o rascunho */
+    rascunho.texto = ''; apagar = null; renderCaderno();
   });
   if (!cadernoLigado) {
     cadernoLigado = true;
@@ -1507,10 +1663,11 @@ function renderMestres() {
 }
 
 /* === 8. ROTEADOR ===================================================== */
-const VIEWS = { hoje: renderHoje, missa: renderMissa, rosario: renderRosario, calendario: renderCalendario, jejum: renderJejum, oracoes: renderOracoes, devocoes: renderDevocoes, caderno: renderCaderno, mestres: renderMestres };
-const MAIS = ['calendario', 'jejum', 'devocoes', 'caderno', 'mestres'];
-let vistaAtual = null;
+const VIEWS = { hoje: renderHoje, missa: renderMissa, rosario: renderRosario, calendario: renderCalendario, jejum: renderJejum, oracoes: renderOracoes, devocoes: renderDevocoes, pureza: renderPureza, caderno: renderCaderno, mestres: renderMestres };
+const MAIS = ['calendario', 'jejum', 'devocoes', 'pureza', 'caderno', 'mestres'];
+let vistaAtual = null, diaDaTela = null;
 function rota() {
+  diaDaTela = iso(HOJE());
   const h = (location.hash || '#hoje').slice(1), v = VIEWS[h] ? h : 'hoje';
   document.querySelectorAll('.view').forEach(s => { s.hidden = s.id !== 'v-' + v; });
   document.querySelectorAll('.bottombar a, #maisSheet a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
@@ -1557,6 +1714,12 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 }
 
 window.addEventListener('hashchange', rota);
+/* Ao voltar ao app em outro dia, atualiza a tela (a data só era calculada ao desenhar) */
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || diaDaTela === null || iso(HOJE()) === diaDaTela) return;
+  calMes = null; calSel = null; rosDia = null; guia = null;
+  rota();
+});
 rota();
 </script>
 </body>

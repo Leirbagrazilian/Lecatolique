@@ -101,7 +101,7 @@ Para testar localmente: `python3 -m http.server` na pasta e abrir `http://localh
 Para instalar no celular, o app precisa estar publicado em HTTPS (ex.: Netlify ou GitHub Pages).
 
 **Navegação:** só a **barra inferior**, em qualquer tamanho de tela: Hoje, Missa, Rosário, Orações
-e **Mais** (abre uma lista com Calendário, Jejum, Devoções, Caderno e Mestres).
+e **Mais** (abre uma lista com Calendário, Jejum, Devoções, Pureza, Caderno e Mestres).
 Ao trocar de seção, a página volta ao topo.
 
 | Aba (`#hash`) | Conteúdo |
@@ -113,6 +113,7 @@ Ao trocar de seção, a página volta ao topo.
 | `#jejum` | Disciplina tradicional (1917): dias, como jejuar, idades, jejum eucarístico, próximos dias de jejum, penitências |
 | `#oracoes` | Manhã, Angelus/Regina Caeli (troca sozinho no Tempo Pascal), noite com exame de consciência, marianas, defuntos, sacerdotes |
 | `#devocoes` | Consagração de Montfort (33 dias, com fases), primeiras sextas (9) e primeiros sábados (5), Reinado Social |
+| `#pureza` | Seção discreta (menu "Mais", subtítulo "castidade e combate"; nunca usar a palavra "pecado" no menu): abertura misericordiosa, botão "Em momento de tentação" (passos numerados + oração a São José), propósitos de hoje (checklist em `store` por data ISO, sem contador de dias nem registro de quedas), o que fazer após uma queda, meios espirituais e práticos, penitência moderada, ajuda profissional, links de busca no YouTube e indicações de leitura (sem transcrever textos) |
 | `#caderno` | Notas para o confessor / diretor espiritual |
 | `#mestres` | Dom Lefebvre, Pe. Paulo Ricardo, Pe. Leonardo Wagner (links de busca no YouTube) e fontes |
 
@@ -182,7 +183,8 @@ Faltam as de 3ª e 4ª classe (férias da Quaresma, Santos de 3ª classe): o app
 - **Precedência litúrgica simplificada.** Conferir com um Ordo de 1962 (FSSP, IBP ou FSSPX).
   Casos a revisar: domingos "retomados" da Epifania depois do 23º domingo depois de Pentecostes,
   transferências (São José e Anunciação na Semana Santa), Têmporas × festas de 2ª classe.
-- **Santoral** cobre as festas principais de cada mês, não todas as comemorações.
+- **Santoral** cobre as festas principais de cada mês, não todas as comemorações (todas as de 1ª a 3ª classe do kalendarium estão presentes; a 4ª é parcial).
+- **Nossa Senhora Aparecida (10-12, 1ª classe, próprio do Brasil)** está no santoral, mas não há Missa própria nos dados: a aba Missa avisa e mostra a Missa do dia. Não inventar o texto.
 - **Missal:** a tradução de apoio cobre só as Missas de 1ª e 2ª classe; o resto está em latim.
   A Quinta-feira Santa não traz o Lava-pés nem a trasladação do Santíssimo (seções `Maundi` e
   `Post Missam` do DO); a Apresentação do Senhor não traz a bênção das velas. Comemorações
@@ -217,6 +219,9 @@ Faltam as de 3ª e 4ª classe (férias da Quaresma, Santos de 3ª classe): o app
 ---
 
 ## 6. Testes mínimos do motor litúrgico
+
+`node tools/testes/santoral.js` compara o `SANTORAL` do app com `data/missal/kalendarium.json` (data e classe de 1962) e deve sair limpo.
+Exceções deliberadas ficam numa lista dentro do script (hoje: Aparecida, 10-12).
 
 Casos que devem passar (ano → resultado esperado):
 

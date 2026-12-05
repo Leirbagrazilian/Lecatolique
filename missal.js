@@ -15,7 +15,7 @@ function carregarMissal() {
   const get = n => fetch('data/missal/' + n + '.json').then(r => { if (!r.ok) throw new Error(n + ': ' + r.status); return r.json(); });
   const opcional = n => get(n).catch(() => ({}));
   MISSAL.carregando = Promise.all([get('la-tempora'), get('la-sancti'), get('la-ordo'), get('kalendarium'), get('ordinario'), opcional('pt-tempora'), opcional('pt-sancti')])
-    .then(([t, s, lo, k, o, pt, ps]) => { MISSAL.la = { T: t, S: s }; MISSAL.laOrdo = lo; MISSAL.kal = k; MISSAL.ordo = o; MISSAL.pt = { T: pt, S: ps }; })
+    .then(([t, s, lo, k, o, pt, ps]) => { MISSAL.erro = null; MISSAL.la = { T: t, S: s }; MISSAL.laOrdo = lo; MISSAL.kal = k; MISSAL.ordo = o; MISSAL.pt = { T: pt, S: ps }; })
     .catch(e => { MISSAL.erro = e; MISSAL.carregando = null; throw e; });
   return MISSAL.carregando;
 }
@@ -78,6 +78,7 @@ function missasDoDia(dt) {
     return uma('T', tk);
   }
   if (kal && LA.S[kal.a]) return uma('S', kal.a);
+  if (dt.getMonth() === 11 && dt.getDate() >= 26) return uma('T', 'Nat1-0');   /* Oitava do Natal: qualquer dia sem festa própria */
   const dom = add(dt, -dt.getDay());
   const dk = chaveTempora(dom);
   return dk && LA.T[dk] ? uma('T', dk) : uma('T', 'Pent24-0');
@@ -309,9 +310,12 @@ function renderMissa() {
   lerPreferenciasMissa();
   const el = $('#v-missa');
   if (!MISSAL.la) {
+    const falhou = !!MISSAL.erro;
     el.innerHTML = `<div class="stack-lg"><div class="stack"><span class="rubrica">Missal Romano de 1962</span><h1>Abrindo o missal…</h1>
-      <p class="muted">${MISSAL.erro ? 'Não foi possível carregar o missal. Abra o app uma vez com internet para guardá-lo no aparelho.' : 'Na primeira vez, o missal é baixado e guardado para funcionar sem internet.'}</p></div></div>`;
-    if (!MISSAL.erro) carregarMissal().then(() => { if (!$('#v-missa').hidden) renderMissa(); }).catch(() => { if (!$('#v-missa').hidden) renderMissa(); });
+      <p class="muted">${falhou ? 'Não foi possível carregar o missal. Abra o app uma vez com internet para guardá-lo no aparelho.' : 'Na primeira vez, o missal é baixado e guardado para funcionar sem internet.'}</p>
+      ${falhou ? '<div><button class="btn" type="button" id="mRetry">Tentar de novo</button></div>' : ''}</div></div>`;
+    if (falhou) $('#mRetry').addEventListener('click', () => { MISSAL.erro = null; renderMissa(); });
+    else carregarMissal().then(() => { if (!$('#v-missa').hidden) renderMissa(); }).catch(() => { if (!$('#v-missa').hidden) renderMissa(); });
     return;
   }
   const dt = missaDia || HOJE();
@@ -340,6 +344,7 @@ function renderMissa() {
       <div class="row"><span class="pill">${swatch(L.cor)} ${CORES[L.cor]}</span><span class="pill">${CLASSES[m.c] || CLASSES[L.classe]}</span><span class="pill">${dataCurta(dt)}${dt.getFullYear() !== hoje.getFullYear() ? ' de ' + dt.getFullYear() : ''}</span></div>
       ${L.santo ? `<p class="small muted">${esc(L.santo)}</p>` : ''}
     </div>
+    ${chave(dt) === '10-12' ? '<div class="aviso"><p>A Missa própria de Nossa Senhora Aparecida (Brasil) não está incluída; abaixo, a Missa do dia.</p></div>' : ''}
 
     <div class="folio stack">
       <div class="mnav">

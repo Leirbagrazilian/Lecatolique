@@ -107,7 +107,15 @@ def compilar(latim):
                     continue
                 if ln.startswith('==='):
                     fechar()
-                    chave = ln[3:].strip().split()[0]
+                    resto = ln[3:].split()
+                    if not resto:
+                        erros.append('%s: cabeçalho "===" sem chave (esperado === T:Chave ou === S:MM-DD)' % nome)
+                        chave = None
+                    elif ':' not in resto[0]:
+                        erros.append('%s: cabeçalho "%s" sem prefixo T: ou S:' % (nome, resto[0]))
+                        chave = None
+                    else:
+                        chave = resto[0]
                     parte, buf = None, {}
                 elif ln.startswith('# '):
                     parte = ln[2:].strip()
@@ -115,15 +123,25 @@ def compilar(latim):
                 elif parte is not None:
                     buf[parte].append(ln)
             fechar()
-    for fonte, k, p, ref, n, nome in pendentes:
-        rf, rk = ref.split(':', 1)
-        txt = saida.get(rf, {}).get(rk, {}).get(p)
-        if txt is None:
-            erros.append('%s: %s:%s [%s] copia %s, que não tem essa parte traduzida' % (nome, fonte, k, p, ref))
-        elif len(txt) != n:
-            erros.append('%s: %s:%s [%s] copia %s com %d linhas, o latim tem %d' % (nome, fonte, k, p, ref, len(txt), n))
-        else:
-            saida[fonte].setdefault(k, {})[p] = txt
+    # Cópias @ podem encadear (A copia B, que copia C): repete até estabilizar
+    restantes = list(pendentes)
+    while restantes:
+        proximas = []
+        for item in restantes:
+            fonte, k, p, ref, n, nome = item
+            rf, _, rk = ref.partition(':')
+            txt = saida.get(rf, {}).get(rk, {}).get(p)
+            if txt is None:
+                proximas.append(item)
+            elif len(txt) != n:
+                erros.append('%s: %s:%s [%s] copia %s com %d linhas, o latim tem %d' % (nome, fonte, k, p, ref, len(txt), n))
+            else:
+                saida[fonte].setdefault(k, {})[p] = txt
+        if len(proximas) == len(restantes):
+            for fonte, k, p, ref, n, nome in proximas:
+                erros.append('%s: %s:%s [%s] copia %s, que não tem essa parte traduzida (ou a cópia é circular)' % (nome, fonte, k, p, ref))
+            break
+        restantes = proximas
     return saida, erros
 
 
@@ -136,12 +154,13 @@ def main():
     saida, erros = compilar(latim)
     for e in erros:
         print('ERRO', e)
+    if erros:
+        print('Há erros: os arquivos pt-*.json NÃO foram alterados.')
+        sys.exit(1)
     for fonte, nome in (('T', 'pt-tempora.json'), ('S', 'pt-sancti.json')):
         with open(os.path.join(DADOS, nome), 'w', encoding='utf-8') as f:
             json.dump(saida[fonte], f, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
         print('%-16s %3d Missas traduzidas' % (nome, len(saida[fonte])))
-    if erros:
-        sys.exit(1)
 
 
 if __name__ == '__main__':
