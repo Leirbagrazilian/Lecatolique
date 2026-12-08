@@ -100,6 +100,8 @@ HTML + CSS + JavaScript puro, sem bibliotecas, já como **PWA** instalável:
 - `manifest.json` — nome, cores e ícones para instalar no celular.
 - `service-worker.js` — cache para funcionar sem internet. **Ao mudar qualquer arquivo, aumente `VERSAO`.**
 - `data/oracoes.json` — orações maiores, carregadas sob demanda (`carregarOracoes()`) e no precache do service worker: preparação e ação de graças, ladainhas, Completas do domingo (com as quatro antífonas marianas) e bênção da mesa. Linhas `[tipo, latim, português, resposta latim, resposta português, condição]`. **Latim copiado sem alterações** do Divinum Officium (MIT) e da Wikisource latina (domínio público); português = tradução de apoio do app. Nunca escrever latim de memória: o que não tem fonte fica de fora (*Oratio S. Thomæ ante Missam* e *Oratio S. Ambrosii* não entraram).
+- `formacao.js` — Formação e Preferências (carregado antes do script principal; só declarações). Tabela de capítulos da Bíblia, catálogo de livros, trilhas, fichas, pregações, Catecismo.
+- `data/catecismo.json` — Catecismo Maior de São Pio X: `{n, parte, capitolo, sezione, domanda, risposta}` (italiano) e, quando traduzido, `{parte_pt, capitulo_pt, secao_pt, pergunta, resposta}`. Cabe no pré-cache do service worker (menos de 1,5 MB).
 - `icons/` — `icon.svg` (fonte) e PNGs 180/192/512 + maskable 512, gerados a partir do SVG.
 - `img/` — opcional: `imaculada.jpg` (pintura em domínio público) para o frontispício.
 - `img/misterios/` — gravuras dos mistérios do Rosário, só em **domínio público**: `<id>.jpg` com ids `gozoso-1`…`gozoso-5`, `doloroso-1`…`doloroso-5`, `glorioso-1`…`glorioso-5` (mesma ordem de `MISTERIOS`).
@@ -127,7 +129,8 @@ Ao trocar de seção, a página volta ao topo.
 | `#consciencia` | Item "Consciência" (subtítulo "exame e pureza") do menu "Mais", com **véu de discrição** ligado por padrão (toque longo de 600ms abre; fecha ao sair da aba ou ao ir para segundo plano; preferência `veu`). Três partes em `.seg` (última escolha em `consParte`): **Exame** (Geral, Namoro, Trabalho e estudos, Exame particular; marcas só em memória, "Levar ao Caderno" só quando o usuário toca; exame particular guarda só `exPart` e `exPartDia:<ISO>`, hoje e ontem), **Pureza** (todo o conteúdo antigo de `#pureza`, mesmas chaves, mais a Novena a São José em `novJose`) e **Confissão** (como se confessar, ato de contrição latim/português, última confissão com a chave `ultimaConfissao` da aba Missa, preferência do véu). O título do navegador (`document.title`) nunca revela o tema. |
 | `#pureza` | Rota antiga: redireciona para `#consciencia` com a parte Pureza aberta. Conteúdo da parte Pureza: seção discreta (nunca usar a palavra "pecado" no menu): abertura misericordiosa, botão "Em momento de tentação" (`.folio.alerta`, passos numerados + oração a São José), propósitos de hoje (checklist em `store` por data ISO, sem contador de dias nem registro de quedas), o que fazer após uma queda, meios espirituais e práticos, penitência moderada, ajuda profissional, links de busca no YouTube e indicações de leitura (sem transcrever textos) |
 | `#caderno` | Notas para o confessor / diretor espiritual |
-| `#mestres` | Dom Lefebvre, Pe. Paulo Ricardo, Pe. Leonardo Wagner (links de busca no YouTube) e fontes |
+| `#formacao` | Quatro partes em `.seg`: **Catecismo** (Catecismo Maior de São Pio X, 1905; `data/catecismo.json` carregado sob demanda; italiano + tradução de apoio; "Pergunta do dia" a partir de `catIni`, também item opcional do roteiro do Hoje; navegação por parte e capítulo; busca nos dois idiomas; o nº é do app, não o oficial); **Leituras** (estante que começa vazia e é editável, catálogo "Tenho este livro", livros próprios escapados, trilhas que só sugerem livros da estante, plano bíblico de 73 livros: Evangelhos em 90 dias e Bíblia em um ano); **Mestres** (21 fichas redigidas pelo app, sem citações); **Pregações** (só links de busca no YouTube, por instituição e por tema; nada da RCC). `#mestres` redireciona para cá |
+| `#preferencias` | Estado de vida (`estado`: solteiro, namorando, casado, discernimento), tema, véu da Consciência, vibração no terço. Dados só no aparelho |
 
 ### Estrutura do script (procure pelos cabeçalhos `/* === ... === */`)
 
@@ -237,6 +240,10 @@ Faltam as de 3ª e 4ª classe (férias da Quaresma, Santos de 3ª classe): o app
 Exceções deliberadas ficam numa lista dentro do script (hoje: Aparecida, 10-12).
 
 `node tools/testes/novenas.js` confere as datas das novenas (Espírito Santo 2027 começa na sexta depois da Ascensão; Imaculada 2026 de 29/11 a 7/12; Sagrado Coração 2027 = Pentecostes + 19 dias), os dias santos de guarda (25/12/2026, sexta, sem abstinência; 15/08 é dia santo) e a prioridade da linha de aviso do Hoje.
+
+`node tools/testes/biblia.js` confere a tabela de capítulos do cânon católico (73 livros, 1334 capítulos, Salmos = 150, Evangelhos 28+16+24+21 = 89) e os planos de leitura. `node tools/testes/novenas.js` confere novenas, dias de guarda e avisos.
+
+**Estado de vida e Consciência:** o seletor do exame é Geral · exame do estado escolhido (Solteiro, Namoro, Casado, Discernimento) · Trabalho e estudos · Exame particular. Sem estado, aparece só um convite para as Preferências. Nada do dono do aparelho vai fixo no código: estado, estante e trilhas vêm do `store`.
 
 Casos que devem passar (ano → resultado esperado):
 
