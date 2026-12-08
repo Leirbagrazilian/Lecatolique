@@ -255,6 +255,44 @@ ol.passos li::marker{color:var(--rubric);font-weight:500}
 .bead.cur{background:var(--rubric);border-color:var(--rubric)}
 .gstep{font-size:var(--t-sm);font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--ink-soft);font-variant-numeric:lining-nums tabular-nums}
 
+/* Rosário: modo Rezar (tela cheia), preferências, métodos e meditação */
+.rezar{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.rz-top{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:var(--s2);padding:env(safe-area-inset-top,0px) var(--gutter) var(--s3);text-align:center}
+.rz-bar{align-self:stretch;display:flex;align-items:center;justify-content:space-between;min-height:var(--tap)}
+.rz-mist{font-size:var(--t-sm);font-variant-caps:all-small-caps;letter-spacing:.1em;color:var(--rubric)}
+.rz-x{width:var(--tap);height:var(--tap);margin-right:-10px;background:none;border:0;color:var(--ink);font:inherit;font-size:var(--t-lg);cursor:pointer}
+.rz-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:var(--s1);max-width:100%}
+.rz-img{height:min(28vh,220px);aspect-ratio:4/3;max-width:100%;border:var(--bw) solid var(--gold);border-radius:var(--r-1);background:var(--surface);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.rz-img img{width:100%;height:100%;object-fit:cover;display:block}
+.rz-img svg{height:92%;width:auto;display:block}
+:root[data-theme="dark"] .rz-img img{filter:invert(.9) sepia(.25)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .rz-img img{filter:invert(.9) sepia(.25)}}
+.rz-fig figcaption{font-size:var(--t-xs);color:var(--ink-soft);line-height:1.3}
+.rz-top h2{font-family:var(--f-display);font-weight:600;font-size:var(--t-xl);line-height:var(--lh-tight);margin:0}
+.rz-ref{margin:0;font-style:italic;color:var(--ink-soft);font-size:var(--t-sm)}
+.rz-zona{flex:0 0 50%;display:flex;flex-direction:column;align-items:center;gap:var(--s3);overflow:auto;padding:var(--s4) var(--gutter) calc(var(--s4) + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:var(--bw) solid var(--line);cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.rz-zona:focus-visible{outline:2px solid var(--focus);outline-offset:-4px}
+.rz-zona>:first-child{margin-top:auto}.rz-zona>:last-child{margin-bottom:auto}
+.rz-zona .beads{margin:0;justify-content:center;gap:10px;min-height:13px}
+.rz-txt{font-size:20px;line-height:1.5;text-align:center;white-space:pre-line;max-width:30em}
+.rz-txt .clausula{font-style:italic;color:var(--gold-text)}
+.rz-dica{margin:0;font-size:var(--t-xs);color:var(--ink-soft);text-align:center}
+.rz-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (orientation:landscape) and (max-height:520px){
+  .rezar{flex-direction:row}
+  .rz-top{flex:0 0 46%}
+  .rz-img{height:min(38vh,170px)}
+  .rz-zona{flex:1 1 auto;border-top:0;border-left:var(--bw) solid var(--line);padding-top:calc(var(--s3) + env(safe-area-inset-top,0px))}
+}
+.pref summary{min-height:var(--tap);display:flex;align-items:center;cursor:pointer;font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--ink-soft)}
+.pref label{display:flex;gap:12px;align-items:flex-start;min-height:var(--tap);padding:8px 0;cursor:pointer}
+.pref input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--gold-text)}
+.pref .small{display:block;color:var(--ink-soft)}
+.metodo ul,.metodo ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:var(--s2)}
+.metodo ol.clausulas{gap:2px;margin-top:var(--s1)}
+.med-tempo{font-size:var(--t-xl);font-family:var(--f-display);font-variant-numeric:lining-nums tabular-nums;color:var(--ink-soft)}
+.med-res{width:100%;min-height:var(--tap);font:inherit;font-size:var(--t-md);color:var(--ink);background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r-1);padding:.4em .6em}
+
 /* Calendário */
 .folio.calfolio{padding-inline:12px}
 .cal-scroll{overflow-x:auto}
@@ -1466,6 +1504,7 @@ function renderHoje() {
     <div class="folio principal">
       <span class="rubrica">O que fazer hoje</span>
       <p class="small muted" style="margin-bottom:6px">Intenção do dia: <b>${esc(intencao)}</b>. Devoção do dia: ${DEVOCAO_SEMANA[dt.getDay()]}. Devoção do mês: ${DEVOCAO_MES[dt.getMonth()]}.</p>
+      ${store.get('medRes:' + iso(dt), '') ? `<p class="small" id="resHoje"><b>Resolução de hoje:</b> ${esc(store.get('medRes:' + iso(dt), ''))}</p>` : ''}
       <div class="check" id="roteiro">
         ${roteiro.map(linhaRoteiro).join('')}
       </div>
@@ -1508,6 +1547,163 @@ function renderHoje() {
 /* renderMissa(): está em missal.js (Missal Romano de 1962) */
 
 let rosDia = null, guia = null;
+
+/* === Rosário: gravuras, modo Rezar, métodos e meditação ================ */
+const CLAUSULAS = {
+  gozosos: ['Jesus, que se encarnou', 'Jesus, que santificou João', 'Jesus, que nasceu pobre em Belém', 'Jesus, apresentado no Templo', 'Jesus, achado entre os doutores'],
+  dolorosos: ['Jesus, que suou sangue no Horto', 'Jesus, flagelado por nós', 'Jesus, coroado de espinhos', 'Jesus, que carregou a Cruz', 'Jesus, crucificado por nós'],
+  gloriosos: ['Jesus, ressuscitado dos mortos', 'Jesus, que subiu aos céus', 'Jesus, que enviou o Espírito Santo', 'Jesus, que elevou ao céu a sua Mãe', 'Jesus, que coroou a sua Mãe']
+};
+const ROM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+const SET_ID_IMG = { gozosos: 'gozoso', dolorosos: 'doloroso', gloriosos: 'glorioso' };
+
+/* Gravuras: img/misterios/<id>.jpg (gozoso-1 … glorioso-5). Só as listadas em img/misterios/creditos.json aparecem
+   (com a linha de crédito); as demais mostram o emblema. Formato de cada item: { id | arquivo, artista, titulo, data, licenca, url }. */
+let CRED = null, credPromessa = null;
+function carregarCreditos() {
+  if (credPromessa) return credPromessa;
+  credPromessa = fetch('img/misterios/creditos.json').then(r => r.ok ? r.json() : []).catch(() => []).then(lista => {
+    CRED = {};
+    (Array.isArray(lista) ? lista : []).forEach(c => { const id = String(c && (c.id || c.arquivo) || '').replace(/\.jpe?g$/i, ''); if (id) CRED[id] = c; });
+    if (rez) pintarRezar();
+  });
+  return credPromessa;
+}
+const idGravura = (setId, m) => SET_ID_IMG[setId] + '-' + (m + 1);
+function creditoCurto(c) {
+  return [esc(c.artista || ''), c.titulo ? '<i>' + esc(c.titulo) + '</i>' : '', esc(c.data || '')].filter(Boolean).join(', ') + (c.licenca ? ' · ' + esc(c.licenca) : '');
+}
+const EMBLEMA_SVG = '<svg viewBox="0 0 300 470" role="img" aria-label="Emblema da Imaculada: coroa de doze estrelas, monograma de Maria e a lua sob os pés"><use href="#immaculata" width="300" height="470"/></svg>';
+
+/* Modo Rezar: reaproveita passosTerco(set), a mesma sequência de 78 passos do terço guiado. */
+let rez = null, wakeLock = null;
+const vibrar = ms => { if (store.get('vibrar', false) && navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) {} } };
+async function pedirWakeLock() {
+  try { if (rez && 'wakeLock' in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); } } catch (e) { wakeLock = null; }
+}
+function soltarWakeLock() { try { if (wakeLock) wakeLock.release(); } catch (e) {} wakeLock = null; }
+
+function textoPasso(tipo, m, setId, set) {
+  if (tipo === 'misterio') return esc(set.itens[m][2]);
+  const o = ORACOES[tipo];
+  if (LANG === 'la' && o.la) return rubricas(o.la);
+  let t = rubricas(o.pt);
+  if (tipo === 'ave' && m != null && store.get('clausulas', false)) {
+    const c = CLAUSULAS[setId][m].replace(/^Jesus/, '');
+    t = t.replace('Jesus.', 'Jesus<span class="clausula">' + esc(c) + '</span>.');
+  }
+  return t;
+}
+function pintarRezar() {
+  const box = $('#rezar'); if (!box || !rez) return;
+  const { setId, set, passos } = rez, [tipo, m, i, tot, intencao] = passos[rez.i];
+  const nome = set.nome.replace('Mistérios ', '').toLowerCase().replace(/s$/, '');
+  const ref = m != null ? set.itens[m] : null;
+  box.querySelector('#rzMist').textContent = m != null ? ROM[m + 1] + ' mistério ' + nome : set.nome;
+  box.querySelector('#rzTit').textContent = ref ? ref[0] : (tipo === 'salve' ? 'Oração final' : 'Orações iniciais');
+  box.querySelector('#rzRef').textContent = ref ? ref[1] + ' · Fruto: ' + ref[3] : '';
+  const cred = ref && CRED ? CRED[idGravura(setId, m)] : null;
+  const fig = box.querySelector('#rzFig');
+  if (cred) {
+    const id = idGravura(setId, m);
+    if (fig.dataset.id !== id) {
+      fig.dataset.id = id;
+      fig.innerHTML = `<div class="rz-img"><img src="img/misterios/${id}.jpg" alt="${esc(ref[0])}, gravura"></div><figcaption>${creditoCurto(cred)}</figcaption>`;
+      fig.querySelector('img').addEventListener('error', () => { fig.dataset.id = ''; fig.innerHTML = `<div class="rz-img">${EMBLEMA_SVG}</div>`; });
+    }
+  } else if (fig.dataset.id !== 'emblema') { fig.dataset.id = 'emblema'; fig.innerHTML = `<div class="rz-img">${EMBLEMA_SVG}</div>`; }
+  const n = tipo === 'ave' ? i : (tipo === 'gloria' || tipo === 'fatima' ? 10 : 0);
+  const cont = tipo === 'ave' && m == null ? 3 : (m != null ? 10 : 0);
+  box.querySelector('#rzContas').innerHTML = Array.from({ length: cont }, (_, k) => `<span class="bead ${tipo === 'ave' ? (k + 1 < n ? 'done' : k + 1 === n ? 'cur' : '') : (k < n ? 'done' : '')}"></span>`).join('');
+  const rot = tipo === 'ave' ? ROM[i] + ' de ' + ROM[tot] + (intencao ? ' · ' + intencao : '') : tipo === 'misterio' ? 'Meditação' : ORACOES[tipo].t;
+  box.querySelector('#rzPasso').textContent = rot;
+  box.querySelector('#rzPasso').className = 'gstep';
+  box.querySelector('#rzTxt').innerHTML = textoPasso(tipo, m, setId, set);
+  box.querySelector('#rzDica').textContent = store.get('rosDica', false) ? '' : 'Toque para avançar · deslize para a direita para voltar';
+  box.querySelector('#rzLive').textContent = (tipo === 'ave' ? 'Ave-Maria ' + i + ' de ' + tot : rot) + (m != null ? ', ' + ROM[m + 1] + ' mistério' : '') + ' (passo ' + (rez.i + 1) + ' de ' + passos.length + ')';
+}
+function avancarRezar() {
+  if (!rez) return;
+  if (!store.get('rosDica', false)) { store.set('rosDica', true); }
+  const [tipo, , i, tot] = rez.passos[rez.i];
+  if (rez.i >= rez.passos.length - 1) { fecharRezar(); return; }
+  if (tipo === 'ave') vibrar(i === tot && tot === 10 ? 30 : 10);
+  rez.i++; pintarRezar();
+}
+function voltarRezar() { if (rez && rez.i > 0) { rez.i--; pintarRezar(); } }
+function teclaRezar(e) {
+  if (!rez) return;
+  if (e.key === 'Escape') { e.preventDefault(); fecharRezar(); return; }
+  if (e.target.closest && e.target.closest('button')) return;   /* o ✕ trata a própria tecla */
+  if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); avancarRezar(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'Backspace' || e.key === 'PageUp') { e.preventDefault(); voltarRezar(); }
+}
+function abrirRezar(setId) {
+  if (rez) return;
+  const set = MISTERIOS[setId];
+  rez = { setId, set, passos: passosTerco(set), i: 0 };
+  const box = document.createElement('div');
+  box.id = 'rezar'; box.className = 'rezar'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Rezar o terço');
+  box.innerHTML = `<div class="rz-top"><div class="rz-bar"><span class="rz-mist" id="rzMist"></span><button class="rz-x" id="rzX" type="button" aria-label="Sair do modo Rezar">✕</button></div>
+    <figure class="rz-fig" id="rzFig"></figure><h2 id="rzTit"></h2><p class="rz-ref" id="rzRef"></p></div>
+    <div class="rz-zona" id="rzZona" role="button" tabindex="0" aria-label="Próxima conta"><div class="beads" id="rzContas" aria-hidden="true"></div><div class="gstep" id="rzPasso"></div><div class="rz-txt" id="rzTxt"></div><p class="rz-dica" id="rzDica"></p></div>
+    <div class="rz-sr" id="rzLive" aria-live="polite"></div>`;
+  document.body.appendChild(box);
+  const wrap = document.querySelector('.wrap'); if (wrap) wrap.inert = true;
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  box.querySelector('#rzX').addEventListener('click', fecharRezar);
+  const z = box.querySelector('#rzZona'); let p0 = null;
+  z.addEventListener('pointerdown', e => { p0 = { x: e.clientX, y: e.clientY }; });
+  z.addEventListener('pointercancel', () => { p0 = null; });
+  z.addEventListener('pointerup', e => {
+    if (!p0) return; const dx = e.clientX - p0.x, dy = e.clientY - p0.y; p0 = null;
+    if (dx > 60 && Math.abs(dx) > Math.abs(dy)) voltarRezar();
+    else if (Math.abs(dx) < 12 && Math.abs(dy) < 12) avancarRezar();
+  });
+  document.addEventListener('keydown', teclaRezar);
+  pintarRezar(); carregarCreditos(); pedirWakeLock();
+}
+function fecharRezar() {
+  if (!rez) return;
+  rez = null; soltarWakeLock();
+  document.removeEventListener('keydown', teclaRezar);
+  const box = $('#rezar'); if (box) box.remove();
+  const wrap = document.querySelector('.wrap'); if (wrap) wrap.inert = false;
+  const b = $('#rzIni'); if (b) b.focus({ preventScroll: true });
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pedirWakeLock(); });
+
+/* Meditação: temporizador silencioso (o estado fica aqui, então sobrevive a novo desenho da tela) */
+const MED = { dur: [10, 15, 20].includes(store.get('medDur', 15)) ? store.get('medDur', 15) : 15, fim: null, id: null, fim_ok: false };
+const mmss = seg => pad(Math.floor(seg / 60)) + ':' + pad(seg % 60);
+const medRestante = () => Math.max(0, Math.ceil((MED.fim - Date.now()) / 1000));
+function medTimerHTML() {
+  const rodando = MED.fim != null;
+  return `<div class="row"><span class="med-tempo" id="medTempo">${rodando ? mmss(medRestante()) : MED.fim_ok ? 'Tempo concluído' : mmss(MED.dur * 60)}</span></div>
+    <div class="row"><div class="seg" role="group" aria-label="Duração">${[10, 15, 20].map(n => `<button type="button" data-dur="${n}" aria-pressed="${MED.dur === n}" ${rodando ? 'disabled' : ''}>${n} min</button>`).join('')}</div>
+    <button class="btn primario" type="button" data-med="${rodando ? 'parar' : 'ini'}">${rodando ? 'Parar' : 'Começar'}</button></div>`;
+}
+function pintarMedTimer() { const b = $('#medTimer'); if (b) b.innerHTML = medTimerHTML(); }
+function medTick() {
+  if (MED.fim == null) return;
+  if (medRestante() <= 0) { clearInterval(MED.id); MED.id = null; MED.fim = null; MED.fim_ok = true; vibrar(200); pintarMedTimer(); return; }
+  const el = $('#medTempo'); if (el) el.textContent = mmss(medRestante());
+}
+function ligarMed() {
+  const b = $('#medTimer'); if (!b) return;
+  b.addEventListener('click', e => {
+    const d = e.target.closest('button[data-dur]'), a = e.target.closest('button[data-med]');
+    if (d && MED.fim == null) { MED.dur = +d.dataset.dur; MED.fim_ok = false; store.set('medDur', MED.dur); pintarMedTimer(); }
+    if (a) {
+      if (a.dataset.med === 'ini') { MED.fim = Date.now() + MED.dur * 60000; MED.fim_ok = false; clearInterval(MED.id); MED.id = setInterval(medTick, 1000); }
+      else { clearInterval(MED.id); MED.id = null; MED.fim = null; }
+      pintarMedTimer();
+    }
+  });
+  const r = $('#medRes');
+  r.value = store.get('medRes:' + iso(HOJE()), '');
+  r.addEventListener('input', () => store.set('medRes:' + iso(HOJE()), r.value.trim() ? r.value : ''));
+}
 function passosTerco(set) {
   const p = [['sinal'], ['credo'], ['pai'], ['ave', null, 1, 3, 'pela fé'], ['ave', null, 2, 3, 'pela esperança'], ['ave', null, 3, 3, 'pela caridade'], ['gloria']];
   for (let m = 0; m < 5; m++) {
@@ -1550,12 +1746,42 @@ function renderRosario() {
       <h1>${set.nome}</h1>
       <p class="muted"><i>${set.la}</i>. Segunda e quinta: gozosos. Terça e sexta: dolorosos. Quarta, sábado e domingo: gloriosos.</p>
       <div class="seg dias" role="group" aria-label="Dia da semana" id="rosDias">${DIAS.map((d, i) => `<button type="button" data-d="${i}" class="${i === hoje ? 'hoje-d' : ''}" aria-pressed="${i === rosDia}"${i === hoje ? ` aria-label="${d} (hoje)"` : ''}>${d.slice(0, 3)}</button>`).join('')}</div>
-      <div class="row">${segLang('langRos')}${guia == null ? '<button class="btn primario" type="button" id="gIni">Rezar passo a passo</button>' : ''}</div>
+      <div class="row">${segLang('langRos')}</div>
+      <div class="row"><button class="btn primario" type="button" id="rzIni">Rezar o terço</button>${guia == null ? '<button class="btn" type="button" id="gIni">Passo a passo na página</button>' : ''}</div>
+      <details class="pref"><summary>Preferências</summary>
+        <label><input type="checkbox" id="prefVibrar" ${store.get('vibrar', false) ? 'checked' : ''}><span>Vibração leve<span class="small">10 ms a cada conta e 30 ms no fim da dezena; também uma vibração ao fim da meditação. No iPhone o navegador não permite vibração.</span></span></label>
+        <label><input type="checkbox" id="prefClausulas" ${store.get('clausulas', false) ? 'checked' : ''}><span>Cláusulas de Montfort na Ave-Maria<span class="small">Mostra, depois de “Jesus”, uma breve lembrança do mistério. Só em português.</span></span></label>
+      </details>
     </div>
     ${guiaHTML}
     <div class="folio">
       <span class="rubrica">Os cinco mistérios</span>
       ${set.itens.map(([t, ref, med, fruto], i) => `<div class="myst"><div class="n">${['I','II','III','IV','V'][i]}</div><div class="stack" style="gap:4px"><h3>${esc(t)}</h3><span class="ref">${esc(ref)}</span><p>${esc(med)}</p><p class="fruto">Fruto: ${esc(fruto)}</p></div></div>`).join('')}
+    </div>
+
+    <div class="folio stack metodo">
+      <span class="rubrica">Como rezar o terço</span>
+      <p><b>Segundo São Luís Maria Grignion de Montfort</b> (no <i>Segredo Admirável do Santíssimo Rosário</i> ele propõe vários métodos):</p>
+      <ul>
+        <li>Antes de cada dezena, ofereça-a pedindo <b>o fruto do mistério</b> (já mostrado em cada mistério).</li>
+        <li>Em cada Ave-Maria, depois do nome de Jesus, pode-se acrescentar <b>uma breve cláusula</b> que lembra o mistério. Uma cláusula por mistério, redigida pelo app:
+          ${Object.keys(CLAUSULAS).map(k => `<ol class="clausulas" aria-label="${MISTERIOS[k].nome}">${CLAUSULAS[k].map(c => `<li>${esc(c)}</li>`).join('')}</ol>`).join('')}
+          <span class="small muted">No modo Rezar, a opção “Cláusulas de Montfort”, em Preferências, mostra a cláusula no texto da Ave-Maria, depois de “Jesus”. Em latim, não aparece: não há tradução latina verificada.</span></li>
+        <li>Reze <b>devagar e com atenção</b>: vale mais uma dezena bem rezada do que muitas às pressas.</li>
+      </ul>
+    </div>
+    <div class="folio stack metodo">
+      <span class="rubrica">Meditação de 15 minutos</span>
+      <p class="small muted">Método da <i>Filoteia</i> (São Francisco de Sales, parte II). Matéria de hoje: ${set.nome}.</p>
+      <ol>
+        <li><b>Preparação</b>: pôr-se na presença de Deus; pedir a graça de rezar bem; imaginar a cena do mistério.</li>
+        <li><b>Considerações</b>: ler devagar a meditação do mistério (já existe no app) e deter-se onde a alma se move.</li>
+        <li><b>Afetos e resoluções</b>: tirar um afeto (amor, arrependimento, confiança) e <b>uma</b> resolução concreta para hoje.</li>
+        <li><b>Conclusão</b>: agradecer, oferecer, pedir; terminar com um Pai-Nosso e uma Ave-Maria.</li>
+        <li><b>Ramalhete espiritual</b>: escolher uma frase ou imagem do mistério para lembrar durante o dia.</li>
+      </ol>
+      <div class="stack" id="medTimer">${medTimerHTML()}</div>
+      <label class="stack" style="gap:4px"><span class="small muted">Resolução de hoje (uma linha, só para você)</span><input class="med-res" id="medRes" type="text" maxlength="160" autocomplete="off"></label>
     </div>
     <div class="folio stack-lg">
       <span class="rubrica">Orações do terço</span>
@@ -1563,6 +1789,10 @@ function renderRosario() {
     </div>
   </div>`;
   ligarLang('langRos', renderRosario);
+  $('#rzIni').addEventListener('click', () => abrirRezar(setId));
+  $('#prefVibrar').addEventListener('change', e => store.set('vibrar', e.target.checked));
+  $('#prefClausulas').addEventListener('change', e => store.set('clausulas', e.target.checked));
+  ligarMed(); carregarCreditos();
   $('#rosDias').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (!b) return; rosDia = +b.dataset.d; guia = null; renderRosario(); });
   const ini = $('#gIni'); if (ini) ini.addEventListener('click', () => { guia = 0; renderRosario(); $('#guia').scrollIntoView({ block: 'start' }); });
   if (guia != null) {
@@ -2230,6 +2460,7 @@ const MAIS = ['calendario', 'jejum', 'devocoes', 'consciencia', 'caderno', 'mest
 let vistaAtual = null, diaDaTela = null;
 function rota() {
   diaDaTela = iso(HOJE());
+  fecharRezar();
   let h = (location.hash || '#hoje').slice(1);
   [h, ...novArg] = h.split('/');
   if (h === 'pureza') { store.set('consParte', 'pureza'); history.replaceState(null, '', '#consciencia'); h = 'consciencia'; }   /* rota antiga */
