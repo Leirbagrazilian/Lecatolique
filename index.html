@@ -335,9 +335,9 @@ ol.passos li::marker{color:var(--rubric);font-weight:500}
 .legend .lg-sel{background:var(--surface-2);border:var(--bw) solid var(--ink)}
 
 /* Formulários */
-textarea,input[type=text],input[type=date],select{font:inherit;font-size:var(--t-md);width:100%;background:var(--bg);color:var(--ink);border:var(--bw) solid var(--gold);border-radius:var(--r-1);padding:10px 12px}
+textarea,input[type=text],input[type=search],input[type=date],select{font:inherit;font-size:var(--t-md);width:100%;background:var(--bg);color:var(--ink);border:var(--bw) solid var(--gold);border-radius:var(--r-1);padding:10px 12px}
 textarea:focus,input:focus,select:focus{border-color:var(--ink);outline:0}
-textarea:focus-visible,input[type=text]:focus-visible,input[type=date]:focus-visible,select:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+textarea:focus-visible,input[type=text]:focus-visible,input[type=search]:focus-visible,input[type=date]:focus-visible,select:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 input[type=date],select{min-height:var(--tap)}
 textarea{min-height:110px;resize:vertical}
 .field{display:flex;flex-direction:column;gap:6px}
@@ -352,6 +352,20 @@ textarea{min-height:110px;resize:vertical}
 .bar-prog{height:4px;background:var(--line);overflow:hidden}
 .bar-prog i{display:block;height:100%;background:var(--gold)}
 
+.cat-q{border-top:var(--bw) solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.cat-q .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.cat-sec{font-size:var(--t-md);margin-top:var(--s3)}
+.bib-ref{font-family:var(--f-display);font-size:var(--t-xl);line-height:var(--lh-tight)}
+.estante li{align-items:center}
+.ficha{padding:0}
+.ficha>summary{display:flex;flex-direction:column;gap:2px;justify-content:center;min-height:var(--tap);padding:12px 16px;cursor:pointer;list-style:none}
+.ficha>summary::-webkit-details-marker{display:none}
+.ficha>summary .nome{font-family:var(--f-display);font-weight:600;font-size:var(--t-lg)}
+.ficha>summary::after{content:"+";position:absolute;right:16px;color:var(--gold)}
+.ficha{position:relative}
+.ficha[open]>summary::after{content:"\2212"}
+.ficha>.stack{padding:0 16px 18px}
+input[type=search]{min-height:var(--tap)}
 .master{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start}
 .master>*{min-width:0}
 .master .seal{width:52px;height:52px;border:var(--bw) solid var(--gold);border-radius:var(--r-1);outline:var(--bw) solid var(--line);outline-offset:-5px;display:grid;place-items:center;font-family:var(--f-display);font-weight:600;color:var(--rubric);font-size:var(--t-lg);background:var(--bg)}
@@ -501,7 +515,8 @@ dialog.sheet .opt-row{display:flex;flex-direction:column;gap:var(--s3);padding-b
     <section class="view" id="v-devocoes" hidden></section>
     <section class="view" id="v-consciencia" hidden></section>
     <section class="view" id="v-caderno" hidden></section>
-    <section class="view" id="v-mestres" hidden></section>
+    <section class="view" id="v-formacao" hidden></section>
+    <section class="view" id="v-preferencias" hidden></section>
   </main>
 
   <footer><span class="cross" aria-hidden="true">✠</span><span>Sancta Maria, Mater Dei, ora pro nobis.</span></footer>
@@ -523,11 +538,13 @@ dialog.sheet .opt-row{display:flex;flex-direction:column;gap:var(--s3);padding-b
     <li><a href="#devocoes">Devoções <span>consagração, primeiras sextas e sábados</span></a></li>
     <li><a href="#consciencia">Consciência <span>exame e pureza</span></a></li>
     <li><a href="#caderno">Caderno <span>notas para o confessor</span></a></li>
-    <li><a href="#mestres">Mestres <span>Dom Lefebvre e outros</span></a></li>
+    <li><a href="#formacao">Formação <span>mestres, leituras e catecismo</span></a></li>
+    <li><a href="#preferencias">Preferências <span>estado de vida, tema e discrição</span></a></li>
   </ul>
 </dialog>
 
 <script src="missal.js"></script>
+<script src="formacao.js"></script>
 <script>
 /* =====================================================================
    SUB TUUM PRAESIDIUM — app pessoal de vida católica tradicional
@@ -1490,6 +1507,8 @@ function renderHoje() {
   const guarda = diaSantoDeGuarda(dt);
   const novs = novenasEm(dt);
   const roteiro = ROTEIRO.slice(); roteiro.splice(2, 0, ...novs.map(({ n, dia }) => ['nov-' + n.id, n.nome, '<a href="#novena/' + n.id + '">abrir</a>', 'Dia ' + dia + ' de 9']));
+  const catN = store.get('catRoteiro', false) ? catDoDia(dt) : null;   /* pergunta do dia do Catecismo, só se o usuário ligou */
+  if (catN !== null) roteiro.splice(roteiro.length - 1, 0, ['catecismo', 'Pergunta do dia: Catecismo de São Pio X', '<a href="#formacao/catecismo">abrir</a>', 'nº ' + (catN + 1) + ' de ' + CAT_N]);
   const diaDeJejum = jt.jejum || jt.abst;
   const linhaRoteiro = ([id, t, h, subx]) => {
     if (id === 'ang') {
@@ -2253,7 +2272,9 @@ function novaNota(tipo, texto) {
 }
 
 const CONS_PARTES = [['exame', 'Exame'], ['pureza', 'Pureza'], ['confissao', 'Confissão']];
-const EX_TIPOS = [['geral', 'Geral'], ['namoro', 'Namoro'], ['trabalho', 'Trabalho e estudos'], ['particular', 'Exame particular']];
+/* O exame do estado de vida (Preferências) aparece entre o Geral e o de Trabalho; sem estado escolhido, só o convite. */
+const EX_ESTADO = { solteiro: ['solteiro', 'Solteiro'], namorando: ['namoro', 'Namoro'], casado: ['casado', 'Casado'], discernimento: ['discernimento', 'Discernimento'] };
+const exTipos = () => { const e = EX_ESTADO[estadoDeVida()]; return [['geral', 'Geral']].concat(e ? [e] : [], [['trabalho', 'Trabalho e estudos'], ['particular', 'Exame particular']]); };
 const EX_ABERTURA = 'Peça a luz do Espírito Santo. Examine-se com calma e sinceridade, sem pressa e sem escrúpulo. Lembre-se de que o fim do exame é a contrição e a confissão, e não o desânimo.';
 const EX_ORACAO = 'Vinde, Espírito Santo, iluminai a minha mente para conhecer os meus pecados, e movei o meu coração a detestá-los sinceramente. Nossa Senhora, ajudai-me. Amém.';
 const EX_GERAL = [
@@ -2318,6 +2339,38 @@ const EX_NAMORO = [
   'Os nossos pais conhecem e acompanham o namoro, na medida certa?',
   'Peço a Deus luz sobre a minha vocação e confio nele?'
 ];
+const EX_CASADO_ABERTURA = 'O matrimônio é sacramento: os esposos santificam-se um ao outro e aos filhos. Este exame não substitui o conselho do confessor.';
+const EX_CASADO = [
+  'Amo e respeito o meu cônjuge, com palavras e atos? Há aspereza, desprezo ou frieza?',
+  'Fui fiel em pensamentos, olhares, conversas e no uso do celular?',
+  'Vivemos a castidade conjugal segundo a lei de Deus, abertos à vida, sem meios contrários à natureza do ato conjugal?',
+  'Rezamos juntos e em família?',
+  'Se temos filhos: educo-os na fé, com exemplo, correção e paciência?',
+  'Cuido das necessidades da família com trabalho honesto? Gasto com responsabilidade?',
+  'Deixo o trabalho, o celular ou os passatempos tomarem o tempo devido à família?',
+  'Respeito e ajudo os parentes, sem deixar que interfiram indevidamente no casal?',
+  'Perdoo e peço perdão? Guardo ressentimentos?'
+];
+const EX_DISC_ABERTURA = 'Discernir é procurar com paz a vontade de Deus. Faça-o com um diretor espiritual e, quando chegar a hora, com os formadores de um seminário ou instituto.';
+const EX_DISC = [
+  'Rezo pedindo luz sobre a vocação, com confiança e sem ansiedade?',
+  'Tenho um diretor espiritual ou confessor que acompanha o meu discernimento?',
+  'Busco a vontade de Deus, ou a minha própria glória, segurança ou fuga das dificuldades?',
+  'Cresço na oração, na frequência aos sacramentos e no amor à Santa Missa?',
+  'Guardo a castidade e me preparo para o celibato com uma vida pura e ordenada?',
+  'Cultivo a obediência, a humildade e o espírito de serviço?',
+  'Estudo a doutrina (catecismo, leitura espiritual) com seriedade?',
+  'Cumpro as obrigações atuais (estudo, trabalho, família) enquanto discirno?',
+  'Evito tanto as decisões precipitadas quanto os adiamentos sem fim?'
+];
+const EX_DISC_NOTA = 'Procure conhecer seminários e institutos que celebram a Missa tradicional e converse com os seus sacerdotes.';
+const EX_SOLTEIRO = [
+  'Vivo a castidade própria do meu estado, guardando os sentidos?',
+  'Uso bem o tempo e a liberdade do meu estado, a serviço de Deus e dos outros?',
+  'Rezo pela minha vocação (matrimônio, sacerdócio ou vida religiosa) e peço luz?',
+  'Cultivo boas amizades e evito companhias que me afastam de Deus?',
+  'Ajudo a minha família e a minha paróquia?'
+];
 const EX_TRABALHO = [
   'Cumpro os meus deveres com honestidade e diligência, ou com preguiça e de má vontade?',
   'Uso bem o tempo, ou perco horas no celular e nas distrações?',
@@ -2355,12 +2408,17 @@ function exParticularHTML() {
     </div>`;
 }
 function exameHTML() {
-  const seg = `<div class="seg dois" role="group" aria-label="Tipo de exame" id="exSeg">${EX_TIPOS.map(([v, l]) => `<button type="button" data-tipo="${v}" aria-pressed="${exTipo === v}">${l}</button>`).join('')}</div>`;
+  const tipos = exTipos();
+  if (!tipos.some(t => t[0] === exTipo)) exTipo = 'geral';
+  const seg = `<div class="seg dois" role="group" aria-label="Tipo de exame" id="exSeg">${tipos.map(([v, l]) => `<button type="button" data-tipo="${v}" aria-pressed="${exTipo === v}">${l}</button>`).join('')}</div>`;
   let corpo;
   if (exTipo === 'particular') corpo = exParticularHTML();
   else {
     if (exTipo === 'geral') corpo = `<div class="folio stack">${oracaoTexto('Oração antes do exame', EX_ORACAO)}</div>` + EX_GERAL.map(([t, qs], i) => exGrupo('g' + i, t, qs)).join('');
     else if (exTipo === 'namoro') corpo = `<p class="muted">${esc(EX_NAMORO_ABERTURA)}</p>` + exGrupo('n', '', EX_NAMORO);
+    else if (exTipo === 'casado') corpo = `<p class="muted">${esc(EX_CASADO_ABERTURA)}</p>` + exGrupo('c', '', EX_CASADO);
+    else if (exTipo === 'discernimento') corpo = `<p class="muted">${esc(EX_DISC_ABERTURA)}</p>` + exGrupo('d', '', EX_DISC) + `<p class="muted">${esc(EX_DISC_NOTA)}</p>`;
+    else if (exTipo === 'solteiro') corpo = exGrupo('s', '', EX_SOLTEIRO);
     else corpo = exGrupo('t', '', EX_TRABALHO);
     corpo += `<div class="folio stack">
       <div style="display:flex;gap:var(--s3);flex-wrap:wrap"><button class="btn primario" type="button" id="exCaderno" disabled>Levar ao Caderno</button><button class="btn" type="button" id="exLimpar">Limpar</button></div>
@@ -2368,7 +2426,8 @@ function exameHTML() {
       <p class="small muted">${esc(EX_RODAPE)}</p></div>`;
   }
   return `<div class="stack-lg"><div class="stack"><span class="rubrica">Exame</span><h1>Exame de consciência</h1>
-    <p class="muted">${esc(EX_ABERTURA)}</p>${seg}</div>${corpo}</div>`;
+    <p class="muted">${esc(EX_ABERTURA)}</p>${seg}
+    ${estadoDeVida() ? '' : '<p class="small muted" id="exConvite">Escolha o seu estado de vida nas <a href="#preferencias">Preferências</a> para ver o exame próprio.</p>'}</div>${corpo}</div>`;
 }
 const oracaoTexto = (t, pt) => `<div class="prayer"><h3>${esc(t)}</h3><div class="ptext">${esc(pt)}</div></div>`;
 function ligarExame() {
@@ -2394,7 +2453,7 @@ function ligarExame() {
   $('#exCaderno').addEventListener('click', () => {
     const itens = marcadas().map(i => '• ' + i.parentElement.querySelector('.t').textContent);
     if (!itens.length) return;
-    const nome = EX_TIPOS.find(t => t[0] === exTipo)[1];
+    const nome = exTipos().find(t => t[0] === exTipo)[1];
     $('#exMsg').textContent = novaNota('Para a confissão', 'Exame: ' + nome + '\n' + itens.join('\n')) ? 'Guardado no Caderno.' : 'Não foi possível guardar neste navegador.';
   });
 }
@@ -2526,41 +2585,16 @@ function renderCaderno() {
 }
 let cadernoLigado = false;
 
-function renderMestres() {
-  const M = [
-    ['ML', 'Dom Marcel Lefebvre', '1905–1991', 'Arcebispo francês, missionário na África e fundador da Fraternidade Sacerdotal São Pio X (1970). Defendeu a Missa tradicional e a doutrina anterior às reformas do Concílio Vaticano II.', [['Sermões', 'Dom Lefebvre sermão'], ['Conferências legendadas', 'Dom Lefebvre conferência legendado']]],
-    ['PR', 'Pe. Paulo Ricardo', 'Arquidiocese de Cuiabá', 'Sacerdote brasileiro conhecido pelos cursos e pregações de formação católica na internet.', [['Vídeos', 'Padre Paulo Ricardo'], ['Sobre a Missa', 'Padre Paulo Ricardo Santa Missa']]],
-    ['LW', 'Pe. Leonardo Wagner', 'Administração Apostólica São João Maria Vianney', 'Indicado por você. A Administração Apostólica Pessoal São João Maria Vianney, em Campos (RJ), celebra a Missa tradicional em plena comunhão com Roma.', [['Vídeos', 'Padre Leonardo Wagner'], ['Administração Apostólica', 'Administração Apostólica São João Maria Vianney Missa']]]
-  ];
-  const F = [
-    ['Catecismo Maior de São Pio X', 'Doutrina em perguntas e respostas.'],
-    ['Catecismo Romano (do Concílio de Trento)', 'O catecismo para os párocos.'],
-    ['Suma Teológica', 'Santo Tomás de Aquino.'],
-    ['Imitação de Cristo', 'Tomás de Kempis. Leitura espiritual diária.'],
-    ['Tratado da Verdadeira Devoção à Santíssima Virgem', 'São Luís Maria Grignion de Montfort.'],
-    ['Exercícios Espirituais', 'Santo Inácio de Loyola.'],
-    ['Quas Primas (1925)', 'Pio XI, sobre a realeza de Cristo.'],
-    ['Missal Romano de 1962', 'O Próprio de cada dia, em latim.']
-  ];
-  $('#v-mestres').innerHTML = `
-  <div class="stack-lg">
-    <div class="stack"><span class="rubrica">Mestres e fontes</span><h1>A quem ouvir</h1>
-      <p class="muted">Os links abrem buscas no YouTube. Confira sempre a fonte de cada vídeo.</p></div>
-    ${M.map(([ini, n, sub, d, links]) => `<div class="folio master"><div class="seal" aria-hidden="true">${ini}</div><div class="stack" style="gap:6px"><h2>${esc(n)}</h2><span class="small muted">${esc(sub)}</span><p>${esc(d)}</p><div class="links small">${links.map(([l, q]) => `<a href="${yt(q)}" target="_blank" rel="noopener">${esc(l)}</a>`).join('')}</div></div></div>`).join('')}
-    <div class="folio"><span class="rubrica">Fontes para ancorar o estudo</span>
-      <ul class="list">${F.map(([t, d]) => `<li><span><b>${esc(t)}</b><br><span class="small muted">${esc(d)}</span></span></li>`).join('')}</ul></div>
-  </div>`;
-}
-
 /* === 8. ROTEADOR ===================================================== */
-const VIEWS = { hoje: renderHoje, missa: renderMissa, rosario: renderRosario, calendario: renderCalendario, novena: renderNovena, jejum: renderJejum, oracoes: renderOracoes, devocoes: renderDevocoes, consciencia: renderConsciencia, caderno: renderCaderno, mestres: renderMestres };
-const MAIS = ['calendario', 'jejum', 'devocoes', 'consciencia', 'caderno', 'mestres'];
+const VIEWS = { hoje: renderHoje, missa: renderMissa, rosario: renderRosario, calendario: renderCalendario, novena: renderNovena, jejum: renderJejum, oracoes: renderOracoes, devocoes: renderDevocoes, consciencia: renderConsciencia, caderno: renderCaderno, formacao: renderFormacao, preferencias: renderPreferencias };
+const MAIS = ['calendario', 'jejum', 'devocoes', 'consciencia', 'caderno', 'formacao', 'preferencias'];
 let vistaAtual = null, diaDaTela = null;
 function rota() {
   diaDaTela = iso(HOJE());
   fecharRezar();
   let h = (location.hash || '#hoje').slice(1);
   [h, ...novArg] = h.split('/');
+  if (h === 'mestres') { history.replaceState(null, '', '#formacao'); h = 'formacao'; novArg = ['mestres']; }   /* rota antiga */
   if (h === 'pureza') { store.set('consParte', 'pureza'); history.replaceState(null, '', '#consciencia'); h = 'consciencia'; }   /* rota antiga */
   const v = VIEWS[h] ? h : 'hoje';
   if (v !== 'consciencia') { veuAberto = false; exMarcas.clear(); }
@@ -2575,10 +2609,10 @@ function rota() {
 
 /* Botão de tema: Automático -> Dia -> Vigília */
 (function () {
-  let t = store.get('tema', 'auto'); if (!TEMAS_UI[t]) t = 'auto';
-  aplicarTema(t, false);
+  const atual = () => { const x = store.get('tema', 'auto'); return TEMAS_UI[x] ? x : 'auto'; };   /* lê sempre do store: as Preferências também mudam o tema */
+  aplicarTema(atual(), false);
   $('#temaBtn').addEventListener('click', () => {
-    t = { auto: 'dia', dia: 'vigilia', vigilia: 'auto' }[t];
+    const t = { auto: 'dia', dia: 'vigilia', vigilia: 'auto' }[atual()];
     store.set('tema', t); aplicarTema(t, true);
   });
 })();
