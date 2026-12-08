@@ -208,6 +208,18 @@ ol.passos li::marker{color:var(--rubric);font-weight:500}
 .seg.dias button.hoje-d::after{content:"";position:absolute;left:50%;top:6px;width:5px;height:5px;margin-left:-3px;background:var(--rubric);transform:rotate(45deg)}
 .seg button[aria-pressed="true"]{background:var(--surface-2);color:var(--ink);box-shadow:inset 0 -2px 0 var(--gold)}
 .seg:not(.dias){width:fit-content}
+@media (max-width:560px){
+  .seg.dois{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row}
+  .seg.dois button:nth-child(odd){border-right:var(--bw) solid var(--line)}
+  .seg.dois button:nth-child(even){border-right:0}
+  .seg.dois button:nth-child(-n+2){border-bottom:var(--bw) solid var(--line)}
+}
+/* Consciência: véu de discrição, marcas do exame e folio de alerta */
+.veu{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s4);width:100%;min-height:60vh;background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r-2);color:var(--ink-soft);font:inherit;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.veu .cruz{font-size:3rem;line-height:1;color:var(--rubric)}
+.veu:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.check.marca input:checked+.t{text-decoration:none;color:var(--ink)}
+.folio.alerta{border-color:var(--rubric)}
 .stack>.seg:not(.dias){width:100%}
 
 /* Orações */
@@ -423,7 +435,7 @@ dialog.sheet .opt-row{display:flex;flex-direction:column;gap:var(--s3);padding-b
     <section class="view" id="v-jejum" hidden></section>
     <section class="view" id="v-oracoes" hidden></section>
     <section class="view" id="v-devocoes" hidden></section>
-    <section class="view" id="v-pureza" hidden></section>
+    <section class="view" id="v-consciencia" hidden></section>
     <section class="view" id="v-caderno" hidden></section>
     <section class="view" id="v-mestres" hidden></section>
   </main>
@@ -445,7 +457,7 @@ dialog.sheet .opt-row{display:flex;flex-direction:column;gap:var(--s3);padding-b
     <li><a href="#calendario">Calendário <span>tempos e festas de 1962</span></a></li>
     <li><a href="#jejum">Jejum <span>jejum, abstinência e penitência</span></a></li>
     <li><a href="#devocoes">Devoções <span>consagração, primeiras sextas e sábados</span></a></li>
-    <li><a href="#pureza">Pureza <span>castidade e combate</span></a></li>
+    <li><a href="#consciencia">Consciência <span>exame e pureza</span></a></li>
     <li><a href="#caderno">Caderno <span>notas para o confessor</span></a></li>
     <li><a href="#mestres">Mestres <span>Dom Lefebvre e outros</span></a></li>
   </ul>
@@ -1506,12 +1518,14 @@ function renderOracoes() {
       <p class="small muted">${pascal ? 'No Tempo Pascal reza-se o Regina Caeli em lugar do Angelus.' : 'Do Sábado Santo até o sábado depois de Pentecostes, reza-se o Regina Caeli.'}</p></div>
     <div class="folio stack">
       <span class="rubrica">Noite: exame de consciência</span>
+      <div class="links small"><a href="#consciencia" id="exCompleto">Exame completo</a></div>
       ${EXAME.map(([t, qs]) => `<div><h3>${esc(t)}</h3><ul style="margin:4px 0 0;padding-left:20px">${qs.map(q => `<li>${esc(q)}</li>`).join('')}</ul></div>`).join('')}
       ${sep}${oracaoHTML('contricao')}${sep}${oracaoHTML('inmanus')}
     </div>
     <div class="folio stack-lg"><span class="rubrica">Marianas</span>${oracaoHTML('salve')}</div>
     <div class="folio stack-lg"><span class="rubrica">Pelos defuntos e pelos sacerdotes</span>${oracaoHTML('requiem')}${sep}${oracaoHTML('sacerdotes')}</div>
   </div>`;
+  $('#exCompleto').addEventListener('click', () => store.set('consParte', 'exame'));
   ligarLang('langOr', renderOracoes);
 }
 
@@ -1591,9 +1605,9 @@ const PUREZA_VIDEOS = [
   ['Nossa Senhora e a pureza', 'nossa senhora pureza castidade homilia']
 ];
 let tentAberto = false;
-function renderPureza() {
+function purezaHTML() {
   const dt = HOJE(), chaveDia = 'pureza:' + iso(dt), marcados = store.get(chaveDia, {});
-  $('#v-pureza').innerHTML = `
+  return `
   <div class="stack-lg">
     <div class="stack"><span class="rubrica">Pureza</span><h1>Castidade e combate</h1>
       <p class="capitular">Esta luta é antiga e comum, e não define quem você é. A Igreja sempre a tratou com misericórdia e com remédios concretos: os sacramentos, a oração, a fuga das ocasiões e a ordem de vida. Quem cai e se levanta continua no combate. O que o inimigo mais quer depois de uma queda é o desânimo: não lhe dê isso.</p>
@@ -1602,7 +1616,7 @@ function renderPureza() {
     </div>
 
     <div id="pTentacao" tabindex="-1" ${tentAberto ? '' : 'hidden'}>
-      <div class="folio stack-lg">
+      <div class="folio stack-lg alerta">
         <div class="stack"><span class="rubrica">Em momento de tentação</span>
         <ol class="passos">
           <li><b>Levante-se e mude de lugar agora.</b> A tentação vence-se nos primeiros instantes; não se discute com ela.</li>
@@ -1663,6 +1677,8 @@ function renderPureza() {
       </ul>
     </div>
 
+    ${novenaHTML()}
+
     <div class="folio stack">
       <span class="rubrica">Penitência moderada</span>
       <p>Pequenas renúncias oferecidas pela pureza: um jejum leve, um doce a menos, o banho frio, levantar na hora.</p>
@@ -1690,7 +1706,10 @@ function renderPureza() {
       </ul>
     </div>
   </div>`;
-  ligarLang('langPu', renderPureza);
+}
+function ligarPureza() {
+  const chaveDia = 'pureza:' + iso(HOJE());
+  ligarLang('langPu', renderConsciencia);
   const tent = $('#pTent'), bloco = $('#pTentacao');
   tent.addEventListener('click', () => {
     tentAberto = !tentAberto;
@@ -1701,6 +1720,245 @@ function renderPureza() {
     const id = e.target.dataset.id; if (!id) return;
     const m = store.get(chaveDia, {}); m[id] = e.target.checked; store.set(chaveDia, m);
   });
+}
+
+/* === Consciência: exame, pureza e confissão (rota #consciencia; #pureza redireciona para cá) === */
+/* Caderno: cria uma nota no mesmo formato do formulário (só quando o usuário toca). */
+function novaNota(tipo, texto) {
+  const h = HOJE(), arr = store.get('notas', []);
+  arr.unshift({ tipo, texto, data: dataCurta(h) + ' de ' + h.getFullYear() });
+  return store.set('notas', arr);
+}
+
+const CONS_PARTES = [['exame', 'Exame'], ['pureza', 'Pureza'], ['confissao', 'Confissão']];
+const EX_TIPOS = [['geral', 'Geral'], ['namoro', 'Namoro'], ['trabalho', 'Trabalho e estudos'], ['particular', 'Exame particular']];
+const EX_ABERTURA = 'Peça a luz do Espírito Santo. Examine-se com calma e sinceridade, sem pressa e sem escrúpulo. Lembre-se de que o fim do exame é a contrição e a confissão, e não o desânimo.';
+const EX_ORACAO = 'Vinde, Espírito Santo, iluminai a minha mente para conhecer os meus pecados, e movei o meu coração a detestá-los sinceramente. Nossa Senhora, ajudai-me. Amém.';
+const EX_GERAL = [
+  ['1º Mandamento — Amar a Deus sobre todas as coisas', [
+    'Deixei de rezar por muito tempo, ou rezei sem atenção voluntariamente?',
+    'Duvidei voluntariamente da fé, ou pus a fé em perigo com leituras e conversas?',
+    'Recorri a superstição, horóscopo, cartomancia ou espiritismo?',
+    'Recebi a Comunhão em pecado mortal?',
+    'Desesperei da misericórdia de Deus, ou abusei dela pecando porque "depois me confesso"?']],
+  ['2º — Não tomar o santo nome de Deus em vão', [
+    'Usei o nome de Deus, de Nossa Senhora ou dos Santos sem respeito?',
+    'Blasfemei ou praguejei?',
+    'Fiz juramento falso ou sem necessidade? Deixei de cumprir uma promessa feita a Deus?']],
+  ['3º — Guardar domingos e festas de guarda', [
+    'Faltei à Missa no domingo ou em dia santo de guarda sem motivo grave?',
+    'Cheguei atrasado por negligência, ou fiquei distraído voluntariamente?',
+    'Trabalhei sem necessidade no domingo, ou fiz outros trabalharem?']],
+  ['4º — Honrar pai e mãe', [
+    'Faltei com respeito, ajuda ou carinho aos meus pais?',
+    'Desobedeci em coisa justa? Deixei de cuidar deles nas suas necessidades?',
+    'Fui ingrato ou duro com a família?']],
+  ['5º — Não matar', [
+    'Guardei ódio, rancor ou desejo de vingança? Recusei perdoar?',
+    'Feri alguém com palavras, brigas ou desprezo?',
+    'Pus em risco a minha saúde ou a dos outros (bebida, drogas, imprudência)?',
+    'Dei mau exemplo ou levei alguém a pecar?']],
+  ['6º e 9º — Castidade (não pecar contra a castidade; não desejar a mulher do próximo)', [
+    'Consenti em pensamentos ou desejos impuros?',
+    'Vi imagens, vídeos ou leituras impuras?',
+    'Cometi atos impuros, sozinho ou com outra pessoa?',
+    'Expus-me sem necessidade às ocasiões (lugares, companhias, uso do celular)?',
+    'Conversas, piadas ou olhares levaram à impureza?']],
+  ['7º e 10º — Não furtar; não cobiçar as coisas alheias', [
+    'Tomei, retive ou estraguei o que é dos outros? Já restituí?',
+    'Fui desonesto no trabalho, nos estudos ou nos negócios?',
+    'Cedi à inveja, à cobiça ou ao apego ao dinheiro?']],
+  ['8º — Não levantar falso testemunho', [
+    'Menti? Caluniei ou difamei alguém?',
+    'Revelei sem necessidade os defeitos dos outros (maledicência)?',
+    'Julguei temerariamente?']],
+  ['Preceitos da Igreja', [
+    'Deixei de jejuar ou de me abster nos dias mandados?',
+    'Passei mais de um ano sem me confessar? Deixei de comungar no tempo pascal?',
+    'Deixei de ajudar as necessidades da Igreja, segundo as minhas possibilidades?']],
+  ['Pecados capitais (para o exame mais profundo)', [
+    ['Soberba:', 'vaidade, desejo de aparecer, desprezo pelos outros, não aceitar correção.'],
+    ['Avareza:', 'apego aos bens, falta de generosidade.'],
+    ['Luxúria:', 'ver o 6º mandamento.'],
+    ['Ira:', 'impaciência, explosões, palavras duras.'],
+    ['Gula:', 'excessos no comer e no beber.'],
+    ['Inveja:', 'tristeza pelo bem alheio.'],
+    ['Preguiça:', 'negligência nos deveres e na vida espiritual.']]]
+];
+const EX_NAMORO_ABERTURA = 'O namoro cristão é um tempo de conhecer-se em vista do matrimônio, na castidade, na oração e no respeito. Este exame não substitui o conselho do confessor.';
+const EX_NAMORO = [
+  'Vivo o namoro com o propósito sério de discernir o matrimônio, ou só pelo prazer da companhia?',
+  'Guardamos a castidade? Permitimos carícias ou intimidades que pertencem só ao matrimônio?',
+  'Evitamos as ocasiões, como ficar a sós por muito tempo em lugar fechado, à noite, ou conteúdos que excitam?',
+  'Rezamos juntos (o terço, a Missa, uma oração curta)? Falamos da fé e dos valores que queremos para a família?',
+  'Sou sincero, fiel e respeitoso? Há ciúme, controle, manipulação ou palavras que ferem?',
+  'O namoro me afasta das obrigações (família, trabalho, estudos, oração)?',
+  'Os nossos pais conhecem e acompanham o namoro, na medida certa?',
+  'Peço a Deus luz sobre a minha vocação e confio nele?'
+];
+const EX_TRABALHO = [
+  'Cumpro os meus deveres com honestidade e diligência, ou com preguiça e de má vontade?',
+  'Uso bem o tempo, ou perco horas no celular e nas distrações?',
+  'Sou justo e caridoso com colegas, chefes e professores? Falo mal deles?',
+  'Cometo fraudes, mentiras ou cópias?',
+  'Ofereço o meu trabalho a Deus? Santifico o dever de estado?'
+];
+const EX_RODAPE = 'O exame prepara a confissão; não é preciso detalhar o que não for necessário. Na dúvida, pergunte ao confessor.';
+const EX_PART_TEXTO = 'Em vez de examinar tudo, o exame particular concentra o combate num único defeito (ou numa virtude a conquistar) por um tempo. Escolha-o com o confessor se puder.';
+
+/* Estado só em memória: as marcas do exame nunca vão para o store (somem ao recarregar, ao sair da aba ou ao fechar o véu). */
+const exMarcas = new Set();
+let exTipo = 'geral', veuAberto = false;
+
+const exItem = it => Array.isArray(it) ? `<b>${esc(it[0])}</b> ${esc(it[1])}` : esc(it);
+function exGrupo(id, titulo, qs) {
+  return `<div class="folio stack">${titulo ? `<span class="rubrica">${esc(titulo)}</span>` : ''}
+    <div class="check marca">${qs.map((q, i) => { const k = id + ':' + i; return `<label for="ex-${id}-${i}"><input type="checkbox" id="ex-${id}-${i}" data-k="${k}" ${exMarcas.has(k) ? 'checked' : ''}><span class="t">${exItem(q)}</span></label>`; }).join('')}</div></div>`;
+}
+function exParticularHTML() {
+  const h = HOJE(), hoje = iso(h), ont = iso(add(h, -1));
+  return `
+    <p class="muted">${esc(EX_PART_TEXTO)}</p>
+    <div class="folio stack">
+      <ol class="passos">
+        <li><b>Pela manhã:</b> proponha guardar-se daquele defeito hoje.</li>
+        <li><b>Ao meio-dia:</b> peça a graça, reveja a manhã sobre aquele ponto, arrependa-se e renove o propósito.</li>
+        <li><b>À noite:</b> faça o mesmo sobre a tarde.</li>
+      </ol>
+    </div>
+    <div class="folio stack">
+      <label class="field" for="exPart"><span>O meu ponto</span><input type="text" id="exPart" maxlength="200" value="${esc(store.get('exPart', ''))}"></label>
+      <label class="field" for="exHoje"><span>Como foi hoje</span><input type="text" id="exHoje" maxlength="300" data-dia="${hoje}" value="${esc(store.get('exPartDia:' + hoje, ''))}"></label>
+      <label class="field" for="exOnt"><span>Como foi ontem</span><input type="text" id="exOnt" maxlength="300" data-dia="${ont}" value="${esc(store.get('exPartDia:' + ont, ''))}"></label>
+    </div>`;
+}
+function exameHTML() {
+  const seg = `<div class="seg dois" role="group" aria-label="Tipo de exame" id="exSeg">${EX_TIPOS.map(([v, l]) => `<button type="button" data-tipo="${v}" aria-pressed="${exTipo === v}">${l}</button>`).join('')}</div>`;
+  let corpo;
+  if (exTipo === 'particular') corpo = exParticularHTML();
+  else {
+    if (exTipo === 'geral') corpo = `<div class="folio stack">${oracaoTexto('Oração antes do exame', EX_ORACAO)}</div>` + EX_GERAL.map(([t, qs], i) => exGrupo('g' + i, t, qs)).join('');
+    else if (exTipo === 'namoro') corpo = `<p class="muted">${esc(EX_NAMORO_ABERTURA)}</p>` + exGrupo('n', '', EX_NAMORO);
+    else corpo = exGrupo('t', '', EX_TRABALHO);
+    corpo += `<div class="folio stack">
+      <div style="display:flex;gap:var(--s3);flex-wrap:wrap"><button class="btn primario" type="button" id="exCaderno" disabled>Levar ao Caderno</button><button class="btn" type="button" id="exLimpar">Limpar</button></div>
+      <p class="small muted" id="exMsg" role="status"></p>
+      <p class="small muted">${esc(EX_RODAPE)}</p></div>`;
+  }
+  return `<div class="stack-lg"><div class="stack"><span class="rubrica">Exame</span><h1>Exame de consciência</h1>
+    <p class="muted">${esc(EX_ABERTURA)}</p>${seg}</div>${corpo}</div>`;
+}
+const oracaoTexto = (t, pt) => `<div class="prayer"><h3>${esc(t)}</h3><div class="ptext">${esc(pt)}</div></div>`;
+function ligarExame() {
+  $('#exSeg').addEventListener('click', e => { const b = e.target.closest('button[data-tipo]'); if (!b) return; exTipo = b.dataset.tipo; renderConsciencia(); });
+  if (exTipo === 'particular') {
+    const gravar = (k, v) => store.set(k, v);
+    $('#exPart').addEventListener('input', e => gravar('exPart', e.target.value));
+    ['#exHoje', '#exOnt'].forEach(s => $(s).addEventListener('input', e => gravar('exPartDia:' + e.target.dataset.dia, e.target.value)));
+    /* só hoje e ontem: apaga as linhas mais antigas, sem histórico */
+    const manter = ['exPartDia:' + iso(HOJE()), 'exPartDia:' + iso(add(HOJE(), -1))];
+    try { Object.keys(localStorage).filter(k => k.startsWith('stp:exPartDia:') && !manter.includes(k.slice(4))).forEach(k => localStorage.removeItem(k)); } catch (e) { /* sem armazenamento */ }
+    return;
+  }
+  const marcadas = () => [...document.querySelectorAll('#v-consciencia .check.marca input:checked')];
+  const atualizar = () => { $('#exCaderno').disabled = marcadas().length === 0; };
+  atualizar();
+  document.querySelector('#v-consciencia .stack-lg').addEventListener('change', e => {
+    const k = e.target.dataset.k; if (!k) return;
+    if (e.target.checked) exMarcas.add(k); else exMarcas.delete(k);
+    $('#exMsg').textContent = ''; atualizar();
+  });
+  $('#exLimpar').addEventListener('click', () => { exMarcas.clear(); renderConsciencia(); });
+  $('#exCaderno').addEventListener('click', () => {
+    const itens = marcadas().map(i => '• ' + i.parentElement.querySelector('.t').textContent);
+    if (!itens.length) return;
+    const nome = EX_TIPOS.find(t => t[0] === exTipo)[1];
+    $('#exMsg').textContent = novaNota('Para a confissão', 'Exame: ' + nome + '\n' + itens.join('\n')) ? 'Guardado no Caderno.' : 'Não foi possível guardar neste navegador.';
+  });
+}
+
+/* Novena a São José, guarda da castidade (dentro da parte Pureza). store: novJose = data de início. */
+const NOVENA_JOSE = [
+  ['A fé', 'São José creu sem ver. Quando o anjo lhe falou em sonho, acolheu o mistério de Maria e do Menino sem exigir explicações. A fé simples sustenta uma vida limpa, porque quem vive diante de Deus não vai buscar em outro lugar o que só Ele pode dar.', 'Fazer hoje um ato de fé, simples e em voz baixa, antes de começar o trabalho.'],
+  ['A obediência pronta', 'São José obedeceu sem demora: levantou-se de noite e levou o Menino e a sua Mãe para o Egito. Não pediu mais explicações do que Deus quis dar. A obediência pronta liberta o coração do apego à própria vontade, onde nasce muita tentação.', 'Cumprir hoje, sem demora e sem queixa, a primeira obrigação que parecer pesada.'],
+  ['A pureza', 'São José recebeu a guarda de Maria e de Jesus e viveu com eles em perfeita castidade, com o coração inteiro de Deus. A pureza não é frieza: é amor ordenado. Ele a guardou pela oração, pelo trabalho e pela vigilância.', 'Guardar hoje os olhos, desviando-os logo do que não convém.'],
+  ['O silêncio', 'O Evangelho não registra uma só palavra de São José. Ele calava, trabalhava e guardava tudo diante de Deus. O silêncio protege a alma da dissipação e das conversas que abrem portas à tentação.', 'Reservar hoje alguns minutos de silêncio, sem celular, para estar diante de Deus.'],
+  ['O trabalho', 'São José sustentou a Sagrada Família com o trabalho das próprias mãos, na oficina de Nazaré. O trabalho bem feito, oferecido a Deus, santifica o dia e afasta a ociosidade, mãe dos vícios.', 'Fazer bem feita, e oferecer a Deus, uma tarefa de hoje, começando na hora.'],
+  ['A humildade', 'Descendente de reis, José viveu escondido, como carpinteiro. Nunca buscou ser visto: bastava-lhe servir a Jesus e a Maria. A humildade guarda a pureza, porque quem não se julga forte desconfia de si e recorre a Deus.', 'Prestar hoje um serviço escondido, sem que ninguém perceba.'],
+  ['A fortaleza nas provações', 'José passou pela dúvida, pela viagem a Belém sem abrigo, pela fuga ao Egito e pela perda do Menino em Jerusalém. Em cada prova manteve-se firme e confiou. Nas tentações, a fortaleza é não largar a oração e recomeçar quantas vezes for preciso.', 'Na primeira dificuldade de hoje, rezar uma Ave-Maria antes de reagir.'],
+  ['A fidelidade ao dever', 'São José foi o guarda fiel da Sagrada Família. Cumpriu o seu dever todos os dias, sem brilho e sem falhar. A fidelidade nas coisas pequenas prepara a vitória nas grandes lutas.', 'Cumprir hoje cada dever na hora certa, sem adiar.'],
+  ['A boa morte nos braços de Jesus e Maria', 'Segundo a tradição, São José morreu assistido por Jesus e por Maria, e por isso é invocado como padroeiro da boa morte. Quem vive em graça nada tem a temer na hora final. Lembrar-se dela ajuda a recusar o pecado.', 'Rezar hoje uma Ave-Maria pela hora da própria morte, pedindo a assistência de Jesus e de Maria.']
+];
+function novenaHTML() {
+  const ini = store.get('novJose', ''), n = ini ? diff(fromIso(ini), HOJE()) + 1 : 0;
+  let corpo;
+  if (!ini) corpo = `<div><button class="btn primario" type="button" id="novIni">Começar a novena</button></div>`;
+  else if (n < 1 || n > 9) corpo = `<p><b>Novena concluída.</b> Pode recomeçar quando quiser.</p><div><button class="btn" type="button" id="novIni">Recomeçar</button></div>`;
+  else {
+    const [virtude, med, prop] = NOVENA_JOSE[n - 1];
+    corpo = `<p><b>Dia ${n} de 9</b></p>
+      ${oracaoHTML('saojose', LANG)}${oracaoHTML('pai', LANG)}${oracaoHTML('ave', LANG)}${oracaoHTML('gloria', LANG)}
+      <div class="stack"><span class="rubrica">Para meditar: ${esc(virtude)}</span><p>${esc(med)}</p><p><b>Propósito.</b> ${esc(prop)}</p></div>
+      <div><button class="btn" type="button" id="novIni">Recomeçar</button></div>`;
+  }
+  return `<div class="folio stack-lg"><div class="stack"><span class="rubrica">Novena a São José, guarda da castidade</span><p>Nove dias pedindo a São José a pureza de corpo e de alma.</p></div>${corpo}</div>`;
+}
+
+/* Confissão */
+const CONF_PASSOS = [
+  'Faça o exame e desperte a contrição (dor de ter ofendido a Deus) e o propósito de não pecar mais.',
+  'Ajoelhe-se e faça o sinal da cruz. Diga: "Abençoai-me, padre, porque pequei. A minha última confissão foi há… (tempo)."',
+  'Diga os pecados com sinceridade: <b>os mortais com a espécie e o número</b>, ao menos aproximado, e os veniais que quiser.',
+  'Termine: "Destes pecados e de todos os da minha vida passada, peço perdão a Deus e a vós, padre, penitência e absolvição."',
+  'Ouça os conselhos e a penitência. Reze o ato de contrição enquanto o padre dá a absolvição.',
+  'Agradeça a Deus e cumpra logo a penitência.'
+];
+const CONTRICAO_LA = 'Deus meus, ex toto corde pænitet me ómnium meórum peccatórum, eáque detéstor, quia peccándo, non solum pœnas a te iuste statútas proméritus sum, sed præsértim quia offéndi te, summum bonum, ac dignum qui super ómnia diligáris. Ideo fírmiter propóno, adiuvánte grátia tua, de cétero me non peccatúrum peccandíque occasiónes próximas fugitúrum. Amen.';
+const CONTRICAO_PT = 'Meu Deus, arrependo-me de todo o coração de todos os meus pecados e os detesto, porque, pecando, não só mereci as penas que justamente estabelecestes, mas sobretudo porque vos ofendi, a vós, sumo bem e digno de ser amado sobre todas as coisas. Por isso proponho firmemente, com o auxílio da vossa graça, não mais pecar e fugir das ocasiões próximas de pecado. Amém.';
+function confissaoHTML() {
+  const ult = store.get('ultimaConfissao', ''), dias = ult ? diff(fromIso(ult), HOJE()) : null;
+  const quando = dias == null ? '' : dataCurta(fromIso(ult)) + ' de ' + fromIso(ult).getFullYear() + ' · ' + emDias(-dias);
+  return `<div class="stack-lg">
+    <div class="stack"><span class="rubrica">Confissão</span><h1>Como se confessar</h1></div>
+    <div class="folio stack"><ol class="passos">${CONF_PASSOS.map(t => `<li>${t.startsWith('Diga') ? t : esc(t)}</li>`).join('')}</ol></div>
+    <div class="folio stack"><div class="prayer"><h3>Ato de contrição</h3>
+      <div class="pcols two"><div class="la ptext"><i>${esc(CONTRICAO_LA)}</i></div><div class="ptext">${esc(CONTRICAO_PT)}</div></div></div></div>
+    <div class="folio stack"><span class="rubrica">Última confissão</span>
+      <label class="field" for="conf"><span>Data</span><input type="date" id="conf" value="${esc(ult)}"></label>
+      ${dias == null ? '' : `<p class="muted">${esc(quando)}</p>`}
+      ${dias != null && dias > 30 ? '<p class="muted">Já faz um tempo desde a última confissão. Quando puder, procure um confessor.</p>' : ''}</div>
+    <div class="folio stack"><span class="rubrica">Preferências</span>
+      <div class="check"><label for="veuSw"><input type="checkbox" id="veuSw" ${store.get('veu', true) !== false ? 'checked' : ''}><span class="t">Véu de discrição ao abrir esta aba</span></label></div>
+      <p class="small muted">O véu é só discrição diante de quem olha a tela. As anotações ficam neste aparelho, sem senha.</p></div>
+  </div>`;
+}
+
+function renderConsciencia() {
+  const el = $('#v-consciencia');
+  if (store.get('veu', true) !== false && !veuAberto) {   /* véu: cobertura até um toque longo */
+    el.innerHTML = `<button type="button" class="veu" id="veu" aria-label="Toque e segure para abrir"><span class="cruz" aria-hidden="true">✠</span><span>Toque e segure para abrir</span></button>`;
+    const v = $('#veu'); let tm = null;
+    const abrir = () => { clearTimeout(tm); veuAberto = true; renderConsciencia(); };
+    const parar = () => clearTimeout(tm);
+    v.addEventListener('pointerdown', () => { parar(); tm = setTimeout(abrir, 600); });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => v.addEventListener(t, parar));
+    v.addEventListener('contextmenu', e => e.preventDefault());
+    v.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } });
+    return;
+  }
+  let parte = store.get('consParte', 'exame'); if (!CONS_PARTES.some(p => p[0] === parte)) parte = 'exame';
+  const corpo = parte === 'exame' ? exameHTML() : parte === 'pureza' ? purezaHTML() : confissaoHTML();
+  el.innerHTML = `<div class="stack-lg"><div class="stack"><span class="rubrica">Consciência</span>
+    <div class="seg" role="group" aria-label="Parte" id="consSeg">${CONS_PARTES.map(([v, l]) => `<button type="button" data-parte="${v}" aria-pressed="${parte === v}">${l}</button>`).join('')}</div></div>${corpo}</div>`;
+  $('#consSeg').addEventListener('click', e => { const b = e.target.closest('button[data-parte]'); if (!b) return; store.set('consParte', b.dataset.parte); renderConsciencia(); });
+  if (parte === 'exame') ligarExame();
+  else if (parte === 'pureza') {
+    ligarPureza();
+    const ni = $('#novIni'); if (ni) ni.addEventListener('click', () => { store.set('novJose', iso(HOJE())); renderConsciencia(); });
+  } else {
+    $('#conf').addEventListener('change', e => { store.set('ultimaConfissao', e.target.value); renderConsciencia(); });
+    $('#veuSw').addEventListener('change', e => store.set('veu', e.target.checked));
+  }
 }
 
 let apagar = null;
@@ -1731,9 +1989,7 @@ function renderCaderno() {
   $('#fNota').addEventListener('submit', e => {
     e.preventDefault();
     const texto = $('#nTexto').value.trim(); if (!texto) return;
-    const h = HOJE(), arr = store.get('notas', []);
-    arr.unshift({ tipo: $('#nTipo').value, texto, data: dataCurta(h) + ' de ' + h.getFullYear() });
-    if (!store.set('notas', arr)) { $('#nErro').hidden = false; return; }   /* mantém o rascunho */
+    if (!novaNota($('#nTipo').value, texto)) { $('#nErro').hidden = false; return; }   /* mantém o rascunho */
     rascunho.texto = ''; apagar = null; renderCaderno();
   });
   if (!cadernoLigado) {
@@ -1775,12 +2031,15 @@ function renderMestres() {
 }
 
 /* === 8. ROTEADOR ===================================================== */
-const VIEWS = { hoje: renderHoje, missa: renderMissa, rosario: renderRosario, calendario: renderCalendario, jejum: renderJejum, oracoes: renderOracoes, devocoes: renderDevocoes, pureza: renderPureza, caderno: renderCaderno, mestres: renderMestres };
-const MAIS = ['calendario', 'jejum', 'devocoes', 'pureza', 'caderno', 'mestres'];
+const VIEWS = { hoje: renderHoje, missa: renderMissa, rosario: renderRosario, calendario: renderCalendario, jejum: renderJejum, oracoes: renderOracoes, devocoes: renderDevocoes, consciencia: renderConsciencia, caderno: renderCaderno, mestres: renderMestres };
+const MAIS = ['calendario', 'jejum', 'devocoes', 'consciencia', 'caderno', 'mestres'];
 let vistaAtual = null, diaDaTela = null;
 function rota() {
   diaDaTela = iso(HOJE());
-  const h = (location.hash || '#hoje').slice(1), v = VIEWS[h] ? h : 'hoje';
+  let h = (location.hash || '#hoje').slice(1);
+  if (h === 'pureza') { store.set('consParte', 'pureza'); history.replaceState(null, '', '#consciencia'); h = 'consciencia'; }   /* rota antiga */
+  const v = VIEWS[h] ? h : 'hoje';
+  if (v !== 'consciencia') { veuAberto = false; exMarcas.clear(); }
   document.querySelectorAll('.view').forEach(s => { s.hidden = s.id !== 'v-' + v; });
   document.querySelectorAll('.bottombar a, #maisSheet a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
   $('#maisBtn').setAttribute('aria-current', MAIS.includes(v) ? 'page' : 'false');
@@ -1838,6 +2097,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 window.addEventListener('hashchange', rota);
 /* Ao voltar ao app em outro dia, atualiza a tela (a data só era calculada ao desenhar) */
 document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && vistaAtual === 'consciencia' && store.get('veu', true) !== false) { veuAberto = false; exMarcas.clear(); renderConsciencia(); }
   if (document.visibilityState !== 'visible' || diaDaTela === null || iso(HOJE()) === diaDaTela) return;
   calMes = null; calSel = null; rosDia = null; guia = null;
   rota();

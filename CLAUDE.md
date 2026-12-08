@@ -107,7 +107,7 @@ Para testar localmente: `python3 -m http.server` na pasta e abrir `http://localh
 Para instalar no celular, o app precisa estar publicado em HTTPS (ex.: Netlify ou GitHub Pages).
 
 **Navegação:** só a **barra inferior**, em qualquer tamanho de tela: Hoje, Missa, Rosário, Orações
-e **Mais** (abre uma lista com Calendário, Jejum, Devoções, Pureza, Caderno e Mestres).
+e **Mais** (abre uma lista com Calendário, Jejum, Devoções, Consciência, Caderno e Mestres).
 Ao trocar de seção, a página volta ao topo.
 
 | Aba (`#hash`) | Conteúdo |
@@ -119,7 +119,8 @@ Ao trocar de seção, a página volta ao topo.
 | `#jejum` | Disciplina tradicional (1917): dias, como jejuar, idades, jejum eucarístico, próximos dias de jejum, penitências |
 | `#oracoes` | Manhã, Angelus/Regina Caeli (troca sozinho no Tempo Pascal), noite com exame de consciência, marianas, defuntos, sacerdotes |
 | `#devocoes` | Consagração de Montfort (33 dias, com fases), primeiras sextas (9) e primeiros sábados (5), Reinado Social |
-| `#pureza` | Seção discreta (menu "Mais", subtítulo "castidade e combate"; nunca usar a palavra "pecado" no menu): abertura misericordiosa, botão "Em momento de tentação" (passos numerados + oração a São José), propósitos de hoje (checklist em `store` por data ISO, sem contador de dias nem registro de quedas), o que fazer após uma queda, meios espirituais e práticos, penitência moderada, ajuda profissional, links de busca no YouTube e indicações de leitura (sem transcrever textos) |
+| `#consciencia` | Item "Consciência" (subtítulo "exame e pureza") do menu "Mais", com **véu de discrição** ligado por padrão (toque longo de 600ms abre; fecha ao sair da aba ou ao ir para segundo plano; preferência `veu`). Três partes em `.seg` (última escolha em `consParte`): **Exame** (Geral, Namoro, Trabalho e estudos, Exame particular; marcas só em memória, "Levar ao Caderno" só quando o usuário toca; exame particular guarda só `exPart` e `exPartDia:<ISO>`, hoje e ontem), **Pureza** (todo o conteúdo antigo de `#pureza`, mesmas chaves, mais a Novena a São José em `novJose`) e **Confissão** (como se confessar, ato de contrição latim/português, última confissão com a chave `ultimaConfissao` da aba Missa, preferência do véu). O título do navegador (`document.title`) nunca revela o tema. |
+| `#pureza` | Rota antiga: redireciona para `#consciencia` com a parte Pureza aberta. Conteúdo da parte Pureza: seção discreta (nunca usar a palavra "pecado" no menu): abertura misericordiosa, botão "Em momento de tentação" (`.folio.alerta`, passos numerados + oração a São José), propósitos de hoje (checklist em `store` por data ISO, sem contador de dias nem registro de quedas), o que fazer após uma queda, meios espirituais e práticos, penitência moderada, ajuda profissional, links de busca no YouTube e indicações de leitura (sem transcrever textos) |
 | `#caderno` | Notas para o confessor / diretor espiritual |
 | `#mestres` | Dom Lefebvre, Pe. Paulo Ricardo, Pe. Leonardo Wagner (links de busca no YouTube) e fontes |
 
