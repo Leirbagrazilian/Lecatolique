@@ -26,8 +26,8 @@ let missaDia = null;                                   /* data escolhida (null =
 let MLANG = null;                                      /* la | pt | ambos */
 let mModo = null;                                      /* completa | proprio */
 let mRub = null;                                       /* mostrar rubricas */
-let mOpcao = {};
-let mOptAberto = false;                                /* painel "Opções" aberto */                                       /* escolha entre várias Missas no mesmo dia */
+let mOpcao = {};                                       /* escolha entre várias Missas no mesmo dia */
+let mOptAberto = false;                                /* folha "Opções" aberta (reabre depois de redesenhar) */
 function lerPreferenciasMissa() {
   if (MLANG !== null) return;
   MLANG = store.get('missaLang', 'ambos'); mModo = store.get('missaModo', 'completa'); mRub = store.get('missaRub', true);
@@ -159,14 +159,14 @@ const RUB_PT = { 'Tractus': 'Tracto', 'Oratio super populum': 'Oração sobre o 
 function fmt(s) {
   return esc(s)
     .replace(/\*/g, '')
-    .replace(/✠/g, '<span class="cruz">✠</span>')
+    .replace(/✠/g, '<span class="vr">✠</span>')
     .replace(/\(([^)]{2,160})\)/g, '<span class="rub-i">($1)</span>');
 }
 const MARCA = { V: '℣.', R: '℟.', S: 'S.', M: 'M.' };
 
 /* Uma linha (latim e português) conforme o idioma escolhido */
 function linha(tipo, la, pt, sufixo = '') {
-  const marca = MARCA[tipo] ? `<span class="quem">${MARCA[tipo]}</span> ` : '';
+  const marca = MARCA[tipo] ? `<span class="vr">${MARCA[tipo]}</span> ` : '';
   const cls = tipo === 'h' ? ' ml-h' : tipo === 'C' ? ' ml-c' : '';
   const L = `<div class="ml${cls}">${marca}${fmt(la)}${sufixo}</div>`;
   const P = pt ? `<div class="mp${cls}">${marca}${fmt(pt)}${sufixo}</div>` : '';
@@ -359,25 +359,34 @@ function renderMissa() {
         <button class="btn" type="button" id="mDom" ${same(dt, proxDom) ? 'disabled' : ''}>${hoje.getDay() === 0 ? 'Domingo' : 'Próximo domingo'}</button>
       </div>
       ${op.opcoes.length > 1 ? `<div class="seg" role="group" aria-label="Escolha da Missa" id="mOp">${op.opcoes.map((o, i) => `<button type="button" data-i="${i}" aria-pressed="${o === sel}">${esc(o.rotulo)}</button>`).join('')}</div>` : ''}
-      <div class="seg" role="group" aria-label="Idioma" id="mLang">${[['la', 'Latim'], ['pt', 'Português'], ['ambos', 'Lado a lado']].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${MLANG === v}">${l}</button>`).join('')}</div>
-      <details class="opts" id="mOpts" ${mOptAberto ? 'open' : ''}>
-        <summary>Opções</summary>
-        <div class="stack">
-          <div class="seg" role="group" aria-label="O que mostrar" id="mModo">${[['completa', 'Missa inteira'], ['proprio', 'Só o Próprio']].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${mModo === v}">${l}</button>`).join('')}</div>
-          <div><button class="btn" type="button" id="mRub" aria-pressed="${mRub}">${mRub ? 'Rubricas: sim' : 'Rubricas: não'}</button></div>
-          <p class="small muted">${esc(MISSAL.ordo.aviso)}</p>
-        </div>
-      </details>
       ${c.triduo ? '<p class="small muted">Neste dia a liturgia é própria e vem inteira abaixo, na ordem: não se usa o Ordinário.</p>' : ''}
     </div>
-
-    <nav class="chips" aria-label="Partes da Missa">${indice.map(([id, t]) => `<a href="#missa" data-alvo="${id}">${t}</a>`).join('')}</nav>
 
     ${m.p.Prelude ? `<section class="folio mbloco" id="m-rito"><div class="mcab"><h2>${c.triduo ? tituloRito : 'Antes da Missa'}</h2><span class="mla">Ritus</span></div>${linhasHTML(m.p.Prelude, ptParte(m, 'Prelude'))}</section>` : ''}
     ${corpo}
 
     ${emCasaHTML(dt)}
-  </div>`;
+  </div>
+
+  <div class="thumbbar" id="mThumb"><div class="thumb-in">
+    <div class="seg" role="group" aria-label="Idioma" id="mLang">${[['la', 'Latim'], ['pt', 'Português'], ['ambos', 'Ambos']].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${MLANG === v}">${l}</button>`).join('')}</div>
+    <button class="btn" type="button" id="mIndiceBtn" aria-haspopup="dialog">Índice</button>
+    <button class="btn" type="button" id="mOptsBtn" aria-haspopup="dialog">Opções</button>
+  </div></div>
+
+  <dialog class="sheet" id="mIndice" aria-label="Partes da Missa">
+    <div class="sheet-head"><span class="rubrica">Partes da Missa</span><button type="button" class="linkbtn" data-fechar>Fechar</button></div>
+    <ul>${indice.map(([id, t]) => `<li><a href="#missa" data-alvo="${id}">${t}</a></li>`).join('')}</ul>
+  </dialog>
+
+  <dialog class="sheet" id="mOpts" aria-label="Opções da Missa">
+    <div class="sheet-head"><span class="rubrica">Opções</span><button type="button" class="linkbtn" data-fechar>Fechar</button></div>
+    <div class="opt-row">
+      <div class="seg" role="group" aria-label="O que mostrar" id="mModo">${[['completa', 'Missa inteira'], ['proprio', 'Só o Próprio']].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${mModo === v}">${l}</button>`).join('')}</div>
+      <div><button class="btn" type="button" id="mRub" aria-pressed="${mRub}">${mRub ? 'Rubricas: sim' : 'Rubricas: não'}</button></div>
+      <p class="small muted">${esc(MISSAL.ordo.aviso)}</p>
+    </div>
+  </dialog>`;
 
   const ir = d => { missaDia = d; renderMissa(); window.scrollTo(0, 0); };
   $('#mPrev').addEventListener('click', () => ir(add(dt, -1)));
@@ -389,16 +398,46 @@ function renderMissa() {
   seg('mOp', b => { mOpcao[chaveDia] = +b.dataset.i; renderMissa(); });
   seg('mLang', b => { MLANG = b.dataset.v; store.set('missaLang', MLANG); renderMissa(); });
   seg('mModo', b => { mModo = b.dataset.v; store.set('missaModo', mModo); renderMissa(); });
-  $('#mOpts').addEventListener('toggle', e => { mOptAberto = e.target.open; });
   $('#mRub').addEventListener('click', () => { mRub = !mRub; store.set('missaRub', mRub); renderMissa(); });
-  el.querySelector('.chips').addEventListener('click', e => {
+  /* Folhas: Índice e Opções */
+  const fIndice = $('#mIndice'), fOpts = $('#mOpts');
+  [fIndice, fOpts].forEach(f => {
+    f.addEventListener('click', e => { const r = f.getBoundingClientRect(); if (e.clientY < r.top || e.target.closest('[data-fechar]')) f.close(); });
+  });
+  fOpts.addEventListener('close', () => { mOptAberto = false; });
+  $('#mIndiceBtn').addEventListener('click', () => fIndice.showModal());
+  $('#mOptsBtn').addEventListener('click', () => { mOptAberto = true; fOpts.showModal(); });
+  if (mOptAberto) fOpts.showModal();
+  fIndice.addEventListener('click', e => {
     const a = e.target.closest('a[data-alvo]'); if (!a) return;
-    e.preventDefault();
+    e.preventDefault(); fIndice.close();
     const alvo = document.getElementById(a.dataset.alvo);
     if (alvo) alvo.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   });
+  /* Capitular só no Intróito e no Evangelho, e só se o texto começar por letra */
+  ['m-introito', 'm-p-Introitus', 'm-evangelho', 'm-p-Evangelium'].forEach(id => {
+    const sec = document.getElementById(id); if (!sec) return;
+    const linhas = [...sec.querySelectorAll('.mlin .ml, .mlin .mp')];
+    /* no Evangelho o capitular vai no texto, depois do título "Sequéntia ✠ sancti Evangélii" */
+    const ini = /evangelho|Evangelium/.test(id) ? linhas.findIndex(x => x.classList.contains('ml-h')) + 1 : 0;
+    const alvo = linhas.slice(ini).find(x => !x.classList.contains('ml-h') && !x.classList.contains('ml-c'));
+    if (alvo && (ini > 0 || !/evangelho|Evangelium/.test(id)) && /^\p{L}/u.test(alvo.textContent.trim())) alvo.classList.add('capitular');
+  });
   ligarEmCasa(dt);
 }
+
+/* ---------- Barra do polegar: some ao rolar para baixo, volta ao rolar para cima ---------- */
+(function () {
+  let y = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const b = document.getElementById('mThumb'); if (!b) return;
+    const ny = window.scrollY, d = ny - y;
+    if (Math.abs(d) < 8) return;
+    const ocultar = d > 0 && ny > 120;
+    b.classList.toggle('oculta', ocultar); b.inert = ocultar;
+    y = ny;
+  }, { passive: true });
+})();
 
 /* ---------- Domingo em casa (o que já existia na aba) ---------- */
 function emCasaHTML(dt) {

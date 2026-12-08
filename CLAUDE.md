@@ -23,14 +23,20 @@ Leia tudo antes de mexer no código.
    Decisão do Gabriel: **nenhuma regra da CNBB nem coluna de "lei atual"** (CIC 1983). Não reintroduzir.
 6. **Não inventar citações** de pessoas reais (Dom Lefebvre, Pe. Paulo Ricardo, Pe. Leonardo Wagner).
    Para conteúdo deles, usar links de busca no YouTube ou textos verificados com fonte.
-7. **Estética tradicional, sóbria e escura** (pedido do Gabriel: "menos cartoon", aspecto tradicionalista
-   à Dom Lefebvre, preto, tema escuro). Missal encadernado em couro preto: fundo negro `#0a0908`,
-   ouro velho de douração (`--gold`, `--gold-hi`), vermelho das rubricas (℣ ℟ e ✠ em vermelho), texto marfim.
-   **Tema escuro único** (não há tema claro). Cantos retos, filetes finos, nada de cantos arredondados,
-   bolinhas ou figuras de desenho infantil. Tipos: Cinzel (versais), Cormorant/EB Garamond (texto),
-   UnifrakturMaguntia (só capitulares). A Imaculada (Ap 12,1) aparece como **emblema gravado**:
-   arco gótico, raios, coroa de doze estrelas, monograma mariano (M + barra + cruz) e lua sob os pés.
-   Se existir `img/imaculada.jpg` (pintura em **domínio público**), ela substitui o emblema no frontispício.
+7. **Estética de missal, em dois temas** (Fase 1; substitui a decisão anterior de tema escuro único).
+   **Dia** (claro, pergaminho `#F6F2E9`) e **Vigília** (escuro, ébano sépia `#12100E`). A escolha fica em
+   **Automático / Dia / Vigília** (`store` chave `tema`, valores `auto`, `dia`, `vigilia`); um script no `<head>`
+   aplica `data-theme` antes da primeira pintura. Tudo usa os **tokens** de `:root` (`--bg`, `--surface`, `--ink`,
+   `--rubric`, `--gold`, `--line`, `--lit-*`, escala de texto `--t-*`, espaços `--s*`); **não escrever cor solta**.
+   Vermelho das rubricas (℣ ℟ ✠ em `.vr`, rubricas em itálico `.rub`), ouro só em filetes e ornamentos
+   (texto em ouro usa `--gold-text`), texto em tinta. Cantos de **4px** (controles) e **6px** (folios e folhas),
+   bordas de 1px, **nenhuma sombra** (única exceção: o sublinhado interno de ouro do `.seg` ativo), nada de gradientes,
+   círculos, emoji ou ícones preenchidos (ícones de traço, ponta quadrada). Texto nunca abaixo de 13px; alvos de toque de 44px.
+   Tipos: **EB Garamond** (texto e versaletes verdadeiros nos rótulos) e **Cormorant Garamond** (títulos e capitulares
+   vermelhas). Cinzel e Fraktur saíram. Componentes: `.folio`, `.dia[data-cor]`, `.fio`, `.btn`, `.seg`, losango marcável.
+   A Imaculada (Ap 12,1) aparece como **emblema gravado**: arco gótico, raios, coroa de doze estrelas, monograma
+   mariano (M + barra + cruz) e lua sob os pés, pequeno ao lado do dia litúrgico em Hoje.
+   Se existir `img/imaculada.jpg` (pintura em **domínio público**), ela substitui o emblema.
 
 ---
 
@@ -107,7 +113,7 @@ Ao trocar de seção, a página volta ao topo.
 | Aba (`#hash`) | Conteúdo |
 |---|---|
 | `#hoje` | Dia litúrgico (1962), cor, classe, santo, tempo; avisos (Advento, Septuagésima, Quaresma, Têmporas); jejum de hoje (disciplina de 1917); roteiro do dia com marcação; Angelus seguinte; tema de meditação + links do YouTube; capítulo da *Imitação*; penitência sugerida; intenção; próximas datas |
-| `#missa` | **Missal de 1962** (ver seção 3.1): Missa do dia ou de qualquer data, latim / português / lado a lado, "Missa inteira" ou "Só o Próprio", rubricas, atalhos para as partes; Tríduo com o rito próprio. Abaixo, "Domingo em casa": comunhão espiritual, Missa tradicional mais próxima (anotação), última confissão |
+| `#missa` | **Missal de 1962** (ver seção 3.1): Missa do dia ou de qualquer data, latim / português / lado a lado, "Missa inteira" ou "Só o Próprio", rubricas; barra do polegar fixa (Latim / Português / Ambos, Índice, Opções em folhas de baixo; esconde ao rolar para baixo); Tríduo com o rito próprio. Abaixo, "Domingo em casa": comunhão espiritual, Missa tradicional mais próxima (anotação), última confissão |
 | `#rosario` | 15 mistérios com passagem bíblica, meditação e fruto; escolha do dia; latim / português / lado a lado; **terço guiado passo a passo** (78 passos) |
 | `#calendario` | Mês com cor litúrgica de cada dia e marcas de jejum, Têmporas e vigílias; detalhe do dia |
 | `#jejum` | Disciplina tradicional (1917): dias, como jejuar, idades, jejum eucarístico, próximos dias de jejum, penitências |
