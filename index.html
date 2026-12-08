@@ -236,6 +236,25 @@ ol.passos li::marker{color:var(--rubric);font-weight:500}
 .pcols>*{min-width:0}
 @media (max-width:620px){.pcols.two{grid-template-columns:1fr;gap:6px}.pcols.two>*+*{border-left:var(--bw) solid var(--gold);padding-left:12px;color:var(--ink-soft);font-size:16px;margin-bottom:6px}}
 .ptext{white-space:pre-line}
+/* Pares latim/português (ladainhas, Completas, ação de graças) e blocos recolhíveis */
+.par{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s5);padding:5px 0}
+.par>*{min-width:0;white-space:pre-line}
+.par.um{grid-template-columns:1fr}
+.par .resp{color:var(--rubric)}
+.par-h{font-family:var(--f-display);font-weight:600;font-size:var(--t-lg);line-height:var(--lh-tight);margin:var(--s4) 0 var(--s1)}
+.par-r{color:var(--rubric);font-style:italic;font-size:var(--t-sm);margin:var(--s1) 0;max-width:none}
+.par-s{height:var(--s3)}
+@media (max-width:620px){.par{grid-template-columns:1fr;gap:2px}.par.dois>*+*{border-left:var(--bw) solid var(--gold);padding-left:12px;color:var(--ink-soft);font-size:16px;margin-bottom:4px}}
+.det{border-top:var(--bw) solid var(--line)}
+.det:first-of-type{border-top:0}
+.det>summary{min-height:var(--tap);display:flex;align-items:center;justify-content:space-between;gap:var(--s3);cursor:pointer;list-style:none;font-family:var(--f-display);font-weight:600;font-size:var(--t-lg);line-height:var(--lh-tight);padding:var(--s2) 0}
+.det>summary::-webkit-details-marker{display:none}
+.det>summary::after{content:"+";flex:none;color:var(--gold-text);font-family:var(--f-text);font-weight:400}
+.det[open]>summary::after{content:"\2212"}
+.det-corpo{padding:0 0 var(--s4)}
+.jac{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
+.jac li{padding:var(--s2) 0;border-bottom:var(--bw) solid var(--line)}
+.jac li:last-child{border-bottom:0}
 
 /* Mistérios */
 .myst{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-bottom:var(--bw) solid var(--line)}
@@ -1931,6 +1950,77 @@ function renderJejum() {
   </div>`;
 }
 
+/* ---- Orações maiores (data/oracoes.json, carregado sob demanda e guardado pelo service worker) ----
+   Latim: Divinum Officium (MIT) e Wikisource latina (domínio público), copiado sem alterações.
+   Português: tradução de apoio do app. Linhas do JSON: [tipo, latim, português, resposta latim, resposta português, condição].
+   Tipos: t texto, V ℣, R ℟, B ℟ breve, A antífona, L ladainha (invocação + resposta em vermelho), h título, r rubrica, s espaço.
+   Condição: 'a' só fora de Septuagésima a Páscoa (Aleluia), 'q' só nesse período (Laus tibi).
+   LADAINHA LAURETANA: o texto da fonte traz invocações posteriores a 1962. Foram RETIRADAS: Mater Ecclesiae (1980),
+   Mater misericordiae (duas ocorrências), Mater spei e Solacium migrantium (2020). Regina familiae (1995) não está na fonte.
+   Mantidas: Regina sine labe originali concepta, Regina in caelum assumpta, Regina sacratissimi Rosarii e Regina pacis. */
+let ORAC = null, oracPromessa = null;
+function carregarOracoes() {
+  if (ORAC) return Promise.resolve(ORAC);
+  if (!oracPromessa) oracPromessa = fetch('data/oracoes.json').then(r => { if (!r.ok) throw new Error('oracoes: ' + r.status); return r.json(); })
+    .then(d => (ORAC = d)).catch(e => { oracPromessa = null; throw e; });
+  return oracPromessa;
+}
+const MARC = { V: '℣.', R: '℟.', B: '℟. br.', A: 'Ant.' };
+function parHTML(rows, lang, ctx) {
+  const laus = !!(ctx && ctx.laus);
+  return rows.map(r => {
+    const k = r[0], la = r[1] || '', pt = r[2] || '', lr = r[3] || '', pr = r[4] || '', cond = r[5] || '';
+    if ((cond === 'a' && laus) || (cond === 'q' && !laus)) return '';
+    if (k === 's') return '<div class="par-s" aria-hidden="true"></div>';
+    if (k === 'h') return `<h3 class="par-h">${esc(pt)}</h3>`;
+    if (k === 'r') return `<p class="par-r">${esc(pt)}</p>`;
+    const mk = MARC[k] ? `<span class="vr">${MARC[k]}</span> ` : '';
+    const cel = (t, resp) => mk + esc(t) + (resp ? ' <span class="resp">' + esc(resp) + '</span>' : '');
+    const temLa = !!(la || lr);
+    if (!temLa || lang === 'pt') return `<div class="par um"><div>${cel(pt, pr)}</div></div>`;
+    if (lang === 'la') return `<div class="par um"><div>${cel(la, lr)}</div></div>`;
+    return `<div class="par dois"><div>${cel(la, lr)}</div><div>${cel(pt, pr)}</div></div>`;
+  }).join('');
+}
+/* Antífona mariana final das Completas, pelo tempo litúrgico (1962): Alma Redemptoris do Advento até 2/2;
+   Ave Regina caelorum até a Quarta-feira Santa; Regina caeli no Tempo Pascal; Salve Regina no resto.
+   De Quinta a Sábado Santo: nenhuma (null). */
+function marianaDe(dt) {
+  const t = tempo(dt).id, m = dt.getMonth(), d = dt.getDate();
+  if (t === 'advento') return 'alma-adv';
+  if ((t === 'natal' || t === 'epifania' || t === 'septuagesima') && (m === 11 || m === 0 || (m === 1 && d <= 2))) return 'alma-nat';
+  const dp = diff(datas(dt.getFullYear()).pascoa, dt);
+  if (dp >= -3 && dp <= -1) return null;
+  if (['natal', 'epifania', 'septuagesima', 'quaresma', 'paixao', 'semanasanta'].includes(t)) return 'ave';
+  if (t === 'pascoa' || t === 'pentecostes') return 'regina';
+  return 'salve';
+}
+const DET_ABERTOS = new Set();
+const detHTML = (id, titulo, corpo) => `<details class="det" data-det="${id}"${DET_ABERTOS.has(id) ? ' open' : ''}><summary>${esc(titulo)}</summary><div class="det-corpo">${corpo}</div></details>`;
+function completasHTML(d, lang) {
+  const hoje = HOJE(), tp = tempo(hoje), laus = ['septuagesima', 'quaresma', 'paixao', 'semanasanta'].includes(tp.id);
+  const mk = marianaDe(hoje), a = mk && d.completas.mariana[mk];
+  const fim = a
+    ? `<h3 class="par-h">Antífona mariana: ${esc(a.t)}</h3><p class="par-r">Hoje (${esc(tp.nome)}). ${esc(a.quando)}.</p>${parHTML(a.rows, lang)}`
+    : '<h3 class="par-h">Antífona mariana</h3><p class="par-r">Da Quinta-feira Santa ao Sábado Santo não se reza antífona mariana.</p>';
+  return parHTML(d.completas.rows, lang, { laus }) + fim +
+    '<p class="par-r">A antífona final troca conforme o tempo: Alma Redemptoris (Advento até 2 de fevereiro), Ave, Regina caelorum (até a Quarta-feira Santa), Regina caeli (Tempo Pascal) e Salve, Regina (o resto do ano).</p>';
+}
+const JACULATORIAS = ['Jesus, Maria, José.', 'Ó Maria concebida sem pecado, rogai por nós que recorremos a vós.', 'Sagrado Coração de Jesus, eu confio em vós.', 'Meu Jesus, misericórdia.',
+  'Doce Coração de Maria, sede a minha salvação.', 'Jesus, manso e humilde de coração, fazei o meu coração semelhante ao vosso.', 'Meu Deus e meu tudo.', 'São José, rogai por nós.',
+  'São Miguel Arcanjo, defendei-nos no combate.', 'Anjo da minha guarda, rogai por mim.'];
+function oracoesExtraHTML(d, lang) {
+  const lits = d.ladainhas.map(l => detHTML('lit-' + l.id, l.t, parHTML(l.rows, lang))).join('');
+  const mesa = d.mesa.map(m => `<h3 class="par-h">${esc(m.t)}</h3>${parHTML(m.rows, lang)}`).join('');
+  return `
+    <div class="folio stack"><span class="rubrica">Ladainhas</span>${lits}</div>
+    <div class="folio stack"><span class="rubrica">Completas</span>${detHTML('completas', 'Completas do domingo', completasHTML(d, lang))}</div>
+    <div class="folio stack"><span class="rubrica">Bênção da mesa</span>${detHTML('mesa', 'Antes e depois das refeições', mesa)}</div>`;
+}
+function ligarDetalhes(el) {
+  el.addEventListener('toggle', e => { const dt = e.target.closest && e.target.closest('details[data-det]'); if (dt) { if (dt.open) DET_ABERTOS.add(dt.dataset.det); else DET_ABERTOS.delete(dt.dataset.det); } }, true);
+}
+
 function renderOracoes() {
   const L = diaLiturgico(HOJE()), pascal = L.tempo.id === 'pascoa' || L.tempo.id === 'pentecostes';
   const sep = '<div class="fio" aria-hidden="true"><span>✠</span></div>';
@@ -1948,9 +2038,17 @@ function renderOracoes() {
     </div>
     <div class="folio stack-lg"><span class="rubrica">Marianas</span>${oracaoHTML('salve')}</div>
     <div class="folio stack-lg"><span class="rubrica">Pelos defuntos e pelos sacerdotes</span>${oracaoHTML('requiem')}${sep}${oracaoHTML('sacerdotes')}</div>
+    <div class="folio stack"><span class="rubrica">Jaculatórias</span><p class="small muted">Orações curtas, para repetir ao longo do dia.</p>
+      <ul class="jac">${JACULATORIAS.map(j => `<li>${esc(j)}</li>`).join('')}</ul></div>
+    <div id="oraExtra" class="stack-lg"><p class="small muted">Carregando as ladainhas, as Completas e a bênção da mesa…</p></div>
+    <p class="small muted">As indulgências seguem hoje o <i>Enchiridion Indulgentiarum</i>; as contagens em dias da antiga <i>Raccolta</i> são históricas.
+      Latim: Divinum Officium (licença MIT) e Wikisource latina (domínio público). Português: tradução de apoio do app.</p>
   </div>`;
   $('#exCompleto').addEventListener('click', () => store.set('consParte', 'exame'));
   ligarLang('langOr', renderOracoes);
+  const extra = $('#oraExtra'); ligarDetalhes(extra);
+  carregarOracoes().then(d => { if (extra.isConnected) extra.innerHTML = oracoesExtraHTML(d, LANG); })
+    .catch(() => { if (extra.isConnected) extra.innerHTML = '<p class="small muted">Não foi possível carregar essas orações. Abra o app uma vez com internet para guardá-las no aparelho.</p>'; });
 }
 
 function renderDevocoes() {
