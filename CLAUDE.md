@@ -112,10 +112,11 @@ Ao trocar de seção, a página volta ao topo.
 
 | Aba (`#hash`) | Conteúdo |
 |---|---|
-| `#hoje` | Dia litúrgico (1962), cor, classe, santo, tempo; avisos (Advento, Septuagésima, Quaresma, Têmporas); jejum de hoje (disciplina de 1917); roteiro do dia com marcação; Angelus seguinte; tema de meditação + links do YouTube; capítulo da *Imitação*; penitência sugerida; intenção; próximas datas |
+| `#hoje` | Dia litúrgico (1962), cor, classe, santo, tempo; avisos (Advento, Septuagésima, Quaresma, Têmporas); uma linha de aviso (`avisoDoDia`: véspera de jejum, dia santo de guarda amanhã, início de novena amanhã, Septuagésima em 7 dias, última confissão há mais de 30 dias; no máximo uma, sem a palavra "pecado"); "Dia santo de guarda" no cabeçalho do dia; jejum de hoje (disciplina de 1917); roteiro do dia com marcação (inclui a novena em curso, com link); Angelus seguinte; tema de meditação + links do YouTube; capítulo da *Imitação*; penitência sugerida; intenção; próximas datas |
 | `#missa` | **Missal de 1962** (ver seção 3.1): Missa do dia ou de qualquer data, latim / português / lado a lado, "Missa inteira" ou "Só o Próprio", rubricas; barra do polegar fixa (Latim / Português / Ambos, Índice, Opções em folhas de baixo; esconde ao rolar para baixo); Tríduo com o rito próprio. Abaixo, "Domingo em casa": comunhão espiritual, Missa tradicional mais próxima (anotação), última confissão |
 | `#rosario` | 15 mistérios com passagem bíblica, meditação e fruto; escolha do dia; latim / português / lado a lado; **terço guiado passo a passo** (78 passos) |
-| `#calendario` | Mês com cor litúrgica de cada dia e marcas de jejum, Têmporas e vigílias; detalhe do dia |
+| `#calendario` | Mês com cor litúrgica de cada dia e marcas de jejum (J), Têmporas (T), vigílias (V), dia santo de guarda (G) e novena (N); detalhe do dia, com "Missa obrigatória" nos dias santos de guarda e a novena em curso; lista dos dias santos de 1917 (cân. 1247) com a nota sobre transferências no Brasil |
+| `#novena` | Lista das 8 novenas (`#novena`) e o texto de cada uma (`#novena/<id>[/<dia>]`): meditação do dia (texto do app, sem citações) e orações reaproveitadas de `ORACOES`; a do Espírito Santo traz a Sequência *Veni, Sancte Spiritus* lida do Missal (`Pasc7-0`) |
 | `#jejum` | Disciplina tradicional (1917): dias, como jejuar, idades, jejum eucarístico, próximos dias de jejum, penitências |
 | `#oracoes` | Manhã, Angelus/Regina Caeli (troca sozinho no Tempo Pascal), noite com exame de consciência, marianas, defuntos, sacerdotes |
 | `#devocoes` | Consagração de Montfort (33 dias, com fases), primeiras sextas (9) e primeiros sábados (5), Reinado Social |
@@ -130,6 +131,7 @@ Ao trocar de seção, a página volta ao topo.
 2. `DATAS` — `pascoa(ano)`, `advento1(ano)`, `datas(ano)` (todas as datas móveis, Têmporas, vigílias).
 3. `MOTOR LITÚRGICO` — `tempo(d)`, `nomeDomingo`, `nomeFeria`, `diaLiturgico(d)` com precedência simplificada.
 4. `JEJUM` — `jejumTradicional(d)` (a única regra; `jejumAtual` foi removida).
+4b. `DIAS SANTOS DE GUARDA E NOVENAS` — `diaSantoDeGuarda(d)` (também usada pelo jejum), `NOVENAS` (regra de início, intenção, orações, 9 meditações), `novenasEm(d)`, `periodoNovena`, `avisoDoDia(d, ultimaConfissao)`. Os dados das novenas ficam no próprio script (não há `novenas.json`).
 5. `ARMAZENAMENTO` — `store.get/set` com `localStorage` (prefixo `stp:`), sempre em `try/catch`.
 6. `UTILIDADES`.
 7. `TELAS` — uma função `render<Aba>()` por aba.
@@ -229,6 +231,8 @@ Faltam as de 3ª e 4ª classe (férias da Quaresma, Santos de 3ª classe): o app
 
 `node tools/testes/santoral.js` compara o `SANTORAL` do app com `data/missal/kalendarium.json` (data e classe de 1962) e deve sair limpo.
 Exceções deliberadas ficam numa lista dentro do script (hoje: Aparecida, 10-12).
+
+`node tools/testes/novenas.js` confere as datas das novenas (Espírito Santo 2027 começa na sexta depois da Ascensão; Imaculada 2026 de 29/11 a 7/12; Sagrado Coração 2027 = Pentecostes + 19 dias), os dias santos de guarda (25/12/2026, sexta, sem abstinência; 15/08 é dia santo) e a prioridade da linha de aviso do Hoje.
 
 Casos que devem passar (ano → resultado esperado):
 

@@ -139,6 +139,12 @@ b{font-weight:500}
 
 /* Avisos */
 .aviso{border:var(--bw) solid var(--line);border-left:2px solid var(--rubric);border-radius:var(--r-1);background:var(--surface-2);padding:12px 16px}
+.linha-aviso{border-left:2px solid var(--rubric);padding:2px 0 2px 12px;margin:0;color:var(--ink-soft)}
+.novlista a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:var(--bw) solid var(--line);color:var(--ink);text-decoration:none;min-height:48px;align-items:center}
+.novlista a:last-child{border-bottom:0}
+.novdias{display:flex;flex-wrap:wrap;gap:8px}
+.novdias a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:var(--bw) solid var(--line);border-radius:var(--r-1);color:var(--ink);text-decoration:none;font-variant-numeric:lining-nums tabular-nums}
+.novdias a[aria-current=true]{border-color:var(--gold);background:var(--surface-2)}
 .aviso b{font-family:var(--f-display);font-size:var(--t-lg);font-weight:600}
 
 /* Jejum */
@@ -432,6 +438,7 @@ dialog.sheet .opt-row{display:flex;flex-direction:column;gap:var(--s3);padding-b
     <section class="view" id="v-missa" hidden></section>
     <section class="view" id="v-rosario" hidden></section>
     <section class="view" id="v-calendario" hidden></section>
+    <section class="view" id="v-novena" hidden></section>
     <section class="view" id="v-jejum" hidden></section>
     <section class="view" id="v-oracoes" hidden></section>
     <section class="view" id="v-devocoes" hidden></section>
@@ -1120,7 +1127,6 @@ function diaLiturgico(input) {
 
 /* === 4. JEJUM ======================================================== */
 /* Disciplina tradicional: Código de 1917, cân. 1250-1254 (é a única regra de jejum do app, por escolha do usuário) */
-const DIAS_DE_GUARDA_1917 = ['12-25','01-01','01-06','12-08','08-15','03-19','06-29','11-01'];
 function jejumTradicional(input) {
   const dt = noon(input), L = diaLiturgico(dt), k = L.k, wd = dt.getDay();
   const quaresma = dt >= k.cinzas && dt < k.pascoa;
@@ -1132,13 +1138,142 @@ function jejumTradicional(input) {
   if (L.temporas) return { jejum: true, abst: true, nota: 'Quatro Têmporas ' + L.temporas + ': jejum e abstinência.' };
   if (L.vigilia) return { jejum: true, abst: true, nota: L.vigilia + ': jejum e abstinência.' };
   if (wd === 5) {
-    const guarda = DIAS_DE_GUARDA_1917.includes(chave(dt)) || same(dt, k.ascensao) || same(dt, k.corpus);
-    if (guarda) return { jejum: false, abst: false, nota: 'Dia santo de guarda: a abstinência cessa (cân. 1252 §4).' };
+    if (diaSantoDeGuarda(dt)) return { jejum: false, abst: false, nota: 'Dia santo de guarda: a abstinência cessa (cân. 1252 §4).' };
     return { jejum: false, abst: true, nota: 'Abstinência de carne, como em toda sexta-feira.' };
   }
   return { jejum: false, abst: false, nota: 'Sem jejum nem abstinência.' };
 }
 const statusTxt = j => j.jejum && j.abst ? 'Jejum e abstinência' : j.jejum ? 'Jejum' : j.abst ? 'Abstinência de carne' : 'Dia comum';
+
+/* === 4b. DIAS SANTOS DE GUARDA E NOVENAS ============================== */
+/* Dias santos de guarda: Código de 1917, cân. 1247 (além de todos os domingos). Usado também pelo jejum (cân. 1252 §4). */
+const NOMES_GUARDA = { '12-25': 'Natal do Senhor', '01-01': 'Circuncisão do Senhor', '01-06': 'Epifania do Senhor', '12-08': 'Imaculada Conceição', '08-15': 'Assunção de Nossa Senhora', '03-19': 'São José', '06-29': 'São Pedro e São Paulo', '11-01': 'Todos os Santos' };
+function diaSantoDeGuarda(input) {   /* nome da festa de guarda, ou null (domingos não entram: a obrigação é de todo domingo) */
+  const dt = noon(input), k = datas(dt.getFullYear());
+  if (same(dt, k.ascensao)) return 'Ascensão do Senhor';
+  if (same(dt, k.corpus)) return 'Corpus Christi';
+  return NOMES_GUARDA[chave(dt)] || null;
+}
+const NOTA_GUARDA = 'Lista do Código de 1917. A obrigação no Brasil hoje pode ter transferências para o domingo; confirme na sua paróquia.';
+const LISTA_GUARDA = 'Todos os domingos; Natal (25/12); Circuncisão (1/1); Epifania (6/1); Ascensão; Corpus Christi; Imaculada Conceição (8/12); Assunção (15/8); São José (19/3); São Pedro e São Paulo (29/6); Todos os Santos (1/11).';
+
+/* Novenas ligadas ao calendário. Orações: ids de ORACOES (e 'veni', a Sequência de Pentecostes lida do Missal). Meditações: texto do app, sem citações. */
+const NOVENAS = [
+  { id: 'espirito', nome: 'Novena ao Espírito Santo', curto: 'do Espírito Santo', quando: 'Da sexta-feira depois da Ascensão ao sábado antes de Pentecostes', inicio: y => add(datas(y).ascensao, 1),
+    intencao: 'Pedir os sete dons do Espírito Santo e a fidelidade à Igreja.', oracoes: ['sinal', 'veni', 'pai', 'ave', 'gloria'],
+    dias: ['O Espírito Santo é a terceira Pessoa da Santíssima Trindade: Deus, como o Pai e o Filho.',
+      'Cristo prometeu enviar o Espírito aos apóstolos, que o esperaram em oração com Maria.',
+      'No Batismo e na Crisma o Espírito Santo vem habitar na alma; guarde-a em graça.',
+      'Sabedoria e entendimento: ver as coisas de Deus com luz, e amá-las acima das outras.',
+      'Conselho e fortaleza: saber o que fazer e ter coragem para fazê-lo.',
+      'Ciência e piedade: conhecer as coisas criadas à luz de Deus e rezar com amor filial.',
+      'Temor de Deus: o cuidado filial de não ofender a quem tanto se ama.',
+      'Os frutos do Espírito: caridade, alegria, paz, paciência e mansidão. Peça-os para si e para a família.',
+      'Véspera de Pentecostes: peça a perseverança e o amor à Santa Igreja, que o Espírito Santo anima.'] },
+  { id: 'imaculada', nome: 'Novena da Imaculada Conceição', curto: 'da Imaculada Conceição', quando: '29 de novembro a 7 de dezembro', inicio: y => D(y, 11, 29),
+    intencao: 'Honrar Maria Imaculada e pedir um coração puro.', oracoes: ['sinal', 'subtuum', 'ave', 'salve', 'gloria'],
+    dias: ['Deus preparou Maria para ser a Mãe do seu Filho, e a preparou desde o primeiro instante de sua existência.',
+      'A Imaculada Conceição é dogma, definido por Pio IX em 1854: Maria foi preservada do pecado original.',
+      'Maria foi preservada em vista dos méritos de Cristo: foi redimida da maneira mais perfeita.',
+      'O anjo a saudou como cheia de graça. A graça nela não encontrou obstáculo.',
+      'Desde o Gênesis, a Tradição vê em Maria a Mulher inimiga da serpente, sempre unida ao seu Filho.',
+      'Pureza de Maria: peça um coração limpo e a guarda dos olhos e dos pensamentos.',
+      'Humildade de Maria: ela se disse serva do Senhor. Peça a graça de dizer sempre sim a Deus.',
+      'Maria é Mãe de Deus e nossa Mãe. Recorra a ela nas tentações e nas dificuldades.',
+      'Véspera da festa: renove a sua confiança em Maria e, se possível, prepare uma boa confissão.'] },
+  { id: 'natal', nome: 'Novena do Natal', curto: 'do Natal', quando: '16 a 24 de dezembro', inicio: y => D(y, 12, 16),
+    intencao: 'Preparar a alma para receber o Menino Jesus.', oracoes: ['sinal', 'angelus', 'pai', 'ave', 'gloria'],
+    dias: ['O Filho de Deus fez-se homem para nos salvar. É esse o mistério que a Igreja se prepara para celebrar.',
+      'Os profetas anunciaram a vinda do Salvador; o Advento é tempo de esperar com vigilância.',
+      'O sim de Maria: ela acolheu a Palavra e a Palavra se fez carne.',
+      'São José, o homem justo, acolheu Maria e o Menino, e obedeceu a Deus em silêncio.',
+      'A viagem a Belém: a Sagrada Família obedece às ordens dos homens, e nelas se cumpre o plano de Deus.',
+      'O Senhor escolhe nascer pobre. Examine o apego que pode impedir o seu coração de recebê-lo.',
+      'Humildade do presépio: o Criador faz-se criança. Peça a graça de ser pequeno diante de Deus.',
+      'Prepare a alma: uma boa confissão é a melhor maneira de receber o Senhor que vem.',
+      'Véspera do Natal: faça silêncio, perdoe, reze em família e espere o Senhor.'] },
+  { id: 'saojose', nome: 'Novena a São José', curto: 'a São José', quando: '10 a 18 de março', inicio: y => D(y, 3, 10),
+    intencao: 'Pedir a proteção de São José para a família, o trabalho e a boa morte.', oracoes: ['sinal', 'saojose', 'pai', 'ave', 'gloria'],
+    dias: ['São José, esposo da Virgem Maria e pai adotivo de Jesus, era da casa de Davi.',
+      'O Evangelho o chama de justo: ele procurava, em tudo, a vontade de Deus.',
+      'Obediência de José: levantou-se e levou o Menino e sua Mãe para o Egito, sem demora.',
+      'Carpinteiro, José santificou o trabalho de cada dia. Ofereça a Deus o seu.',
+      'José viveu pobre e escondido. Peça a graça da simplicidade e do desapego.',
+      'Guarda e pai das virgens: peça a pureza do corpo e da alma.',
+      'José calou-se, trabalhou e guardou tudo diante de Deus. Reserve um tempo de silêncio hoje.',
+      'Pio IX declarou São José padroeiro da Igreja universal, em 1870. Reze por ela e pelo Papa.',
+      'Véspera da festa: peça a São José uma boa morte, assistida por Jesus e Maria.'] },
+  { id: 'coracao', nome: 'Novena ao Sagrado Coração de Jesus', curto: 'ao Sagrado Coração', quando: 'Os nove dias antes da festa do Sagrado Coração', inicio: y => add(datas(y).sagradoCoracao, -9),
+    intencao: 'Reparar as ofensas ao Coração de Jesus e pedir um coração semelhante ao seu.', oracoes: ['sinal', 'oferecimento', 'comunhao', 'pai', 'gloria'],
+    dias: ['O Coração de Jesus é o sinal do amor com que o Filho de Deus nos amou até o fim.',
+      'Esse Coração é verdadeiramente humano: sente, compadece-se e ama com amor divino.',
+      'Jesus nos pede que aprendamos dele, que é manso e humilde de coração.',
+      'Na Cruz, o lado de Cristo foi aberto pela lança, e dele saíram sangue e água.',
+      'Reparação: ofereça orações e pequenas penitências pelas ofensas feitas ao Senhor.',
+      'A Eucaristia é o dom maior do Coração de Jesus. Faça hoje uma comunhão espiritual.',
+      'Reine Cristo na família: reze o terço juntos e peça a bênção do Senhor sobre o lar.',
+      'Confie: o Coração de Jesus acolhe os pecadores que voltam a ele. Não adie a confissão.',
+      'Véspera da festa: ofereça-se ao Coração de Jesus pelas mãos de Maria.'] },
+  { id: 'assuncao', nome: 'Novena da Assunção', curto: 'da Assunção', quando: '6 a 14 de agosto', inicio: y => D(y, 8, 6),
+    intencao: 'Honrar a Assunção de Nossa Senhora e pedir a graça de uma boa morte.', oracoes: ['sinal', 'subtuum', 'ave', 'salve', 'gloria'],
+    dias: ['Maria é a Mãe de Deus: tudo o que a Igreja crê dela vem de Jesus Cristo.',
+      'Maria participou do mistério da Redenção mais do que ninguém, desde a Anunciação até o pé da Cruz.',
+      'A Assunção é dogma, definido por Pio XII em 1950: Maria foi elevada em corpo e alma à glória do céu.',
+      'Maria, unida a Cristo, é a primeira a participar plenamente da sua vitória sobre a morte.',
+      'A Assunção é a esperança da nossa ressurreição: o corpo também é chamado à glória.',
+      'Respeite o seu corpo como templo de Deus, e peça a Maria a pureza e a temperança.',
+      'Maria é a Rainha do céu. Entregue a ela as suas preocupações, uma a uma.',
+      'Peça a Maria que o acompanhe na hora da morte, como a pede toda Ave-Maria.',
+      'Véspera da festa: reze o terço com especial devoção e prepare-se para a Missa.'] },
+  { id: 'aparecida', nome: 'Novena a Nossa Senhora Aparecida', curto: 'a Nossa Senhora Aparecida', quando: '3 a 11 de outubro', inicio: y => D(y, 10, 3),
+    intencao: 'Pedir a proteção de Nossa Senhora pelo Brasil e pelas famílias.', oracoes: ['sinal', 'subtuum', 'ave', 'salve', 'gloria'],
+    dias: ['Em 1717, pescadores encontraram nas águas do rio Paraíba uma imagem de Nossa Senhora, venerada hoje como Aparecida.',
+      'Nossa Senhora Aparecida é a Padroeira do Brasil. Reze pela nossa pátria e por quem a governa.',
+      'Maria nos leva sempre a Jesus: ouça o que ela pede, que é fazer o que o Filho nos disser.',
+      'Maria é Mãe de Deus e nossa Mãe. Entregue-lhe a sua família.',
+      'Reze o terço hoje, em família se possível: é a oração mariana que a Igreja sempre recomendou.',
+      'Maria é modelo de fé. Peça que a sua fé seja firme e que a transmita aos seus.',
+      'Recorra a Nossa Senhora pelos doentes e pelos que sofrem.',
+      'Peça pela conversão dos pecadores, e por si mesmo, para voltar a Deus com sinceridade.',
+      'Véspera da festa: ofereça a Nossa Senhora o seu dia e confie-lhe o futuro.'] },
+  { id: 'almas', nome: 'Novena pelas Almas do Purgatório', curto: 'pelas Almas do Purgatório', quando: '24 de outubro a 1º de novembro', inicio: y => D(y, 10, 24),
+    intencao: 'Aliviar as almas dos fiéis defuntos pela oração e pelos sufrágios.', oracoes: ['sinal', 'requiem', 'fatima', 'pai', 'ave'],
+    dias: ['O purgatório é a purificação das almas que morrem em graça, mas ainda precisam expiar suas faltas.',
+      'Pela comunhão dos santos, podemos ajudar os defuntos com a nossa oração.',
+      'Os sufrágios são a Missa, a oração, a esmola e as indulgências oferecidas pelas almas.',
+      'O Santo Sacrifício da Missa é o maior sufrágio. Se puder, mande rezar uma Missa por um defunto.',
+      'Reze o terço pelas almas, em especial por seus parentes e benfeitores.',
+      'Lembre-se das almas mais abandonadas, de que ninguém se lembra.',
+      'Reze por quem você conheceu: familiares, amigos e também pessoas de quem se afastou.',
+      'Pense na hora da sua morte, e viva hoje como quem se prepara para ela.',
+      'Hoje a Igreja celebra todos os santos; amanhã, os fiéis defuntos. Uma só Igreja, no céu, na terra e no purgatório.'] }
+];
+/* Período de uma novena no ano y (9 dias) */
+const periodoNovena = (n, y) => { const ini = n.inicio(y); return { ini, fim: add(ini, 8) }; };
+/* Novenas em curso em dt: [{ n, dia }] (dia de 1 a 9) */
+function novenasEm(input) {
+  const dt = noon(input), out = [];
+  for (const n of NOVENAS) { const p = periodoNovena(n, dt.getFullYear()), i = diff(p.ini, dt); if (i >= 0 && i < 9) out.push({ n, dia: i + 1 }); }
+  return out;
+}
+/* Próximo período de uma novena a partir de ref (inclui a que está em curso) */
+function proximoPeriodoNovena(n, ref) {
+  for (const y of [ref.getFullYear(), ref.getFullYear() + 1]) { const p = periodoNovena(n, y); if (p.fim >= noon(ref)) return p; }
+}
+/* Uma única linha de aviso por dia, por prioridade (cada função devolve texto ou null). ultConf: data ISO da última confissão. */
+function avisoDoDia(input, ultConf) {
+  const dt = noon(input), am = add(dt, 1), k = datas(dt.getFullYear());
+  const ja = jejumTradicional(am);
+  if (ja.jejum) return 'Amanhã é dia de ' + (ja.abst ? 'jejum e abstinência' : 'jejum') + '.';
+  const g = diaSantoDeGuarda(am);
+  if (g) return 'Amanhã é dia santo de guarda: ' + g + '.';
+  const nv = NOVENAS.find(n => same(n.inicio(am.getFullYear()), am));
+  if (nv) return 'Amanhã começa a novena ' + nv.curto + '.';
+  const sept = same(add(dt, 7), k.septuagesima) ? k.septuagesima : null;
+  if (sept) return 'A Septuagésima começa em 7 dias (' + dataCurta(sept) + '). Já se prepara a Quaresma.';
+  if (ultConf) { const d = diff(fromIso(ultConf), dt); if (d > 30) return 'Já faz um tempo desde a última confissão. Quando puder, procure um confessor.'; }
+  return null;
+}
 
 /* === 5. ARMAZENAMENTO ================================================ */
 /* Tudo fica no navegador (localStorage). No app real, trocar por armazenamento com backup. */
@@ -1294,12 +1429,16 @@ function renderHoje() {
   const ang = proximoAngelus();
   const pascal = L.tempo.id === 'pascoa' || L.tempo.id === 'pentecostes';
   const av = avisos(dt);
+  const linhaAviso = avisoDoDia(dt, store.get('ultimaConfissao', ''));
+  const guarda = diaSantoDeGuarda(dt);
+  const novs = novenasEm(dt);
+  const roteiro = ROTEIRO.slice(); roteiro.splice(2, 0, ...novs.map(({ n, dia }) => ['nov-' + n.id, n.nome, '<a href="#novena/' + n.id + '">abrir</a>', 'Dia ' + dia + ' de 9']));
   const diaDeJejum = jt.jejum || jt.abst;
-  const linhaRoteiro = ([id, t, h]) => {
+  const linhaRoteiro = ([id, t, h, subx]) => {
     if (id === 'ang') {
       return `<div class="ang-row"><span class="t">${pascal ? 'Regina Caeli' : 'Angelus'}<span class="sub">Próximo: ${pad(ang.getHours())}h</span></span><div class="angs" role="group" aria-label="${pascal ? 'Regina Caeli' : 'Angelus'}: marcar 6h, 12h e 18h">${ANGELUS.map(([k, hh]) => `<label for="r-${k}"><input type="checkbox" id="r-${k}" data-id="${k}" ${marcados[k] ? 'checked' : ''}><span>${hh}</span></label>`).join('')}</div></div>`;
     }
-    const sub = id === 'terco' ? mist.nome : id === 'leitura' ? `Livro ${imi.livro}, capítulo ${imi.cap}` : '';
+    const sub = subx || (id === 'terco' ? mist.nome : id === 'leitura' ? `Livro ${imi.livro}, capítulo ${imi.cap}` : '');
     const hh = id === 'terco' ? '<a href="#rosario">abrir</a>' : h;
     return `<label for="r-${id}"><input type="checkbox" id="r-${id}" data-id="${id}" ${marcados[id] ? 'checked' : ''}><span class="t">${esc(t)}${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</span><span class="h">${hh}</span></label>`;
   };
@@ -1313,9 +1452,12 @@ function renderHoje() {
         <div class="meta">${CLASSES[L.classe]} · ${CORES[L.cor]} · ${esc(L.tempo.nome)}</div>
         ${L.santo ? `<p class="small muted">${esc(L.santo)}</p>` : ''}
         ${diaDeJejum ? `<div class="jej">${statusTxt(jt)} hoje</div>` : ''}
+        ${guarda ? `<div class="jej">Dia santo de guarda</div>` : ''}
       </div>
       ${imgImaculadaOk ? `<img class="fig-img" src="${IMG_IMACULADA}" alt="Nossa Senhora Imaculada">` : `<svg class="fig" viewBox="0 0 300 470" role="img" aria-label="Emblema da Imaculada: coroa de doze estrelas, monograma de Maria e a lua sob os pés"><use href="#immaculata" width="300" height="470"/></svg>`}
     </div>
+
+    ${linhaAviso ? `<p class="small linha-aviso" id="linhaAviso">${esc(linhaAviso)}</p>` : ''}
 
     ${av.map(([t, d]) => `<div class="aviso"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}
 
@@ -1325,7 +1467,7 @@ function renderHoje() {
       <span class="rubrica">O que fazer hoje</span>
       <p class="small muted" style="margin-bottom:6px">Intenção do dia: <b>${esc(intencao)}</b>. Devoção do dia: ${DEVOCAO_SEMANA[dt.getDay()]}. Devoção do mês: ${DEVOCAO_MES[dt.getMonth()]}.</p>
       <div class="check" id="roteiro">
-        ${ROTEIRO.map(linhaRoteiro).join('')}
+        ${roteiro.map(linhaRoteiro).join('')}
       </div>
     </div>
 
@@ -1440,11 +1582,12 @@ function renderCalendario() {
   for (let i = 0; i < calMes.getDay(); i++) cells.push('<span class="empty"></span>');
   for (let d = 1; d <= ndias; d++) {
     const dt = D(y, m + 1, d), L = diaLiturgico(dt), jt = jejumTradicional(dt);
-    const mk = [jt.jejum ? 'J' : '', L.temporas ? 'T' : '', L.vigilia ? 'V' : ''].filter(Boolean).join(' ');
-    const rotulo = d + ' de ' + MESES[m] + ': ' + L.titulo + (jt.jejum && jt.abst ? ', jejum e abstinência' : jt.jejum ? ', jejum' : jt.abst ? ', abstinência' : '') + (L.temporas ? ', Quatro Têmporas' : '') + (L.vigilia ? ', vigília' : '');
+    const gd = diaSantoDeGuarda(dt), nvs = novenasEm(dt);
+    const mk = [jt.jejum ? 'J' : '', L.temporas ? 'T' : '', L.vigilia ? 'V' : '', gd ? 'G' : '', nvs.length ? 'N' : ''].filter(Boolean).join(' ');
+    const rotulo = d + ' de ' + MESES[m] + ': ' + L.titulo + (jt.jejum && jt.abst ? ', jejum e abstinência' : jt.jejum ? ', jejum' : jt.abst ? ', abstinência' : '') + (L.temporas ? ', Quatro Têmporas' : '') + (L.vigilia ? ', vigília' : '') + (gd ? ', dia santo de guarda' : '') + (nvs.length ? ', novena ' + nvs[0].n.curto : '');
     cells.push(`<button type="button" data-d="${d}"${same(dt, hoje) ? ' aria-current="date"' : ''} class="${same(dt, hoje) ? 'today' : ''} ${same(dt, calSel) ? 'sel' : ''} ${dt.getDay() === 0 ? 'sun' : ''}" aria-label="${esc(rotulo)}"><span>${d}</span><span class="mk">${mk}</span><span class="bar" style="background:var(--lit-${L.cor})"></span></button>`);
   }
-  const S = diaLiturgico(calSel), sjt = jejumTradicional(calSel);
+  const S = diaLiturgico(calSel), sjt = jejumTradicional(calSel), sgd = diaSantoDeGuarda(calSel), snv = novenasEm(calSel);
   $('#v-calendario').innerHTML = `
   <div class="stack-lg">
     <div class="row" style="justify-content:space-between">
@@ -1455,7 +1598,7 @@ function renderCalendario() {
       <div class="cal-scroll"><div class="cal" id="calGrid">${['D','S','T','Q','Q','S','S'].map(w => `<span class="wd">${w}</span>`).join('')}${cells.join('')}</div></div>
       <div class="legend" style="margin-top:12px">
         <span>${swatch('v')} violeta</span><span>${swatch('w')} branco</span><span>${swatch('g')} verde</span><span>${swatch('r')} vermelho</span><span>${swatch('p')} rosa</span><span>${swatch('n')} preto</span>
-        <span><b class="vr">J</b> jejum</span><span><b class="vr">T</b> Têmporas</span><span><b class="vr">V</b> vigília</span>
+        <span><b class="vr">J</b> jejum</span><span><b class="vr">T</b> Têmporas</span><span><b class="vr">V</b> vigília</span><span><b class="vr">G</b> dia santo de guarda</span><span><b class="vr">N</b> novena</span>
         <span><i class="lg-hoje" aria-hidden="true"></i> hoje</span><span><i class="lg-sel" aria-hidden="true"></i> selecionado</span>
       </div>
     </div>
@@ -1465,13 +1608,64 @@ function renderCalendario() {
       <div class="row"><span class="pill">${swatch(S.cor)} ${CORES[S.cor]}</span><span class="pill">${CLASSES[S.classe]}</span><span class="pill">${esc(S.tempo.nome)}</span></div>
       ${S.santo ? `<p class="small muted">${esc(S.santo)}</p>` : ''}
       <div class="fast"><div class="lbl">Jejum e abstinência (1917)</div><div class="st ${sjt.jejum || sjt.abst ? 'on' : ''}">${statusTxt(sjt)}</div><p class="small muted">${esc(sjt.nota)}</p></div>
+      ${sgd ? `<div class="fast"><div class="lbl">Dia santo de guarda</div><div class="st on">Missa obrigatória</div><p class="small muted">${esc(sgd)}. ${esc(NOTA_GUARDA)}</p></div>` : ''}
+      ${snv.map(({ n, dia }) => `<p class="small">Novena ${esc(n.curto)}, dia ${dia} de 9. <a href="#novena/${n.id}/${dia}">Abrir a novena</a></p>`).join('')}
       <p class="small muted">Mistérios do terço: ${MISTERIOS[MISTERIO_DO_DIA[calSel.getDay()]].nome}.</p>
+    </div>
+    <div class="folio stack">
+      <span class="rubrica">Dias santos de guarda</span>
+      <p class="small">${esc(LISTA_GUARDA)}</p>
+      <p class="small muted">${esc(NOTA_GUARDA)}</p>
+      <p class="small"><a href="#novena">Ver todas as novenas</a></p>
     </div>
   </div>`;
   $('#calGrid').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (!b) return; calSel = D(y, m + 1, +b.dataset.d); renderCalendario(); });
   $('#cPrev').addEventListener('click', () => { calMes = D(y, m, 1); renderCalendario(); });
   $('#cNext').addEventListener('click', () => { calMes = D(y, m + 2, 1); renderCalendario(); });
   $('#cHoje').addEventListener('click', () => { calMes = null; calSel = null; renderCalendario(); });
+}
+
+/* Novenas: lista (#novena) e texto de uma novena (#novena/<id>[/<dia>]) */
+let novArg = [];
+function sequenciaVeniHTML() {
+  const T = MISSAL.la.T['Pasc7-0'], PT = (MISSAL.pt.T || {})['Pasc7-0'];
+  const la = T.p.Sequentia, pt = PT && PT.Sequentia, est = [];
+  let cur = null, j = 0;
+  la.forEach(l => {
+    const [tp, tx] = [l.slice(0, 1), l.slice(2)];
+    if (tp === 's') { cur = null; return; }
+    if (!cur) { cur = { la: [], pt: [] }; est.push(cur); }
+    cur.la.push(tx); if (pt && pt[j] != null) cur.pt.push(pt[j]); j++;
+  });
+  const bloco = (linhas, cls) => `<div class="${cls}">${linhas.map(esc).join('<br>')}</div>`;
+  const corpo = est.map(e => LANG === 'la' ? bloco(e.la, 'la ptext') : LANG === 'pt' || !pt ? bloco(e.pt.length ? e.pt : e.la, 'ptext') : `<div class="pcols two">${bloco(e.la, 'la ptext')}${bloco(e.pt, 'ptext')}</div>`).join('<div style="height:10px"></div>');
+  return `<div class="prayer"><h3>Veni, Sancte Spiritus</h3><p class="small muted">Sequência da Missa de Pentecostes (Missal de 1962).</p>${corpo}</div>`;
+}
+function renderNovena() {
+  const hoje = HOJE(), el = $('#v-novena'), [id, dArg] = novArg, nov = NOVENAS.find(n => n.id === id);
+  if (!nov) {
+    el.innerHTML = `<div class="stack-lg"><div class="stack"><span class="rubrica">Devoção</span><h1>Novenas</h1><p class="muted">Nove dias de oração, ligados ao calendário. Oferecer uma novena é devoção privada: reze como puder, sem aflição.</p></div>
+      <div class="folio novlista">${NOVENAS.map(n => { const p = proximoPeriodoNovena(n, hoje), em = novenasEm(hoje).find(x => x.n === n); return `<a href="#novena/${n.id}"><span><b>${esc(n.nome)}</b><br><span class="small muted">${em ? 'Em curso: dia ' + em.dia + ' de 9' : dataCurta(p.ini) + ' a ' + dataCurta(p.fim) + ' de ' + p.fim.getFullYear()}</span></span><span aria-hidden="true">›</span></a>`; }).join('')}</div></div>`;
+    return;
+  }
+  const p = proximoPeriodoNovena(nov, hoje), emCurso = diff(p.ini, hoje) >= 0 && diff(p.ini, hoje) < 9;
+  const dia = Math.min(9, Math.max(1, +dArg || (emCurso ? diff(p.ini, hoje) + 1 : 1)));
+  const rot = emCurso ? `Dia ${dia} de 9` : `Dia ${dia} de 9 · começa em ${dataCurta(p.ini)}`;
+  el.innerHTML = `<div class="stack-lg">
+    <div class="stack"><span class="rubrica">Novena</span><h1>${esc(nov.nome)}</h1>
+      <p class="muted">${esc(nov.quando)}: ${dataCurta(p.ini)} a ${dataCurta(p.fim)} de ${p.fim.getFullYear()}.</p>
+      <p class="small">Intenção: ${esc(nov.intencao)}</p></div>
+    <div class="folio stack"><span class="rubrica">${esc(rot)}</span>
+      <p class="${capClasse(nov.dias[dia - 1]).trim()}">${esc(nov.dias[dia - 1])}</p>
+      <nav class="novdias" aria-label="Dias da novena">${nov.dias.map((_, i) => `<a href="#novena/${nov.id}/${i + 1}" aria-current="${i + 1 === dia}" aria-label="Dia ${i + 1}">${i + 1}</a>`).join('')}</nav></div>
+    <div class="folio stack"><span class="rubrica">Orações</span>${segLang('novLang')}
+      ${nov.oracoes.map(o => o === 'veni' ? '<div id="novVeni"><p class="small muted">Carregando a Sequência…</p></div>' : oracaoHTML(o)).join('')}
+      <p class="small muted"><a href="#novena">Todas as novenas</a></p></div></div>`;
+  ligarLang('novLang', renderNovena);
+  if (nov.oracoes.includes('veni')) {
+    carregarMissal().then(() => { const b = $('#novVeni'); if (b) b.innerHTML = sequenciaVeniHTML(); })
+      .catch(() => { const b = $('#novVeni'); if (b) b.innerHTML = '<p class="small muted">Não foi possível carregar a Sequência agora. Ela está na aba <a href="#missa">Missa</a>, no domingo de Pentecostes.</p>'; });
+  }
 }
 
 function renderJejum() {
@@ -2031,12 +2225,13 @@ function renderMestres() {
 }
 
 /* === 8. ROTEADOR ===================================================== */
-const VIEWS = { hoje: renderHoje, missa: renderMissa, rosario: renderRosario, calendario: renderCalendario, jejum: renderJejum, oracoes: renderOracoes, devocoes: renderDevocoes, consciencia: renderConsciencia, caderno: renderCaderno, mestres: renderMestres };
+const VIEWS = { hoje: renderHoje, missa: renderMissa, rosario: renderRosario, calendario: renderCalendario, novena: renderNovena, jejum: renderJejum, oracoes: renderOracoes, devocoes: renderDevocoes, consciencia: renderConsciencia, caderno: renderCaderno, mestres: renderMestres };
 const MAIS = ['calendario', 'jejum', 'devocoes', 'consciencia', 'caderno', 'mestres'];
 let vistaAtual = null, diaDaTela = null;
 function rota() {
   diaDaTela = iso(HOJE());
   let h = (location.hash || '#hoje').slice(1);
+  [h, ...novArg] = h.split('/');
   if (h === 'pureza') { store.set('consParte', 'pureza'); history.replaceState(null, '', '#consciencia'); h = 'consciencia'; }   /* rota antiga */
   const v = VIEWS[h] ? h : 'hoje';
   if (v !== 'consciencia') { veuAberto = false; exMarcas.clear(); }
