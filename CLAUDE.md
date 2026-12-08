@@ -103,7 +103,7 @@ HTML + CSS + JavaScript puro, sem bibliotecas, já como **PWA** instalável:
 - `icons/` — `icon.svg` (fonte) e PNGs 180/192/512 + maskable 512, gerados a partir do SVG.
 - `img/` — opcional: `imaculada.jpg` (pintura em domínio público) para o frontispício.
 - `img/misterios/` — gravuras dos mistérios do Rosário, só em **domínio público**: `<id>.jpg` com ids `gozoso-1`…`gozoso-5`, `doloroso-1`…`doloroso-5`, `glorioso-1`…`glorioso-5` (mesma ordem de `MISTERIOS`).
-  `img/misterios/creditos.json` é a lista (array, hoje `[]`) das gravuras disponíveis, um item por arquivo: `{ "id": "gozoso-1", "artista", "titulo", "data", "licenca", "url" }` (url = página de origem, ex. Wikimedia Commons).
+  `img/misterios/creditos.json` é a lista das gravuras disponíveis (hoje as 15: Dürer, *Vida da Virgem* e *Pequena Paixão*; Wierix, Assunção; todas do Wikimedia Commons, em domínio público), um item por arquivo: `{ "id": "gozoso-1", "artista", "titulo", "data", "licenca", "url" }` (url = página de origem, ex. Wikimedia Commons).
   Só os mistérios listados mostram imagem e linha de crédito; os demais mostram o emblema gravado. As imagens não entram no precache: o service worker as guarda em tempo de execução. Ao adicionar uma gravura, liste-a no `creditos.json` com todos os créditos e aumente `VERSAO`.
 
 Para testar localmente: `python3 -m http.server` na pasta e abrir `http://localhost:8000`

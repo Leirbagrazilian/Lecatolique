@@ -1,1 +1,122 @@
-[]
+[
+ {
+  "id": "gozoso-1",
+  "artista": "Albrecht Dürer",
+  "titulo": "A Anunciação (Vida da Virgem)",
+  "data": "c. 1500–1502",
+  "licenca": "domínio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Dürer_-_Life_of_the_Virgin_07.jpg"
+ },
+ {
+  "id": "gozoso-2",
+  "artista": "Albrecht Dürer",
+  "titulo": "A Visitação (Vida da Virgem)",
+  "data": "1503",
+  "licenca": "domínio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Dürer_-_Life_of_the_Virgin_08.jpg"
+ },
+ {
+  "id": "gozoso-3",
+  "artista": "Albrecht Dürer",
+  "titulo": "A Natividade (Vida da Virgem)",
+  "data": "c. 1504–1505",
+  "licenca": "domínio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Dürer_-_Life_of_the_Virgin_09.jpg"
+ },
+ {
+  "id": "gozoso-4",
+  "artista": "Albrecht Dürer",
+  "titulo": "A Apresentação no Templo (Vida da Virgem)",
+  "data": "1505",
+  "licenca": "domínio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Dürer_-_Life_of_the_Virgin_12.jpg"
+ },
+ {
+  "id": "gozoso-5",
+  "artista": "Albrecht Dürer",
+  "titulo": "Jesus entre os doutores (Vida da Virgem)",
+  "data": "1503",
+  "licenca": "domínio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Dürer_-_Life_of_the_Virgin_15.jpg"
+ },
+ {
+  "id": "doloroso-1",
+  "artista": "Albrecht Dürer",
+  "titulo": "Cristo no Horto (Pequena Paixão)",
+  "data": "1511",
+  "licenca": "domínio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Dürer_-_Small_Passion_10.jpg"
+ },
+ {
+  "id": "doloroso-2",
+  "artista": "Albrecht Dürer",
+  "titulo": "A Flagelação (Pequena Paixão)",
+  "data": "1511",
+  "licenca": "domínio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Dürer_-_Small_Passion_17_-_Flagellation.jpg"
+ },
+ {
+  "id": "doloroso-3",
+  "artista": "Albrecht Dürer",
+  "titulo": "A Coroação de espinhos (Pequena Paixão)",
+  "data": "1510",
+  "licenca": "domínio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Dürer_-_Small_Passion_18.jpg"
+ },
+ {
+  "id": "doloroso-4",
+  "artista": "Albrecht Dürer",
+  "titulo": "Cristo carrega a Cruz (Pequena Paixão)",
+  "data": "1511",
+  "licenca": "domínio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Dürer_-_Small_Passion_21_-_Bearing_of_the_Cross.jpg"
+ },
+ {
+  "id": "doloroso-5",
+  "artista": "Albrecht Dürer",
+  "titulo": "A Crucifixão (Pequena Paixão)",
+  "data": "1511",
+  "licenca": "domínio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Dürer_-_Small_Passion_24.jpg"
+ },
+ {
+  "id": "glorioso-1",
+  "artista": "Albrecht Dürer",
+  "titulo": "A Ressurreição (Pequena Paixão)",
+  "data": "1511",
+  "licenca": "domínio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Dürer_-_Small_Passion_29.jpg"
+ },
+ {
+  "id": "glorioso-2",
+  "artista": "Albrecht Dürer",
+  "titulo": "A Ascensão (Pequena Paixão)",
+  "data": "1511",
+  "licenca": "domínio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Dürer_-_Die_Himmelfahrt_Christi.jpg"
+ },
+ {
+  "id": "glorioso-3",
+  "artista": "Albrecht Dürer",
+  "titulo": "Pentecostes (Pequena Paixão)",
+  "data": "1511",
+  "licenca": "domínio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Dürer_-_Die_Ausgiessung_des_heiligen_Geistes.jpg"
+ },
+ {
+  "id": "glorioso-4",
+  "artista": "Johannes Wierix",
+  "titulo": "A Assunção da Virgem",
+  "data": "1570",
+  "licenca": "domínio público",
+  "url": "https://commons.wikimedia.org/wiki/File:De_hemelvaart_van_Maria_(tg-uact-856).jpg"
+ },
+ {
+  "id": "glorioso-5",
+  "artista": "Albrecht Dürer",
+  "titulo": "A Assunção e a Coroação da Virgem (Vida da Virgem)",
+  "data": "1510",
+  "licenca": "domínio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Dürer_-_Life_of_the_Virgin_18.jpg"
+ }
+]
