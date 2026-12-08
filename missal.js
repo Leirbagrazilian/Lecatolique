@@ -365,6 +365,7 @@ function renderMissa() {
     ${m.p.Prelude ? `<section class="folio mbloco" id="m-rito"><div class="mcab"><h2>${c.triduo ? tituloRito : 'Antes da Missa'}</h2><span class="mla">Ritus</span></div>${linhasHTML(m.p.Prelude, ptParte(m, 'Prelude'))}</section>` : ''}
     ${corpo}
 
+    ${preparacaoHTML()}
     ${emCasaHTML(dt)}
   </div>
 
@@ -424,6 +425,7 @@ function renderMissa() {
     if (alvo && (ini > 0 || !/evangelho|Evangelium/.test(id)) && /^\p{L}/u.test(alvo.textContent.trim())) alvo.classList.add('capitular');
   });
   ligarEmCasa(dt);
+  ligarPreparacao();
 }
 
 /* ---------- Barra do polegar: some ao rolar para baixo, volta ao rolar para cima ---------- */
@@ -438,6 +440,24 @@ function renderMissa() {
     y = ny;
   }, { passive: true });
 })();
+
+/* ---------- Preparação e ação de graças (data/oracoes.json, carregado sob demanda) ---------- */
+/* Latim: Divinum Officium (Post.txt, Ordo67.txt) e Wikisource latina (En ego). Sem notas de indulgência. */
+let mPrepAberta = false;
+function preparacaoHTML() {
+  return `<div class="folio"><details class="det" id="mPrep"${mPrepAberta ? ' open' : ''}><summary>Preparação e ação de graças</summary>
+    <div class="det-corpo" id="mPrepCorpo"><p class="small muted">Carregando…</p></div></details></div>`;
+}
+function ligarPreparacao() {
+  const det = document.getElementById('mPrep'), corpo = document.getElementById('mPrepCorpo'); if (!det) return;
+  det.addEventListener('toggle', () => { mPrepAberta = det.open; });
+  carregarOracoes().then(d => {
+    if (!corpo.isConnected) return;
+    const acao = d.acao.map(a => `<h3 class="par-h">${esc(a.t)}</h3>${a.sub ? `<p class="par-r">${esc(a.sub)}</p>` : ''}${parHTML(a.rows, MLANG)}`).join('');
+    corpo.innerHTML = `<h3 class="par-h">Preparação</h3>${parHTML(d.preparacao, MLANG)}
+      <h3 class="par-h">Ação de graças</h3><p class="par-r">Depois da Comunhão, em silêncio e sem pressa. A comunhão espiritual está logo abaixo, em "Domingo em casa".</p>${acao}`;
+  }).catch(() => { if (corpo.isConnected) corpo.innerHTML = '<p class="small muted">Não foi possível carregar essas orações. Abra o app uma vez com internet para guardá-las no aparelho.</p>'; });
+}
 
 /* ---------- Domingo em casa (o que já existia na aba) ---------- */
 function emCasaHTML(dt) {
