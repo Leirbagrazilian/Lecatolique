@@ -51,7 +51,7 @@ PREFACIO_TROCA = {'Sacramento': 'Nat', 'Baptista': 'Communis', 'Dedicatio': 'Com
                   'Sanctis': 'Communis', 'Adv': None, 'Chrismatis': None}
 
 TEMPORA_RE = re.compile(r'^(Adv[1-4]-[0-6]|Epi[1-6]-[0-6]|Quadp[1-3]-[0-6]|Quad[1-6]-[0-6]|Pasc[0-7]-[0-6]'
-                        r'|Pent[0-2][0-9]-[0-6]|PentEpi[3-6]-[0-6]|Nat1-0|Nat2-0|Nat0[2-5]|093-[356]|10-DUP)$')
+                        r'|Pent[0-2][0-9]-[0-6]|PentEpi[3-6]-[0-6]|Nat1-0|Nat2-0|Nat0[2-5]|Nat29|Nat3[01]|093-[356]|10-DUP)$')
 
 CITACAO = re.compile(r'^(?:[1-4]\s*)?[A-ZÆ][A-Za-zæëé]*\.?\s*:?\s*\d[\d\s:,.;\-–&a-zA-Zæë]*$')
 
@@ -365,10 +365,22 @@ def gerar(raiz_do):
     ordo['pf:PaschDie'] = converter(pref_pasc['Pasch'])
     for nome in ('C-common1962', 'C-Nat1962', 'C-Epi1962', 'C-Pasc1962', 'C-Asc1962', 'C-Pent1962', 'H-Pent'):
         ordo[nome] = converter(pref[nome])
+    # Quinta-feira Santa: a seção [Communicantes] da Missa in Cena Domini (Divinum Officium) traz o trecho
+    # próprio do Cânon (Communicantes, Hanc igitur, Quam oblationem e Qui pridie "hoc est hodie"), que
+    # substitui o do Ordinário até as palavras da Consagração. Inclui a linha de São José das rubricas de 1960.
+    quinta = d.secoes('Tempora/Quad6-4rm2', Contexto(tempus='Quadragesimæ', feria='5'))
+    if not quinta or not quinta.get('Communicantes'):
+        raise SystemExit('Quinta-feira Santa: seção [Communicantes] não encontrada')
+    linhas_q = []
+    for ln in converter(quinta['Communicantes']):
+        if ln == 's|' and (not linhas_q or linhas_q[-1] == 's|'):
+            continue  # o Divinum Officium separa os parágrafos com duas linhas "_"; basta um filete
+        linhas_q.append(ln)
+    ordo['C-Quad6-4'] = linhas_q
     oracoes = d.secoes('Ordo/Prayers', Contexto())
     for nome in ('Per Dominum', 'Per Dominum eiusdem', 'Per eundem', 'Per eumdem', 'Qui vivis', 'Qui tecum',
                  'Qui tecum eiusdem', 'Qui cum Patre', 'Gloria', 'Deo gratias', 'Dominus vobiscum',
-                 'Asperges me', 'Vidi aquam', 'Ultima Evangelium'):
+                 'Asperges me', 'Vidi aquam', 'Ultima Evangelium', 'Benedicamus Domino'):
         ordo['or:' + nome] = converter(oracoes[nome])
     gravar('la-ordo.json', ordo)
 

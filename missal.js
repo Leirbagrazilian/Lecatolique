@@ -40,7 +40,9 @@ const pad2 = n => String(n).padStart(2, '0');
 function chaveTempora(dt) {
   const y = dt.getFullYear(), k = datas(y), wd = dt.getDay(), m = dt.getMonth() + 1, d = dt.getDate();
   if (dt >= k.adv1 && dt < k.natal) return 'Adv' + (Math.floor(diff(k.adv1, dt) / 7) + 1) + '-' + wd;
-  if (m === 12 && d >= 25) return wd === 0 ? 'Nat1-0' : null;
+  /* 25 a 28/12: festas dos santos do Natal (Santoral). 29, 30 e 31/12: dias 5, 6 e 7 da oitava (Tempora/Nat29..Nat31, 2ª classe
+     nas rubricas de 1960), com o santo do dia só comemorado. Domingo na oitava: Nat1-0. */
+  if (m === 12 && d >= 25) return wd === 0 ? 'Nat1-0' : d >= 29 ? 'Nat' + d : null;
   if (m === 1 && d <= 13) {
     if (same(dt, k.santoNome)) return 'Nat2-0';
     if (d >= 2 && d <= 5) return 'Nat0' + d;
@@ -65,21 +67,22 @@ function chaveTempora(dt) {
 
 /* Retorna { opcoes: [{f, k, rotulo}], i } — f: 'T' (Tempo) ou 'S' (Santos) */
 function missasDoDia(dt) {
-  const L = diaLiturgico(dt), mmdd = chave(dt), s = SANTORAL[mmdd], LA = MISSAL.la, kal = MISSAL.kal[mmdd];
+  const L = diaLiturgico(dt), mmdd = chaveSanto(dt), LA = MISSAL.la;
   const uma = (f, k) => ({ opcoes: [{ f, k }], i: 0 });
+  /* santoChave: festa do Santoral cuja Missa vale neste dia (vence o Tempo ou veio transferida de outra data) */
+  const sk = L.santoChave, kal = MISSAL.kal[sk || mmdd];
   if (same(dt, L.k.cristoRei)) return uma('S', '10-DUr');
   if (mmdd === '12-25') return { opcoes: [['12-25m1', 'Da noite'], ['12-25m2', 'Da aurora'], ['12-25m3', 'Do dia']].map(([k, r]) => ({ f: 'S', k, rotulo: r })), i: 2 };
-  if (mmdd === '11-02' && LA.S['11-02m1']) return { opcoes: [1, 2, 3].map(n => ({ f: 'S', k: '11-02m' + n, rotulo: n + 'ª Missa' })), i: 0 };
+  /* Finados: as três Missas. Em domingo a comemoração passa para a segunda-feira 3/11 e o domingo fica com a sua Missa. */
+  if (sk === '11-02' && LA.S['11-02m1']) return { opcoes: [1, 2, 3].map(n => ({ f: 'S', k: '11-02m' + n, rotulo: n + 'ª Missa' })), i: 0 };
   const tk = chaveTempora(dt);
-  const santoVence = s && L.titulo === s.nome;
-  if (santoVence && kal && LA.S[kal.a]) return uma('S', kal.a);
+  if (sk && MISSAL.kal[sk] && LA.S[MISSAL.kal[sk].a]) return uma('S', MISSAL.kal[sk].a);
   if (tk && LA.T[tk]) {
     /* féria simples (4ª classe) com santo de 3ª classe no calendário de 1962 */
     if (L.classe === 4 && !L.domingo && kal && LA.S[kal.a] && LA.S[kal.a].c <= 3) return uma('S', kal.a);
     return uma('T', tk);
   }
   if (kal && LA.S[kal.a]) return uma('S', kal.a);
-  if (dt.getMonth() === 11 && dt.getDate() >= 26) return uma('T', 'Nat1-0');   /* Oitava do Natal: qualquer dia sem festa própria */
   const dom = add(dt, -dt.getDay());
   const dk = chaveTempora(dom);
   return dk && LA.T[dk] ? uma('T', dk) : uma('T', 'Pent24-0');
@@ -111,7 +114,12 @@ function contexto(dt, m) {
     oitavaPascoa: ep >= 0 && ep <= 6,
     tracto: ['septuagesima', 'quaresma', 'paixao', 'semanasanta'].includes(t),
     gradPascal: ep >= 0 && ep <= 55,
-    triduo: m.f === 'T' && /^Quad6-[56]/.test(m.k)
+    triduo: m.f === 'T' && /^Quad6-[56]/.test(m.k),
+    /* Quinta-feira Santa (Missa in Cena Domini): Cânon próprio, Benedicamus Domino, sem bênção final, sem "Qui dixisti",
+       sem Último Evangelho, 3º Agnus "miserere nobis", sem orações leoninas (Divinum Officium, Tempora/Quad6-4rm2: Rule). */
+    quintaSanta: m.f === 'T' && m.k === 'Quad6-4',
+    /* Sem Último Evangelho: Quinta-feira Santa, Domingo de Ramos e 3ª Missa do Natal (Rule "no Ultima Evangelium", rubricas de 1960) */
+    semUltimoEv: (m.f === 'T' && (m.k === 'Quad6-4' || m.k === 'Quad6-0')) || (m.f === 'S' && m.k === '12-25m3')
   };
 }
 
@@ -266,7 +274,14 @@ function condOK(cond, m, c) {
     case 'domingo': return c.domingo;
     case 'costume': return true;
     case 'iteAleluia': return !c.defuntos && c.oitavaPascoa;
-    case 'iteComum': return !c.defuntos && !c.oitavaPascoa;
+    case 'iteComum': return !c.defuntos && !c.oitavaPascoa && !c.quintaSanta;
+    case 'quintaSanta': return c.quintaSanta;
+    case 'canonComum': return !c.quintaSanta;
+    case 'agnusPax': return !c.defuntos && !c.quintaSanta;           /* na Quinta-feira Santa o 3º Agnus também diz "miserere nobis" */
+    case 'quiDixisti': return !c.defuntos && !c.quintaSanta;         /* a oração "Domine Iesu Christe, qui dixisti" (da paz) é omitida */
+    case 'bencao': return !c.defuntos && !c.quintaSanta;
+    case 'ultimoEv': return !c.semUltimoEv;
+    case 'leoninas': return !c.quintaSanta;
     default: return true;
   }
 }
@@ -462,16 +477,16 @@ function ligarPreparacao() {
 /* ---------- Domingo em casa (o que já existia na aba) ---------- */
 function emCasaHTML(dt) {
   const dom = dt.getDay() === 0 ? dt : add(dt, 7 - dt.getDay());
-  const ultConf = store.get('ultimaConfissao', '');
+  const ultConf = store.iso('ultimaConfissao');
   const dias = ultConf ? diff(fromIso(ultConf), HOJE()) : null;
-  const domMarc = store.get('domingo:' + iso(dom), {});
+  const domMarc = store.obj('domingo:' + iso(dom));
   return `
     <div class="folio">
       <span class="rubrica">Domingo em casa · ${dataCurta(dom)}</span>
       <div class="stack">
-        <p>Vá à Missa com o seu pároco e, em casa, una-se à liturgia tradicional do dia.</p>
+        <p>Participe da Missa da sua paróquia e, em casa, una-se à liturgia tradicional do dia.</p>
         <div class="check" id="domCheck">
-          ${[['missa', 'Missa com o seu pároco.'], ['proprio', 'Ler o Próprio da Missa de 1962 do dia (acima, em "Só o Próprio").'], ['comunhao', 'Comunhão espiritual, sobretudo se não puder comungar sacramentalmente.'], ['terco', 'Terço em família.'], ['evangelho', 'Evangelho do domingo com um bom comentário.']].map(([id, t]) =>
+          ${[['missa', 'Missa dominical, onde você puder ir.'], ['proprio', 'Ler o Próprio da Missa de 1962 do dia (acima, em "Só o Próprio").'], ['comunhao', 'Comunhão espiritual, sobretudo se não puder comungar sacramentalmente.'], ['terco', 'Terço em família.'], ['evangelho', 'Evangelho do domingo com um bom comentário.']].map(([id, t]) =>
             `<label for="d-${id}"><input type="checkbox" id="d-${id}" data-id="${id}" ${domMarc[id] ? 'checked' : ''}><span class="t">${esc(t)}</span></label>`).join('')}
         </div>
       </div>
@@ -487,7 +502,7 @@ function emCasaHTML(dt) {
       <div class="folio stack">
         <span class="rubrica">Confissão</span>
         <label class="field" for="conf"><span>Última confissão</span><input type="date" id="conf" value="${esc(ultConf)}"></label>
-        <p class="${dias != null && dias > 30 ? 'rub' : 'muted'}">${dias == null ? 'Anote a data para acompanhar.' : dias === 0 ? 'Hoje. Deo gratias!' : 'Há ' + dias + ' dias.' + (dias > 30 ? ' Que tal marcar com o seu pároco?' : '')}</p>
+        <p class="${dias != null && dias > 30 ? 'rub' : 'muted'}">${dias == null ? 'Anote a data para acompanhar.' : dias === 0 ? 'Hoje. Deo gratias!' : 'Há ' + dias + ' dias.' + (dias > 30 ? ' Que tal marcar uma confissão?' : '')}</p>
       </div>
     </div>`;
 }
@@ -495,7 +510,7 @@ function ligarEmCasa(dt) {
   const dom = dt.getDay() === 0 ? dt : add(dt, 7 - dt.getDay());
   $('#domCheck').addEventListener('change', e => {
     const id = e.target.dataset.id; if (!id) return;
-    const m = store.get('domingo:' + iso(dom), {}); m[id] = e.target.checked; store.set('domingo:' + iso(dom), m);
+    const m = store.obj('domingo:' + iso(dom)); m[id] = e.target.checked; store.set('domingo:' + iso(dom), m);
   });
   $('#tlm').addEventListener('input', e => store.set('tlm', e.target.value));
   $('#conf').addEventListener('change', e => { store.set('ultimaConfissao', e.target.value); renderMissa(); });

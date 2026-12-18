@@ -162,8 +162,8 @@ const FM_MESTRES = [
     ['garrigou', 'Pe. Réginald Garrigou-Lagrange', '1877–1964', 'Dominicano francês, professor no Angelicum, em Roma, durante décadas. Foi um dos grandes tomistas do século XX e ensinou a unir a teologia e a vida de oração.', ['As Três Idades da Vida Interior', 'Deus: Sua Existência e Sua Natureza', 'A Providência'], 'Uma obra de cada vez, com calma; é leitura de estudo.', 'Obra protegida. Só indicação.']
   ]],
   ['Tradição recente', [
-    ['lefebvre', 'Dom Marcel Lefebvre', '1905–1991', 'Arcebispo francês, missionário na África e fundador da Fraternidade Sacerdotal São Pio X (1970). Defendeu a Missa tradicional e a doutrina anterior às reformas do Concílio Vaticano II.', ['Itinéraire spirituel', 'Lettre ouverte aux catholiques perplexes (1985)', 'Ils l\'ont découronné (1987)'], 'Os livros de espiritualidade e de doutrina, antes dos escritos de controvérsia.', 'Obra protegida. Só indicação de livros.', [['Sermões', 'Dom Lefebvre sermão'], ['Conferências legendadas', 'Dom Lefebvre conferência legendado']]],
-    ['castromayer', 'Dom Antônio de Castro Mayer', '1904–1991', 'Bispo de Campos (RJ) de 1949 a 1981, zelou pela liturgia e pela doutrina tradicionais em sua diocese. Do clero de Campos nasceu a Administração Apostólica Pessoal São João Maria Vianney, hoje em plena comunhão com Roma.', ['Cartas pastorais e instruções ao clero e aos fiéis'], 'Uma biografia ou as cartas pastorais, buscadas em publicações da Administração Apostólica.', 'Obra protegida. Só indicação.'],
+    ['lefebvre', 'Dom Marcel Lefebvre', '1905–1991', 'Arcebispo francês, missionário na África e fundador da Fraternidade Sacerdotal São Pio X (1970). Defendeu a Missa tradicional e a doutrina anterior às reformas do Concílio Vaticano II. Em 30 de junho de 1988 consagrou quatro bispos da Fraternidade sem mandato pontifício, ato que a Santa Sé declarou cismático e puniu com excomunhão.', ['Itinéraire spirituel', 'Lettre ouverte aux catholiques perplexes (1985)', 'Ils l\'ont découronné (1987)'], 'Os livros de espiritualidade e de doutrina, antes dos escritos de controvérsia.', 'Obra protegida. Só indicação de livros.', [['Sermões', 'Dom Lefebvre sermão'], ['Conferências legendadas', 'Dom Lefebvre conferência legendado']]],
+    ['castromayer', 'Dom Antônio de Castro Mayer', '1904–1991', 'Bispo de Campos (RJ) de 1949 a 1981, zelou pela liturgia e pela doutrina tradicionais em sua diocese. Em 1988 foi co-consagrante dos quatro bispos da Fraternidade São Pio X, sem mandato pontifício. Do clero da União Sacerdotal São João Maria Vianney, que ele apoiou, nasceu a Administração Apostólica Pessoal São João Maria Vianney, erigida em 2002 e em plena comunhão com Roma.', ['Cartas pastorais e instruções ao clero e aos fiéis'], 'Uma biografia ou as cartas pastorais, buscadas em publicações da Administração Apostólica.', 'Obra protegida. Só indicação.'],
     ['wagner', 'Pe. Leonardo Wagner', 'Administração Apostólica São João Maria Vianney', 'Sacerdote ligado à Administração Apostólica Pessoal São João Maria Vianney, em Campos (RJ), que celebra a Missa tradicional em plena comunhão com Roma.', ['Pregações e aulas em vídeo'], 'Uma pregação curta, em vídeo.', 'Conteúdo do próprio autor. Só indicação.', [['Vídeos', 'Padre Leonardo Wagner'], ['Administração Apostólica', 'Administração Apostólica São João Maria Vianney Missa']]],
     ['paulo', 'Pe. Paulo Ricardo', 'Arquidiocese de Cuiabá', 'Sacerdote brasileiro conhecido pelos cursos e pregações de formação católica na internet.', ['Cursos e pregações em vídeo'], 'Um curso curto, em vídeo.', 'Conteúdo do próprio autor. Só indicação.', [['Vídeos', 'Padre Paulo Ricardo'], ['Sobre a Missa', 'Padre Paulo Ricardo Santa Missa']]]
   ]]
@@ -202,7 +202,7 @@ const catNorm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').to
 const catTemPt = e => !!(e.pergunta && e.resposta);
 /* índice (0..N-1) da pergunta do dia, a partir de catIni; null se ainda não começou */
 function catDoDia(dt) {
-  const ini = store.get('catIni', ''); if (!ini || typeof ini !== 'string') return null;
+  const ini = store.iso('catIni'); if (!ini) return null;
   const d = diff(fromIso(ini), dt || HOJE());
   return ((d % CAT_N) + CAT_N) % CAT_N;
 }
@@ -214,12 +214,16 @@ function catBuscar(q) {
   for (let i = 0; i < CAT.length; i++) if (ws.every(w => CAT_IDX[i].includes(w))) out.push(CAT[i]);
   return out;
 }
+/* Perguntas do Catecismo de 1905 cuja disciplina difere da do Código de 1917 (jejum de Advento, abstinência aos sábados, idades, núpcias) */
+const CAT_DISC_1905 = [483, 485, 487, 490, 493, 494, 505];
+const CAT_DISC_NOTA = 'Disciplina de 1905; o app segue a do Código de 1917 (aba Jejum).';
+const catDisc1905 = n => CAT_DISC_1905.indexOf(n) >= 0;
 function catEntradaHTML(e, ctx) {
   const lang = store.get('catLang', 'pt') === 'it' ? 'it' : 'pt', pt = catTemPt(e), usaPt = lang === 'pt' && pt;
   const q = usaPt ? e.pergunta : e.domanda, r = usaPt ? e.resposta : e.risposta;
   return `<div class="cat-q"><div class="meta"><span class="rubrica">nº ${e.n}</span>${lang === 'pt' && !pt ? '<span class="small muted">tradução em preparo</span>' : ''}</div>
     ${ctx ? `<p class="small muted">${esc(catRotulo(e, 'parte') + (e.capitolo ? ' · ' + catRotulo(e, 'capitulo') : ''))}</p>` : ''}
-    <p${usaPt ? '' : ' lang="it"'}><b>${esc(q)}</b></p><p class="ptext"${usaPt ? '' : ' lang="it"'}>${esc(r)}</p></div>`;
+    <p${usaPt ? '' : ' lang="it"'}><b>${esc(q)}</b></p><p class="ptext"${usaPt ? '' : ' lang="it"'}>${esc(r)}</p>${catDisc1905(e.n) ? `<p class="small muted"><i>${esc(CAT_DISC_NOTA)}</i></p>` : ''}</div>`;
 }
 function catRotulo(e, campo) {
   const lang = store.get('catLang', 'pt') === 'it' ? 'it' : 'pt';
@@ -251,13 +255,13 @@ function fmRedesenhar(foco) { renderFormacao(); fmFoco(foco); }
 function fmCatecismoHTML() {
   const lang = store.get('catLang', 'pt') === 'it' ? 'it' : 'pt';
   const topo = `<div class="folio stack"><span class="rubrica">Catecismo Maior de São Pio X (1905)</span>
-    <p class="muted">A doutrina cristã em perguntas e respostas. O texto original é italiano, em domínio público; a tradução para o português é de apoio, feita para este app. O nº é a numeração do app, na ordem do livro, e não a numeração oficial. As normas disciplinares são as de 1905 (por exemplo, o jejum eucarístico desde a meia-noite); hoje vale o jejum eucarístico de Pio XII (1957), explicado na aba Jejum.</p>
+    <p class="muted">A doutrina cristã em perguntas e respostas. O texto original é italiano, em domínio público; a tradução para o português é de apoio, feita para este app. O nº é a numeração do app, na ordem do livro, e não a numeração oficial. As normas disciplinares são as de 1905 (jejum de Advento, abstinência também aos sábados, idades do jejum, tempos de núpcias, jejum eucarístico desde a meia-noite). O app segue a disciplina tradicional do Código de 1917, com o jejum eucarístico de Pio XII (1957), explicada na aba Jejum; onde as duas diferem, as perguntas trazem um aviso.</p>
     <div class="seg" role="group" aria-label="Idioma do Catecismo" id="catLangSeg"><button type="button" data-act="catlang" data-v="pt" aria-pressed="${lang === 'pt'}">Português</button><button type="button" data-act="catlang" data-v="it" aria-pressed="${lang === 'it'}">Italiano</button></div></div>`;
   if (!CAT) {
     return topo + `<div class="folio stack" id="catCarga"><p class="muted" role="status">${FM.catErro ? 'Não foi possível carregar o Catecismo agora (talvez sem conexão).' : 'Carregando o Catecismo...'}</p>${FM.catErro ? '<div><button type="button" class="btn" data-act="catretry">Tentar de novo</button></div>' : ''}</div>`;
   }
   /* pergunta do dia */
-  const idx = catDoDia(), ini = store.get('catIni', '');
+  const idx = catDoDia(), ini = store.iso('catIni');
   const dia = idx === null
     ? `<p class="muted">Uma pergunta por dia, em ordem, a partir da data em que começar. Sem pressa e sem cobrança.</p><div><button type="button" class="btn primario" data-act="catini">Começar hoje</button></div>`
     : `${catEntradaHTML(CAT[idx], true)}
@@ -379,7 +383,7 @@ function fmBibliaHTML() {
   else if (lido >= M) ctl = `<p>Plano concluído. Deo gratias.</p>`;
   else {
     const d = dias[lido];
-    ctl = `<p class="small muted">Dia ${lido + 1} de ${M}${st.ini ? ' · começou em ' + esc(dataCurta(fromIso(st.ini))) : ''}</p>
+    ctl = `<p class="small muted">Dia ${lido + 1} de ${M}${isoOk(st.ini) ? ' · começou em ' + esc(dataCurta(fromIso(st.ini))) : ''}</p>
       ${d.ref ? `<p class="bib-ref">${esc(d.ref)}</p>` : `<p>${esc(d.nota)}</p>`}
       <div class="bar-prog" aria-hidden="true"><i style="width:${Math.round(lido / M * 100)}%"></i></div>
       <div class="row"><button type="button" class="btn primario" data-act="bibli">${d.ref ? 'Li hoje' : 'Feito'}</button>${lido > 0 ? '<button type="button" class="linkbtn" data-act="bibvolta">Voltar um dia</button>' : ''}</div>

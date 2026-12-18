@@ -295,3 +295,66 @@ A vossa bênção, Deus clementíssimo, pela qual vive toda criatura, santifique
 Todas as nações que criastes virão e vos adorarão, Senhor, e glorificarão o vosso nome; porque vós sois grande e fazeis maravilhas; só vós sois Deus, aleluia.
 # Postcommunio
 Deus eterno e todo-poderoso, que nos criastes e redimistes, olhai propício para os nossos votos e dignai-vos receber com rosto sereno e benigno o sacrifício da hóstia salutar que oferecemos à vossa majestade em honra do nome do vosso Filho, Nosso Senhor Jesus Cristo; para que, derramada sobre nós a vossa graça, sob o glorioso nome de Jesus, nos alegremos, como sinal da predestinação eterna, de ver os nossos nomes escritos no céu.
+
+// Dias 5, 6 e 7 da oitava do Natal (29, 30 e 31/12; 2ª classe nas rubricas de 1960). O Divinum Officium usa
+// Tempora/Nat29, Nat30 e Nat31, que repetem as partes das Missas 2 e 3 do Natal (a Epístola e o Evangelho
+// são os da Missa da aurora; o resto, o da Missa do dia). O santo do dia só é comemorado.
+=== T:Nat30
+# Introitus
+@S:12-25m3
+# Oratio
+@S:12-25m3
+# Lectio
+@S:12-25m2
+# Graduale
+@S:12-25m3
+# Evangelium
+@S:12-25m2
+# Offertorium
+@S:12-25m3
+# Secreta
+@S:12-25m3
+# Communio
+@S:12-25m3
+# Postcommunio
+@S:12-25m3
+
+=== T:Nat29
+# Introitus
+@T:Nat30
+# Oratio
+@T:Nat30
+# Lectio
+@T:Nat30
+# Graduale
+@T:Nat30
+# Evangelium
+@T:Nat30
+# Offertorium
+@T:Nat30
+# Secreta
+@T:Nat30
+# Communio
+@T:Nat30
+# Postcommunio
+@T:Nat30
+
+=== T:Nat31
+# Introitus
+@T:Nat30
+# Oratio
+@T:Nat30
+# Lectio
+@T:Nat30
+# Graduale
+@T:Nat30
+# Evangelium
+@T:Nat30
+# Offertorium
+@T:Nat30
+# Secreta
+@T:Nat30
+# Communio
+@T:Nat30
+# Postcommunio
+@T:Nat30
