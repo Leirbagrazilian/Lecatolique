@@ -18,10 +18,15 @@ try { var t = JSON.parse(localStorage.getItem('stp:tema')); if (t === 'dia') doc
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="preload" href="fonts/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Fontes hospedadas (SIL OFL, ver fonts/OFL-*.txt): fontes variáveis, só latim e latim estendido (æ, ǽ, macrons do latim litúrgico). */
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/eb-garamond-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/eb-garamond-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/eb-garamond-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/eb-garamond-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500 600;font-display:swap;src:url(fonts/cormorant-garamond-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500 600;font-display:swap;src:url(fonts/cormorant-garamond-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 /* Estética (Fase 1): missal encadernado, em dois temas. Dia = pergaminho; Vigília = ébano sépia.
    Tokens abaixo; cantos de 4px (controles) e 6px (folios e folhas); filetes de 1px; NENHUMA sombra
    (exceções: sublinhado interno do .seg); sem gradientes. Tipos: EB Garamond (texto, versaletes) e Cormorant Garamond (títulos). */
@@ -502,6 +507,7 @@ dialog.sheet .opt-row{display:flex;flex-direction:column;gap:var(--s3);padding-b
     <a class="brand" href="#hoje" aria-label="Sub Tuum Praesidium, início"><span class="cruz" aria-hidden="true">✠</span>Sub tuum praesidium</a>
     <button type="button" class="temabtn" id="temaBtn" aria-label="Tema: Automático. Tocar para alternar"></button>
   </header>
+  <p class="small" id="swNovo" hidden><button type="button" class="linkbtn" id="swNovoBtn">Nova versão disponível — tocar para atualizar</button></p>
   <div class="toast" id="temaAviso" role="status" aria-live="polite"></div>
 
   <main>
@@ -853,7 +859,8 @@ const ORACOES = {
     la: 'Gloria Patri, et Filio, et Spiritui Sancto. Sicut erat in principio, et nunc, et semper, et in saecula saeculorum. Amen.',
     pt: 'Glória ao Pai, ao Filho e ao Espírito Santo. Assim como era no princípio, agora e sempre, e por todos os séculos dos séculos. Amém.' },
   fatima: { t: 'Oração de Fátima',
-    la: 'O mi Iesu, dimitte nobis debita nostra, libera nos ab igne inferni, conduc in caelum omnes animas, praesertim illas quae maxime indigent misericordia tua.',
+    /* Latim: la.wikisource.org, "Oratio Fatimae" (Precationes christianae), copiado sem alterações. */
+    la: 'Domine Iesu, dimitte nobis debita nostra, salva nos ab igne inferiori, perduc in caelum omnes animas, praesertim eas, quae misericordiae tuae maxime indigent.',
     pt: 'Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o Céu e socorrei principalmente as que mais precisarem.' },
   salve: { t: 'Salve-Rainha',
     la: 'Salve, Regina, Mater misericordiae, vita, dulcedo, et spes nostra, salve. Ad te clamamus, exsules filii Hevae. Ad te suspiramus, gementes et flentes in hac lacrimarum valle. Eia ergo, advocata nostra, illos tuos misericordes oculos ad nos converte. Et Iesum, benedictum fructum ventris tui, nobis post hoc exsilium ostende. O clemens, o pia, o dulcis Virgo Maria.\n℣. Ora pro nobis, sancta Dei Genetrix.\n℟. Ut digni efficiamur promissionibus Christi.',
@@ -871,8 +878,8 @@ const ORACOES = {
     pt: 'Divino Coração de Jesus, eu vos ofereço, pelo Coração Imaculado de Maria, as orações, obras e sofrimentos deste dia, em reparação das ofensas que vos são feitas e por todas as intenções pelas quais vos imolais continuamente sobre o altar. Amém.' },
   comunhao: { t: 'Comunhão espiritual (Santo Afonso de Ligório)',
     pt: 'Meu Jesus, eu creio que estais presente no Santíssimo Sacramento. Amo-vos sobre todas as coisas e desejo receber-vos em minha alma. Já que agora não posso receber-vos sacramentalmente, vinde ao menos espiritualmente ao meu coração. Como se já vos tivesse recebido, eu vos abraço e me uno todo a vós. Não permitais que eu jamais me separe de vós. Amém.' },
+  /* Sem latim: a versão latina que estava aqui não tem fonte verificada (não está no Divinum Officium nem na Wikisource latina). */
   contricao: { t: 'Ato de contrição',
-    la: 'Deus meus, ex toto corde paenitet me omnium meorum peccatorum, eaque detestor, quia peccando, non solum poenas a te iuste statutas promeritus sum, sed praesertim quia offendi te, summum bonum, ac dignum qui super omnia diligaris. Ideo firmiter propono, adiuvante gratia tua, de cetero me non peccaturum peccandique occasiones proximas fugiturum. Amen.',
     pt: 'Meu Deus, porque sois infinitamente bom e digno de ser amado sobre todas as coisas, arrependo-me de todo o coração de vos ter ofendido e proponho firmemente, com o auxílio da vossa graça, emendar-me e nunca mais vos ofender. Amém.' },
   inmanus: { t: 'Antes de dormir',
     la: 'In manus tuas, Domine, commendo spiritum meum.',
@@ -885,8 +892,8 @@ const ORACOES = {
   saomiguel: { t: 'São Miguel Arcanjo',
     la: "Sancte Míchaël Archángele, defénde nos in prǽlio; contra nequítiam et insídias diáboli esto præsídium. Imperet illi Deus, súpplices deprecámur: tuque, Princeps milítiæ cæléstis, sátanam aliósque spíritus malígnos, qui ad perditiónem animárum pervagántur in mundo, divína virtúte in inférnum detrúde. Amen.",
     pt: "São Miguel Arcanjo, defendei-nos no combate; sede o nosso amparo contra a maldade e as ciladas do demônio. Ordene-lhe Deus, instantemente o pedimos; e vós, Príncipe da milícia celeste, pela virtude divina, precipitai no inferno a Satanás e aos outros espíritos malignos que andam pelo mundo para perder as almas. Amém." },
+  /* Sem latim: o latim anterior não tem fonte verificada (não está no Divinum Officium nem na Wikisource latina). */
   saojose: { t: 'São José, guarda das virgens',
-    la: 'Virginum custos et pater, sancte Ioseph, cuius fideli custodiae ipsa Innocentia Christus Iesus et Virgo virginum Maria commissa fuit: te per hoc utrumque carissimum pignus Iesum et Mariam obsecro et obtestor, ut me ab omni immunditia praeservatum, mente incontaminata, puro corde et casto corpore Iesu et Mariae semper facias castissime famulari. Amen.',
     pt: 'Guarda e pai das virgens, São José, a cuja fiel guarda foram confiados a própria Inocência, Cristo Jesus, e a Virgem das virgens, Maria: por estes dois penhores tão queridos, Jesus e Maria, eu vos peço e suplico que, preservado de toda impureza, com a mente sem mancha, o coração puro e o corpo casto, me façais servir sempre a Jesus e a Maria em perfeita castidade. Amém.' }
 };
 
@@ -970,7 +977,7 @@ const TEMAS = {
     { t: 'O juízo particular', d: 'Logo depois da morte, a alma é julgada sobre toda a sua vida.', ref: 'Catecismo de São Pio X, Dos Novíssimos' },
     { t: 'O Céu', d: 'Ver a Deus face a face, para sempre. Nem olho viu, nem ouvido ouviu.', ref: '1Cor 2,9' },
     { t: 'O Inferno', d: 'A Igreja ensina que existe e é eterno. Meditar nele leva à conversão sincera.', ref: 'Mt 25,41-46' },
-    { t: 'A brevidade da vida', d: 'O tempo passa e não volta. O que você está fazendo dele?', ref: 'Sl 89' }
+    { t: 'A brevidade da vida', d: 'O tempo passa e não volta. O que você está fazendo dele?', ref: 'Sl 89 (90)' }
   ]
 };
 
@@ -994,14 +1001,14 @@ const PENITENCIAS = [
 const EXAME = [
   ['1º Mandamento', ['Rezei todos os dias?', 'Duvidei voluntariamente de alguma verdade da fé?', 'Dei crédito a superstições, horóscopo ou espiritismo?', 'Comunguei em pecado mortal?']],
   ['2º Mandamento', ['Usei o nome de Deus em vão?', 'Jurei sem necessidade ou falsamente?', 'Deixei de cumprir promessa feita a Deus?']],
-  ['3º Mandamento', ['Faltei à Missa no domingo ou dia santo por culpa minha?', 'Cheguei atrasado por descuido?', 'Trabalhei sem necessidade no domingo?']],
-  ['4º Mandamento', ['Fui desobediente ou desrespeitoso com pais e superiores?', 'Descuidei dos deveres de família?']],
+  ['3º Mandamento', ['Faltei à Missa no domingo ou dia santo por culpa minha?', 'Cheguei com atraso por descuido?', 'Trabalhei sem necessidade no domingo?']],
+  ['4º Mandamento', ['Faltei com a obediência ou o respeito a pais e superiores?', 'Descuidei dos deveres de família?']],
   ['5º Mandamento', ['Guardei ódio ou rancor?', 'Desejei mal a alguém?', 'Dei mau exemplo?', 'Prejudiquei minha saúde por excesso?']],
   ['6º e 9º Mandamentos', ['Consenti em pensamentos ou desejos impuros?', 'Olhei conteúdo impuro?', 'Pratiquei atos contra a castidade?']],
-  ['7º e 10º Mandamentos', ['Roubei ou danifiquei algo alheio?', 'Fui desonesto no trabalho?', 'Invejei os bens dos outros?']],
+  ['7º e 10º Mandamentos', ['Roubei ou danifiquei algo alheio?', 'Agi com desonestidade no trabalho?', 'Invejei os bens dos outros?']],
   ['8º Mandamento', ['Menti?', 'Caluniei ou falei mal dos outros sem necessidade?', 'Julguei temerariamente?']],
   ['Preceitos da Igreja', ['Guardei o jejum e a abstinência?', 'Confessei-me ao menos uma vez no ano?', 'Comunguei pela Páscoa?']],
-  ['Pecados capitais', ['Em qual caí hoje: soberba, avareza, luxúria, ira, gula, inveja ou preguiça?']]
+  ['Pecados capitais', ['Algum destes me dominou hoje: soberba, avareza, luxúria, ira, gula, inveja ou preguiça?']]
 ];
 
 const DEVOCAO_SEMANA = ['Santíssima Trindade','Espírito Santo e almas do Purgatório','Santos Anjos','São José','Santíssimo Sacramento','Paixão do Senhor e Sagrado Coração','Nossa Senhora'];
@@ -1290,7 +1297,7 @@ function jejumTradicional(input) {
   if (quaresma) {
     /* Dia santo de guarda na Quaresma (São José, 19/3): a exceção "excepto festo tempore Quadragesimae" mantém o jejum e a abstinência. */
     const ab = same(dt, k.cinzas) || wd === 5 || wd === 6 || !!L.temporas;
-    let nota = ab ? 'Dia de jejum e abstinência da Quaresma.' : 'Dia de jejum da Quaresma (carne permitida só na refeição principal, conforme o costume local).';
+    let nota = ab ? 'Dia de jejum e abstinência da Quaresma.' : 'Dia de jejum da Quaresma (carne permitida só na refeição principal).';
     if (same(dt, k.sabadoSanto)) nota = 'Sábado Santo: dia de jejum e abstinência da Quaresma; o jejum e a abstinência terminam ao meio-dia (cân. 1252 §4).';
     else if (diaSantoDeGuarda(dt)) nota += ' Dia santo de guarda na Quaresma: o jejum e a abstinência não cessam (cân. 1252 §4, "excepto festo tempore Quadragesimae").';
     return { jejum: true, abst: ab, nota };
@@ -1431,15 +1438,30 @@ function avisoDoDia(input, ultConf) {
   if (nv) return 'Amanhã começa a novena ' + nv.curto + '.';
   const sept = same(add(dt, 7), k.septuagesima) ? k.septuagesima : null;
   if (sept) return 'A Septuagésima começa em 7 dias (' + dataCurta(sept) + '). Já se prepara a Quaresma.';
-  if (ultConf) { const d = diff(fromIso(ultConf), dt); if (d > 30) return 'Já faz um tempo desde a última confissão. Quando puder, procure um confessor.'; }
+  if (isoOk(ultConf)) { const d = diff(fromIso(ultConf), dt); if (d > 30) return 'Já faz um tempo desde a última confissão. Quando puder, procure um confessor.'; }
   return null;
 }
 
 /* === 5. ARMAZENAMENTO ================================================ */
 /* Tudo fica no navegador (localStorage). No app real, trocar por armazenamento com backup. */
+const isoOk = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && iso(fromIso(s)) === s;   /* data ISO real (rejeita lixo e 2026-02-31) */
+const ehObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const store = {
-  get(k, d) { try { const v = localStorage.getItem('stp:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem('stp:' + k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  /* ok (opcional): validador do tipo esperado; se o valor guardado não passar, devolve o padrão d. */
+  get(k, d, ok) { try { const v = localStorage.getItem('stp:' + k); if (v == null) return d; const x = JSON.parse(v); return ok && !ok(x) ? d : x; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('stp:' + k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+  arr(k) { return this.get(k, [], Array.isArray); },              /* sempre uma lista */
+  obj(k) { return this.get(k, {}, ehObj); },                       /* sempre um objeto simples */
+  iso(k) { return this.get(k, '', isoOk); },                       /* data ISO válida ou '' (nunca "NaN dias") */
+  /* Caderno: valor corrompido não quebra a tela e não é apagado; a cópia crua fica em stp:notas:corrompido. */
+  notas() {
+    let raw = null; try { raw = localStorage.getItem('stp:notas'); } catch (e) { return []; }
+    if (raw == null) return [];
+    let v; try { v = JSON.parse(raw); } catch (e) { v = undefined; }
+    const bom = Array.isArray(v) ? v.filter(n => ehObj(n)) : [];
+    if (!Array.isArray(v) || bom.length !== v.length) { try { if (localStorage.getItem('stp:notas:corrompido') == null) localStorage.setItem('stp:notas:corrompido', raw); } catch (e) {} }
+    return bom;
+  }
 };
 
 /* Tema: "auto" | "dia" | "vigilia" em store("tema"). O <head> já aplicou data-theme antes da primeira pintura. */
@@ -1469,7 +1491,7 @@ function aplicarTema(t, aviso) {
 
 /* === 6. UTILIDADES =================================================== */
 const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const rubricas = s => esc(s).replace(/℣\./g, '<span class="vr">℣.</span>').replace(/℟\./g, '<span class="vr">℟.</span>');
 const dataLonga = dt => DIAS[dt.getDay()] + ', ' + dt.getDate() + ' de ' + MESES[dt.getMonth()] + ' de ' + dt.getFullYear();
 const dataCurta = dt => dt.getDate() + ' de ' + MESES[dt.getMonth()];
@@ -1583,18 +1605,18 @@ const ANGELUS = [['ang6', '6h'], ['ang12', '12h'], ['ang18', '18h']];   /* cada 
 function renderHoje() {
   const dt = HOJE(), L = diaLiturgico(dt), jt = jejumTradicional(dt);
   const tema = temaDoDia(dt), imi = imitacaoDoDia(dt), mist = MISTERIOS[MISTERIO_DO_DIA[dt.getDay()]];
-  const marcados = store.get('roteiro:' + iso(dt), {});
+  const marcados = store.obj('roteiro:' + iso(dt));
   const pen = PENITENCIAS[diaDoAno(dt) % PENITENCIAS.length];
   const intencao = INTENCOES[dt.getDay()];
   const ang = proximoAngelus();
   const pascal = L.tempo.id === 'pascoa' || L.tempo.id === 'pentecostes';
   const av = avisos(dt);
-  const linhaAviso = avisoDoDia(dt, store.get('ultimaConfissao', ''));
+  const linhaAviso = avisoDoDia(dt, store.iso('ultimaConfissao'));
   const guarda = diaSantoDeGuarda(dt);
   const novs = novenasEm(dt);
   const roteiro = ROTEIRO.slice(); roteiro.splice(2, 0, ...novs.map(({ n, dia }) => ['nov-' + n.id, n.nome, '<a href="#novena/' + n.id + '">abrir</a>', 'Dia ' + dia + ' de 9']));
   const catN = store.get('catRoteiro', false) ? catDoDia(dt) : null;   /* pergunta do dia do Catecismo, só se o usuário ligou */
-  if (catN !== null) roteiro.splice(roteiro.length - 1, 0, ['catecismo', 'Pergunta do dia: Catecismo de São Pio X', '<a href="#formacao/catecismo">abrir</a>', 'nº ' + (catN + 1) + ' de ' + CAT_N]);
+  if (catN !== null) roteiro.splice(roteiro.length - 1, 0, ['catecismo', 'Pergunta do dia: Catecismo de São Pio X', '<a href="#formacao/catecismo">abrir</a>', 'nº ' + (catN + 1) + ' de ' + CAT_N + (catDisc1905(catN + 1) ? ' · ' + CAT_DISC_NOTA : '')]);
   const diaDeJejum = jt.jejum || jt.abst;
   const linhaRoteiro = ([id, t, h, subx]) => {
     if (id === 'ang') {
@@ -1637,7 +1659,7 @@ function renderHoje() {
     <div class="folio stack">
       <span class="rubrica">${diaDeJejum ? 'Jejum e abstinência hoje' : 'Penitência de hoje'}</span>
       ${diaDeJejum ? `<div class="fast"><div class="lbl">Disciplina tradicional (Código de 1917)</div><div class="st on">${statusTxt(jt)}</div><p class="small muted">${esc(jt.nota)}</p></div>` : ''}
-      <p class="small muted">Penitência sugerida: <b>${esc(pen)}</b> Penitências maiores, combine com o seu confessor.</p>
+      <p class="small muted">Penitência sugerida: <b>${esc(pen)}</b> Respeite os limites da sua saúde; penitências maiores, combine com o seu confessor.</p>
     </div>
 
     <div class="fio" aria-hidden="true"><span>❦</span></div>
@@ -1664,7 +1686,7 @@ function renderHoje() {
   </div>`;
   $('#roteiro').addEventListener('change', e => {
     const id = e.target.dataset.id; if (!id) return;
-    const m = store.get('roteiro:' + iso(dt), {}); m[id] = e.target.checked; store.set('roteiro:' + iso(dt), m);
+    const m = store.obj('roteiro:' + iso(dt)); m[id] = e.target.checked; store.set('roteiro:' + iso(dt), m);
   });
 }
 
@@ -1702,8 +1724,15 @@ const EMBLEMA_SVG = '<svg viewBox="0 0 300 470" role="img" aria-label="Emblema d
 /* Modo Rezar: reaproveita passosTerco(set), a mesma sequência de 78 passos do terço guiado. */
 let rez = null, wakeLock = null;
 const vibrar = ms => { if (store.get('vibrar', false) && navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) {} } };
+let wakePedindo = false;
 async function pedirWakeLock() {
-  try { if (rez && 'wakeLock' in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); } } catch (e) { wakeLock = null; }
+  if (!rez || !('wakeLock' in navigator) || wakeLock || wakePedindo) return;
+  wakePedindo = true;
+  try {
+    const l = await navigator.wakeLock.request('screen');
+    if (!rez) { try { l.release(); } catch (e) {} }   /* saiu do Rezar enquanto o pedido estava pendente: solta já */
+    else { wakeLock = l; l.addEventListener('release', () => { if (wakeLock === l) wakeLock = null; }); }
+  } catch (e) { wakeLock = null; } finally { wakePedindo = false; }
 }
 function soltarWakeLock() { try { if (wakeLock) wakeLock.release(); } catch (e) {} wakeLock = null; }
 
@@ -2003,7 +2032,7 @@ function renderNovena() {
     return;
   }
   const p = proximoPeriodoNovena(nov, hoje), emCurso = diff(p.ini, hoje) >= 0 && diff(p.ini, hoje) < 9;
-  const dia = Math.min(9, Math.max(1, +dArg || (emCurso ? diff(p.ini, hoje) + 1 : 1)));
+  const dia = Math.min(9, Math.max(1, Math.trunc(+dArg) || (emCurso ? diff(p.ini, hoje) + 1 : 1)));
   const rot = emCurso ? `Dia ${dia} de 9` : `Dia ${dia} de 9 · começa em ${dataCurta(p.ini)}`;
   el.innerHTML = `<div class="stack-lg">
     <div class="stack"><span class="rubrica">Novena</span><h1>${esc(nov.nome)}</h1>
@@ -2030,7 +2059,7 @@ function renderJejum() {
   }
   $('#v-jejum').innerHTML = `
   <div class="stack-lg">
-    <div class="stack"><span class="rubrica">Jejum, abstinência e penitência</span><h1>O que a Igreja pede</h1>
+    <div class="stack"><span class="rubrica">Jejum, abstinência e penitência</span><h1>O que a disciplina tradicional pede</h1>
       <p class="muted">A disciplina tradicional da Igreja, segundo o Código de Direito Canônico de 1917.</p></div>
     <div class="folio stack">
       <span class="rubrica">Disciplina tradicional (Código de 1917)</span>
@@ -2038,7 +2067,7 @@ function renderJejum() {
       <p><b>Abstinência de carne:</b> todas as sextas-feiras; Quarta-feira de Cinzas, sextas e sábados da Quaresma; Têmporas e vigílias. Cessa quando cai num dia santo de guarda.</p>
       <p><b>Como se jejua:</b> uma só refeição completa por dia; pela manhã e à noite, um pouco de alimento, segundo o costume aprovado. Nos dias de jejum sem abstinência, a carne é permitida só na refeição principal.</p>
       <p><b>Idades:</b> jejum dos 21 aos 59 anos completos; abstinência a partir dos 7 anos.</p>
-      <p><b>Jejum eucarístico:</b> 3 horas sem alimentos sólidos e bebidas alcoólicas; 1 hora sem outras bebidas; a água não quebra o jejum (Pio XII, <i>Sacram Communionem</i>, 1957). Antes, desde a meia-noite.</p>
+      <p><b>Jejum eucarístico:</b> 3 horas sem alimentos sólidos e bebidas alcoólicas; 1 hora sem outras bebidas; a água não quebra o jejum (Pio XII, <i>Sacram Communionem</i>, 1957). Antes, desde a meia-noite. O app segue a disciplina tradicional: o Código de 1917 com o jejum eucarístico de Pio XII.</p>
       <p class="small muted">Doença, trabalho pesado ou outra causa grave dispensam. Em caso de dúvida, e para penitências maiores, fale com o confessor.</p>
     </div>
     <div class="grid2" style="align-items:start">
@@ -2048,7 +2077,7 @@ function renderJejum() {
     </div>
     <div class="folio stack">
       <span class="rubrica">Penitências para escolher</span>
-      <p class="small muted">Pequenas, discretas e constantes. As maiores, só com o confessor.</p>
+      <p class="small muted">Pequenas, discretas e constantes, sempre dentro dos limites da saúde. As maiores, só com o confessor. Em dia de jejum, de doença ou de festa, dispense as de comida.</p>
       <ul class="list">${PENITENCIAS.map(p => `<li><span>${esc(p)}</span></li>`).join('')}</ul>
     </div>
     </div>
@@ -2134,7 +2163,7 @@ function renderOracoes() {
     <div class="stack"><span class="rubrica">Orações</span><h1>O ritmo do dia</h1>${segLang('langOr')}</div>
     <div class="folio stack-lg"><span class="rubrica">Manhã</span>${oracaoHTML('sinal')}${sep}${oracaoHTML('oferecimento')}${sep}${oracaoHTML('subtuum')}</div>
     <div class="folio stack-lg"><span class="rubrica">6h · 12h · 18h</span>${oracaoHTML(pascal ? 'reginacaeli' : 'angelus')}
-      <p class="small muted">${pascal ? 'No Tempo Pascal reza-se o Regina Caeli em lugar do Angelus.' : 'Do Sábado Santo até o sábado depois de Pentecostes, reza-se o Regina Caeli.'}</p></div>
+      <p class="small muted">${pascal ? 'No Tempo Pascal reza-se o Regina Caeli em lugar do Angelus.' : 'Do domingo da Páscoa até o sábado depois de Pentecostes, reza-se o Regina Caeli.'}</p></div>
     <div class="folio stack">
       <span class="rubrica">Noite: exame de consciência</span>
       <div class="links small"><a href="#consciencia" id="exCompleto">Exame completo</a></div>
@@ -2158,7 +2187,7 @@ function renderOracoes() {
 
 function renderDevocoes() {
   const hoje = HOJE();
-  const inicio = store.get('montfortInicio', '');
+  const inicio = store.iso('montfortInicio');
   let montHTML;
   if (inicio) {
     const ini = fromIso(inicio), n = diff(ini, hoje) + 1, fim = add(ini, 33);
@@ -2178,9 +2207,9 @@ function renderDevocoes() {
     montHTML = `<p class="small muted">Escolha a festa em que quer fazer a consagração. A preparação começa 33 dias antes.</p>
       <ul class="list" id="mOps">${ops.slice(0, 5).map(([ini, festa, nome]) => `<li><span><b>${esc(nome)}</b> · ${dataCurta(festa)}${festa.getFullYear() !== hoje.getFullYear() ? ' de ' + festa.getFullYear() : ''}<br><span class="small muted">Começar em ${dataCurta(ini)} (${emDias(diff(hoje, ini))})</span></span><button class="btn" type="button" data-ini="${iso(ini)}">Escolher</button></li>`).join('')}</ul>`;
   }
-  const sextas = store.get('primeirasSextas', []), sabados = store.get('primeirosSabados', []);
+  const sextas = store.arr('primeirasSextas'), sabados = store.arr('primeirosSabados');
   const pf = proximoPrimeiro(5, hoje), ps = proximoPrimeiro(6, hoje);
-  const slots = (arr, n, id) => `<div class="slots" id="${id}">${Array.from({ length: n }, (_, i) => `<button type="button" class="slot ${arr[i] ? 'on' : ''}" data-i="${i}" aria-pressed="${!!arr[i]}" aria-label="${i + 1}º ${arr[i] ? 'feito em ' + arr[i] : 'pendente'}">${i + 1}</button>`).join('')}</div>`;
+  const slots = (arr, n, id) => `<div class="slots" id="${id}">${Array.from({ length: n }, (_, i) => `<button type="button" class="slot ${arr[i] ? 'on' : ''}" data-i="${i}" aria-pressed="${!!arr[i]}" aria-label="${i + 1}º ${arr[i] ? 'feito em ' + esc(arr[i]) : 'pendente'}">${i + 1}</button>`).join('')}</div>`;
   $('#v-devocoes').innerHTML = `
   <div class="stack-lg">
     <div class="stack"><span class="rubrica">Devoções</span><h1>Totus tuus</h1></div>
@@ -2209,7 +2238,7 @@ function renderDevocoes() {
   const rs = $('#mReset'); if (rs) rs.addEventListener('click', () => { store.set('montfortInicio', ''); renderDevocoes(); });
   const toggle = (key, id) => $('#' + id).addEventListener('click', e => {
     const b = e.target.closest('button[data-i]'); if (!b) return;
-    const arr = store.get(key, []), i = +b.dataset.i;
+    const arr = store.arr(key), i = +b.dataset.i;
     arr[i] = arr[i] ? null : dataCurta(hoje) + ' de ' + hoje.getFullYear(); store.set(key, arr); renderDevocoes();
   });
   toggle('primeirasSextas', 'sSextas'); toggle('primeirosSabados', 'sSabados');
@@ -2233,7 +2262,7 @@ const PUREZA_VIDEOS = [
 ];
 let tentAberto = false;
 function purezaHTML() {
-  const dt = HOJE(), chaveDia = 'pureza:' + iso(dt), marcados = store.get(chaveDia, {});
+  const dt = HOJE(), chaveDia = 'pureza:' + iso(dt), marcados = store.obj(chaveDia);
   return `
   <div class="stack-lg">
     <div class="stack"><span class="rubrica">Pureza</span><h1>Castidade e combate</h1>
@@ -2268,13 +2297,16 @@ function purezaHTML() {
 
     <div class="folio stack">
       <span class="rubrica">Se houve uma queda</span>
+      <p><b>Tentação não é pecado.</b> Sentir o impulso, ter o pensamento ou a imagem que vem sem ser chamada, e resistir, é combate, e é mérito. O pecado grave exige três coisas ao mesmo tempo: matéria grave, plena advertência (saber o que se faz) e pleno consentimento da vontade. Se falta qualquer uma delas, não há pecado mortal.</p>
+      <p><b>Na dúvida sobre ter consentido plenamente, não presuma pecado mortal.</b> Não decida por conta própria nos escrúpulos: apresente a dúvida ao confessor e siga o que ele disser.</p>
       <ul class="list">
-        <li><span><b>Não se esconda de Deus.</b> Faça logo um ato de contrição: a contrição perfeita, por amor a Deus, com o propósito de confessar, já reconcilia a alma.</span></li>
-        <li><span><b>Confesse-se o quanto antes</b>, sem esperar "melhorar primeiro". A confissão é remédio, não prêmio.</span></li>
-        <li><span>Até a confissão, não comungue sacramentalmente; faça a <b>comunhão espiritual</b> com desejo, e volte à Missa normalmente.</span></li>
+        <li><span><b>Não se esconda de Deus.</b> Faça logo um ato de contrição perfeita, por amor a Deus, com o propósito de se confessar: ela já reconcilia a alma com Ele.</span></li>
+        <li><span><b>Confesse-se em breve</b>, sem esperar "melhorar primeiro". A confissão é remédio, não prêmio.</span></li>
+        <li><span><b>Sobre a Comunhão:</b> quem tem certeza de ter cometido pecado grave não comunga antes de se confessar. Só em necessidade grave, sem confessor ao alcance, a Igreja admite comungar depois de uma contrição perfeita e com o propósito de se confessar logo. Enquanto isso, faça a <b>comunhão espiritual</b> com desejo e continue indo à Missa. Se houver dúvida real, pergunte ao confessor.</span></li>
         <li><span>Procure ver <b>o que levou à queda</b> (hora, lugar, cansaço, solidão, tédio) e anote no <a href="#caderno">Caderno</a>, para o confessor.</span></li>
         <li><span><b>Retome o combate no mesmo dia.</b> Uma queda não apaga o caminho feito.</span></li>
       </ul>
+      <p class="small muted">Esta seção não substitui o confessor nem a direção espiritual. Em caso de dúvida, de escrúpulos ou de hábito difícil de vencer, converse com um sacerdote.</p>
     </div>
 
     <div class="folio stack-lg">
@@ -2295,7 +2327,7 @@ function purezaHTML() {
       <span class="rubrica">Meios práticos</span>
       <ul class="list">
         <li><span><b>Guarda dos olhos</b>: desviar o olhar logo, na rua e na tela, sem ficar "conferindo".</span></li>
-        <li><span><b>O celular dorme fora do quarto.</b> À noite e sozinho é a hora mais perigosa.</span></li>
+        <li><span><b>O celular dorme fora do quarto.</b> À noite e a sós é a hora mais perigosa.</span></li>
         <li><span><b>Filtro de conteúdo</b> no celular e no computador, de preferência com a senha guardada por outra pessoa.</span></li>
         <li><span><b>Nada de navegar sem propósito</b>: rede social e vídeo curto sem fim costumam abrir a porta.</span></li>
         <li><span><b>Conheça os seus gatilhos.</b> Fome, raiva, solidão, cansaço e tédio são comuns, e grupos de recuperação os resumem na sigla em inglês <i>HALT</i>. Quando aparecer um deles, cuide dele antes que vire tentação.</span></li>
@@ -2345,14 +2377,14 @@ function ligarPureza() {
   });
   $('#puProps').addEventListener('change', e => {
     const id = e.target.dataset.id; if (!id) return;
-    const m = store.get(chaveDia, {}); m[id] = e.target.checked; store.set(chaveDia, m);
+    const m = store.obj(chaveDia); m[id] = e.target.checked; store.set(chaveDia, m);
   });
 }
 
 /* === Consciência: exame, pureza e confissão (rota #consciencia; #pureza redireciona para cá) === */
 /* Caderno: cria uma nota no mesmo formato do formulário (só quando o usuário toca). */
 function novaNota(tipo, texto) {
-  const h = HOJE(), arr = store.get('notas', []);
+  const h = HOJE(), arr = store.notas();
   arr.unshift({ tipo, texto, data: dataCurta(h) + ' de ' + h.getFullYear() });
   return store.set('notas', arr);
 }
@@ -2376,26 +2408,26 @@ const EX_GERAL = [
     'Fiz juramento falso ou sem necessidade? Deixei de cumprir uma promessa feita a Deus?']],
   ['3º — Guardar domingos e festas de guarda', [
     'Faltei à Missa no domingo ou em dia santo de guarda sem motivo grave?',
-    'Cheguei atrasado por negligência, ou fiquei distraído voluntariamente?',
+    'Cheguei com atraso por negligência, ou me distraí voluntariamente?',
     'Trabalhei sem necessidade no domingo, ou fiz outros trabalharem?']],
   ['4º — Honrar pai e mãe', [
     'Faltei com respeito, ajuda ou carinho aos meus pais?',
     'Desobedeci em coisa justa? Deixei de cuidar deles nas suas necessidades?',
-    'Fui ingrato ou duro com a família?']],
+    'Houve ingratidão ou dureza da minha parte com a família?']],
   ['5º — Não matar', [
     'Guardei ódio, rancor ou desejo de vingança? Recusei perdoar?',
     'Feri alguém com palavras, brigas ou desprezo?',
     'Pus em risco a minha saúde ou a dos outros (bebida, drogas, imprudência)?',
     'Dei mau exemplo ou levei alguém a pecar?']],
-  ['6º e 9º — Castidade (não pecar contra a castidade; não desejar a mulher do próximo)', [
+  ['6º e 9º — Castidade (não pecar contra a castidade; não desejar a mulher nem o marido do próximo)', [
     'Consenti em pensamentos ou desejos impuros?',
     'Vi imagens, vídeos ou leituras impuras?',
-    'Cometi atos impuros, sozinho ou com outra pessoa?',
+    'Houve atos impuros, a sós ou com outra pessoa?',
     'Expus-me sem necessidade às ocasiões (lugares, companhias, uso do celular)?',
     'Conversas, piadas ou olhares levaram à impureza?']],
   ['7º e 10º — Não furtar; não cobiçar as coisas alheias', [
     'Tomei, retive ou estraguei o que é dos outros? Já restituí?',
-    'Fui desonesto no trabalho, nos estudos ou nos negócios?',
+    'Agi com desonestidade no trabalho, nos estudos ou nos negócios?',
     'Cedi à inveja, à cobiça ou ao apego ao dinheiro?']],
   ['8º — Não levantar falso testemunho', [
     'Menti? Caluniei ou difamei alguém?',
@@ -2420,7 +2452,7 @@ const EX_NAMORO = [
   'Guardamos a castidade? Permitimos carícias ou intimidades que pertencem só ao matrimônio?',
   'Evitamos as ocasiões, como ficar a sós por muito tempo em lugar fechado, à noite, ou conteúdos que excitam?',
   'Rezamos juntos (o terço, a Missa, uma oração curta)? Falamos da fé e dos valores que queremos para a família?',
-  'Sou sincero, fiel e respeitoso? Há ciúme, controle, manipulação ou palavras que ferem?',
+  'Há sinceridade, fidelidade e respeito da minha parte? Há ciúme, controle, manipulação ou palavras que ferem?',
   'O namoro me afasta das obrigações (família, trabalho, estudos, oração)?',
   'Os nossos pais conhecem e acompanham o namoro, na medida certa?',
   'Peço a Deus luz sobre a minha vocação e confio nele?'
@@ -2460,7 +2492,7 @@ const EX_SOLTEIRO = [
 const EX_TRABALHO = [
   'Cumpro os meus deveres com honestidade e diligência, ou com preguiça e de má vontade?',
   'Uso bem o tempo, ou perco horas no celular e nas distrações?',
-  'Sou justo e caridoso com colegas, chefes e professores? Falo mal deles?',
+  'Trato com justiça e caridade colegas, chefes e professores? Falo mal deles?',
   'Cometo fraudes, mentiras ou cópias?',
   'Ofereço o meu trabalho a Deus? Santifico o dever de estado?'
 ];
@@ -2557,7 +2589,7 @@ const NOVENA_JOSE = [
   ['A boa morte nos braços de Jesus e Maria', 'Segundo a tradição, São José morreu assistido por Jesus e por Maria, e por isso é invocado como padroeiro da boa morte. Quem vive em graça nada tem a temer na hora final. Lembrar-se dela ajuda a recusar o pecado.', 'Rezar hoje uma Ave-Maria pela hora da própria morte, pedindo a assistência de Jesus e de Maria.']
 ];
 function novenaHTML() {
-  const ini = store.get('novJose', ''), n = ini ? diff(fromIso(ini), HOJE()) + 1 : 0;
+  const ini = store.iso('novJose'), n = ini ? diff(fromIso(ini), HOJE()) + 1 : 0;
   let corpo;
   if (!ini) corpo = `<div><button class="btn primario" type="button" id="novIni">Começar a novena</button></div>`;
   else if (n < 1 || n > 9) corpo = `<p><b>Novena concluída.</b> Pode recomeçar quando quiser.</p><div><button class="btn" type="button" id="novIni">Recomeçar</button></div>`;
@@ -2580,16 +2612,14 @@ const CONF_PASSOS = [
   'Ouça os conselhos e a penitência. Reze o ato de contrição enquanto o padre dá a absolvição.',
   'Agradeça a Deus e cumpra logo a penitência.'
 ];
-const CONTRICAO_LA = 'Deus meus, ex toto corde pænitet me ómnium meórum peccatórum, eáque detéstor, quia peccándo, non solum pœnas a te iuste statútas proméritus sum, sed præsértim quia offéndi te, summum bonum, ac dignum qui super ómnia diligáris. Ideo fírmiter propóno, adiuvánte grátia tua, de cétero me non peccatúrum peccandíque occasiónes próximas fugitúrum. Amen.';
-const CONTRICAO_PT = 'Meu Deus, arrependo-me de todo o coração de todos os meus pecados e os detesto, porque, pecando, não só mereci as penas que justamente estabelecestes, mas sobretudo porque vos ofendi, a vós, sumo bem e digno de ser amado sobre todas as coisas. Por isso proponho firmemente, com o auxílio da vossa graça, não mais pecar e fugir das ocasiões próximas de pecado. Amém.';
 function confissaoHTML() {
-  const ult = store.get('ultimaConfissao', ''), dias = ult ? diff(fromIso(ult), HOJE()) : null;
+  const ult = store.iso('ultimaConfissao'), dias = ult ? diff(fromIso(ult), HOJE()) : null;
   const quando = dias == null ? '' : dataCurta(fromIso(ult)) + ' de ' + fromIso(ult).getFullYear() + ' · ' + emDias(-dias);
   return `<div class="stack-lg">
     <div class="stack"><span class="rubrica">Confissão</span><h1>Como se confessar</h1></div>
     <div class="folio stack"><ol class="passos">${CONF_PASSOS.map(t => `<li>${t.startsWith('Diga') ? t : esc(t)}</li>`).join('')}</ol></div>
     <div class="folio stack"><div class="prayer"><h3>Ato de contrição</h3>
-      <div class="pcols two"><div class="la ptext"><i>${esc(CONTRICAO_LA)}</i></div><div class="ptext">${esc(CONTRICAO_PT)}</div></div></div></div>
+      <div class="ptext">${esc(ORACOES.contricao.pt)}</div></div></div>
     <div class="folio stack"><span class="rubrica">Última confissão</span>
       <label class="field" for="conf"><span>Data</span><input type="date" id="conf" value="${esc(ult)}"></label>
       ${dias == null ? '' : `<p class="muted">${esc(quando)}</p>`}
@@ -2631,7 +2661,7 @@ function renderConsciencia() {
 let apagar = null;
 const rascunho = { tipo: 'Dúvida', texto: '' };   /* texto ainda não salvo: sobrevive a re-renderizações */
 function renderCaderno() {
-  const notas = store.get('notas', []);
+  const notas = store.notas();
   $('#v-caderno').innerHTML = `
   <div class="stack-lg">
     <div class="stack"><span class="rubrica">Caderno espiritual</span><h1>Para levar ao confessor</h1>
@@ -2665,7 +2695,7 @@ function renderCaderno() {
       const t = e.target;
       if (t.dataset.del != null) { apagar = +t.dataset.del; renderCaderno(); }
       else if (t.dataset.nao != null) { apagar = null; renderCaderno(); }
-      else if (t.dataset.sim != null) { const arr = store.get('notas', []); arr.splice(+t.dataset.sim, 1); store.set('notas', arr); apagar = null; renderCaderno(); }
+      else if (t.dataset.sim != null) { const arr = store.notas(); arr.splice(+t.dataset.sim, 1); store.set('notas', arr); apagar = null; renderCaderno(); }
     });
   }
 }
@@ -2682,7 +2712,7 @@ function rota() {
   [h, ...novArg] = h.split('/');
   if (h === 'mestres') { history.replaceState(null, '', '#formacao'); h = 'formacao'; novArg = ['mestres']; }   /* rota antiga */
   if (h === 'pureza') { store.set('consParte', 'pureza'); history.replaceState(null, '', '#consciencia'); h = 'consciencia'; }   /* rota antiga */
-  const v = VIEWS[h] ? h : 'hoje';
+  const v = Object.prototype.hasOwnProperty.call(VIEWS, h) ? h : 'hoje';   /* #constructor, #__proto__ etc. caem em Hoje */
   if (v !== 'consciencia') { veuAberto = false; exMarcas.clear(); }
   document.querySelectorAll('.view').forEach(s => { s.hidden = s.id !== 'v-' + v; });
   document.querySelectorAll('.bottombar a, #maisSheet a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
@@ -2730,13 +2760,49 @@ function rota() {
 
 /* Imagem opcional: se existir img/imaculada.jpg (uma pintura em domínio público), ela substitui o emblema no frontispício. */
 const IMG_IMACULADA = 'img/imaculada.jpg';
+const APP_VERSAO = 'stp-v19';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
 let imgImaculadaOk = null;
-(function () { const im = new Image(); im.onload = () => { imgImaculadaOk = true; if ((location.hash || '#hoje') === '#hoje') rota(); }; im.onerror = () => { imgImaculadaOk = false; }; im.src = IMG_IMACULADA; })();
+/* A sonda gerava um 404 a cada carregamento: o resultado negativo fica em store ('imgImaculada') junto com a versão do app e só é refeito depois de uma atualização. */
+(function () {
+  const r = store.get('imgImaculada', null, ehObj);
+  if (r && r.v === APP_VERSAO) { imgImaculadaOk = !!r.ok; return; }
+  const im = new Image();
+  im.onload = () => { imgImaculadaOk = true; store.set('imgImaculada', { v: APP_VERSAO, ok: true }); if ((location.hash || '#hoje') === '#hoje') rota(); };
+  im.onerror = () => { imgImaculadaOk = false; store.set('imgImaculada', { v: APP_VERSAO, ok: false }); };
+  im.src = IMG_IMACULADA;
+})();
 
 /* PWA: registra o service worker (funciona sem internet depois da primeira visita) */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js').catch(() => {}));
+  const avisoSW = reg => {   /* versão nova instalada e à espera: linha discreta no topo; o toque ativa e recarrega */
+    const w = reg && reg.waiting; if (!w || !navigator.serviceWorker.controller) return;
+    $('#swNovo').hidden = false;
+    $('#swNovoBtn').onclick = () => w.postMessage({ tipo: 'ATIVAR' });
+  };
+  let recarregou = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!recarregou && !$('#swNovo').hidden) { recarregou = true; location.reload(); } });
+  window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js').then(reg => {
+    avisoSW(reg);
+    reg.addEventListener('updatefound', () => { const n = reg.installing; if (n) n.addEventListener('statechange', () => { if (n.state === 'installed') avisoSW(reg); }); });
+  }).catch(e => console.error('service worker:', e)));
 }
+
+/* Poda de chaves por dia (sem histórico). Ao abrir o app, ficam só hoje e ontem destas famílias (prefixo stp:):
+   roteiro:<ISO> (roteiro do dia), pureza:<ISO> (propósitos), medRes:<ISO> (resolução da meditação),
+   exPartDia:<ISO> (exame particular) e domingo:<ISO> (Domingo em casa; é a data do domingo da semana,
+   por isso as datas futuras também ficam). Não toca em notas, estante, trilhas, preferências nem em nada sem data. */
+function podarChavesDiarias() {
+  try {
+    const hoje = iso(HOJE()), ontem = iso(add(HOJE(), -1));
+    const re = /^stp:(roteiro|pureza|medRes|exPartDia|domingo):(\d{4}-\d{2}-\d{2})$/;
+    Object.keys(localStorage).forEach(k => {
+      const m = re.exec(k); if (!m) return;
+      const d = m[2], fica = m[1] === 'domingo' ? d >= ontem : (d === hoje || d === ontem);
+      if (!fica) localStorage.removeItem(k);
+    });
+  } catch (e) { /* sem armazenamento */ }
+}
+podarChavesDiarias();
 
 window.addEventListener('hashchange', rota);
 /* Ao voltar ao app em outro dia, atualiza a tela (a data só era calculada ao desenhar) */

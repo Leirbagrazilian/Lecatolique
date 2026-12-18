@@ -477,16 +477,16 @@ function ligarPreparacao() {
 /* ---------- Domingo em casa (o que já existia na aba) ---------- */
 function emCasaHTML(dt) {
   const dom = dt.getDay() === 0 ? dt : add(dt, 7 - dt.getDay());
-  const ultConf = store.get('ultimaConfissao', '');
+  const ultConf = store.iso('ultimaConfissao');
   const dias = ultConf ? diff(fromIso(ultConf), HOJE()) : null;
-  const domMarc = store.get('domingo:' + iso(dom), {});
+  const domMarc = store.obj('domingo:' + iso(dom));
   return `
     <div class="folio">
       <span class="rubrica">Domingo em casa · ${dataCurta(dom)}</span>
       <div class="stack">
-        <p>Vá à Missa com o seu pároco e, em casa, una-se à liturgia tradicional do dia.</p>
+        <p>Participe da Missa da sua paróquia e, em casa, una-se à liturgia tradicional do dia.</p>
         <div class="check" id="domCheck">
-          ${[['missa', 'Missa com o seu pároco.'], ['proprio', 'Ler o Próprio da Missa de 1962 do dia (acima, em "Só o Próprio").'], ['comunhao', 'Comunhão espiritual, sobretudo se não puder comungar sacramentalmente.'], ['terco', 'Terço em família.'], ['evangelho', 'Evangelho do domingo com um bom comentário.']].map(([id, t]) =>
+          ${[['missa', 'Missa dominical, onde você puder ir.'], ['proprio', 'Ler o Próprio da Missa de 1962 do dia (acima, em "Só o Próprio").'], ['comunhao', 'Comunhão espiritual, sobretudo se não puder comungar sacramentalmente.'], ['terco', 'Terço em família.'], ['evangelho', 'Evangelho do domingo com um bom comentário.']].map(([id, t]) =>
             `<label for="d-${id}"><input type="checkbox" id="d-${id}" data-id="${id}" ${domMarc[id] ? 'checked' : ''}><span class="t">${esc(t)}</span></label>`).join('')}
         </div>
       </div>
@@ -502,7 +502,7 @@ function emCasaHTML(dt) {
       <div class="folio stack">
         <span class="rubrica">Confissão</span>
         <label class="field" for="conf"><span>Última confissão</span><input type="date" id="conf" value="${esc(ultConf)}"></label>
-        <p class="${dias != null && dias > 30 ? 'rub' : 'muted'}">${dias == null ? 'Anote a data para acompanhar.' : dias === 0 ? 'Hoje. Deo gratias!' : 'Há ' + dias + ' dias.' + (dias > 30 ? ' Que tal marcar com o seu pároco?' : '')}</p>
+        <p class="${dias != null && dias > 30 ? 'rub' : 'muted'}">${dias == null ? 'Anote a data para acompanhar.' : dias === 0 ? 'Hoje. Deo gratias!' : 'Há ' + dias + ' dias.' + (dias > 30 ? ' Que tal marcar uma confissão?' : '')}</p>
       </div>
     </div>`;
 }
@@ -510,7 +510,7 @@ function ligarEmCasa(dt) {
   const dom = dt.getDay() === 0 ? dt : add(dt, 7 - dt.getDay());
   $('#domCheck').addEventListener('change', e => {
     const id = e.target.dataset.id; if (!id) return;
-    const m = store.get('domingo:' + iso(dom), {}); m[id] = e.target.checked; store.set('domingo:' + iso(dom), m);
+    const m = store.obj('domingo:' + iso(dom)); m[id] = e.target.checked; store.set('domingo:' + iso(dom), m);
   });
   $('#tlm').addEventListener('input', e => store.set('tlm', e.target.value));
   $('#conf').addEventListener('change', e => { store.set('ultimaConfissao', e.target.value); renderMissa(); });
