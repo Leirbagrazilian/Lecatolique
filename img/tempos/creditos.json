@@ -1,0 +1,50 @@
+[
+ {
+  "id": "epifania",
+  "artista": "Albrecht Dürer",
+  "titulo": "A Adoração dos Magos (Vida da Virgem)",
+  "data": "c. 1501–1502",
+  "licenca": "domínio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Dürer_-_Life_of_the_Virgin_11.jpg"
+ },
+ {
+  "id": "tentacao",
+  "artista": "Julius Schnorr von Carolsfeld",
+  "titulo": "A Tentação de Cristo no deserto (Bíblia em Imagens)",
+  "data": "1860",
+  "licenca": "domínio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_176.png"
+ },
+ {
+  "id": "sermao-montanha",
+  "artista": "Gustave Doré",
+  "titulo": "O Sermão da Montanha",
+  "data": "c. 1866",
+  "licenca": "domínio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Dore_Bible_Sermon_on_the_Mount.jpg"
+ },
+ {
+  "id": "cristo-rei",
+  "artista": "Albrecht Dürer",
+  "titulo": "Cristo entronizado e os vinte e quatro anciãos (Apocalipse)",
+  "data": "1498",
+  "licenca": "domínio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Dürer_Apocalypse_3.jpg"
+ },
+ {
+  "id": "todos-santos",
+  "artista": "Gustave Doré",
+  "titulo": "A Rosa Celeste: os santos e os anjos na glória (Paraíso, canto XXXI)",
+  "data": "1868",
+  "licenca": "domínio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Paradiso_Canto_31_(no_caption).jpg"
+ },
+ {
+  "id": "defuntos",
+  "artista": "Julius Schnorr von Carolsfeld",
+  "titulo": "A Ressurreição de Lázaro (Bíblia em Imagens)",
+  "data": "1860",
+  "licenca": "domínio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_202.png"
+ }
+]

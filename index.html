@@ -29,8 +29,9 @@ try { var t = JSON.parse(localStorage.getItem('stp:tema')); if (t === 'dia') doc
   color-scheme: light;
   --bg:#F6F2E9; --surface:#EFE9DC; --surface-2:#E6DECD;
   --ink:#1A1715; --ink-soft:#5E554B;
-  --rubric:#8B1E24; --rubric-orn:#8B1E24;
+  --rubric:#8B1E24; --rubric-orn:#8B1E24; --on-rubric:#F6F2E9; --rubric-hover:#6F171C;
   --gold:#A67C37; --gold-text:#7A5A24;
+  --mat:#FBF8F0; --img-filter:none;
   --line:#D9CFBC; --focus:#8B1E24;
   --lit-v:#5B3A7A; --lit-w:#F2EEE3; --lit-g:#3F5E3A; --lit-r:#8B1E24; --lit-p:#C98A9B; --lit-n:#1A1715;
   --f-text:'EB Garamond', Garamond, 'Times New Roman', serif;
@@ -46,8 +47,9 @@ try { var t = JSON.parse(localStorage.getItem('stp:tema')); if (t === 'dia') doc
     color-scheme: dark;
     --bg:#12100E; --surface:#1B1815; --surface-2:#24201B;
     --ink:#E8E2D5; --ink-soft:#A89F8E;
-    --rubric:#D4575D; --rubric-orn:#B8333A;
+    --rubric:#D4575D; --rubric-orn:#B8333A; --on-rubric:#12100E; --rubric-hover:#E0777C;
     --gold:#C29B52; --gold-text:#C29B52;
+    --mat:#CBC2AE; --img-filter:brightness(.85);
     --line:#3A332B; --focus:#C29B52;
     --veil:rgba(0,0,0,.65);
   }
@@ -56,8 +58,9 @@ try { var t = JSON.parse(localStorage.getItem('stp:tema')); if (t === 'dia') doc
   color-scheme: dark;
   --bg:#12100E; --surface:#1B1815; --surface-2:#24201B;
   --ink:#E8E2D5; --ink-soft:#A89F8E;
-  --rubric:#D4575D; --rubric-orn:#B8333A;
+  --rubric:#D4575D; --rubric-orn:#B8333A; --on-rubric:#12100E; --rubric-hover:#E0777C;
   --gold:#C29B52; --gold-text:#C29B52;
+  --mat:#CBC2AE; --img-filter:brightness(.85);
   --line:#3A332B; --focus:#C29B52;
   --veil:rgba(0,0,0,.65);
 }
@@ -130,9 +133,20 @@ b{font-weight:500}
 .dia h1{font-size:var(--t-2xl);margin-top:2px}
 .dia .meta{font-size:var(--t-sm);font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--ink-soft)}
 .dia .jej{font-size:var(--t-sm);color:var(--rubric);font-variant-caps:all-small-caps;letter-spacing:.08em;font-weight:500}
-.dia .fig{width:56px;height:auto;display:block;margin-top:4px}
-.dia .fig-img{width:64px;display:block;border:var(--bw) solid var(--gold);padding:2px;background:var(--surface);border-radius:var(--r-1)}
-@media (min-width:700px){.dia .fig{width:72px}.dia .fig-img{width:84px}.dia h1{font-size:var(--t-3xl)}}
+.dia{grid-template-columns:minmax(0,1fr)}
+@media (min-width:700px){.dia h1{font-size:var(--t-3xl)}}
+/* Estampas: gravura sobre passe-partout (--mat). Vigília: a gravura escurece um pouco (--img-filter), sem sombra. */
+.topo{display:grid;gap:var(--s5)}
+.estampa{margin:0;padding:var(--s3);display:flex;flex-direction:column;align-items:center;gap:var(--s2);min-height:var(--s7)}
+.estampa .mat{align-self:stretch;display:flex;align-items:center;justify-content:center;background:var(--mat);border:var(--bw) solid var(--gold);border-radius:var(--r-1);padding:var(--s3)}
+.estampa img{display:block;max-width:100%;max-height:38vh;width:auto;height:auto;object-fit:contain;filter:var(--img-filter)}
+.estampa .mat svg{display:block;height:min(38vh,320px);width:auto;max-width:100%}
+.estampa figcaption{font-size:var(--t-xs);font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--ink-soft);text-align:center;line-height:1.3}
+.estampa.vazia{visibility:hidden;min-height:min(38vh,320px)}
+@media (orientation:landscape) and (max-height:520px){
+  .topo{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}
+  .estampa img{max-height:56vh}.estampa .mat svg{height:min(56vh,320px)}.estampa.vazia{min-height:56vh}
+}
 .pill{display:inline-flex;align-items:center;gap:8px;font-size:var(--t-xs);font-variant-caps:all-small-caps;letter-spacing:.1em;border:var(--bw) solid var(--line);border-radius:var(--r-1);padding:2px 10px;color:var(--ink)}
 .sw{width:10px;height:10px;border:var(--bw) solid var(--gold);flex:none;display:inline-block;transform:rotate(45deg)}
 .sw-v{background:var(--lit-v)}.sw-w{background:var(--lit-w)}.sw-g{background:var(--lit-g)}.sw-r{background:var(--lit-r)}.sw-p{background:var(--lit-p)}.sw-n{background:var(--lit-n)}
@@ -201,8 +215,8 @@ ol.passos li::marker{color:var(--rubric);font-weight:500}
 /* Botões e segmentos */
 .btn{font-family:var(--f-text);font-size:var(--t-sm);font-weight:500;font-variant-caps:all-small-caps;letter-spacing:.1em;border:var(--bw) solid var(--gold);border-radius:var(--r-1);color:var(--ink);background:transparent;padding:.4em 1.1em;min-height:var(--tap);min-width:var(--tap);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;transition:background var(--dur)}
 .btn:hover{background:var(--surface-2)}
-.btn.primario{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.btn.primario:hover{background:var(--ink-soft);border-color:var(--ink-soft)}
+.btn.primario{background:var(--rubric);border-color:var(--rubric);color:var(--on-rubric)}
+.btn.primario:hover{background:var(--rubric-hover);border-color:var(--rubric-hover)}
 .btn:disabled{opacity:.4;cursor:default}
 .btn[aria-pressed="true"]{background:var(--surface-2)}
 .seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);max-width:100%;border:var(--bw) solid var(--line);border-radius:var(--r-1);overflow:hidden;background:var(--surface)}
@@ -264,6 +278,11 @@ ol.passos li::marker{color:var(--rubric);font-weight:500}
 .myst .ref{font-size:var(--t-sm);font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--ink-soft)}
 .fruto{font-style:italic;color:var(--gold-text)}
 @media (max-width:560px){.myst{grid-template-columns:32px 1fr;gap:10px}.myst .n{font-size:var(--t-lg)}}
+.myst-cab{display:flex;gap:var(--s3);align-items:center}
+.myst-cab>div{min-width:0;display:flex;flex-direction:column;gap:4px}
+.myst-th{flex:none;width:64px;height:64px;padding:2px;background:var(--mat);border:var(--bw) solid var(--gold);border-radius:var(--r-1);display:block}
+.myst-th:empty{display:none}
+.myst-th img{display:block;width:100%;height:100%;object-fit:cover;filter:var(--img-filter)}
 
 /* Terço guiado */
 .guided{border:var(--bw) solid var(--gold);border-radius:var(--r-2);padding:var(--s5);background:var(--surface-2)}
@@ -276,31 +295,29 @@ ol.passos li::marker{color:var(--rubric);font-weight:500}
 
 /* Rosário: modo Rezar (tela cheia), preferências, métodos e meditação */
 .rezar{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
-.rz-top{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:var(--s2);padding:env(safe-area-inset-top,0px) var(--gutter) var(--s3);text-align:center}
-.rz-bar{align-self:stretch;display:flex;align-items:center;justify-content:space-between;min-height:var(--tap)}
+.rz-top{flex:0 0 54%;min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;gap:var(--s1);padding:env(safe-area-inset-top,0px) var(--gutter) var(--s2);text-align:center}
+.rz-bar{display:flex;align-items:center;justify-content:space-between;min-height:var(--tap);flex:none}
 .rz-mist{font-size:var(--t-sm);font-variant-caps:all-small-caps;letter-spacing:.1em;color:var(--rubric)}
 .rz-x{width:var(--tap);height:var(--tap);margin-right:-10px;background:none;border:0;color:var(--ink);font:inherit;font-size:var(--t-lg);cursor:pointer}
-.rz-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:var(--s1);max-width:100%}
-.rz-img{height:min(24vh,220px);aspect-ratio:4/3;max-width:100%;border:var(--bw) solid var(--gold);border-radius:var(--r-1);background:var(--surface);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.rz-img img{width:100%;height:100%;object-fit:cover;display:block}
-.rz-img svg{height:92%;width:auto;display:block}
-:root[data-theme="dark"] .rz-img img{filter:invert(.9) sepia(.25)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .rz-img img{filter:invert(.9) sepia(.25)}}
-.rz-fig figcaption{font-size:var(--t-xs);color:var(--ink-soft);line-height:1.3}
-.rz-top h2{font-family:var(--f-display);font-weight:600;font-size:var(--t-xl);line-height:var(--lh-tight);margin:0}
+.rz-fig{margin:0;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:var(--s1)}
+.rz-img{flex:1 1 auto;min-height:0;border:var(--bw) solid var(--gold);border-radius:var(--r-1);background:var(--mat);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:var(--s2)}
+.rz-img img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;filter:var(--img-filter)}
+.rz-img svg{height:100%;width:auto;display:block}
+.rz-fig figcaption{flex:none;font-size:var(--t-xs);color:var(--ink-soft);line-height:1.3}
+.rz-cab{display:flex;flex-direction:column;align-items:center;gap:var(--s1);max-width:30em}
+.rz-cab h2{font-family:var(--f-display);font-weight:600;font-size:var(--t-lg);line-height:var(--lh-tight);margin:0}
 .rz-ref{margin:0;font-style:italic;color:var(--ink-soft);font-size:var(--t-sm)}
-.rz-zona{flex:0 0 50%;display:flex;flex-direction:column;align-items:center;gap:var(--s3);overflow:auto;padding:var(--s4) var(--gutter) calc(var(--s4) + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:var(--bw) solid var(--line);cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.rz-zona{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;gap:var(--s2);overflow:auto;padding:var(--s3) var(--gutter) calc(var(--s4) + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:var(--bw) solid var(--line);cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .rz-zona:focus-visible{outline:2px solid var(--focus);outline-offset:-4px}
 .rz-zona>:first-child{margin-top:auto}.rz-zona>:last-child{margin-bottom:auto}
 .rz-zona .beads{margin:0;justify-content:center;gap:10px;min-height:13px}
-.rz-txt{font-size:20px;line-height:1.5;text-align:center;white-space:pre-line;max-width:30em}
+.rz-txt{font-size:20px;line-height:1.42;text-align:center;white-space:pre-line;max-width:30em}
 .rz-txt .clausula{font-style:italic;color:var(--gold-text)}
 .rz-dica{margin:0;font-size:var(--t-xs);color:var(--ink-soft);text-align:center}
 .rz-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (orientation:landscape) and (max-height:520px){
   .rezar{flex-direction:row}
   .rz-top{flex:0 0 46%}
-  .rz-img{height:min(38vh,170px)}
   .rz-zona{flex:1 1 auto;border-top:0;border-left:var(--bw) solid var(--line);padding-top:calc(var(--s3) + env(safe-area-inset-top,0px))}
 }
 .pref summary{min-height:var(--tap);display:flex;align-items:center;cursor:pointer;font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--ink-soft)}
@@ -1199,6 +1216,31 @@ function diaLiturgico(input) {
   return { dt, titulo, classe, cor, tempo: t, santo, secundario, domingo, temporas: temporasDe(dt), vigilia: vigiliaDe(dt), k };
 }
 
+/* Gravura do dia (frontispício do Hoje). Olha primeiro a festa (diaLiturgico) e depois o tempo (tempo).
+   Ids de mistério (gozoso-1 … glorioso-5) apontam para img/misterios/; os demais, para img/tempos/.
+   Os créditos vêm dos dois creditos.json (CRED e CRED_T, carregados por carregarCreditos / carregarCredTempos);
+   se o id não tiver crédito listado, não há imagem (o Hoje mostra o emblema). Retorna { src, cred } ou null. */
+const GRAV_DATA = { '01-06': 'epifania', '02-02': 'gozoso-4', '03-25': 'gozoso-1', '08-15': 'glorioso-4', '11-01': 'todos-santos', '11-02': 'defuntos', '12-08': 'imaculada' };
+const GRAV_TEMPO = { advento: 'gozoso-1', epifania: 'epifania', septuagesima: 'tentacao', quaresma: 'tentacao', paixao: 'doloroso-5', semanasanta: 'doloroso-5', pascoa: 'glorioso-1', pentecostes: 'glorioso-3', posPentecostes: 'sermao-montanha' };
+function idGravuraDoDia(input) {
+  const dt = noon(input), L = diaLiturgico(dt), k = L.k, t = L.tempo.id, key = chave(dt), s = SANTORAL[key];
+  if (same(dt, k.cristoRei)) return 'cristo-rei';
+  if (same(dt, k.ascensao)) return 'glorioso-2';
+  if (same(dt, k.pentecostes)) return 'glorioso-3';
+  if (s && s.nome === L.titulo) {                       /* a festa do santoral é a que vale hoje */
+    if (GRAV_DATA[key]) return GRAV_DATA[key];
+    if (/Virgem Maria|Nossa Senhora/.test(L.titulo) && !/^Vigília/.test(L.titulo)) return 'glorioso-4';   /* festas de Nossa Senhora */
+  }
+  if (t === 'natal') return dt.getMonth() === 0 && dt.getDate() >= 6 ? 'epifania' : 'gozoso-3';
+  return GRAV_TEMPO[t] || null;
+}
+function gravuraDoDia(input) {
+  const id = idGravuraDoDia(input);
+  if (!id || !CRED || !CRED_T) return null;
+  const misterio = /^(gozoso|doloroso|glorioso)-\d$/.test(id), cred = (misterio ? CRED : CRED_T)[id];
+  return cred ? { src: (misterio ? 'img/misterios/' : 'img/tempos/') + id + '.jpg', cred, id } : null;
+}
+
 /* === 4. JEJUM ======================================================== */
 /* Disciplina tradicional: Código de 1917, cân. 1250-1254 (é a única regra de jejum do app, por escolha do usuário) */
 function jejumTradicional(input) {
@@ -1520,6 +1562,8 @@ function renderHoje() {
   };
   $('#v-hoje').innerHTML = `
   <div class="stack-lg">
+    <div class="topo">
+    <figure class="folio estampa vazia" id="fronte" aria-label="Gravura do dia"></figure>
     <div class="dia" data-cor="${L.cor}">
       <div class="stack" style="gap:4px">
         <div class="data">${dataLonga(dt)}</div>
@@ -1530,7 +1574,7 @@ function renderHoje() {
         ${diaDeJejum ? `<div class="jej">${statusTxt(jt)} hoje</div>` : ''}
         ${guarda ? `<div class="jej">Dia santo de guarda</div>` : ''}
       </div>
-      ${imgImaculadaOk ? `<img class="fig-img" src="${IMG_IMACULADA}" alt="Nossa Senhora Imaculada">` : `<svg class="fig" viewBox="0 0 300 470" role="img" aria-label="Emblema da Imaculada: coroa de doze estrelas, monograma de Maria e a lua sob os pés"><use href="#immaculata" width="300" height="470"/></svg>`}
+    </div>
     </div>
 
     ${linhaAviso ? `<p class="small linha-aviso" id="linhaAviso">${esc(linhaAviso)}</p>` : ''}
@@ -1580,6 +1624,20 @@ function renderHoje() {
     const id = e.target.dataset.id; if (!id) return;
     const m = store.get('roteiro:' + iso(dt), {}); m[id] = e.target.checked; store.set('roteiro:' + iso(dt), m);
   });
+  Promise.all([carregarCreditos(), carregarCredTempos()]).then(() => pintarFronte(dt));
+}
+/* Frontispício do Hoje: gravura do dia sobre passe-partout, com crédito em versaletes; sem gravura (ou se falhar), o emblema, maior. */
+function pintarFronte(dt) {
+  const fig = $('#fronte'); if (!fig) return;
+  const emblema = () => {
+    fig.className = 'folio estampa emblema';
+    fig.innerHTML = `<div class="mat">${imgImaculadaOk ? `<img src="${IMG_IMACULADA}" alt="Nossa Senhora Imaculada">` : EMBLEMA_SVG}</div>`;
+  };
+  const g = gravuraDoDia(dt);
+  if (!g) { emblema(); return; }
+  fig.className = 'folio estampa';
+  fig.innerHTML = `<div class="mat"><img src="${g.src}" alt="${esc(g.cred.titulo || 'Gravura do dia')}, gravura"></div><figcaption>${creditoMin(g.cred)}</figcaption>`;
+  fig.querySelector('img').addEventListener('error', emblema);
 }
 
 /* renderMissa(): está em missal.js (Missal Romano de 1962) */
@@ -1597,17 +1655,36 @@ const SET_ID_IMG = { gozosos: 'gozoso', dolorosos: 'doloroso', gloriosos: 'glori
 
 /* Gravuras: img/misterios/<id>.jpg (gozoso-1 … glorioso-5). Só as listadas em img/misterios/creditos.json aparecem
    (com a linha de crédito); as demais mostram o emblema. Formato de cada item: { id | arquivo, artista, titulo, data, licenca, url }. */
-let CRED = null, credPromessa = null;
+let CRED = null, credPromessa = null, CRED_T = null, credTPromessa = null;
+function lerCreditos(url) {
+  return fetch(url).then(r => r.ok ? r.json() : []).catch(() => []).then(lista => {
+    const o = {};
+    (Array.isArray(lista) ? lista : []).forEach(c => { const id = String(c && (c.id || c.arquivo) || '').replace(/\.jpe?g$/i, ''); if (id) o[id] = c; });
+    return o;
+  });
+}
 function carregarCreditos() {
   if (credPromessa) return credPromessa;
-  credPromessa = fetch('img/misterios/creditos.json').then(r => r.ok ? r.json() : []).catch(() => []).then(lista => {
-    CRED = {};
-    (Array.isArray(lista) ? lista : []).forEach(c => { const id = String(c && (c.id || c.arquivo) || '').replace(/\.jpe?g$/i, ''); if (id) CRED[id] = c; });
-    if (rez) pintarRezar();
-  });
+  credPromessa = lerCreditos('img/misterios/creditos.json').then(o => { CRED = o; if (rez) pintarRezar(); });
   return credPromessa;
 }
+/* img/tempos/creditos.json: gravuras dos tempos e festas (as dos mistérios reaproveitadas ficam em img/misterios/) */
+function carregarCredTempos() {
+  if (credTPromessa) return credTPromessa;
+  credTPromessa = lerCreditos('img/tempos/creditos.json').then(o => { CRED_T = o; });
+  return credTPromessa;
+}
+/* Miniaturas (64px) ao lado de cada mistério, só das gravuras listadas em creditos.json */
+function pintarMiniaturas() {
+  document.querySelectorAll('.myst-th[data-id]').forEach(el => {
+    const id = el.dataset.id, c = CRED && CRED[id]; if (!c || el.firstChild) return;
+    const im = new Image(); im.loading = 'lazy'; im.alt = el.dataset.t + ', gravura'; im.src = 'img/misterios/' + id + '.jpg';
+    im.addEventListener('error', () => im.remove());
+    el.appendChild(im);
+  });
+}
 const idGravura = (setId, m) => SET_ID_IMG[setId] + '-' + (m + 1);
+function creditoMin(c) { return esc(c.artista || '') + (c.titulo ? ', <i>' + esc(c.titulo) + '</i>' : ''); }
 function creditoCurto(c) {
   return [esc(c.artista || ''), c.titulo ? '<i>' + esc(c.titulo) + '</i>' : '', esc(c.data || '')].filter(Boolean).join(', ') + (c.licenca ? ' · ' + esc(c.licenca) : '');
 }
@@ -1646,7 +1723,7 @@ function pintarRezar() {
     const id = idGravura(setId, m);
     if (fig.dataset.id !== id) {
       fig.dataset.id = id;
-      fig.innerHTML = `<div class="rz-img"><img src="img/misterios/${id}.jpg" alt="${esc(ref[0])}, gravura"></div><figcaption>${creditoCurto(cred)}</figcaption>`;
+      fig.innerHTML = `<div class="rz-img"><img src="img/misterios/${id}.jpg" alt="${esc(ref[0])}, gravura"></div><figcaption>${creditoMin(cred)}</figcaption>`;
       fig.querySelector('img').addEventListener('error', () => { fig.dataset.id = ''; fig.innerHTML = `<div class="rz-img">${EMBLEMA_SVG}</div>`; });
     }
   } else if (fig.dataset.id !== 'emblema') { fig.dataset.id = 'emblema'; fig.innerHTML = `<div class="rz-img">${EMBLEMA_SVG}</div>`; }
@@ -1683,8 +1760,8 @@ function abrirRezar(setId) {
   const box = document.createElement('div');
   box.id = 'rezar'; box.className = 'rezar'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Rezar o terço');
   box.innerHTML = `<div class="rz-top"><div class="rz-bar"><span class="rz-mist" id="rzMist"></span><button class="rz-x" id="rzX" type="button" aria-label="Sair do modo Rezar">✕</button></div>
-    <figure class="rz-fig" id="rzFig"></figure><h2 id="rzTit"></h2><p class="rz-ref" id="rzRef"></p></div>
-    <div class="rz-zona" id="rzZona" role="button" tabindex="0" aria-label="Próxima conta"><div class="beads" id="rzContas" aria-hidden="true"></div><div class="gstep" id="rzPasso"></div><div class="rz-txt" id="rzTxt"></div><p class="rz-dica" id="rzDica"></p></div>
+    <figure class="rz-fig" id="rzFig"></figure></div>
+    <div class="rz-zona" id="rzZona" role="button" tabindex="0" aria-label="Próxima conta"><div class="rz-cab"><h2 id="rzTit"></h2><p class="rz-ref" id="rzRef"></p></div><div class="beads" id="rzContas" aria-hidden="true"></div><div class="gstep" id="rzPasso"></div><div class="rz-txt" id="rzTxt"></div><p class="rz-dica" id="rzDica"></p></div>
     <div class="rz-sr" id="rzLive" aria-live="polite"></div>`;
   document.body.appendChild(box);
   const wrap = document.querySelector('.wrap'); if (wrap) wrap.inert = true;
@@ -1794,7 +1871,7 @@ function renderRosario() {
     ${guiaHTML}
     <div class="folio">
       <span class="rubrica">Os cinco mistérios</span>
-      ${set.itens.map(([t, ref, med, fruto], i) => `<div class="myst"><div class="n">${['I','II','III','IV','V'][i]}</div><div class="stack" style="gap:4px"><h3>${esc(t)}</h3><span class="ref">${esc(ref)}</span><p>${esc(med)}</p><p class="fruto">Fruto: ${esc(fruto)}</p></div></div>`).join('')}
+      ${set.itens.map(([t, ref, med, fruto], i) => `<div class="myst"><div class="n">${['I','II','III','IV','V'][i]}</div><div class="stack" style="gap:4px"><div class="myst-cab"><span class="myst-th" data-id="${idGravura(setId, i)}" data-t="${esc(t)}"></span><div><h3>${esc(t)}</h3><span class="ref">${esc(ref)}</span></div></div><p>${esc(med)}</p><p class="fruto">Fruto: ${esc(fruto)}</p></div></div>`).join('')}
     </div>
 
     <div class="folio stack metodo">
@@ -1830,7 +1907,7 @@ function renderRosario() {
   $('#rzIni').addEventListener('click', () => abrirRezar(setId));
   $('#prefVibrar').addEventListener('change', e => store.set('vibrar', e.target.checked));
   $('#prefClausulas').addEventListener('change', e => store.set('clausulas', e.target.checked));
-  ligarMed(); carregarCreditos();
+  ligarMed(); carregarCreditos().then(pintarMiniaturas);
   $('#rosDias').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (!b) return; rosDia = +b.dataset.d; guia = null; renderRosario(); });
   const ini = $('#gIni'); if (ini) ini.addEventListener('click', () => { guia = 0; renderRosario(); $('#guia').scrollIntoView({ block: 'start' }); });
   if (guia != null) {
