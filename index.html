@@ -38,7 +38,7 @@ try { var t = JSON.parse(localStorage.getItem('stp:tema')); if (t === 'dia') doc
   --gold:#A67C37; --gold-text:#7A5A24;
   --mat:#FBF8F0; --img-filter:none;
   --line:#D9CFBC; --focus:#8B1E24;
-  --lit-v:#5B3A7A; --lit-w:#F2EEE3; --lit-g:#3F5E3A; --lit-r:#8B1E24; --lit-p:#C98A9B; --lit-n:#1A1715;
+  --lit-v:#5B3A7A; --lit-w:#F2EEE3; --lit-g:#3F5E3A; --lit-r:#8B1E24; --lit-p:#E8B4C4; --lit-n:#1A1715;
   --f-text:'EB Garamond', Garamond, 'Times New Roman', serif;
   --f-display:'Cormorant Garamond', 'EB Garamond', serif;
   --t-xs:13px; --t-sm:15px; --t-md:18px; --t-lg:21.6px; --t-xl:26px; --t-2xl:31px; --t-3xl:37px;
@@ -46,16 +46,18 @@ try { var t = JSON.parse(localStorage.getItem('stp:tema')); if (t === 'dia') doc
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
   --gutter:20px; --r-0:0; --r-1:4px; --r-2:6px; --bw:1px; --tap:44px; --bar:64px; --dur:150ms;
   --veil:rgba(26,23,21,.45);
+  --thumb:60px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme: dark;
     --bg:#12100E; --surface:#1B1815; --surface-2:#24201B;
     --ink:#E8E2D5; --ink-soft:#A89F8E;
-    --rubric:#D4575D; --rubric-orn:#B8333A; --on-rubric:#12100E; --rubric-hover:#E0777C;
+    --rubric:#DA6268; --rubric-orn:#C23C43; --on-rubric:#12100E; --rubric-hover:#E58B8F;
     --gold:#C29B52; --gold-text:#C29B52;
     --mat:#CBC2AE; --img-filter:brightness(.85);
     --line:#3A332B; --focus:#C29B52;
+    --lit-v:#8A64AE; --lit-w:#EDE7D8; --lit-g:#5C8A56; --lit-r:#B3303A; --lit-p:#E8B4C4; --lit-n:#0B0A09;
     --veil:rgba(0,0,0,.65);
   }
 }
@@ -63,16 +65,18 @@ try { var t = JSON.parse(localStorage.getItem('stp:tema')); if (t === 'dia') doc
   color-scheme: dark;
   --bg:#12100E; --surface:#1B1815; --surface-2:#24201B;
   --ink:#E8E2D5; --ink-soft:#A89F8E;
-  --rubric:#D4575D; --rubric-orn:#B8333A; --on-rubric:#12100E; --rubric-hover:#E0777C;
+  --rubric:#DA6268; --rubric-orn:#C23C43; --on-rubric:#12100E; --rubric-hover:#E58B8F;
   --gold:#C29B52; --gold-text:#C29B52;
   --mat:#CBC2AE; --img-filter:brightness(.85);
   --line:#3A332B; --focus:#C29B52;
+  --lit-v:#8A64AE; --lit-w:#EDE7D8; --lit-g:#5C8A56; --lit-r:#B3303A; --lit-p:#E8B4C4; --lit-n:#0B0A09;
   --veil:rgba(0,0,0,.65);
 }
 @media (min-width:700px){ :root{ --gutter:32px; } }
 
 *{box-sizing:border-box}
-html{background:var(--bg);-webkit-text-size-adjust:100%}
+html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--s4));scroll-padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom,0px) + var(--s4))}
+html:has(#mThumb){scroll-padding-bottom:calc(var(--bar) + var(--thumb) + env(safe-area-inset-bottom,0px) + var(--s4))}
 body{
   margin:0; background:var(--bg); color:var(--ink);
   font-family:var(--f-text); font-size:var(--t-md); line-height:var(--lh-text); font-variant-numeric:oldstyle-nums;
@@ -93,6 +97,8 @@ p{margin:0}
 .view p,.folio p{max-width:var(--measure)}
 b{font-weight:500}
 .muted{color:var(--ink-soft)}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0}
+.alvo{display:inline-flex;align-items:center;min-height:var(--tap)}
 .small{font-size:var(--t-sm)}
 .stack{display:flex;flex-direction:column;gap:var(--s3)}
 .stack-lg{display:flex;flex-direction:column;gap:var(--s5)}
@@ -190,13 +196,17 @@ b{font-weight:500}
 .check input:checked{background:var(--gold)}
 .check .t{flex:1;min-width:0}
 .check .h{font-size:var(--t-sm);font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--ink-soft);white-space:nowrap;line-height:1.7}
-@media (min-width:700px){
-  .check#roteiro label{display:grid;grid-template-columns:64px 22px minmax(0,1fr);align-items:start;column-gap:14px}
-  .check#roteiro .h{order:-1}.check#roteiro input{grid-column:2}.check#roteiro .t{grid-column:3}
-  .check#roteiro .ang-row{display:grid;grid-template-columns:64px 22px minmax(0,1fr) auto;align-items:center;column-gap:14px}
-  .check#roteiro .ang-row .t{grid-column:3}.check#roteiro .angs{grid-column:4}
-  .check#roteiro .angs label{display:flex;align-items:center}
+@media (min-width:700px) and (max-width:767px){
+  #roteiro label{display:grid;grid-template-columns:64px 22px minmax(0,1fr);align-items:start;column-gap:14px}
+  #roteiro .h{order:-1}#roteiro input{grid-column:2}#roteiro .t{grid-column:3}
+  #roteiro .ang-row{display:grid;grid-template-columns:64px 22px minmax(0,1fr) auto;align-items:center;column-gap:14px}
+  #roteiro .ang-row .t{grid-column:3}#roteiro .angs{grid-column:4}
+  #roteiro .angs label{display:flex;align-items:center}
 }
+/* Roteiro do Hoje agrupado por período: o atual abre, os outros ficam recolhidos */
+.grupo>summary .cont{margin-left:auto;font-family:var(--f-text);font-weight:400;font-size:var(--t-sm);font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--ink-soft);font-variant-numeric:lining-nums tabular-nums}
+.grupo>summary .cont.ok{color:var(--gold-text)}
+.grupo .check{padding-bottom:var(--s2)}
 .check input:checked+.t{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:var(--gold)}
 
 /* Listas */
@@ -230,7 +240,7 @@ ol.passos li::marker{color:var(--rubric);font-weight:500}
 .seg button:focus-visible{outline-offset:-4px}
 .seg.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-flow:row;width:100%}
 .seg.dias button{padding:.4em 0;letter-spacing:.02em;position:relative}
-.seg.dias button.hoje-d::after{content:"";position:absolute;left:50%;top:6px;width:5px;height:5px;margin-left:-3px;background:var(--rubric);transform:rotate(45deg)}
+.seg.dias button.hoje-d::after{content:"";position:absolute;left:50%;top:6px;width:7px;height:7px;margin-left:-4px;background:var(--rubric);transform:rotate(45deg)}
 .seg button[aria-pressed="true"]{background:var(--surface-2);color:var(--ink);box-shadow:inset 0 -2px 0 var(--gold)}
 .seg:not(.dias){width:fit-content}
 @media (max-width:560px){
@@ -279,7 +289,7 @@ ol.passos li::marker{color:var(--rubric);font-weight:500}
 .myst{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-bottom:var(--bw) solid var(--line)}
 .myst:last-child{border-bottom:0}
 .myst>*{min-width:0}
-.myst .n{font-family:var(--f-display);font-weight:600;color:var(--rubric-orn);font-size:var(--t-xl);line-height:1.2;text-align:center}
+.myst .n{font-family:var(--f-display);font-weight:600;color:var(--rubric);font-size:var(--t-xl);line-height:1.2;text-align:center}
 .myst .ref{font-size:var(--t-sm);font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--ink-soft)}
 .fruto{font-style:italic;color:var(--gold-text)}
 @media (max-width:560px){.myst{grid-template-columns:32px 1fr;gap:10px}.myst .n{font-size:var(--t-lg)}}
@@ -320,6 +330,16 @@ ol.passos li::marker{color:var(--rubric);font-weight:500}
 .rz-txt .clausula{font-style:italic;color:var(--gold-text)}
 .rz-dica{margin:0;font-size:var(--t-xs);color:var(--ink-soft);text-align:center}
 .rz-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Telas baixas em retrato (360x640 etc.): gravura menor e texto mais enxuto, para a oração caber sem rolar */
+@media (max-height:700px) and (orientation:portrait){
+  .rz-top{flex:0 0 auto}
+  .rz-fig{flex:0 0 auto}
+  .rz-img{flex:0 0 34vh;height:34vh;padding:var(--s1)}
+  .rz-cab h2{font-size:var(--t-md)}
+  .rz-ref{font-size:var(--t-xs)}
+  .rz-txt{font-size:17px;line-height:1.36}
+  .rz-zona{gap:var(--s1);padding-top:var(--s2)}
+}
 @media (orientation:landscape) and (max-height:520px){
   .rezar{flex-direction:row}
   .rz-top{flex:0 0 46%}
@@ -337,11 +357,12 @@ ol.passos li::marker{color:var(--rubric);font-weight:500}
 /* Calendário */
 .folio.calfolio{padding-inline:12px}
 .cal-scroll{overflow-x:auto}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(40px,1fr));gap:2px;min-width:300px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(var(--tap),1fr));gap:2px;min-width:300px}
+@media (max-width:420px){.folio.calfolio{padding-inline:0}.cal{gap:1px}}
 .cal .wd{font-size:var(--t-sm);font-variant-caps:all-small-caps;letter-spacing:.08em;text-align:center;color:var(--ink-soft);padding-bottom:4px}
 .cal button{position:relative;min-height:48px;aspect-ratio:1/1.05;max-width:100%;border:var(--bw) solid var(--line);border-radius:var(--r-1);background:var(--surface);color:var(--ink);padding:4px 2px 0;font-family:var(--f-text);font-size:var(--t-md);line-height:1.2;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;overflow:hidden;font-variant-numeric:lining-nums tabular-nums}
 .cal button:hover{border-color:var(--gold)}
-.cal button .bar{position:absolute;left:0;right:0;bottom:0;height:4px;border-top:var(--bw) solid var(--line)}
+.cal button .bar{position:absolute;left:0;right:0;bottom:0;height:7px;border-top:var(--bw) solid var(--ink-soft)}
 .cal button .mk{font-size:var(--t-xs);color:var(--rubric);letter-spacing:.02em;line-height:1;font-weight:500}
 .cal button:focus-visible{outline-offset:-3px}
 .cal button.today{border-color:var(--gold)}
@@ -408,15 +429,15 @@ footer .cross{color:var(--rubric-orn);font-style:normal}
   padding:0 max(0px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(0px,env(safe-area-inset-left,0px))}
 .bottombar a,.bottombar button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:var(--bar);padding:6px 2px;
   background:none;border:0;border-radius:0;color:var(--ink-soft);text-decoration:none;cursor:pointer;
-  font-family:var(--f-text);font-size:var(--t-xs);font-weight:500;font-variant-caps:all-small-caps;letter-spacing:.08em;-webkit-tap-highlight-color:transparent}
+  font-family:var(--f-text);font-size:var(--t-sm);font-weight:500;font-variant-caps:all-small-caps;letter-spacing:.05em;-webkit-tap-highlight-color:transparent}
 .bottombar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:square;stroke-linejoin:miter}
 .bottombar [aria-current="page"]{color:var(--ink)}
-.bottombar [aria-current="page"]::before{content:"";position:absolute;left:18%;right:18%;top:-1px;height:2px;background:var(--gold)}
+.bottombar [aria-current="page"]::before{content:"";position:absolute;left:18%;right:18%;top:-1px;height:3px;background:var(--gold)}
 /* Paisagem baixa: cabeçalho e barra inferior compactos */
 @media (max-height:500px){
   :root{--bar:48px}
-  .top{min-height:calc(40px + env(safe-area-inset-top,0px));margin-bottom:var(--s3)}
-  .brand{min-height:40px}
+  .top{min-height:calc(var(--tap) + env(safe-area-inset-top,0px));margin-bottom:var(--s3)}
+  :root{--thumb:48px}
   .bottombar a,.bottombar button{flex-direction:row;gap:8px;padding:4px 2px}
   .bottombar svg{width:20px;height:20px}
   .wrap{padding-bottom:calc(var(--bar) + 24px + env(safe-area-inset-bottom,0px))}
@@ -424,7 +445,7 @@ footer .cross{color:var(--rubric-orn);font-style:normal}
 
 /* Folhas (dialog) */
 dialog.sheet{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:640px;max-height:85vh;max-height:85dvh;overflow:auto;
-  background:var(--surface);color:var(--ink);border:var(--bw) solid var(--line);border-bottom:0;border-radius:var(--r-2) var(--r-2) 0 0;
+  background:var(--surface);color:var(--ink);border:var(--bw) solid var(--line);border-top-color:var(--gold);border-bottom:0;border-radius:var(--r-2) var(--r-2) 0 0;
   padding:18px max(20px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
 dialog.sheet::backdrop{background:var(--veil)}
 dialog.sheet .sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
@@ -441,7 +462,8 @@ dialog.sheet .opt-row{display:flex;flex-direction:column;gap:var(--s3);padding-b
 .mlatim{color:var(--ink-soft);font-style:italic}
 .mnav{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
 .mnav input{text-align:center}
-.mnav .btn{font-size:var(--t-xl);line-height:1;padding-bottom:.2em}
+.mnav .btn{padding:0}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:square;stroke-linejoin:miter}
 .mbloco{display:flex;flex-direction:column;gap:10px;scroll-margin-top:12px}
 .mcab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:var(--bw) solid var(--line);padding-bottom:8px;margin-bottom:2px}
 .mcab h2{font-size:var(--t-xl)}
@@ -478,6 +500,23 @@ dialog.sheet .opt-row{display:flex;flex-direction:column;gap:var(--s3);padding-b
 .thumb-in .btn{flex:none;padding:.4em .7em;letter-spacing:.06em}
 .thumb-in .seg button[aria-pressed="true"]{font-weight:500}
 #v-missa{padding-bottom:calc(var(--bar) + 8px)}
+/* Paisagem baixa: barra do polegar compacta (alvos continuam de 44px) */
+@media (max-height:500px){
+  .thumbbar{padding-top:2px;padding-bottom:2px}
+  .thumb-in{gap:6px}
+}
+/* Tablet: duas colunas em Hoje, Orações e Formação (a barra inferior continua a única navegação) */
+.duas,.duas>.col{display:contents}
+@media (min-width:768px){
+  .duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5);align-items:start}
+  .duas>.col{display:flex;flex-direction:column;gap:var(--s5);min-width:0}
+  #v-oracoes>.stack-lg,#v-formacao>.stack-lg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5);align-items:start}
+  #v-oracoes>.stack-lg>:not(.folio),#v-formacao>.stack-lg>:not(.folio),#v-oracoes>.stack-lg>.folio.larga,#v-formacao>.stack-lg>.folio.larga{grid-column:1/-1}
+  #v-novena{max-width:70ch;margin-inline:auto}
+  /* nas colunas estreitas das Orações, latim e português se empilham como no celular */
+  #v-oracoes>.stack-lg>.folio:not(.larga) .pcols.two{grid-template-columns:1fr;gap:6px}
+  #v-oracoes>.stack-lg>.folio:not(.larga) .pcols.two>*+*{border-left:var(--bw) solid var(--gold);padding-left:12px;color:var(--ink-soft);font-size:16px;margin-bottom:6px}
+}
 </style>
 </head>
 <body>
@@ -546,11 +585,11 @@ dialog.sheet .opt-row{display:flex;flex-direction:column;gap:var(--s3);padding-b
 </div>
 
 <nav class="bottombar" aria-label="Seções principais">
-  <a href="#hoje"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>Hoje</a>
+  <a href="#hoje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 16.5h19M7 20.5h10M7.5 16.5a4.5 4.5 0 0 1 9 0M12 6.5v3M5.4 9.9l2.1 2.1M18.6 9.9l-2.1 2.1"/></svg>Hoje</a>
   <a href="#missa"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2"/><path d="M6.5 8.5h11c0 4-2.5 6.5-5.5 6.5s-5.5-2.5-5.5-6.5zM12 15v4.5M8 21h8M9.5 19.5h5"/></svg>Missa</a>
   <a href="#rosario"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12.0" cy="2.6" r="1.1"/><circle cx="15.3" cy="3.7" r="1.1"/><circle cx="17.3" cy="6.5" r="1.1"/><circle cx="17.3" cy="9.9" r="1.1"/><circle cx="15.3" cy="12.7" r="1.1"/><circle cx="8.7" cy="12.7" r="1.1"/><circle cx="6.7" cy="9.9" r="1.1"/><circle cx="6.7" cy="6.5" r="1.1"/><circle cx="8.7" cy="3.7" r="1.1"/><path d="M12 13.8v8.2M9.6 17.4h4.8"/></svg>Rosário</a>
   <a href="#oracoes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg>Orações</a>
-  <button type="button" id="maisBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>Mais</button>
+  <button type="button" id="maisBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="10.5" width="4" height="4"/><rect x="10" y="10.5" width="4" height="4"/><rect x="17.5" y="10.5" width="4" height="4"/></svg>Mais</button>
 </nav>
 
 <dialog class="sheet" id="maisSheet" aria-label="Outras seções">
@@ -1541,6 +1580,8 @@ const emDias = n => n === 0 ? 'hoje' : n === 1 ? 'amanhã' : n === -1 ? 'ontem' 
 const yt = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
 /* capitular só quando o texto começa por letra (nunca sobre aspas) */
 const capClasse = t => /^\p{L}/u.test(t) ? ' capitular' : '';
+/* "16 a 24 de dezembro de 2026" (mesmo mês) ou "29 de novembro a 7 de dezembro de 2026" */
+const periodoTxt = p => (p.ini.getMonth() === p.fim.getMonth() ? p.ini.getDate() : dataCurta(p.ini)) + ' a ' + dataCurta(p.fim) + ' de ' + p.fim.getFullYear();
 const quando = (d, ref) => dataCurta(d) + (d.getFullYear() !== ref.getFullYear() ? ' de ' + d.getFullYear() : '') + `<span class="rel">${emDias(diff(ref, d))}</span>`;
 const swatch = c => `<span class="sw sw-${c}" aria-hidden="true"></span>`;
 const HOJE = () => noon(new Date());
@@ -1642,6 +1683,9 @@ const ROTEIRO = [
   ['sacerdotes', 'Oração pelos sacerdotes', ''],
   ['exame', 'Exame de consciência e ato de contrição', 'noite']
 ];
+const PERIODOS = [['manha', 'Manhã'], ['dia', 'Dia'], ['noite', 'Noite']];
+const PERIODO_ITEM = { oferecimento: 'manha', meditacao: 'manha', sacerdotes: 'manha', ang: 'dia', leitura: 'dia', catecismo: 'dia', terco: 'noite', exame: 'noite' };
+const periodoDe = id => id.startsWith('nov-') ? 'manha' : PERIODO_ITEM[id] || 'dia';
 const ANGELUS = [['ang6', '6h'], ['ang12', '12h'], ['ang18', '18h']];   /* cada marcação guarda a sua chave */
 
 function renderHoje() {
@@ -1660,6 +1704,8 @@ function renderHoje() {
   const catN = store.get('catRoteiro', false) ? catDoDia(dt) : null;   /* pergunta do dia do Catecismo, só se o usuário ligou */
   if (catN !== null) roteiro.splice(roteiro.length - 1, 0, ['catecismo', 'Pergunta do dia: Catecismo de São Pio X', '<a href="#formacao/catecismo">abrir</a>', 'nº ' + (catN + 1) + ' de ' + CAT_N + (catDisc1905(catN + 1) ? ' · ' + CAT_DISC_NOTA : '')]);
   const diaDeJejum = jt.jejum || jt.abst;
+  const hh = new Date().getHours(), pAtual = hh < 12 ? 'manha' : hh < 18 ? 'dia' : 'noite';
+  const feito = ([id]) => id === 'ang' ? ANGELUS.some(([k]) => marcados[k]) : !!marcados[id];   /* Angelus conta quando alguma das três marcações foi feita */
   const linhaRoteiro = ([id, t, h, subx]) => {
     if (id === 'ang') {
       return `<div class="ang-row"><span class="t">${pascal ? 'Regina Caeli' : 'Angelus'}<span class="sub">Próximo: ${pad(ang.getHours())}h</span></span><div class="angs" role="group" aria-label="${pascal ? 'Regina Caeli' : 'Angelus'}: marcar 6h, 12h e 18h">${ANGELUS.map(([k, hh]) => `<label for="r-${k}"><input type="checkbox" id="r-${k}" data-id="${k}" ${marcados[k] ? 'checked' : ''}><span>${hh}</span></label>`).join('')}</div></div>`;
@@ -1691,15 +1737,21 @@ function renderHoje() {
 
     <div class="fio" aria-hidden="true"><span>✠</span></div>
 
+    <div class="duas"><div class="col">
     <div class="folio principal">
       <span class="rubrica">O que fazer hoje</span>
       <p class="small muted" style="margin-bottom:6px">Intenção do dia: <b>${esc(intencao)}</b>. Devoção do dia: ${DEVOCAO_SEMANA[dt.getDay()]}. Devoção do mês: ${DEVOCAO_MES[dt.getMonth()]}.</p>
       ${store.get('medRes:' + iso(dt), '') ? `<p class="small" id="resHoje"><b>Resolução de hoje:</b> ${esc(store.get('medRes:' + iso(dt), ''))}</p>` : ''}
-      <div class="check" id="roteiro">
-        ${roteiro.map(linhaRoteiro).join('')}
+      <div id="roteiro">
+        ${PERIODOS.map(([pid, pnome]) => {
+          const its = roteiro.filter(r => periodoDe(r[0]) === pid); if (!its.length) return '';
+          const feitos = its.filter(feito).length;
+          return `<details class="det grupo" data-p="${pid}"${pid === pAtual ? ' open' : ''}><summary><span>${pnome}</span><span class="cont${feitos === its.length ? ' ok' : ''}">${feitos} de ${its.length}</span></summary><div class="check det-corpo">${its.map(linhaRoteiro).join('')}</div></details>`;
+        }).join('')}
       </div>
     </div>
 
+    </div><div class="col">
     <div class="folio stack">
       <span class="rubrica">${diaDeJejum ? 'Jejum e abstinência hoje' : 'Penitência de hoje'}</span>
       ${diaDeJejum ? `<div class="fast"><div class="lbl">Disciplina tradicional (Código de 1917)</div><div class="st on">${statusTxt(jt)}</div><p class="small muted">${esc(jt.nota)}</p></div>` : ''}
@@ -1727,10 +1779,17 @@ function renderHoje() {
       <ul class="list datas">${marcos(dt, 5).map(([d, t]) => `<li><span>${esc(t)}</span><span class="when">${quando(d, dt)}</span></li>`).join('')}</ul>
       <div><a class="btn" href="#calendario">Ver calendário</a></div>
     </div>
+    </div></div>
   </div>`;
   $('#roteiro').addEventListener('change', e => {
     const id = e.target.dataset.id; if (!id) return;
     const m = store.obj('roteiro:' + iso(dt)); m[id] = e.target.checked; store.set('roteiro:' + iso(dt), m);
+    const g = e.target.closest('.grupo'), cont = g && g.querySelector('.cont');   /* atualiza "n de m" do período */
+    if (cont) {
+      const itens = [...g.querySelectorAll('.check > label, .check > .ang-row')];
+      const f = itens.filter(it => it.querySelector('input:checked')).length;
+      cont.textContent = f + ' de ' + itens.length; cont.classList.toggle('ok', f === itens.length);
+    }
   });
   Promise.all([carregarCreditos(), carregarCredTempos()]).then(() => pintarFronte(dt));
 }
@@ -1891,16 +1950,21 @@ function abrirRezar(setId) {
     else if (Math.abs(dx) < 12 && Math.abs(dy) < 12) avancarRezar();
   });
   document.addEventListener('keydown', teclaRezar);
+  try { history.pushState({ rezar: 1 }, ''); } catch (e) {}
   pintarRezar(); carregarCreditos(); pedirWakeLock();
 }
-function fecharRezar() {
+/* Voltar do Android: abrir o Rezar empurra uma entrada no histórico (mesmo hash); voltar a fecha. */
+function fecharRezar(semVoltar) {
   if (!rez) return;
+  const voltar = !semVoltar && history.state && history.state.rezar;
   rez = null; soltarWakeLock();
   document.removeEventListener('keydown', teclaRezar);
   const box = $('#rezar'); if (box) box.remove();
   const wrap = document.querySelector('.wrap'); if (wrap) wrap.inert = false;
   const b = $('#rzIni'); if (b) b.focus({ preventScroll: true });
+  if (voltar) history.back();   /* tira a entrada empurrada: nenhuma entrada morta no histórico */
 }
+window.addEventListener('popstate', () => { if (rez) fecharRezar(true); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pedirWakeLock(); });
 
 /* Meditação: temporizador silencioso (o estado fica aqui, então sobrevive a novo desenho da tela) */
@@ -2052,7 +2116,7 @@ function renderCalendario() {
   <div class="stack-lg">
     <div class="row" style="justify-content:space-between">
       <div class="stack" style="gap:4px"><span class="rubrica">Calendário de 1962</span><h1>${MESES[m][0].toUpperCase() + MESES[m].slice(1)} de ${y}</h1></div>
-      <div class="row"><button class="btn" type="button" id="cPrev" aria-label="Mês anterior">‹</button><button class="btn" type="button" id="cHoje">Hoje</button><button class="btn" type="button" id="cNext" aria-label="Próximo mês">›</button></div>
+      <div class="row"><button class="btn" type="button" id="cPrev" aria-label="Mês anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="btn" type="button" id="cHoje">Hoje</button><button class="btn" type="button" id="cNext" aria-label="Próximo mês"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
     <div class="folio calfolio">
       <div class="cal-scroll"><div class="cal" id="calGrid">${['D','S','T','Q','Q','S','S'].map(w => `<span class="wd">${w}</span>`).join('')}${cells.join('')}</div></div>
@@ -2069,14 +2133,14 @@ function renderCalendario() {
       ${S.santo ? `<p class="small muted">${esc(S.santo)}</p>` : ''}
       <div class="fast"><div class="lbl">Jejum e abstinência (1917)</div><div class="st ${sjt.jejum || sjt.abst ? 'on' : ''}">${statusTxt(sjt)}</div><p class="small muted">${esc(sjt.nota)}</p></div>
       ${sgd ? `<div class="fast"><div class="lbl">Dia santo de guarda</div><div class="st on">Missa obrigatória</div><p class="small muted">${esc(sgd)}. ${esc(NOTA_GUARDA)}</p></div>` : ''}
-      ${snv.map(({ n, dia }) => `<p class="small">Novena ${esc(n.curto)}, dia ${dia} de 9. <a href="#novena/${n.id}/${dia}">Abrir a novena</a></p>`).join('')}
+      ${snv.map(({ n, dia }) => `<p class="small">Novena ${esc(n.curto)}, dia ${dia} de 9. <a class="alvo" href="#novena/${n.id}/${dia}">Abrir a novena</a></p>`).join('')}
       <p class="small muted">Mistérios do terço: ${MISTERIOS[MISTERIO_DO_DIA[calSel.getDay()]].nome}.</p>
     </div>
     <div class="folio stack">
       <span class="rubrica">Dias santos de guarda</span>
       <p class="small">${esc(LISTA_GUARDA)}</p>
       <p class="small muted">${esc(NOTA_GUARDA)}</p>
-      <p class="small"><a href="#novena">Ver todas as novenas</a></p>
+      <p class="small"><a class="alvo" href="#novena">Ver todas as novenas</a></p>
     </div>
   </div>`;
   $('#calGrid').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (!b) return; calSel = D(y, m + 1, +b.dataset.d); renderCalendario(); });
@@ -2105,7 +2169,7 @@ function renderNovena() {
   const hoje = HOJE(), el = $('#v-novena'), [id, dArg] = novArg, nov = NOVENAS.find(n => n.id === id);
   if (!nov) {
     el.innerHTML = `<div class="stack-lg"><div class="stack"><span class="rubrica">Devoção</span><h1>Novenas</h1><p class="muted">Nove dias de oração, ligados ao calendário. Oferecer uma novena é devoção privada: reze como puder, sem aflição.</p></div>
-      <div class="folio novlista">${NOVENAS.map(n => { const p = proximoPeriodoNovena(n, hoje), em = novenasEm(hoje).find(x => x.n === n); return `<a href="#novena/${n.id}"><span><b>${esc(n.nome)}</b><br><span class="small muted">${em ? 'Em curso: dia ' + em.dia + ' de 9' : dataCurta(p.ini) + ' a ' + dataCurta(p.fim) + ' de ' + p.fim.getFullYear()}</span></span><span aria-hidden="true">›</span></a>`; }).join('')}</div></div>`;
+      <div class="folio novlista">${NOVENAS.map(n => { const p = proximoPeriodoNovena(n, hoje), em = novenasEm(hoje).find(x => x.n === n); return `<a href="#novena/${n.id}"><span><b>${esc(n.nome)}</b><br><span class="small muted">${em ? 'Em curso: dia ' + em.dia + ' de 9' : periodoTxt(p)}</span></span><span aria-hidden="true">›</span></a>`; }).join('')}</div></div>`;
     return;
   }
   const p = proximoPeriodoNovena(nov, hoje), emCurso = diff(p.ini, hoje) >= 0 && diff(p.ini, hoje) < 9;
@@ -2113,14 +2177,14 @@ function renderNovena() {
   const rot = emCurso ? `Dia ${dia} de 9` : `Dia ${dia} de 9 · começa em ${dataCurta(p.ini)}`;
   el.innerHTML = `<div class="stack-lg">
     <div class="stack"><span class="rubrica">Novena</span><h1>${esc(nov.nome)}</h1>
-      <p class="muted">${esc(nov.quando)}: ${dataCurta(p.ini)} a ${dataCurta(p.fim)} de ${p.fim.getFullYear()}.</p>
+      <p class="muted">${/^\d/.test(nov.quando) ? esc(nov.quando) + ' de ' + p.fim.getFullYear() : esc(nov.quando) + ': ' + periodoTxt(p)}.</p>
       <p class="small">Intenção: ${esc(nov.intencao)}</p></div>
     <div class="folio stack"><span class="rubrica">${esc(rot)}</span>
       <p class="${capClasse(nov.dias[dia - 1]).trim()}">${esc(nov.dias[dia - 1])}</p>
       <nav class="novdias" aria-label="Dias da novena">${nov.dias.map((_, i) => `<a href="#novena/${nov.id}/${i + 1}" aria-current="${i + 1 === dia}" aria-label="Dia ${i + 1}">${i + 1}</a>`).join('')}</nav></div>
     <div class="folio stack"><span class="rubrica">Orações</span>${segLang('novLang')}
       ${nov.oracoes.map(o => o === 'veni' ? '<div id="novVeni"><p class="small muted">Carregando a Sequência…</p></div>' : oracaoHTML(o)).join('')}
-      <p class="small muted"><a href="#novena">Todas as novenas</a></p></div></div>`;
+      <p class="small muted"><a class="alvo" href="#novena">Todas as novenas</a></p></div></div>`;
   ligarLang('novLang', renderNovena);
   if (nov.oracoes.includes('veni')) {
     carregarMissal().then(() => { const b = $('#novVeni'); if (b) b.innerHTML = sequenciaVeniHTML(); })
@@ -2241,7 +2305,7 @@ function renderOracoes() {
     <div class="folio stack-lg"><span class="rubrica">Manhã</span>${oracaoHTML('sinal')}${sep}${oracaoHTML('oferecimento')}${sep}${oracaoHTML('subtuum')}</div>
     <div class="folio stack-lg"><span class="rubrica">6h · 12h · 18h</span>${oracaoHTML(pascal ? 'reginacaeli' : 'angelus')}
       <p class="small muted">${pascal ? 'No Tempo Pascal reza-se o Regina Caeli em lugar do Angelus.' : 'Do domingo da Páscoa até o sábado depois de Pentecostes, reza-se o Regina Caeli.'}</p></div>
-    <div class="folio stack">
+    <div class="folio stack larga">
       <span class="rubrica">Noite: exame de consciência</span>
       <div class="links small"><a href="#consciencia" id="exCompleto">Exame completo</a></div>
       ${EXAME.map(([t, qs]) => `<div><h3>${esc(t)}</h3><ul style="margin:4px 0 0;padding-left:20px">${qs.map(q => `<li>${esc(q)}</li>`).join('')}</ul></div>`).join('')}
@@ -2249,7 +2313,7 @@ function renderOracoes() {
     </div>
     <div class="folio stack-lg"><span class="rubrica">Marianas</span>${oracaoHTML('salve')}</div>
     <div class="folio stack-lg"><span class="rubrica">Pelos defuntos e pelos sacerdotes</span>${oracaoHTML('requiem')}${sep}${oracaoHTML('sacerdotes')}</div>
-    <div class="folio stack"><span class="rubrica">Jaculatórias</span><p class="small muted">Orações curtas, para repetir ao longo do dia.</p>
+    <div class="folio stack larga"><span class="rubrica">Jaculatórias</span><p class="small muted">Orações curtas, para repetir ao longo do dia.</p>
       <ul class="jac">${JACULATORIAS.map(j => `<li>${esc(j)}</li>`).join('')}</ul></div>
     <div id="oraExtra" class="stack-lg"><p class="small muted">Carregando as ladainhas, as Completas e a bênção da mesa…</p></div>
     <p class="small muted">As indulgências seguem hoje o <i>Enchiridion Indulgentiarum</i>; as contagens em dias da antiga <i>Raccolta</i> são históricas.
@@ -2710,7 +2774,7 @@ function confissaoHTML() {
 function renderConsciencia() {
   const el = $('#v-consciencia');
   if (store.get('veu', true) !== false && !veuAberto) {   /* véu: cobertura até um toque longo */
-    el.innerHTML = `<button type="button" class="veu" id="veu" aria-label="Toque e segure para abrir"><span class="cruz" aria-hidden="true">✠</span><span>Toque e segure para abrir</span></button>`;
+    el.innerHTML = `<h1 class="sr">Consciência</h1><span class="sr" id="veuDica">Para abrir, toque e segure, ou pressione Enter ou Espaço.</span><button type="button" class="veu" id="veu" aria-label="Toque e segure para abrir" aria-describedby="veuDica"><span class="cruz" aria-hidden="true">✠</span><span>Toque e segure para abrir</span></button>`;
     const v = $('#veu'); let tm = null;
     const abrir = () => { clearTimeout(tm); veuAberto = true; renderConsciencia(); };
     const parar = () => clearTimeout(tm);
@@ -2784,7 +2848,7 @@ const MAIS = ['calendario', 'jejum', 'devocoes', 'consciencia', 'caderno', 'form
 let vistaAtual = null, diaDaTela = null;
 function rota() {
   diaDaTela = iso(HOJE());
-  fecharRezar();
+  fecharRezar(true);
   let h = (location.hash || '#hoje').slice(1);
   [h, ...novArg] = h.split('/');
   if (h === 'mestres') { history.replaceState(null, '', '#formacao'); h = 'formacao'; novArg = ['mestres']; }   /* rota antiga */
@@ -2837,7 +2901,7 @@ function rota() {
 
 /* Imagem opcional: se existir img/imaculada.jpg (uma pintura em domínio público), ela substitui o emblema no frontispício. */
 const IMG_IMACULADA = 'img/imaculada.jpg';
-const APP_VERSAO = 'stp-v20';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
+const APP_VERSAO = 'stp-v21';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
 let imgImaculadaOk = null;
 /* A sonda gerava um 404 a cada carregamento: o resultado negativo fica em store ('imgImaculada') junto com a versão do app e só é refeito depois de uma atualização. */
 (function () {
