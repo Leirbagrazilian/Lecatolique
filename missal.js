@@ -360,14 +360,14 @@ function renderMissa() {
       <div class="row"><span class="pill">${swatch(L.cor)} ${CORES[L.cor]}</span><span class="pill">${CLASSES[m.c] || CLASSES[L.classe]}</span><span class="pill">${dataCurta(dt)}${dt.getFullYear() !== hoje.getFullYear() ? ' de ' + dt.getFullYear() : ''}</span></div>
       ${L.santo ? `<p class="small muted">${esc(L.santo)}</p>` : ''}
     </div>
-    ${temPT ? '' : '<div class="aviso"><p>O Próprio desta Missa ainda está só em latim.</p></div>'}
+    ${temPT ? '' : '<div class="aviso"><p>O Próprio desta Missa ainda está só em latim; a tradução de apoio está em andamento.</p></div>'}
     ${chave(dt) === '10-12' ? '<div class="aviso"><p>A Missa própria de Nossa Senhora Aparecida (Brasil) não está incluída; abaixo, a Missa do dia.</p></div>' : ''}
 
     <div class="folio stack">
       <div class="mnav">
-        <button class="btn" type="button" id="mPrev" aria-label="Dia anterior">‹</button>
+        <button class="btn" type="button" id="mPrev" aria-label="Dia anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <input type="date" id="mData" value="${iso(dt)}" aria-label="Escolher o dia">
-        <button class="btn" type="button" id="mNext" aria-label="Dia seguinte">›</button>
+        <button class="btn" type="button" id="mNext" aria-label="Dia seguinte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
       <div class="row">
         <button class="btn" type="button" id="mHoje" ${same(dt, hoje) ? 'disabled' : ''}>Hoje</button>
