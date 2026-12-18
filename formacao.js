@@ -202,7 +202,7 @@ const catNorm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').to
 const catTemPt = e => !!(e.pergunta && e.resposta);
 /* índice (0..N-1) da pergunta do dia, a partir de catIni; null se ainda não começou */
 function catDoDia(dt) {
-  const ini = store.get('catIni', ''); if (!ini || typeof ini !== 'string') return null;
+  const ini = store.iso('catIni'); if (!ini) return null;
   const d = diff(fromIso(ini), dt || HOJE());
   return ((d % CAT_N) + CAT_N) % CAT_N;
 }
@@ -261,7 +261,7 @@ function fmCatecismoHTML() {
     return topo + `<div class="folio stack" id="catCarga"><p class="muted" role="status">${FM.catErro ? 'Não foi possível carregar o Catecismo agora (talvez sem conexão).' : 'Carregando o Catecismo...'}</p>${FM.catErro ? '<div><button type="button" class="btn" data-act="catretry">Tentar de novo</button></div>' : ''}</div>`;
   }
   /* pergunta do dia */
-  const idx = catDoDia(), ini = store.get('catIni', '');
+  const idx = catDoDia(), ini = store.iso('catIni');
   const dia = idx === null
     ? `<p class="muted">Uma pergunta por dia, em ordem, a partir da data em que começar. Sem pressa e sem cobrança.</p><div><button type="button" class="btn primario" data-act="catini">Começar hoje</button></div>`
     : `${catEntradaHTML(CAT[idx], true)}
@@ -383,7 +383,7 @@ function fmBibliaHTML() {
   else if (lido >= M) ctl = `<p>Plano concluído. Deo gratias.</p>`;
   else {
     const d = dias[lido];
-    ctl = `<p class="small muted">Dia ${lido + 1} de ${M}${st.ini ? ' · começou em ' + esc(dataCurta(fromIso(st.ini))) : ''}</p>
+    ctl = `<p class="small muted">Dia ${lido + 1} de ${M}${isoOk(st.ini) ? ' · começou em ' + esc(dataCurta(fromIso(st.ini))) : ''}</p>
       ${d.ref ? `<p class="bib-ref">${esc(d.ref)}</p>` : `<p>${esc(d.nota)}</p>`}
       <div class="bar-prog" aria-hidden="true"><i style="width:${Math.round(lido / M * 100)}%"></i></div>
       <div class="row"><button type="button" class="btn primario" data-act="bibli">${d.ref ? 'Li hoje' : 'Feito'}</button>${lido > 0 ? '<button type="button" class="linkbtn" data-act="bibvolta">Voltar um dia</button>' : ''}</div>

@@ -462,9 +462,9 @@ function ligarPreparacao() {
 /* ---------- Domingo em casa (o que já existia na aba) ---------- */
 function emCasaHTML(dt) {
   const dom = dt.getDay() === 0 ? dt : add(dt, 7 - dt.getDay());
-  const ultConf = store.get('ultimaConfissao', '');
+  const ultConf = store.iso('ultimaConfissao');
   const dias = ultConf ? diff(fromIso(ultConf), HOJE()) : null;
-  const domMarc = store.get('domingo:' + iso(dom), {});
+  const domMarc = store.obj('domingo:' + iso(dom));
   return `
     <div class="folio">
       <span class="rubrica">Domingo em casa · ${dataCurta(dom)}</span>
@@ -495,7 +495,7 @@ function ligarEmCasa(dt) {
   const dom = dt.getDay() === 0 ? dt : add(dt, 7 - dt.getDay());
   $('#domCheck').addEventListener('change', e => {
     const id = e.target.dataset.id; if (!id) return;
-    const m = store.get('domingo:' + iso(dom), {}); m[id] = e.target.checked; store.set('domingo:' + iso(dom), m);
+    const m = store.obj('domingo:' + iso(dom)); m[id] = e.target.checked; store.set('domingo:' + iso(dom), m);
   });
   $('#tlm').addEventListener('input', e => store.set('tlm', e.target.value));
   $('#conf').addEventListener('change', e => { store.set('ultimaConfissao', e.target.value); renderMissa(); });
