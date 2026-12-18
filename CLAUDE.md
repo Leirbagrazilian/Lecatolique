@@ -102,6 +102,7 @@ HTML + CSS + JavaScript puro, sem bibliotecas, já como **PWA** instalável:
 - `data/oracoes.json` — orações maiores, carregadas sob demanda (`carregarOracoes()`) e no precache do service worker: preparação e ação de graças, ladainhas, Completas do domingo (com as quatro antífonas marianas) e bênção da mesa. Linhas `[tipo, latim, português, resposta latim, resposta português, condição]`. **Latim copiado sem alterações** do Divinum Officium (MIT) e da Wikisource latina (domínio público); português = tradução de apoio do app. Nunca escrever latim de memória: o que não tem fonte fica de fora (*Oratio S. Thomæ ante Missam* e *Oratio S. Ambrosii* não entraram).
 - `formacao.js` — Formação e Preferências (carregado antes do script principal; só declarações). Tabela de capítulos da Bíblia, catálogo de livros, trilhas, fichas, pregações, Catecismo.
 - `data/catecismo.json` — Catecismo Maior de São Pio X: `{n, parte, capitolo, sezione, domanda, risposta}` (italiano) e, quando traduzido, `{parte_pt, capitulo_pt, secao_pt, pergunta, resposta}`. Cabe no pré-cache do service worker (menos de 1,5 MB).
+- `fonts/` — fontes **hospedadas** (nada de Google Fonts): EB Garamond (normal 400–500 e itálico 400) e Cormorant Garamond (500–600), fontes variáveis em woff2, só latim e latim estendido (`unicode-range`), `font-display: swap`; licenças SIL OFL em `OFL-*.txt`. Os `@font-face` ficam no começo do `<style>` do `index.html` e os 6 arquivos (~300 KB) estão no precache. Não voltar a usar CDN de fontes.
 - `icons/` — `icon.svg` (fonte) e PNGs 180/192/512 + maskable 512, gerados a partir do SVG.
 - `img/` — opcional: `imaculada.jpg` (pintura em domínio público) para o frontispício.
 - `img/misterios/` — gravuras dos mistérios do Rosário, só em **domínio público**: `<id>.jpg` com ids `gozoso-1`…`gozoso-5`, `doloroso-1`…`doloroso-5`, `glorioso-1`…`glorioso-5` (mesma ordem de `MISTERIOS`).
@@ -111,6 +112,10 @@ HTML + CSS + JavaScript puro, sem bibliotecas, já como **PWA** instalável:
 Para testar localmente: `python3 -m http.server` na pasta e abrir `http://localhost:8000`
 (o service worker não funciona abrindo o arquivo direto com `file://`).
 Para instalar no celular, o app precisa estar publicado em HTTPS (ex.: Netlify ou GitHub Pages).
+
+**Armazenamento (`store`):** `store.get(k, d, validador)`, `store.arr`, `store.obj`, `store.iso` (data ISO real ou `''`, nunca "NaN dias") e `store.notas()` (Caderno: valor corrompido não quebra a tela; a cópia crua fica em `stp:notas:corrompido`, que nunca é apagada). Use sempre estes leitores quando esperar lista, objeto ou data.
+**Poda de chaves por dia** (`podarChavesDiarias()`, ao abrir o app; sem histórico): ficam só hoje e ontem de `roteiro:<ISO>`, `pureza:<ISO>`, `medRes:<ISO>` e `exPartDia:<ISO>`; `domingo:<ISO>` guarda a data do domingo da semana, então fica de ontem em diante. Notas, estante, trilhas, preferências e tudo que não tem data **não** são podados. Ao criar outra chave por dia, inclua a família na poda e nesta lista.
+**Service worker:** a versão nova não faz `skipWaiting` sozinha; o app mostra a linha "Nova versão disponível — tocar para atualizar" (`#swNovo`) e o toque manda `ATIVAR` e recarrega. `VERSAO` (service-worker.js) e `APP_VERSAO` (index.html) devem ser iguais; `imgImaculada` no `store` guarda o resultado da sonda de `img/imaculada.jpg` por versão (sem 404 a cada carregamento).
 
 **Navegação:** só a **barra inferior**, em qualquer tamanho de tela: Hoje, Missa, Rosário, Orações
 e **Mais** (abre uma lista com Calendário, Jejum, Devoções, Consciência, Caderno e Mestres).
@@ -240,6 +245,8 @@ Faltam as de 3ª e 4ª classe (férias da Quaresma, Santos de 3ª classe): o app
 Exceções deliberadas ficam numa lista dentro do script (hoje: Aparecida, 10-12).
 
 `node tools/testes/novenas.js` confere as datas das novenas (Espírito Santo 2027 começa na sexta depois da Ascensão; Imaculada 2026 de 29/11 a 7/12; Sagrado Coração 2027 = Pentecostes + 19 dias), os dias santos de guarda (25/12/2026, sexta, sem abstinência; 15/08 é dia santo) e a prioridade da linha de aviso do Hoje.
+
+`node tools/testes/precache.js` confere que todo caminho do precache do service worker existe, sem duplicatas, que as fontes estão nele e que `VERSAO` = `APP_VERSAO`.
 
 `node tools/testes/biblia.js` confere a tabela de capítulos do cânon católico (73 livros, 1334 capítulos, Salmos = 150, Evangelhos 28+16+24+21 = 89) e os planos de leitura. `node tools/testes/novenas.js` confere novenas, dias de guarda e avisos.
 
