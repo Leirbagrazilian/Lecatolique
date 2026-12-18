@@ -799,7 +799,7 @@ const SANTORAL_TXT = `
 12-25|Natividade de Nosso Senhor Jesus Cristo|1|w|L
 12-26|Santo Estêvão, protomártir|2|r
 12-27|São João, apóstolo e evangelista|2|w
-12-28|Santos Inocentes, mártires|2|v
+12-28|Santos Inocentes, mártires|2|r
 12-29|São Tomás Becket, bispo e mártir|4|r
 12-31|São Silvestre I, papa|4|w`;
 const SANTORAL = {};
@@ -1033,6 +1033,15 @@ const diff = (a, b) => Math.round((noon(b) - noon(a)) / DIA_MS);  /* b − a em 
 const same = (a, b) => diff(a, b) === 0;
 const pad = n => String(n).padStart(2, '0');
 const chave = dt => pad(dt.getMonth() + 1) + '-' + pad(dt.getDate());
+/* Chave do Santoral/Kalendarium para o dia. Em ano bissexto o dia 24/2 fica sem santo (o dobrado) e as festas de 24 a 28/2
+   passam um dia para a frente: São Matias vai para 25/2 e São Gabriel das Dores para 28/2. É a regra do Divinum Officium
+   (DivinumOfficium/Date.pm, get_sday: "the leap day is kept on 24 Feb ... subsequent days are deferred by one day"). */
+const bissexto = y => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+function chaveSanto(dt) {
+  const m = dt.getMonth() + 1, d = dt.getDate();
+  if (m === 2 && bissexto(dt.getFullYear())) return d === 24 ? '02-29' : d > 24 ? '02-' + pad(d - 1) : chave(dt);
+  return chave(dt);
+}
 const iso = dt => dt.getFullYear() + '-' + chave(dt);
 const fromIso = s => { const [y, m, d] = s.split('-').map(Number); const x = new Date(2000, 0, 1, 12); x.setFullYear(y, m - 1, d); return x; };   /* setFullYear: anos < 100 não viram 19xx */
 
@@ -1072,13 +1081,13 @@ function datas(y) {
     { nome: 'de Setembro', dias: tri(dom3set) },
     { nome: 'do Advento', dias: tri(k.adv3) }
   ];
-  /* Vigílias de jejum (Código de 1917, cân. 1252); no domingo, antecipam para o sábado */
-  const ant = dt => dt.getDay() === 0 ? add(dt, -1) : dt;
+  /* Vigílias de jejum (Código de 1917, cân. 1252 §2). Ficam na data própria. Se a data cai em domingo, o jejum
+     e a abstinência simplesmente cessam: não se antecipam para o sábado (cân. 1252 §4, "nec vigiliae anticipantur"). */
   k.vigiliasJejum = [
     { nome: 'Vigília de Pentecostes', dia: k.vigPentecostes },
-    { nome: 'Vigília da Assunção', dia: ant(D(y, 8, 14)) },
-    { nome: 'Vigília de Todos os Santos', dia: ant(D(y, 10, 31)) },
-    { nome: 'Vigília do Natal', dia: ant(D(y, 12, 24)) }
+    { nome: 'Vigília da Assunção', dia: D(y, 8, 14) },
+    { nome: 'Vigília de Todos os Santos', dia: D(y, 10, 31) },
+    { nome: 'Vigília do Natal', dia: D(y, 12, 24) }
   ];
   return (_cache[y] = k);
 }
@@ -1162,52 +1171,129 @@ function nomeFeria(dt, k, y, t) {
   if (dt > k.cinzas && dt < k.quad1) return [wd + ' depois das Cinzas', 3, 'v', 'quaresma'];
   if (dt > k.quad1 && dt < k.paixao) return [wd + ' da ' + (Math.floor(diff(k.quad1, dt) / 7) + 1) + 'ª semana da Quaresma', 3, 'v', 'quaresma'];
   if (dt > k.paixao && dt < k.ramos) return [wd + ' da semana da Paixão', 3, 'v', 'quaresma'];
-  if (ep >= 36 && ep <= 38) return [wd + ' das Rogações', 4, 'w'];
+  /* Quarta-feira das Rogações = Vigília da Ascensão: o Divinum Officium (rubricas de 1960, Tempora/Pasc5-3) a põe com
+     posto 5 (2ª classe); segunda e terça (Pasc5-1 e Pasc5-2) ficam abaixo (classe a conferir). */
+  if (ep === 38) return ['Quarta-feira das Rogações (Vigília da Ascensão)', 2, 'w', 'vigilia'];
+  if (ep === 36 || ep === 37) return [wd + ' das Rogações', 4, 'w'];
   if (t.id === 'advento') {
     const dia = dt.getDate();
     if (dt.getMonth() === 11 && dia >= 17 && dia <= 23) return ['Féria maior do Advento', 2, 'v'];
     return ['Féria do Advento', 3, 'v'];
   }
-  if (t.id === 'natal' && dt.getMonth() === 11) return ['Dia na Oitava do Natal', 2, 'w'];
+  /* 29, 30 e 31/12: dias 5, 6 e 7 da oitava (2ª classe, Tempora/Nat29-Nat31 do Divinum Officium); o santo do dia só se comemora. */
+  if (t.id === 'natal' && dt.getMonth() === 11) return [dt.getDate() >= 29 ? (dt.getDate() - 24) + 'º dia na Oitava do Natal' : 'Dia na Oitava do Natal', 2, 'w'];
   if (t.id === 'natal') return [dt.getDate() >= 7 ? 'Féria do Tempo da Epifania' : 'Féria do Tempo do Natal', 4, 'w'];
   if (t.id === 'pascoa') return ['Féria do Tempo Pascal', 4, 'w'];
   return ['Féria', 4, t.cor];
 }
 
-/* Dia litúrgico completo. Precedência simplificada (ver CLAUDE.md, seção 4). */
-function diaLiturgico(input) {
+/* Precedência entre o Tempo e o Santoral num dia, SEM translações (Rubricas de 1960; ver diaLiturgico e translacoes). */
+function precedencia(input) {
   const dt = noon(input), y = dt.getFullYear(), k = datas(y), t = tempo(dt);
   const domingo = dt.getDay() === 0;
   let base = domingo ? nomeDomingo(dt, k, y) : nomeFeria(dt, k, y, t);
   if (same(dt, k.cristoRei)) base = ['Festa de Nosso Senhor Jesus Cristo Rei', 1, 'w'];
   const [bt, bc, bcor, flag] = base;
-  const s = SANTORAL[chave(dt)];
-  let titulo = bt, classe = bc, cor = bcor, santo = null, secundario = null;
+  const s = SANTORAL[chaveSanto(dt)] || null;
+  let vence = false;
   if (s) {
-    let vence = false;
     if (s.classe === 4) vence = false;
     else if (s.classe < bc) vence = !(flag === 'quaresma' && s.classe === 3);
     else if (s.classe === bc) {
-      if (domingo) vence = (s.classe === 1 && (chave(dt) === '12-08' || chave(dt) === '12-24')) || (s.classe === 2 && s.senhor);
+      /* Imaculada Conceição (posto 6.5 no Divinum Officium, rubricas de 1960) vence o 2º domingo do Advento (RG 15), e a
+         Vigília do Natal (6.9) vence o 4º domingo (6.01): Tabulae/Transfer não os transfere (Imaculada) ou usa Sancti/12-24s. */
+      if (domingo) vence = (s.classe === 1 && (chaveSanto(dt) === '12-08' || chaveSanto(dt) === '12-24')) || (s.classe === 2 && s.senhor);
       else if (s.classe === 1) vence = false;
-      else vence = flag !== 'temporas' && flag !== 'quaresma';
+      /* Féria de 2ª classe (Têmporas, féria maior do Advento) tem posto 4.9 no DO e perde para a festa de 2ª classe (posto 5):
+         São Mateus, São Tomé, São Matias e a Cátedra de São Pedro vencem a Têmpora. A vigília da Ascensão (posto 5) vence o empate. */
+      else vence = flag !== 'quaresma' && flag !== 'vigilia';
     }
     if (bc === 4 && s.classe <= 3) vence = true;
-    if (vence) { titulo = s.nome; classe = s.classe; cor = s.cor; secundario = bt.startsWith('Féria') ? null : bt; }
-    else santo = s.classe === 1 ? s.nome + ' (transferida neste ano)' : (domingo ? 'Santo do dia: ' : 'Comemoração: ') + s.nome;
   }
-  return { dt, titulo, classe, cor, tempo: t, santo, secundario, domingo, temporas: temporasDe(dt), vigilia: vigiliaDe(dt), k };
+  return { dt, k, t, domingo, bt, bc, bcor, flag, s, vence, classe: vence ? s.classe : bc };
+}
+
+/* Translação das festas de 1ª classe impedidas, no ano y (Rubricas de 1960; Divinum Officium, Tabulae/Transfer).
+   Regra: a festa vai para o primeiro dia seguinte que não seja de 1ª nem de 2ª classe. A Anunciação e as outras festas
+   de 1ª classe impedidas na Semana Santa ou na Oitava da Páscoa (do Domingo de Ramos ao Sábado in Albis) vão para a
+   segunda-feira depois do Domingo in Albis ou para o primeiro dia livre depois dela (a Anunciação primeiro, depois São José).
+   Finados (2/11) em domingo passa para a segunda-feira 3/11. Retorna { origem: {iso: Date}, destino: {iso: 'MM-DD'} }. */
+const _trCache = {};
+function translacoes(y) {
+  if (_trCache[y]) return _trCache[y];
+  const k = datas(y), origem = {}, destino = {}, pend = [];
+  for (const mmdd of Object.keys(SANTORAL)) {
+    if (SANTORAL[mmdd].classe !== 1 || mmdd === '12-24' || mmdd === '10-12' || mmdd === '11-02') continue;   /* vigília: omite-se; Aparecida: própria do Brasil */
+    const dt = D(y, +mmdd.slice(0, 2), +mmdd.slice(3));
+    const p = precedencia(dt);
+    if (p.bc === 1 && !(p.domingo && mmdd === '12-08')) pend.push({ mmdd, dt, ep: diff(k.pascoa, dt) });
+  }
+  const sem = q => q.ep >= -7 && q.ep <= 6;                                   /* Ramos até o Sábado in Albis */
+  pend.sort((a, b) => (sem(b) - sem(a)) || (a.mmdd === '03-25' ? -1 : b.mmdd === '03-25' ? 1 : 0) || (a.dt - b.dt));
+  for (const q of pend) {
+    let d = sem(q) ? add(k.pascoa, 8) : add(q.dt, 1);
+    while (destino[iso(d)] || precedencia(d).classe <= 2) d = add(d, 1);
+    origem[iso(q.dt)] = d; destino[iso(d)] = q.mmdd;
+  }
+  const fin = D(y, 11, 2);
+  if (fin.getDay() === 0) { const d = D(y, 11, 3); origem[iso(fin)] = d; destino[iso(d)] = '11-02'; }
+  return (_trCache[y] = { origem, destino });
+}
+
+/* Dia litúrgico completo (precedência pelas Rubricas de 1960, conferida com o Divinum Officium). Campos novos:
+   santoChave = MM-DD do santo cuja Missa vale neste dia (inclusive festa transferida); transladada = festa vinda de outra data. */
+function diaLiturgico(input) {
+  const dt = noon(input), y = dt.getFullYear(), P = precedencia(dt), tr = translacoes(y);
+  const { k, t, domingo, bt, bc, bcor, s, vence } = P;
+  let titulo = bt, classe = bc, cor = bcor, santo = null, secundario = null, santoChave = null, transladada = false;
+  const dest = tr.destino[iso(dt)];
+  if (dest) {
+    /* Dia que recebe a festa transferida: ela vence tudo; não se comemora o santo ou a féria deslocada. */
+    const f = SANTORAL[dest];
+    titulo = f.nome; classe = 1; cor = f.cor; santoChave = dest; transladada = true;
+    if (dest !== '11-02') santo = 'Festa transferida de ' + dest.slice(3) + '/' + dest.slice(0, 2);
+    else santo = 'Transferida de 2/11 (Finados caiu em domingo)';
+  } else if (s) {
+    const para = tr.origem[iso(dt)];
+    if (para) {
+      santo = s.nome + ' (transferida para ' + pad(para.getDate()) + '/' + pad(para.getMonth() + 1) + ')';
+    } else if (vence) {
+      titulo = s.nome; classe = s.classe; cor = s.cor; santoChave = chaveSanto(dt); secundario = bt.startsWith('Féria') ? null : bt;
+    } else if (s.classe === 1) {
+      santo = s.nome + ' (transferida neste ano)';
+    } else if (domingo) {
+      santo = 'Santo do dia: ' + s.nome;
+    } else if (bc !== 1) {
+      /* Comemoração só onde as rubricas de 1960 a admitem. Em dia de 1ª classe do Tempo (Semana Santa, oitavas da Páscoa e
+         de Pentecostes, Cinzas, Ascensão, Corpus Christi, Sagrado Coração, vigílias de 1ª classe) o Divinum Officium
+         descarta o santo sem comemoração (horascommon.pl: Tempora com posto >= 6 elimina o Santoral de posto menor). */
+      santo = 'Comemoração: ' + s.nome;
+    }
+  }
+  /* Finados em domingo: o domingo conserva a sua Missa (a comemoração foi para segunda). */
+  return { dt, titulo, classe, cor, tempo: t, santo, secundario, santoChave, transladada, domingo, temporas: temporasDe(dt), vigilia: vigiliaDe(dt), k };
 }
 
 /* === 4. JEJUM ======================================================== */
-/* Disciplina tradicional: Código de 1917, cân. 1250-1254 (é a única regra de jejum do app, por escolha do usuário) */
+/* Disciplina tradicional: Código de 1917, cân. 1250-1254 (é a única regra de jejum do app, por escolha do usuário).
+   Cân. 1252 §4: "Diebus dominicis vel festis de praecepto lex abstinentiae vel abstinentiae et ieiunii vel ieiunii tantum
+   cessat, excepto festo tempore Quadragesimae, nec vigiliae anticipantur; item cessat Sabbato Sancto post meridiem."
+   Três consequências, todas aplicadas abaixo:
+   1. No domingo não há jejum nem abstinência, e a vigília que cai em domingo NÃO se antecipa para o sábado (simplesmente cessa);
+   2. dia santo de guarda fora da Quaresma dispensa a abstinência (e o jejum), mas dentro da Quaresma NÃO dispensa
+      ("excepto festo tempore Quadragesimae"): por isso 19/3/2027 (sexta e São José) é dia de jejum e abstinência;
+   3. no Sábado Santo o jejum e a abstinência terminam ao meio-dia. */
 function jejumTradicional(input) {
   const dt = noon(input), L = diaLiturgico(dt), k = L.k, wd = dt.getDay();
   const quaresma = dt >= k.cinzas && dt < k.pascoa;
-  if (wd === 0) return { jejum: false, abst: false, nota: 'Domingo: não se jejua.' };
+  if (wd === 0) return { jejum: false, abst: false, nota: L.vigilia ? 'Domingo: não se jejua. A ' + L.vigilia.charAt(0).toLowerCase() + L.vigilia.slice(1) + ' cai em domingo e não se antecipa para o sábado (cân. 1252 §4).' : 'Domingo: não se jejua.' };
   if (quaresma) {
+    /* Dia santo de guarda na Quaresma (São José, 19/3): a exceção "excepto festo tempore Quadragesimae" mantém o jejum e a abstinência. */
     const ab = same(dt, k.cinzas) || wd === 5 || wd === 6 || !!L.temporas;
-    return { jejum: true, abst: ab, nota: ab ? 'Dia de jejum e abstinência da Quaresma.' : 'Dia de jejum da Quaresma (carne permitida só na refeição principal, conforme o costume local).' };
+    let nota = ab ? 'Dia de jejum e abstinência da Quaresma.' : 'Dia de jejum da Quaresma (carne permitida só na refeição principal, conforme o costume local).';
+    if (same(dt, k.sabadoSanto)) nota = 'Sábado Santo: dia de jejum e abstinência da Quaresma; o jejum e a abstinência terminam ao meio-dia (cân. 1252 §4).';
+    else if (diaSantoDeGuarda(dt)) nota += ' Dia santo de guarda na Quaresma: o jejum e a abstinência não cessam (cân. 1252 §4, "excepto festo tempore Quadragesimae").';
+    return { jejum: true, abst: ab, nota };
   }
   if (L.temporas) return { jejum: true, abst: true, nota: 'Quatro Têmporas ' + L.temporas + ': jejum e abstinência.' };
   if (L.vigilia) return { jejum: true, abst: true, nota: L.vigilia + ': jejum e abstinência.' };
