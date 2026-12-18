@@ -18,10 +18,15 @@ try { var t = JSON.parse(localStorage.getItem('stp:tema')); if (t === 'dia') doc
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="preload" href="fonts/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Fontes hospedadas (SIL OFL, ver fonts/OFL-*.txt): fontes variáveis, só latim e latim estendido (æ, ǽ, macrons do latim litúrgico). */
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/eb-garamond-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/eb-garamond-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/eb-garamond-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/eb-garamond-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500 600;font-display:swap;src:url(fonts/cormorant-garamond-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500 600;font-display:swap;src:url(fonts/cormorant-garamond-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 /* Estética (Fase 1): missal encadernado, em dois temas. Dia = pergaminho; Vigília = ébano sépia.
    Tokens abaixo; cantos de 4px (controles) e 6px (folios e folhas); filetes de 1px; NENHUMA sombra
    (exceções: sublinhado interno do .seg); sem gradientes. Tipos: EB Garamond (texto, versaletes) e Cormorant Garamond (títulos). */
@@ -502,6 +507,7 @@ dialog.sheet .opt-row{display:flex;flex-direction:column;gap:var(--s3);padding-b
     <a class="brand" href="#hoje" aria-label="Sub Tuum Praesidium, início"><span class="cruz" aria-hidden="true">✠</span>Sub tuum praesidium</a>
     <button type="button" class="temabtn" id="temaBtn" aria-label="Tema: Automático. Tocar para alternar"></button>
   </header>
+  <p class="small" id="swNovo" hidden><button type="button" class="linkbtn" id="swNovoBtn">Nova versão disponível — tocar para atualizar</button></p>
   <div class="toast" id="temaAviso" role="status" aria-live="polite"></div>
 
   <main>
@@ -1345,15 +1351,30 @@ function avisoDoDia(input, ultConf) {
   if (nv) return 'Amanhã começa a novena ' + nv.curto + '.';
   const sept = same(add(dt, 7), k.septuagesima) ? k.septuagesima : null;
   if (sept) return 'A Septuagésima começa em 7 dias (' + dataCurta(sept) + '). Já se prepara a Quaresma.';
-  if (ultConf) { const d = diff(fromIso(ultConf), dt); if (d > 30) return 'Já faz um tempo desde a última confissão. Quando puder, procure um confessor.'; }
+  if (isoOk(ultConf)) { const d = diff(fromIso(ultConf), dt); if (d > 30) return 'Já faz um tempo desde a última confissão. Quando puder, procure um confessor.'; }
   return null;
 }
 
 /* === 5. ARMAZENAMENTO ================================================ */
 /* Tudo fica no navegador (localStorage). No app real, trocar por armazenamento com backup. */
+const isoOk = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && iso(fromIso(s)) === s;   /* data ISO real (rejeita lixo e 2026-02-31) */
+const ehObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const store = {
-  get(k, d) { try { const v = localStorage.getItem('stp:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem('stp:' + k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  /* ok (opcional): validador do tipo esperado; se o valor guardado não passar, devolve o padrão d. */
+  get(k, d, ok) { try { const v = localStorage.getItem('stp:' + k); if (v == null) return d; const x = JSON.parse(v); return ok && !ok(x) ? d : x; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('stp:' + k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+  arr(k) { return this.get(k, [], Array.isArray); },              /* sempre uma lista */
+  obj(k) { return this.get(k, {}, ehObj); },                       /* sempre um objeto simples */
+  iso(k) { return this.get(k, '', isoOk); },                       /* data ISO válida ou '' (nunca "NaN dias") */
+  /* Caderno: valor corrompido não quebra a tela e não é apagado; a cópia crua fica em stp:notas:corrompido. */
+  notas() {
+    let raw = null; try { raw = localStorage.getItem('stp:notas'); } catch (e) { return []; }
+    if (raw == null) return [];
+    let v; try { v = JSON.parse(raw); } catch (e) { v = undefined; }
+    const bom = Array.isArray(v) ? v.filter(n => ehObj(n)) : [];
+    if (!Array.isArray(v) || bom.length !== v.length) { try { if (localStorage.getItem('stp:notas:corrompido') == null) localStorage.setItem('stp:notas:corrompido', raw); } catch (e) {} }
+    return bom;
+  }
 };
 
 /* Tema: "auto" | "dia" | "vigilia" em store("tema"). O <head> já aplicou data-theme antes da primeira pintura. */
@@ -1383,7 +1404,7 @@ function aplicarTema(t, aviso) {
 
 /* === 6. UTILIDADES =================================================== */
 const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const rubricas = s => esc(s).replace(/℣\./g, '<span class="vr">℣.</span>').replace(/℟\./g, '<span class="vr">℟.</span>');
 const dataLonga = dt => DIAS[dt.getDay()] + ', ' + dt.getDate() + ' de ' + MESES[dt.getMonth()] + ' de ' + dt.getFullYear();
 const dataCurta = dt => dt.getDate() + ' de ' + MESES[dt.getMonth()];
@@ -1497,13 +1518,13 @@ const ANGELUS = [['ang6', '6h'], ['ang12', '12h'], ['ang18', '18h']];   /* cada 
 function renderHoje() {
   const dt = HOJE(), L = diaLiturgico(dt), jt = jejumTradicional(dt);
   const tema = temaDoDia(dt), imi = imitacaoDoDia(dt), mist = MISTERIOS[MISTERIO_DO_DIA[dt.getDay()]];
-  const marcados = store.get('roteiro:' + iso(dt), {});
+  const marcados = store.obj('roteiro:' + iso(dt));
   const pen = PENITENCIAS[diaDoAno(dt) % PENITENCIAS.length];
   const intencao = INTENCOES[dt.getDay()];
   const ang = proximoAngelus();
   const pascal = L.tempo.id === 'pascoa' || L.tempo.id === 'pentecostes';
   const av = avisos(dt);
-  const linhaAviso = avisoDoDia(dt, store.get('ultimaConfissao', ''));
+  const linhaAviso = avisoDoDia(dt, store.iso('ultimaConfissao'));
   const guarda = diaSantoDeGuarda(dt);
   const novs = novenasEm(dt);
   const roteiro = ROTEIRO.slice(); roteiro.splice(2, 0, ...novs.map(({ n, dia }) => ['nov-' + n.id, n.nome, '<a href="#novena/' + n.id + '">abrir</a>', 'Dia ' + dia + ' de 9']));
@@ -1578,7 +1599,7 @@ function renderHoje() {
   </div>`;
   $('#roteiro').addEventListener('change', e => {
     const id = e.target.dataset.id; if (!id) return;
-    const m = store.get('roteiro:' + iso(dt), {}); m[id] = e.target.checked; store.set('roteiro:' + iso(dt), m);
+    const m = store.obj('roteiro:' + iso(dt)); m[id] = e.target.checked; store.set('roteiro:' + iso(dt), m);
   });
 }
 
@@ -1616,8 +1637,15 @@ const EMBLEMA_SVG = '<svg viewBox="0 0 300 470" role="img" aria-label="Emblema d
 /* Modo Rezar: reaproveita passosTerco(set), a mesma sequência de 78 passos do terço guiado. */
 let rez = null, wakeLock = null;
 const vibrar = ms => { if (store.get('vibrar', false) && navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) {} } };
+let wakePedindo = false;
 async function pedirWakeLock() {
-  try { if (rez && 'wakeLock' in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); } } catch (e) { wakeLock = null; }
+  if (!rez || !('wakeLock' in navigator) || wakeLock || wakePedindo) return;
+  wakePedindo = true;
+  try {
+    const l = await navigator.wakeLock.request('screen');
+    if (!rez) { try { l.release(); } catch (e) {} }   /* saiu do Rezar enquanto o pedido estava pendente: solta já */
+    else { wakeLock = l; l.addEventListener('release', () => { if (wakeLock === l) wakeLock = null; }); }
+  } catch (e) { wakeLock = null; } finally { wakePedindo = false; }
 }
 function soltarWakeLock() { try { if (wakeLock) wakeLock.release(); } catch (e) {} wakeLock = null; }
 
@@ -1917,7 +1945,7 @@ function renderNovena() {
     return;
   }
   const p = proximoPeriodoNovena(nov, hoje), emCurso = diff(p.ini, hoje) >= 0 && diff(p.ini, hoje) < 9;
-  const dia = Math.min(9, Math.max(1, +dArg || (emCurso ? diff(p.ini, hoje) + 1 : 1)));
+  const dia = Math.min(9, Math.max(1, Math.trunc(+dArg) || (emCurso ? diff(p.ini, hoje) + 1 : 1)));
   const rot = emCurso ? `Dia ${dia} de 9` : `Dia ${dia} de 9 · começa em ${dataCurta(p.ini)}`;
   el.innerHTML = `<div class="stack-lg">
     <div class="stack"><span class="rubrica">Novena</span><h1>${esc(nov.nome)}</h1>
@@ -2072,7 +2100,7 @@ function renderOracoes() {
 
 function renderDevocoes() {
   const hoje = HOJE();
-  const inicio = store.get('montfortInicio', '');
+  const inicio = store.iso('montfortInicio');
   let montHTML;
   if (inicio) {
     const ini = fromIso(inicio), n = diff(ini, hoje) + 1, fim = add(ini, 33);
@@ -2092,9 +2120,9 @@ function renderDevocoes() {
     montHTML = `<p class="small muted">Escolha a festa em que quer fazer a consagração. A preparação começa 33 dias antes.</p>
       <ul class="list" id="mOps">${ops.slice(0, 5).map(([ini, festa, nome]) => `<li><span><b>${esc(nome)}</b> · ${dataCurta(festa)}${festa.getFullYear() !== hoje.getFullYear() ? ' de ' + festa.getFullYear() : ''}<br><span class="small muted">Começar em ${dataCurta(ini)} (${emDias(diff(hoje, ini))})</span></span><button class="btn" type="button" data-ini="${iso(ini)}">Escolher</button></li>`).join('')}</ul>`;
   }
-  const sextas = store.get('primeirasSextas', []), sabados = store.get('primeirosSabados', []);
+  const sextas = store.arr('primeirasSextas'), sabados = store.arr('primeirosSabados');
   const pf = proximoPrimeiro(5, hoje), ps = proximoPrimeiro(6, hoje);
-  const slots = (arr, n, id) => `<div class="slots" id="${id}">${Array.from({ length: n }, (_, i) => `<button type="button" class="slot ${arr[i] ? 'on' : ''}" data-i="${i}" aria-pressed="${!!arr[i]}" aria-label="${i + 1}º ${arr[i] ? 'feito em ' + arr[i] : 'pendente'}">${i + 1}</button>`).join('')}</div>`;
+  const slots = (arr, n, id) => `<div class="slots" id="${id}">${Array.from({ length: n }, (_, i) => `<button type="button" class="slot ${arr[i] ? 'on' : ''}" data-i="${i}" aria-pressed="${!!arr[i]}" aria-label="${i + 1}º ${arr[i] ? 'feito em ' + esc(arr[i]) : 'pendente'}">${i + 1}</button>`).join('')}</div>`;
   $('#v-devocoes').innerHTML = `
   <div class="stack-lg">
     <div class="stack"><span class="rubrica">Devoções</span><h1>Totus tuus</h1></div>
@@ -2123,7 +2151,7 @@ function renderDevocoes() {
   const rs = $('#mReset'); if (rs) rs.addEventListener('click', () => { store.set('montfortInicio', ''); renderDevocoes(); });
   const toggle = (key, id) => $('#' + id).addEventListener('click', e => {
     const b = e.target.closest('button[data-i]'); if (!b) return;
-    const arr = store.get(key, []), i = +b.dataset.i;
+    const arr = store.arr(key), i = +b.dataset.i;
     arr[i] = arr[i] ? null : dataCurta(hoje) + ' de ' + hoje.getFullYear(); store.set(key, arr); renderDevocoes();
   });
   toggle('primeirasSextas', 'sSextas'); toggle('primeirosSabados', 'sSabados');
@@ -2147,7 +2175,7 @@ const PUREZA_VIDEOS = [
 ];
 let tentAberto = false;
 function purezaHTML() {
-  const dt = HOJE(), chaveDia = 'pureza:' + iso(dt), marcados = store.get(chaveDia, {});
+  const dt = HOJE(), chaveDia = 'pureza:' + iso(dt), marcados = store.obj(chaveDia);
   return `
   <div class="stack-lg">
     <div class="stack"><span class="rubrica">Pureza</span><h1>Castidade e combate</h1>
@@ -2259,14 +2287,14 @@ function ligarPureza() {
   });
   $('#puProps').addEventListener('change', e => {
     const id = e.target.dataset.id; if (!id) return;
-    const m = store.get(chaveDia, {}); m[id] = e.target.checked; store.set(chaveDia, m);
+    const m = store.obj(chaveDia); m[id] = e.target.checked; store.set(chaveDia, m);
   });
 }
 
 /* === Consciência: exame, pureza e confissão (rota #consciencia; #pureza redireciona para cá) === */
 /* Caderno: cria uma nota no mesmo formato do formulário (só quando o usuário toca). */
 function novaNota(tipo, texto) {
-  const h = HOJE(), arr = store.get('notas', []);
+  const h = HOJE(), arr = store.notas();
   arr.unshift({ tipo, texto, data: dataCurta(h) + ' de ' + h.getFullYear() });
   return store.set('notas', arr);
 }
@@ -2471,7 +2499,7 @@ const NOVENA_JOSE = [
   ['A boa morte nos braços de Jesus e Maria', 'Segundo a tradição, São José morreu assistido por Jesus e por Maria, e por isso é invocado como padroeiro da boa morte. Quem vive em graça nada tem a temer na hora final. Lembrar-se dela ajuda a recusar o pecado.', 'Rezar hoje uma Ave-Maria pela hora da própria morte, pedindo a assistência de Jesus e de Maria.']
 ];
 function novenaHTML() {
-  const ini = store.get('novJose', ''), n = ini ? diff(fromIso(ini), HOJE()) + 1 : 0;
+  const ini = store.iso('novJose'), n = ini ? diff(fromIso(ini), HOJE()) + 1 : 0;
   let corpo;
   if (!ini) corpo = `<div><button class="btn primario" type="button" id="novIni">Começar a novena</button></div>`;
   else if (n < 1 || n > 9) corpo = `<p><b>Novena concluída.</b> Pode recomeçar quando quiser.</p><div><button class="btn" type="button" id="novIni">Recomeçar</button></div>`;
@@ -2497,7 +2525,7 @@ const CONF_PASSOS = [
 const CONTRICAO_LA = 'Deus meus, ex toto corde pænitet me ómnium meórum peccatórum, eáque detéstor, quia peccándo, non solum pœnas a te iuste statútas proméritus sum, sed præsértim quia offéndi te, summum bonum, ac dignum qui super ómnia diligáris. Ideo fírmiter propóno, adiuvánte grátia tua, de cétero me non peccatúrum peccandíque occasiónes próximas fugitúrum. Amen.';
 const CONTRICAO_PT = 'Meu Deus, arrependo-me de todo o coração de todos os meus pecados e os detesto, porque, pecando, não só mereci as penas que justamente estabelecestes, mas sobretudo porque vos ofendi, a vós, sumo bem e digno de ser amado sobre todas as coisas. Por isso proponho firmemente, com o auxílio da vossa graça, não mais pecar e fugir das ocasiões próximas de pecado. Amém.';
 function confissaoHTML() {
-  const ult = store.get('ultimaConfissao', ''), dias = ult ? diff(fromIso(ult), HOJE()) : null;
+  const ult = store.iso('ultimaConfissao'), dias = ult ? diff(fromIso(ult), HOJE()) : null;
   const quando = dias == null ? '' : dataCurta(fromIso(ult)) + ' de ' + fromIso(ult).getFullYear() + ' · ' + emDias(-dias);
   return `<div class="stack-lg">
     <div class="stack"><span class="rubrica">Confissão</span><h1>Como se confessar</h1></div>
@@ -2545,7 +2573,7 @@ function renderConsciencia() {
 let apagar = null;
 const rascunho = { tipo: 'Dúvida', texto: '' };   /* texto ainda não salvo: sobrevive a re-renderizações */
 function renderCaderno() {
-  const notas = store.get('notas', []);
+  const notas = store.notas();
   $('#v-caderno').innerHTML = `
   <div class="stack-lg">
     <div class="stack"><span class="rubrica">Caderno espiritual</span><h1>Para levar ao confessor</h1>
@@ -2579,7 +2607,7 @@ function renderCaderno() {
       const t = e.target;
       if (t.dataset.del != null) { apagar = +t.dataset.del; renderCaderno(); }
       else if (t.dataset.nao != null) { apagar = null; renderCaderno(); }
-      else if (t.dataset.sim != null) { const arr = store.get('notas', []); arr.splice(+t.dataset.sim, 1); store.set('notas', arr); apagar = null; renderCaderno(); }
+      else if (t.dataset.sim != null) { const arr = store.notas(); arr.splice(+t.dataset.sim, 1); store.set('notas', arr); apagar = null; renderCaderno(); }
     });
   }
 }
@@ -2596,7 +2624,7 @@ function rota() {
   [h, ...novArg] = h.split('/');
   if (h === 'mestres') { history.replaceState(null, '', '#formacao'); h = 'formacao'; novArg = ['mestres']; }   /* rota antiga */
   if (h === 'pureza') { store.set('consParte', 'pureza'); history.replaceState(null, '', '#consciencia'); h = 'consciencia'; }   /* rota antiga */
-  const v = VIEWS[h] ? h : 'hoje';
+  const v = Object.prototype.hasOwnProperty.call(VIEWS, h) ? h : 'hoje';   /* #constructor, #__proto__ etc. caem em Hoje */
   if (v !== 'consciencia') { veuAberto = false; exMarcas.clear(); }
   document.querySelectorAll('.view').forEach(s => { s.hidden = s.id !== 'v-' + v; });
   document.querySelectorAll('.bottombar a, #maisSheet a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
@@ -2644,13 +2672,49 @@ function rota() {
 
 /* Imagem opcional: se existir img/imaculada.jpg (uma pintura em domínio público), ela substitui o emblema no frontispício. */
 const IMG_IMACULADA = 'img/imaculada.jpg';
+const APP_VERSAO = 'stp-v17';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
 let imgImaculadaOk = null;
-(function () { const im = new Image(); im.onload = () => { imgImaculadaOk = true; if ((location.hash || '#hoje') === '#hoje') rota(); }; im.onerror = () => { imgImaculadaOk = false; }; im.src = IMG_IMACULADA; })();
+/* A sonda gerava um 404 a cada carregamento: o resultado negativo fica em store ('imgImaculada') junto com a versão do app e só é refeito depois de uma atualização. */
+(function () {
+  const r = store.get('imgImaculada', null, ehObj);
+  if (r && r.v === APP_VERSAO) { imgImaculadaOk = !!r.ok; return; }
+  const im = new Image();
+  im.onload = () => { imgImaculadaOk = true; store.set('imgImaculada', { v: APP_VERSAO, ok: true }); if ((location.hash || '#hoje') === '#hoje') rota(); };
+  im.onerror = () => { imgImaculadaOk = false; store.set('imgImaculada', { v: APP_VERSAO, ok: false }); };
+  im.src = IMG_IMACULADA;
+})();
 
 /* PWA: registra o service worker (funciona sem internet depois da primeira visita) */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js').catch(() => {}));
+  const avisoSW = reg => {   /* versão nova instalada e à espera: linha discreta no topo; o toque ativa e recarrega */
+    const w = reg && reg.waiting; if (!w || !navigator.serviceWorker.controller) return;
+    $('#swNovo').hidden = false;
+    $('#swNovoBtn').onclick = () => w.postMessage({ tipo: 'ATIVAR' });
+  };
+  let recarregou = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!recarregou && !$('#swNovo').hidden) { recarregou = true; location.reload(); } });
+  window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js').then(reg => {
+    avisoSW(reg);
+    reg.addEventListener('updatefound', () => { const n = reg.installing; if (n) n.addEventListener('statechange', () => { if (n.state === 'installed') avisoSW(reg); }); });
+  }).catch(e => console.error('service worker:', e)));
 }
+
+/* Poda de chaves por dia (sem histórico). Ao abrir o app, ficam só hoje e ontem destas famílias (prefixo stp:):
+   roteiro:<ISO> (roteiro do dia), pureza:<ISO> (propósitos), medRes:<ISO> (resolução da meditação),
+   exPartDia:<ISO> (exame particular) e domingo:<ISO> (Domingo em casa; é a data do domingo da semana,
+   por isso as datas futuras também ficam). Não toca em notas, estante, trilhas, preferências nem em nada sem data. */
+function podarChavesDiarias() {
+  try {
+    const hoje = iso(HOJE()), ontem = iso(add(HOJE(), -1));
+    const re = /^stp:(roteiro|pureza|medRes|exPartDia|domingo):(\d{4}-\d{2}-\d{2})$/;
+    Object.keys(localStorage).forEach(k => {
+      const m = re.exec(k); if (!m) return;
+      const d = m[2], fica = m[1] === 'domingo' ? d >= ontem : (d === hoje || d === ontem);
+      if (!fica) localStorage.removeItem(k);
+    });
+  } catch (e) { /* sem armazenamento */ }
+}
+podarChavesDiarias();
 
 window.addEventListener('hashchange', rota);
 /* Ao voltar ao app em outro dia, atualiza a tela (a data só era calculada ao desenhar) */
