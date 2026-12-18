@@ -469,9 +469,9 @@ function emCasaHTML(dt) {
     <div class="folio">
       <span class="rubrica">Domingo em casa · ${dataCurta(dom)}</span>
       <div class="stack">
-        <p>Vá à Missa com o seu pároco e, em casa, una-se à liturgia tradicional do dia.</p>
+        <p>Participe da Missa da sua paróquia e, em casa, una-se à liturgia tradicional do dia.</p>
         <div class="check" id="domCheck">
-          ${[['missa', 'Missa com o seu pároco.'], ['proprio', 'Ler o Próprio da Missa de 1962 do dia (acima, em "Só o Próprio").'], ['comunhao', 'Comunhão espiritual, sobretudo se não puder comungar sacramentalmente.'], ['terco', 'Terço em família.'], ['evangelho', 'Evangelho do domingo com um bom comentário.']].map(([id, t]) =>
+          ${[['missa', 'Missa dominical, onde você puder ir.'], ['proprio', 'Ler o Próprio da Missa de 1962 do dia (acima, em "Só o Próprio").'], ['comunhao', 'Comunhão espiritual, sobretudo se não puder comungar sacramentalmente.'], ['terco', 'Terço em família.'], ['evangelho', 'Evangelho do domingo com um bom comentário.']].map(([id, t]) =>
             `<label for="d-${id}"><input type="checkbox" id="d-${id}" data-id="${id}" ${domMarc[id] ? 'checked' : ''}><span class="t">${esc(t)}</span></label>`).join('')}
         </div>
       </div>
@@ -487,7 +487,7 @@ function emCasaHTML(dt) {
       <div class="folio stack">
         <span class="rubrica">Confissão</span>
         <label class="field" for="conf"><span>Última confissão</span><input type="date" id="conf" value="${esc(ultConf)}"></label>
-        <p class="${dias != null && dias > 30 ? 'rub' : 'muted'}">${dias == null ? 'Anote a data para acompanhar.' : dias === 0 ? 'Hoje. Deo gratias!' : 'Há ' + dias + ' dias.' + (dias > 30 ? ' Que tal marcar com o seu pároco?' : '')}</p>
+        <p class="${dias != null && dias > 30 ? 'rub' : 'muted'}">${dias == null ? 'Anote a data para acompanhar.' : dias === 0 ? 'Hoje. Deo gratias!' : 'Há ' + dias + ' dias.' + (dias > 30 ? ' Que tal marcar uma confissão?' : '')}</p>
       </div>
     </div>`;
 }
