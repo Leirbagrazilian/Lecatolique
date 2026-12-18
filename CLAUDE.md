@@ -201,13 +201,11 @@ Faltam as de 3ª e 4ª classe (férias da Quaresma, Santos de 3ª classe): o app
 
 ## 4. Limitações conhecidas (corrigir no app real)
 
-- **Precedência litúrgica simplificada.** Conferir com um Ordo de 1962 (FSSP, IBP ou FSSPX).
-  Casos a revisar: domingos "retomados" da Epifania depois do 23º domingo depois de Pentecostes,
-  transferências (São José e Anunciação na Semana Santa), Têmporas × festas de 2ª classe.
+- **Precedência litúrgica:** corrigida e conferida com o Divinum Officium (rubricas de 1960): transferência das festas de 1ª classe impedidas (São José, Anunciação, etc.; Finados em domingo → 3/11), Têmporas × festas de 2ª classe, ano bissexto (Matias e Gabriel), 29 a 31/12 na oitava do Natal, "Comemoração" só onde as rubricas de 1960 a admitem, vigília em domingo (sem antecipar o jejum). **A conferir com um Ordo:** classe das férias do Advento 17–23/12 e das Têmporas (o app diz 2ª, os dados do Missal dizem 3ª); classe das segunda e terça das Rogações; domingos "retomados" da Epifania; Gloria/Credo nas férias; antífona mariana das Completas em 2/2; a festa transferida não comemora o santo que desloca; erro "me de duxérunt" no intróito do Domingo da Paixão (conferir contra a fonte).
 - **Santoral** cobre as festas principais de cada mês, não todas as comemorações (todas as de 1ª a 3ª classe do kalendarium estão presentes; a 4ª é parcial).
 - **Nossa Senhora Aparecida (10-12, 1ª classe, próprio do Brasil)** está no santoral, mas não há Missa própria nos dados: a aba Missa avisa e mostra a Missa do dia. Não inventar o texto.
 - **Missal:** a tradução de apoio cobre só as Missas de 1ª e 2ª classe; o resto está em latim.
-  A Quinta-feira Santa não traz o Lava-pés nem a trasladação do Santíssimo (seções `Maundi` e
+  A Quinta-feira Santa já tem Cânon próprio (Communicantes, Hanc igitur, Qui pridie), sem bênção final nem Último Evangelho, mas não traz o Lava-pés nem a trasladação do Santíssimo (seções `Maundi` e
   `Post Missam` do DO); a Apresentação do Senhor não traz a bênção das velas. Comemorações
   (2ª oração) ainda não são acrescentadas automaticamente.
 - **Imitação de Cristo**: o app indica livro e capítulo, mas não traz o texto. Usar tradução em domínio público.
@@ -245,6 +243,8 @@ Faltam as de 3ª e 4ª classe (férias da Quaresma, Santos de 3ª classe): o app
 Exceções deliberadas ficam numa lista dentro do script (hoje: Aparecida, 10-12).
 
 `node tools/testes/novenas.js` confere as datas das novenas (Espírito Santo 2027 começa na sexta depois da Ascensão; Imaculada 2026 de 29/11 a 7/12; Sagrado Coração 2027 = Pentecostes + 19 dias), os dias santos de guarda (25/12/2026, sexta, sem abstinência; 15/08 é dia santo) e a prioridade da linha de aviso do Hoje.
+
+`node tools/testes/precedencia.js` confere (contra o Divinum Officium) as transferências: Anunciação 2024→8/4, 2027→5/4, 2029→9/4; São José 2028→20/3; Finados em domingo (2025, 2031) → 3/11; a Quinta-feira Santa (Cânon próprio, sem bênção, Último Evangelho e leoninas); 29–31/12 (cabeçalho = Missa); dias sem "Comemoração" (Quarta-feira Santa, Sábado Santo, oitavas, Corpus Christi); Têmporas × apóstolos; Matias/Gabriel em ano bissexto; vigília em domingo (14/8/2022, 31/10/2027, 24/12/2028 sem jejum antecipado); 19/3/2027 com jejum e abstinência; nota do meio-dia no Sábado Santo.
 
 `node tools/testes/precache.js` confere que todo caminho do precache do service worker existe, sem duplicatas, que as fontes estão nele e que `VERSAO` = `APP_VERSAO`.
 
