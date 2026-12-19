@@ -147,6 +147,38 @@ def converter(texto):
     return out
 
 
+# Glória nas férias do Tempo (rubricas de 1960): diz-se quando o Ofício do dia tem Te Deum (Missal, n. 431a), e o
+# Te Deum se diz no Ofício ferial do Tempo do Natal, que vai até 13/1 (Rubricas gerais, n. 72), e do Tempo Pascal
+# (Breviário, n. 237e). O Divinum Officium deixa sem Glória as férias de 7 a 12/1 (Epi1-1..6) e a segunda e a terça
+# das Rogações (Pasc5-1r e Pasc5-2 dizem "no Gloria", mas o Ofício delas, horas/.../Pasc5-1r e Pasc5-2, tem
+# "Feria Te Deum"). A Missa das Rogações, votiva de 2ª classe e roxa, é outra coisa (Missal, n. 346 e 432b).
+GLORIA_1960 = re.compile(r'^(Epi1-[1-6]|Pasc5-1r|Pasc5-2)$')
+
+# Férias de 2ª classe (Rubricas gerais, n. 24): Têmporas do Advento, da Quaresma e de Setembro, e as férias do
+# Advento de 17 a 23/12. O Divinum Officium lhes dá o posto 2,1 ou 4,9, que classe_de() leria como 3ª classe.
+# As férias da 4ª semana do Advento caem sempre entre 19 e 23/12; as da 3ª semana (fora as Têmporas) dependem
+# da data, e o app as classifica pelo motor litúrgico (nomeFeria).
+FERIA_2A_CLASSE = re.compile(r'^(Adv3-[356]|Quad1-[356]|093-[356]|Adv4-[1-6])$')
+
+# Erros de digitação do Divinum Officium corrigidos com a grafia do próprio Divinum Officium para o mesmo texto.
+# Quad5-0, Intróito: "ipsa me de duxérunt" (Tempora/Quad5-0.txt, linha 17); o mesmo versículo (Sl 42,3) está
+# escrito "me deduxérunt" em Tempora/Quad5-2.txt (linha 36) e no Ordinário (Ordo/Ordo.txt, linha 18).
+CORRECOES = {('Quad5-0', 'Introitus'): [('ipsa me de duxérunt', 'ipsa me deduxérunt')]}
+
+
+def corrigir(base, missa):
+    for (chave, parte), trocas in CORRECOES.items():
+        if chave != base:
+            continue
+        linhas = missa['p'].get(parte, [])
+        for antes, depois in trocas:
+            achou = [i for i, ln in enumerate(linhas) if antes in ln]
+            if not achou:
+                raise SystemExit('Correção não encontrada em %s/%s: %s' % (base, parte, antes))
+            for i in achou:
+                linhas[i] = linhas[i].replace(antes, depois)
+
+
 def regra(secs, com_rule='', nome='', domingo=False):
     """Glória, Credo e Prefácio. Porte de gloriflag() e Credo() de propers.pl (Divinum Officium)."""
     r = secs.get('Rule', '')
@@ -158,6 +190,11 @@ def regra(secs, com_rule='', nome='', domingo=False):
     sancti = nome.startswith('Sancti/')
     dia = nome.split('/')[-1]
     defunct = bool(re.search(r'C9\b|Defunct', r + com_rule, re.I))
+    # A regra do Comum só vale quando o [Rank] diz "ex ..." (horascommon.pl, "$winner{Rank} =~ /;;ex\s/"); com
+    # "vide ..." o Comum empresta só os textos. Ex.: 2 a 5/1 ("vide Sancti/01-01") não herdam o Credo da Oitava
+    # do Natal, nem as férias depois da Ascensão ("vide Tempora/Pasc5-4") o da Ascensão (Missal, n. 475-476).
+    if not re.search(r';;ex\s', rank):
+        com_rule = ''
     # Glória (True = diz-se)
     if re.search(r'no Gloria', r, re.I) or (re.search(r'no Gloria', com_rule, re.I) and not re.search(r'Gloria', r, re.I)):
         g = False
@@ -173,6 +210,8 @@ def regra(secs, com_rule='', nome='', domingo=False):
         g = True
     else:
         g = domingo
+    if not sancti and GLORIA_1960.match(dia):
+        g = True
     # Credo
     cr = domingo or (num >= 5 and sancti and not re.search(r'Vigil', rank, re.I)) \
         or (re.search(r'Octav', rank, re.I) and not re.search(r'post Octavam|Simplex', rank, re.I))
@@ -312,6 +351,10 @@ def gerar(raiz_do):
         missa = montar(d, arq, ctx, dom)
         if base == 'Quad6-5' and missa:
             oracao_judeus_1962(missa)
+        if missa:
+            corrigir(base, missa)
+            if FERIA_2A_CLASSE.match(base):
+                missa['c'] = 2
         if missa and missa['p']:
             missa['arq'] = arq
             tempora[base] = missa
