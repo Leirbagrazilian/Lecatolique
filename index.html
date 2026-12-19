@@ -1211,7 +1211,12 @@ function nomeDomingo(dt, k, y) {
   if (dt > k.pascoa && dt < k.pentecostes) return [ord(diff(k.pascoa, dt) / 7) + ' Domingo depois da Páscoa', 2, 'w'];
   const n = diff(k.pentecostes, dt) / 7;
   if (add(dt, 7) >= k.adv1) return ['Último Domingo depois de Pentecostes', 2, 'g'];
-  if (n > 23) return [ord(n) + ' Domingo depois de Pentecostes (próprio retomado da Epifania)', 2, 'g'];
+  /* Domingos depois da Epifania que a Septuagésima impediu: retomam-se depois do 23º, contando para trás a partir do 6º
+     (Rubricas gerais de 1960, n. 18; o 24º fica sempre por último). A mesma conta de chaveTempora (PentEpi3 a PentEpi6). */
+  if (n > 23) {
+    const total = diff(k.pentecostes, add(k.adv1, -7)) / 7;
+    return [ord(n) + ' Domingo depois de Pentecostes (' + ord(6 - (total - 1 - n)) + ' que sobrou depois da Epifania)', 2, 'g'];
+  }
   return [ord(n) + ' Domingo depois de Pentecostes', 2, 'g'];
 }
 
@@ -1234,8 +1239,9 @@ function nomeFeria(dt, k, y, t) {
   if (dt > k.cinzas && dt < k.quad1) return [wd + ' depois das Cinzas', 3, 'v', 'quaresma'];
   if (dt > k.quad1 && dt < k.paixao) return [wd + ' da ' + (Math.floor(diff(k.quad1, dt) / 7) + 1) + 'ª semana da Quaresma', 3, 'v', 'quaresma'];
   if (dt > k.paixao && dt < k.ramos) return [wd + ' da semana da Paixão', 3, 'v', 'quaresma'];
-  /* Quarta-feira das Rogações = Vigília da Ascensão: o Divinum Officium (rubricas de 1960, Tempora/Pasc5-3) a põe com
-     posto 5 (2ª classe); segunda e terça (Pasc5-1 e Pasc5-2) ficam abaixo (classe a conferir). */
+  /* Quarta-feira das Rogações = Vigília da Ascensão, de 2ª classe (Rubricas gerais de 1960, n. 31a). Segunda e terça são
+     férias de 4ª classe (n. 26: não estão entre as de 1ª a 3ª, n. 23-25); a Missa das Rogações, roxa, é votiva de 2ª
+     classe e só se diz onde há procissão ou súplicas (Rubricas do Missal, n. 346). Fora dela, a Missa é a do domingo. */
   if (ep === 38) return ['Quarta-feira das Rogações (Vigília da Ascensão)', 2, 'w', 'vigilia'];
   if (ep === 36 || ep === 37) return [wd + ' das Rogações', 4, 'w'];
   if (t.id === 'advento') {
@@ -1311,9 +1317,12 @@ function diaLiturgico(input) {
   let titulo = bt, classe = bc, cor = bcor, santo = null, secundario = null, santoChave = null, transladada = false;
   const dest = tr.destino[iso(dt)];
   if (dest) {
-    /* Dia que recebe a festa transferida: ela vence tudo; não se comemora o santo ou a féria deslocada. */
+    /* Dia que recebe a festa transferida: ela conserva a 1ª classe (Rubricas gerais de 1960, n. 99), e em dia de 1ª classe
+       só se admite comemoração privilegiada (n. 111a). O santo deslocado (comemoração comum) cai; a féria do Advento, da
+       Quaresma ou da Paixão é privilegiada (n. 108e) e fica comemorada, como quando a festa cai na própria data. */
     const f = SANTORAL[dest];
     titulo = f.nome; classe = 1; cor = f.cor; santoChave = dest; transladada = true;
+    if (!domingo && (P.flag === 'quaresma' || (t.id === 'advento' && bc === 3))) secundario = bt;
     if (dest !== '11-02') santo = 'Festa transferida de ' + dest.slice(3) + '/' + dest.slice(0, 2);
     else santo = 'Transferida de 2/11 (Finados caiu em domingo)';
   } else if (s) {
@@ -2257,13 +2266,14 @@ function parHTML(rows, lang, ctx) {
     return `<div class="par dois"><div>${cel(la, lr)}</div><div>${cel(pt, pr)}</div></div>`;
   }).join('');
 }
-/* Antífona mariana final das Completas, pelo tempo litúrgico (1962): Alma Redemptoris do Advento até 2/2;
-   Ave Regina caelorum até a Quarta-feira Santa; Regina caeli no Tempo Pascal; Salve Regina no resto.
-   De Quinta a Sábado Santo: nenhuma (null). */
+/* Antífona mariana final das Completas, pelo tempo litúrgico (1962): Alma Redemptoris do Advento até a Noa e as Vésperas
+   de 2/2; Ave Regina caelorum das Completas de 2/2 até a Quarta-feira Santa (Divinum Officium, horas/specials.pl:
+   "$month == 2 && $day == 2 && $hora !~ /Completorium/" ainda é Alma); Regina caeli no Tempo Pascal; Salve Regina no
+   resto. De Quinta a Sábado Santo: nenhuma (null). Como a função serve às Completas, 2/2 já é Ave Regina. */
 function marianaDe(dt) {
   const t = tempo(dt).id, m = dt.getMonth(), d = dt.getDate();
   if (t === 'advento') return 'alma-adv';
-  if ((t === 'natal' || t === 'epifania' || t === 'septuagesima') && (m === 11 || m === 0 || (m === 1 && d <= 2))) return 'alma-nat';
+  if ((t === 'natal' || t === 'epifania' || t === 'septuagesima') && (m === 11 || m === 0 || (m === 1 && d < 2))) return 'alma-nat';
   const dp = diff(datas(dt.getFullYear()).pascoa, dt);
   if (dp >= -3 && dp <= -1) return null;
   if (['natal', 'epifania', 'septuagesima', 'quaresma', 'paixao', 'semanasanta'].includes(t)) return 'ave';
@@ -2279,7 +2289,7 @@ function completasHTML(d, lang) {
     ? `<h3 class="par-h">Antífona mariana: ${esc(a.t)}</h3><p class="par-r">Hoje (${esc(tp.nome)}). ${esc(a.quando)}.</p>${parHTML(a.rows, lang)}`
     : '<h3 class="par-h">Antífona mariana</h3><p class="par-r">Da Quinta-feira Santa ao Sábado Santo não se reza antífona mariana.</p>';
   return parHTML(d.completas.rows, lang, { laus }) + fim +
-    '<p class="par-r">A antífona final troca conforme o tempo: Alma Redemptoris (Advento até 2 de fevereiro), Ave, Regina caelorum (até a Quarta-feira Santa), Regina caeli (Tempo Pascal) e Salve, Regina (o resto do ano).</p>';
+    '<p class="par-r">A antífona final troca conforme o tempo: Alma Redemptoris (do Advento às Vésperas de 2 de fevereiro), Ave, Regina caelorum (das Completas de 2 de fevereiro até a Quarta-feira Santa), Regina caeli (Tempo Pascal) e Salve, Regina (o resto do ano).</p>';
 }
 const JACULATORIAS = ['Jesus, Maria, José.', 'Ó Maria concebida sem pecado, rogai por nós que recorremos a vós.', 'Sagrado Coração de Jesus, eu confio em vós.', 'Meu Jesus, misericórdia.',
   'Doce Coração de Maria, sede a minha salvação.', 'Jesus, manso e humilde de coração, fazei o meu coração semelhante ao vosso.', 'Meu Deus e meu tudo.', 'São José, rogai por nós.',
@@ -2901,7 +2911,7 @@ function rota() {
 
 /* Imagem opcional: se existir img/imaculada.jpg (uma pintura em domínio público), ela substitui o emblema no frontispício. */
 const IMG_IMACULADA = 'img/imaculada.jpg';
-const APP_VERSAO = 'stp-v21';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
+const APP_VERSAO = 'stp-v22';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
 let imgImaculadaOk = null;
 /* A sonda gerava um 404 a cada carregamento: o resultado negativo fica em store ('imgImaculada') junto com a versão do app e só é refeito depois de uma atualização. */
 (function () {

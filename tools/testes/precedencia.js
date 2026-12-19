@@ -19,7 +19,7 @@ function textoMissa(dt, lang, idx) {
   const op = missasDoDia(dt), sel = op.opcoes[idx == null ? op.i : idx], m = obterMissa(sel.f, sel.k), c = contexto(dt, m);
   return { op, m, txt: MISSAL.ordo.blocos.map(b => blocoHTML(b, m, c)).join('') };
 }
-return { D, add, iso, chave, diaLiturgico, translacoes, jejumTradicional, missasDoDia, chaveTempora, obterMissa, textoMissa, datas, diaSantoDeGuarda, bissexto };`;
+return { D, add, iso, chave, tempo, diff, diaLiturgico, translacoes, jejumTradicional, missasDoDia, chaveTempora, obterMissa, textoMissa, datas, diaSantoDeGuarda, bissexto };`;
 const dados = {
   tempora: lerJson('la-tempora'), sancti: lerJson('la-sancti'), ordo: lerJson('la-ordo'), kal: lerJson('kalendarium'), ordinario: lerJson('ordinario'),
   ptTempora: lerJson('pt-tempora'), ptSancti: lerJson('pt-sancti')
@@ -213,6 +213,124 @@ eq('Rogações: quarta-feira é a Vigília da Ascensão, de 2ª classe (5/5/2027
 eq('Rogações: a Missa dessa quarta é Pasc5-3 e a classe da Missa concorda', m.obterMissa('T', 'Pasc5-3').c, 2);
 eq('São José 2027 (sexta da Quaresma) continua em 19/3 com Missa própria', m.missasDoDia(D(2027, 3, 19)).opcoes[0].k, '03-19');
 eq('Santos Inocentes 28/12/2027: vermelho (com Glória e Credo, como na Missa 12-28r)', L(2027, 12, 28).cor, 'r');
+
+/* ---------- Itens "a conferir com um Ordo" (Rubricas de 1960; textos em horas/Help/Rubrics do Divinum Officium) ---------- */
+const T = dados.tempora, S = dados.sancti;
+/* 1. Férias de 2ª classe (Rubricas gerais, n. 24): 17 a 23/12 e Têmporas do Advento, da Quaresma e de Setembro */
+{
+  for (const [y, mm, d, nome] of [[2025, 12, 17, 'Têmpora do Advento (quarta)'], [2025, 12, 19, 'Têmpora do Advento (sexta)'], [2025, 12, 20, 'Têmpora do Advento (sábado)'],
+    [2026, 12, 16, 'Têmpora do Advento (quarta)'], [2026, 12, 17, 'féria maior (quinta, Adv3-4)'], [2026, 12, 21, 'féria maior (segunda, Adv4-1)'],
+    [2027, 2, 17, 'Têmpora da Quaresma (quarta)'], [2027, 2, 19, 'Têmpora da Quaresma (sexta)'], [2027, 2, 20, 'Têmpora da Quaresma (sábado)'],
+    [2026, 9, 23, 'Têmpora de Setembro (quarta)'], [2026, 9, 25, 'Têmpora de Setembro (sexta)'], [2026, 9, 26, 'Têmpora de Setembro (sábado)']]) {
+    eq(`2ª classe: ${nome} ${d}/${mm}/${y}`, L(y, mm, d).classe, 2);
+  }
+  eq('3ª classe: féria do Advento antes de 17/12 (14/12/2026, Adv3-1)', L(2026, 12, 14).classe, 3);
+  eq('3ª classe: féria da Quaresma (23/2/2027)', L(2027, 2, 23).classe, 3);
+  eq('17/12/2026 usa a Missa Adv3-4 (a mesma de antes de 17/12; a classe do cabeçalho vem do dia)', m.missasDoDia(D(2026, 12, 17)).opcoes[0].k, 'Adv3-4');
+  for (const k of ['Adv3-3', 'Adv3-5', 'Adv3-6', 'Quad1-3', 'Quad1-5', 'Quad1-6', '093-3', '093-5', '093-6', 'Adv4-1', 'Adv4-5']) eq(`Missal: ${k} é de 2ª classe`, T[k].c, 2);
+  eq('Missal: Adv3-1 (pode cair antes de 17/12) fica de 3ª classe', T['Adv3-1'].c, 3);
+}
+/* 2. Rogações: segunda e terça são férias de 4ª classe (n. 26); a quarta é a Vigília da Ascensão, de 2ª classe (n. 31a) */
+for (const [y, mm, d, nome] of [[2027, 5, 3, 'segunda'], [2028, 5, 22, 'segunda'], [2028, 5, 23, 'terça'], [2029, 5, 8, 'terça']]) {
+  const l = L(y, mm, d);
+  eq(`Rogações ${d}/${mm}/${y} (${nome}): 4ª classe`, l.classe, 4);
+  sim(`Rogações ${d}/${mm}/${y}: título "das Rogações"`, /das Rogações$/.test(l.titulo));
+  sim(`Rogações ${d}/${mm}/${y}: Missa do domingo anterior (Vocem jucunditátis), branca, com Glória e sem Credo`,
+    /Vocem jucunditátis/.test(missa(y, mm, d).txt) && /Glória in excélsis Deo/.test(missa(y, mm, d).txt) && !/Credo in unum Deum/.test(missa(y, mm, d).txt) && l.cor === 'w');
+}
+eq('Rogações 2028: a quarta 24/5 é a Vigília da Ascensão (2ª classe)', L(2028, 5, 24).classe, 2);
+/* 3. Domingos retomados da Epifania (Rubricas gerais, n. 18): 25, 26 e 27 domingos depois de Pentecostes */
+{
+  const dom = (y, mm, d) => m.chaveTempora(D(y, mm, d));
+  eq('2025 (24 domingos): 16/11 é o 23º (Pent23-0)', dom(2025, 11, 16), 'Pent23-0');
+  eq('2025: 23/11 é o último (Pent24-0)', dom(2025, 11, 23), 'Pent24-0');
+  eq('2026 (26 domingos): 8/11 é o 5º que sobrou (PentEpi5-0)', dom(2026, 11, 8), 'PentEpi5-0');
+  eq('2026: 15/11 é o 6º que sobrou (PentEpi6-0)', dom(2026, 11, 15), 'PentEpi6-0');
+  eq('2026: 22/11 é o último (Pent24-0)', dom(2026, 11, 22), 'Pent24-0');
+  eq('2026: féria 11/11 na semana do PentEpi5 (PentEpi5-3)', dom(2026, 11, 11), 'PentEpi5-3');
+  eq('2026: nome do 24º domingo', L(2026, 11, 8).titulo, '24º Domingo depois de Pentecostes (5º que sobrou depois da Epifania)');
+  eq('2026: nome do 25º domingo', L(2026, 11, 15).titulo, '25º Domingo depois de Pentecostes (6º que sobrou depois da Epifania)');
+  eq('2026: Missa do 24º domingo', m.missasDoDia(D(2026, 11, 8)).opcoes[0].k, 'PentEpi5-0');
+  eq('2027 (27 domingos): 31/10 seria o PentEpi4, mas é Cristo Rei', m.missasDoDia(D(2027, 10, 31)).opcoes[0].k, '10-DUr');
+  eq('2027: 7/11 é o 5º que sobrou (PentEpi5-0)', dom(2027, 11, 7), 'PentEpi5-0');
+  eq('2027: 14/11 é o 6º que sobrou (PentEpi6-0)', dom(2027, 11, 14), 'PentEpi6-0');
+  eq('2027: féria 3/11 na semana do PentEpi4 (PentEpi4-3)', dom(2027, 11, 3), 'PentEpi4-3');
+  eq('2028 (25 domingos): 19/11 é o 6º que sobrou (PentEpi6-0)', dom(2028, 11, 19), 'PentEpi6-0');
+  eq('2028: nome do 24º domingo', L(2028, 11, 19).titulo, '24º Domingo depois de Pentecostes (6º que sobrou depois da Epifania)');
+  eq('2028: 26/11 é o último (Pent24-0)', dom(2028, 11, 26), 'Pent24-0');
+  eq('2029 (27 domingos): 4/11 é o 4º que sobrou (PentEpi4-0)', dom(2029, 11, 4), 'PentEpi4-0');
+  eq('2029: nome do 24º domingo', L(2029, 11, 4).titulo, '24º Domingo depois de Pentecostes (4º que sobrou depois da Epifania)');
+  eq('2029: 18/11 é o 6º que sobrou (PentEpi6-0)', dom(2029, 11, 18), 'PentEpi6-0');
+  eq('2029: 25/11 é o último', L(2029, 11, 25).titulo, 'Último Domingo depois de Pentecostes');
+  eq('2030 (24 domingos): 17/11 é o 23º (Pent23-0)', dom(2030, 11, 17), 'Pent23-0');
+  eq('2030: 24/11 é o último (Pent24-0)', dom(2030, 11, 24), 'Pent24-0');
+  eq('Título latino do PentEpi5-0', T['PentEpi5-0'].t, 'Dominica V quæ superfuit Post Epiphaniam');
+}
+/* 4. Glória e Credo nas férias (Missal, n. 431-432 e 475-476; Breviário, n. 237-238: Te Deum) */
+{
+  const gc = (k, g, cr, nome) => eq(`Glória/Credo ${nome} (${k})`, (T[k] || S[k]).g + '/' + (T[k] || S[k]).cr, g + '/' + cr);
+  gc('Pent03-1', false, false, 'féria per annum depois de Pentecostes');
+  gc('Pent02-1', false, false, 'féria depois do 2º domingo (oitava de Corpus Christi abolida)');
+  gc('Epi4-3', false, false, 'féria per annum depois da Epifania');
+  gc('Adv1-1', false, false, 'féria do Advento');
+  gc('Adv4-1', false, false, 'féria maior do Advento');
+  gc('Quadp1-1', false, false, 'féria da Septuagésima');
+  gc('Quad1-1', false, false, 'féria da Quaresma');
+  gc('Quad5-2', false, false, 'féria da Paixão');
+  gc('Nat03', true, false, '2 a 5/1, Tempo do Natal');
+  gc('Epi1-5', true, false, '7 a 12/1, Tempo do Natal');
+  gc('Pasc2-1', true, false, 'féria do Tempo Pascal');
+  gc('Pasc5-1', true, false, 'segunda das Rogações (Missa do dia)');
+  gc('Pasc5-2', true, false, 'terça das Rogações (Missa do dia)');
+  gc('Pasc5-5', true, false, 'sexta depois da Ascensão (oitava abolida)');
+  gc('Pasc6-1', true, false, 'segunda depois da Ascensão');
+  gc('Pasc0-1', true, true, 'oitava da Páscoa');
+  gc('Pasc7-1', true, true, 'oitava de Pentecostes');
+  gc('Adv3-3', false, false, 'Têmpora do Advento');
+  gc('Quad1-3', false, false, 'Têmpora da Quaresma');
+  gc('093-3', false, false, 'Têmpora de Setembro');
+  gc('Pasc7-3', false, true, 'Têmpora de Pentecostes (o Glória vai depois da 1ª leitura)');
+  sim('Têmpora de Pentecostes: o Glória está no Gradual da leitura (quarta, GradualeL1; sábado, GradualeL5)',
+    T['Pasc7-3'].p.GradualeL1.some(l => /Glória in excélsis Deo/.test(l)) && T['Pasc7-6'].p.GradualeL5.some(l => /Glória in excélsis Deo/.test(l)));
+  gc('12-24', false, false, 'Vigília do Natal');
+  gc('06-23', false, false, 'Vigília de São João Batista');
+  gc('06-28r', false, false, 'Vigília de São Pedro e São Paulo');
+  gc('08-14', false, false, 'Vigília da Assunção');
+  gc('08-09t', false, false, 'Vigília de São Lourenço');
+  gc('Pasc5-3', true, false, 'Vigília da Ascensão');
+  gc('Pasc6-6', true, false, 'Vigília de Pentecostes');
+  const jan8 = missa(2027, 1, 8).txt, jan3 = missa(2029, 1, 3).txt, set23 = missa(2026, 9, 23).txt;
+  sim('8/1/2027 (Epi1-5): Missa com Glória e sem Credo', /Glória in excélsis Deo/.test(jan8) && !/Credo in unum Deum/.test(jan8));
+  sim('3/1/2029 (Nat03): Missa com Glória e sem Credo', /Glória in excélsis Deo/.test(jan3) && !/Credo in unum Deum/.test(jan3));
+  sim('23/9/2026 (Têmpora de Setembro): sem Glória e sem Credo', !/Glória in excélsis Deo/.test(set23) && !/Credo in unum Deum/.test(set23));
+}
+/* 5. Antífona mariana das Completas em 2/2: já Ave Regina (horas/specials.pl do Divinum Officium) */
+{
+  const fonte = html.slice(html.indexOf('function marianaDe'));
+  const marianaDe = new Function('tempo', 'diff', 'datas', fonte.slice(0, fonte.indexOf('\n}\n') + 3) + 'return marianaDe;')(m.tempo, m.diff, m.datas);
+  eq('Completas de 1/2/2026: Alma Redemptoris', marianaDe(D(2026, 2, 1)), 'alma-nat');
+  eq('Completas de 2/2/2026: Ave Regina caelorum', marianaDe(D(2026, 2, 2)), 'ave');
+  eq('Completas de 2/2/2027 (Tempo da Septuagésima): Ave Regina caelorum', marianaDe(D(2027, 2, 2)), 'ave');
+  eq('Completas de 1/2/2027 (Tempo da Septuagésima): Alma Redemptoris', marianaDe(D(2027, 2, 1)), 'alma-nat');
+  eq('Completas de 3/2/2030: Ave Regina caelorum', marianaDe(D(2030, 2, 3)), 'ave');
+  const mar = JSON.parse(fs.readFileSync(path.join(raiz, 'data', 'oracoes.json'), 'utf8')).completas.mariana;
+  sim('Texto da Ave Regina: "Das Completas de 2 de fevereiro"', /^Das Completas de 2 de fevereiro/.test(mar.ave.quando));
+}
+/* 6. Festa transferida: 1ª classe (n. 99), só comemoração privilegiada (n. 111a; férias do Advento e da Quaresma, n. 108e) */
+{
+  const sj = L(2028, 3, 20), an = L(2027, 4, 5), an29 = L(2029, 4, 9), fin = L(2025, 11, 3);
+  eq('São José em 20/3/2028: comemora a féria da Quaresma', sj.secundario, 'Segunda-feira da 3ª semana da Quaresma');
+  eq('São José em 20/3/2028: 1ª classe', sj.classe, 1);
+  sim('Anunciação em 5/4/2027: não comemora São Vicente Ferrer (3ª classe, comemoração comum)', !/Vicente/.test((an.santo || '') + (an.secundario || '')) && an.secundario === null);
+  eq('Anunciação em 9/4/2029: féria pascal de 4ª classe não se comemora', an29.secundario, null);
+  eq('Finados em 3/11/2025: féria de 4ª classe não se comemora', fin.secundario, null);
+}
+/* 7. Intróito do 1º Domingo da Paixão: "ipsa me deduxérunt" (erro de digitação do Divinum Officium corrigido) */
+{
+  const intr = T['Quad5-0'].p.Introitus.join('\n');
+  sim('Quad5-0: "ipsa me deduxérunt" e não "me de duxérunt"', /ipsa me deduxérunt et adduxérunt/.test(intr) && !/me de duxérunt/.test(intr));
+  sim('1º Domingo da Paixão 14/3/2027 mostra o texto corrigido', /ipsa me deduxérunt/.test(missa(2027, 3, 14).txt));
+}
 
 function pad(n) { return String(n).padStart(2, '0'); }
 console.log(falhas ? `\n${falhas} FALHA(S)` : '\nTUDO OK');

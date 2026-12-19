@@ -350,6 +350,8 @@ function renderMissa() {
     : mModo === 'proprio'
     ? PARTES_PROPRIO.filter(([p]) => p === '_prefacio' || m.p[p]).map(([p, t]) => [`m-p-${p}`, t])
     : [['m-introito', 'Intróito'], ['m-coleta', 'Coleta'], ['m-epistola', 'Epístola'], ['m-evangelho', 'Evangelho'], ['m-ofertorio', 'Ofertório'], ['m-prefacio', 'Prefácio'], ['m-canon', 'Cânon'], ['m-comunhao', 'Comunhão'], ['m-conclusao', 'Conclusão']];
+  /* A classe é a do dia (motor litúrgico): uma féria da 3ª semana do Advento usa a mesma Missa antes e depois de 17/12,
+     mas de 17 a 23/12 é de 2ª classe (Rubricas gerais de 1960, n. 24). */
 
   el.innerHTML = `
   <div class="stack-lg">
@@ -357,7 +359,7 @@ function renderMissa() {
       <span class="rubrica">Missal Romano de 1962</span>
       <h1>${esc(L.titulo)}</h1>
       <p class="mlatim"><i>${esc(m.t)}</i></p>
-      <div class="row"><span class="pill">${swatch(L.cor)} ${CORES[L.cor]}</span><span class="pill">${CLASSES[m.c] || CLASSES[L.classe]}</span><span class="pill">${dataCurta(dt)}${dt.getFullYear() !== hoje.getFullYear() ? ' de ' + dt.getFullYear() : ''}</span></div>
+      <div class="row"><span class="pill">${swatch(L.cor)} ${CORES[L.cor]}</span><span class="pill">${CLASSES[L.classe] || CLASSES[m.c]}</span><span class="pill">${dataCurta(dt)}${dt.getFullYear() !== hoje.getFullYear() ? ' de ' + dt.getFullYear() : ''}</span></div>
       ${L.santo ? `<p class="small muted">${esc(L.santo)}</p>` : ''}
     </div>
     ${temPT ? '' : '<div class="aviso"><p>O Próprio desta Missa ainda está só em latim; a tradução de apoio está em andamento.</p></div>'}
