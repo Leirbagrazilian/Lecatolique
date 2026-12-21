@@ -32,6 +32,132 @@ Fazei brilhar a vossa face sobre o vosso servo e salvai-me pela vossa misericór
 # Postcommunio
 Sejam os vossos fiéis, ó Deus, fortalecidos pelos vossos dons, para que, recebendo-os, os desejem sempre, e, desejando-os, os recebam sem fim.
 
+=== T:Quadp1-1
+# Introitus
+@T:Quadp1-0
+# Oratio
+@T:Quadp1-0
+# Lectio
+@T:Quadp1-0
+# Graduale
+Vós sois o protetor no tempo oportuno, na tribulação; esperem em vós os que vos conhecem, porque não abandonais os que vos procuram, Senhor.
+Porque o pobre não será esquecido para sempre; a paciência dos pobres não perecerá eternamente. Levantai-vos, Senhor, não prevaleça o homem.
+# Evangelium
+@T:Quadp1-0
+# Offertorium
+@T:Quadp1-0
+# Secreta
+@T:Quadp1-0
+# Communio
+@T:Quadp1-0
+# Postcommunio
+@T:Quadp1-0
+
+=== T:Quadp1-2
+# Introitus
+@T:Quadp1-0
+# Oratio
+@T:Quadp1-0
+# Lectio
+@T:Quadp1-0
+# Graduale
+Vós sois o protetor no tempo oportuno, na tribulação; esperem em vós os que vos conhecem, porque não abandonais os que vos procuram, Senhor.
+Porque o pobre não será esquecido para sempre; a paciência dos pobres não perecerá eternamente. Levantai-vos, Senhor, não prevaleça o homem.
+# Evangelium
+@T:Quadp1-0
+# Offertorium
+@T:Quadp1-0
+# Secreta
+@T:Quadp1-0
+# Communio
+@T:Quadp1-0
+# Postcommunio
+@T:Quadp1-0
+
+=== T:Quadp1-3
+# Introitus
+@T:Quadp1-0
+# Oratio
+@T:Quadp1-0
+# Lectio
+@T:Quadp1-0
+# Graduale
+Vós sois o protetor no tempo oportuno, na tribulação; esperem em vós os que vos conhecem, porque não abandonais os que vos procuram, Senhor.
+Porque o pobre não será esquecido para sempre; a paciência dos pobres não perecerá eternamente. Levantai-vos, Senhor, não prevaleça o homem.
+# Evangelium
+@T:Quadp1-0
+# Offertorium
+@T:Quadp1-0
+# Secreta
+@T:Quadp1-0
+# Communio
+@T:Quadp1-0
+# Postcommunio
+@T:Quadp1-0
+
+=== T:Quadp1-4
+# Introitus
+@T:Quadp1-0
+# Oratio
+@T:Quadp1-0
+# Lectio
+@T:Quadp1-0
+# Graduale
+Vós sois o protetor no tempo oportuno, na tribulação; esperem em vós os que vos conhecem, porque não abandonais os que vos procuram, Senhor.
+Porque o pobre não será esquecido para sempre; a paciência dos pobres não perecerá eternamente. Levantai-vos, Senhor, não prevaleça o homem.
+# Evangelium
+@T:Quadp1-0
+# Offertorium
+@T:Quadp1-0
+# Secreta
+@T:Quadp1-0
+# Communio
+@T:Quadp1-0
+# Postcommunio
+@T:Quadp1-0
+
+=== T:Quadp1-5
+# Introitus
+@T:Quadp1-0
+# Oratio
+@T:Quadp1-0
+# Lectio
+@T:Quadp1-0
+# Graduale
+Vós sois o protetor no tempo oportuno, na tribulação; esperem em vós os que vos conhecem, porque não abandonais os que vos procuram, Senhor.
+Porque o pobre não será esquecido para sempre; a paciência dos pobres não perecerá eternamente. Levantai-vos, Senhor, não prevaleça o homem.
+# Evangelium
+@T:Quadp1-0
+# Offertorium
+@T:Quadp1-0
+# Secreta
+@T:Quadp1-0
+# Communio
+@T:Quadp1-0
+# Postcommunio
+@T:Quadp1-0
+
+=== T:Quadp1-6
+# Introitus
+@T:Quadp1-0
+# Oratio
+@T:Quadp1-0
+# Lectio
+@T:Quadp1-0
+# Graduale
+Vós sois o protetor no tempo oportuno, na tribulação; esperem em vós os que vos conhecem, porque não abandonais os que vos procuram, Senhor.
+Porque o pobre não será esquecido para sempre; a paciência dos pobres não perecerá eternamente. Levantai-vos, Senhor, não prevaleça o homem.
+# Evangelium
+@T:Quadp1-0
+# Offertorium
+@T:Quadp1-0
+# Secreta
+@T:Quadp1-0
+# Communio
+@T:Quadp1-0
+# Postcommunio
+@T:Quadp1-0
+
 === T:Quadp2-0
 # Introitus
 Levantai-vos! Por que dormis, Senhor? Levantai-vos e não nos rejeiteis para sempre. Por que escondeis a vossa face e esqueceis a nossa tribulação? O nosso corpo está colado à terra. Levantai-vos, Senhor, ajudai-nos e libertai-nos.
@@ -63,6 +189,132 @@ Subirei ao altar de Deus, a Deus que alegra a minha juventude.
 # Postcommunio
 Nós vos suplicamos, Deus todo-poderoso, que concedais benignamente aos que restaurais com os vossos sacramentos servir-vos também com costumes que vos agradem.
 
+=== T:Quadp2-1
+# Introitus
+@T:Quadp2-0
+# Oratio
+@T:Quadp2-0
+# Lectio
+@T:Quadp2-0
+# Graduale
+Saibam as nações que o vosso nome é Deus; só vós sois o Altíssimo sobre toda a terra.
+Meu Deus, tornai-os como a roda que gira, como a palha diante do vento.
+# Evangelium
+@T:Quadp2-0
+# Offertorium
+@T:Quadp2-0
+# Secreta
+@T:Quadp2-0
+# Communio
+@T:Quadp2-0
+# Postcommunio
+@T:Quadp2-0
+
+=== T:Quadp2-2
+# Introitus
+@T:Quadp2-0
+# Oratio
+@T:Quadp2-0
+# Lectio
+@T:Quadp2-0
+# Graduale
+Saibam as nações que o vosso nome é Deus; só vós sois o Altíssimo sobre toda a terra.
+Meu Deus, tornai-os como a roda que gira, como a palha diante do vento.
+# Evangelium
+@T:Quadp2-0
+# Offertorium
+@T:Quadp2-0
+# Secreta
+@T:Quadp2-0
+# Communio
+@T:Quadp2-0
+# Postcommunio
+@T:Quadp2-0
+
+=== T:Quadp2-3
+# Introitus
+@T:Quadp2-0
+# Oratio
+@T:Quadp2-0
+# Lectio
+@T:Quadp2-0
+# Graduale
+Saibam as nações que o vosso nome é Deus; só vós sois o Altíssimo sobre toda a terra.
+Meu Deus, tornai-os como a roda que gira, como a palha diante do vento.
+# Evangelium
+@T:Quadp2-0
+# Offertorium
+@T:Quadp2-0
+# Secreta
+@T:Quadp2-0
+# Communio
+@T:Quadp2-0
+# Postcommunio
+@T:Quadp2-0
+
+=== T:Quadp2-4
+# Introitus
+@T:Quadp2-0
+# Oratio
+@T:Quadp2-0
+# Lectio
+@T:Quadp2-0
+# Graduale
+Saibam as nações que o vosso nome é Deus; só vós sois o Altíssimo sobre toda a terra.
+Meu Deus, tornai-os como a roda que gira, como a palha diante do vento.
+# Evangelium
+@T:Quadp2-0
+# Offertorium
+@T:Quadp2-0
+# Secreta
+@T:Quadp2-0
+# Communio
+@T:Quadp2-0
+# Postcommunio
+@T:Quadp2-0
+
+=== T:Quadp2-5
+# Introitus
+@T:Quadp2-0
+# Oratio
+@T:Quadp2-0
+# Lectio
+@T:Quadp2-0
+# Graduale
+Saibam as nações que o vosso nome é Deus; só vós sois o Altíssimo sobre toda a terra.
+Meu Deus, tornai-os como a roda que gira, como a palha diante do vento.
+# Evangelium
+@T:Quadp2-0
+# Offertorium
+@T:Quadp2-0
+# Secreta
+@T:Quadp2-0
+# Communio
+@T:Quadp2-0
+# Postcommunio
+@T:Quadp2-0
+
+=== T:Quadp2-6
+# Introitus
+@T:Quadp2-0
+# Oratio
+@T:Quadp2-0
+# Lectio
+@T:Quadp2-0
+# Graduale
+Saibam as nações que o vosso nome é Deus; só vós sois o Altíssimo sobre toda a terra.
+Meu Deus, tornai-os como a roda que gira, como a palha diante do vento.
+# Evangelium
+@T:Quadp2-0
+# Offertorium
+@T:Quadp2-0
+# Secreta
+@T:Quadp2-0
+# Communio
+@T:Quadp2-0
+# Postcommunio
+@T:Quadp2-0
+
 === T:Quadp3-0
 # Introitus
 Sede para mim um Deus protetor e um lugar de refúgio, para me salvardes; porque vós sois o meu apoio e o meu refúgio, e, por causa do vosso nome, sereis o meu guia e me alimentareis.
@@ -93,6 +345,48 @@ Esta hóstia, Senhor, nós vos pedimos, purifique os nossos delitos e santifique
 Comeram e ficaram plenamente saciados, e o Senhor satisfez o seu desejo; não foram frustrados no seu desejo.
 # Postcommunio
 Nós vos pedimos, Deus todo-poderoso, que nós, que recebemos o alimento celeste, sejamos por ele defendidos contra todas as adversidades.
+
+=== T:Quadp3-1
+# Introitus
+@T:Quadp3-0
+# Oratio
+@T:Quadp3-0
+# Lectio
+@T:Quadp3-0
+# Graduale
+Vós sois o Deus que, só, fazeis maravilhas; manifestastes entre as nações o vosso poder.
+Com o vosso braço libertastes o vosso povo, os filhos de Israel e de José.
+# Evangelium
+@T:Quadp3-0
+# Offertorium
+@T:Quadp3-0
+# Secreta
+@T:Quadp3-0
+# Communio
+@T:Quadp3-0
+# Postcommunio
+@T:Quadp3-0
+
+=== T:Quadp3-2
+# Introitus
+@T:Quadp3-0
+# Oratio
+@T:Quadp3-0
+# Lectio
+@T:Quadp3-0
+# Graduale
+Vós sois o Deus que, só, fazeis maravilhas; manifestastes entre as nações o vosso poder.
+Com o vosso braço libertastes o vosso povo, os filhos de Israel e de José.
+# Evangelium
+@T:Quadp3-0
+# Offertorium
+@T:Quadp3-0
+# Secreta
+@T:Quadp3-0
+# Communio
+@T:Quadp3-0
+# Postcommunio
+@T:Quadp3-0
 
 === T:Quadp3-3
 # Prelude
