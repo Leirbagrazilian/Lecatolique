@@ -1,7 +1,7 @@
 /* Sub Tuum Praesidium — service worker
    App: cache primeiro, com atualização em segundo plano. Fontes hospedadas em fonts/ (no precache).
    Ao mudar qualquer arquivo do app, aumente VERSAO para forçar a atualização. */
-const VERSAO = 'stp-v22';   /* manter igual a APP_VERSAO no index.html (tools/testes/precache.js confere) */
+const VERSAO = 'stp-v24';   /* manter igual a APP_VERSAO no index.html (tools/testes/precache.js confere) */
 const APP = ['./', './index.html', './missal.js', './formacao.js', './manifest.json', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png', './icons/icon-maskable-512.png',
   './data/missal/la-tempora.json', './data/missal/la-sancti.json', './data/missal/la-ordo.json',
   './data/missal/kalendarium.json', './data/missal/ordinario.json', './data/missal/pt-tempora.json', './data/missal/pt-sancti.json', './data/oracoes.json', './data/catecismo.json',

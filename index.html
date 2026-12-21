@@ -37,7 +37,7 @@ try { var t = JSON.parse(localStorage.getItem('stp:tema')); if (t === 'dia') doc
   --rubric:#8B1E24; --rubric-orn:#8B1E24; --on-rubric:#F6F2E9; --rubric-hover:#6F171C;
   --gold:#A67C37; --gold-text:#7A5A24;
   --mat:#FBF8F0; --img-filter:none;
-  --line:#D9CFBC; --focus:#8B1E24;
+  --line:#D9CFBC; --line-strong:#857860; --press:#DDD3BE; --focus:#8B1E24;
   --lit-v:#5B3A7A; --lit-w:#F2EEE3; --lit-g:#3F5E3A; --lit-r:#8B1E24; --lit-p:#E8B4C4; --lit-n:#1A1715;
   --f-text:'EB Garamond', Garamond, 'Times New Roman', serif;
   --f-display:'Cormorant Garamond', 'EB Garamond', serif;
@@ -49,8 +49,8 @@ try { var t = JSON.parse(localStorage.getItem('stp:tema')); if (t === 'dia') doc
   --thumb:60px;
   /* Tokens semânticos: o CSS usa só estes nomes; a paleta acima (por tema) é a única que muda entre Dia e Vigília. */
   --text:var(--ink); --text-muted:var(--ink-soft); --text-accent:var(--rubric); --text-link:var(--gold-text);
-  --surface-page:var(--bg); --surface-panel:var(--surface); --surface-raised:var(--surface-2); --surface-pressed:var(--surface-2);
-  --border:var(--line); --border-strong:var(--line);
+  --surface-page:var(--bg); --surface-panel:var(--surface); --surface-raised:var(--surface-2); --surface-pressed:var(--press);
+  --border:var(--line); --border-strong:var(--line-strong);   /* ≥ 3:1 sobre as superfícies (WCAG 1.4.11): contorno de controles */
   --radius-control:var(--r-1); --radius-panel:var(--r-2);
   --ease:ease;
   /* Papéis tipográficos (escala --t-*):
@@ -66,7 +66,7 @@ try { var t = JSON.parse(localStorage.getItem('stp:tema')); if (t === 'dia') doc
     --rubric:#DA6268; --rubric-orn:#C23C43; --on-rubric:#12100E; --rubric-hover:#E58B8F;
     --gold:#C29B52; --gold-text:#C29B52;
     --mat:#CBC2AE; --img-filter:brightness(.85);
-    --line:#3A332B; --focus:#C29B52;
+    --line:#3A332B; --line-strong:#7F7462; --press:#2E2923; --focus:#C29B52;
     --lit-v:#8A64AE; --lit-w:#EDE7D8; --lit-g:#5C8A56; --lit-r:#B3303A; --lit-p:#E8B4C4; --lit-n:#0B0A09;
     --veil:rgba(0,0,0,.65);
   }
@@ -78,7 +78,7 @@ try { var t = JSON.parse(localStorage.getItem('stp:tema')); if (t === 'dia') doc
   --rubric:#DA6268; --rubric-orn:#C23C43; --on-rubric:#12100E; --rubric-hover:#E58B8F;
   --gold:#C29B52; --gold-text:#C29B52;
   --mat:#CBC2AE; --img-filter:brightness(.85);
-  --line:#3A332B; --focus:#C29B52;
+  --line:#3A332B; --line-strong:#7F7462; --press:#2E2923; --focus:#C29B52;
   --lit-v:#8A64AE; --lit-w:#EDE7D8; --lit-g:#5C8A56; --lit-r:#B3303A; --lit-p:#E8B4C4; --lit-n:#0B0A09;
   --veil:rgba(0,0,0,.65);
 }
@@ -96,7 +96,6 @@ body{
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface-page)}
 .wrap{max-width:860px;margin:0 auto;padding-block:0 calc(var(--bar) + 40px + env(safe-area-inset-bottom,0px));position:relative;z-index:1}
 a{color:var(--text-link);text-decoration-color:var(--gold);text-underline-offset:3px}
-a:hover{text-decoration-color:var(--text)}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 ::selection{background:var(--rubric);color:var(--surface-page)}
 h1,h2,h3{font-family:var(--f-display);font-weight:600;text-wrap:balance;margin:0;line-height:var(--lh-tight)}
@@ -169,6 +168,24 @@ b{font-weight:500}
 .esqueleto i:nth-child(2){width:78%}.esqueleto i:nth-child(3){width:86%}.esqueleto i:nth-child(4){width:58%}.esqueleto i:nth-child(5){width:72%}
 @keyframes pulso{from{opacity:1}to{opacity:.55}}
 
+
+/* Interação: hover só onde existe ponteiro fino (nunca "gruda" no toque); :active dá o feedback do toque, sem transform e sem sombra.
+   Foco visível: anel de 2px (--focus, ≥ 6:1 nos dois temas) em tudo; dentro de caixas com overflow o anel vai para dentro. */
+@media (hover:hover) and (pointer:fine){
+  a:hover{text-decoration-color:var(--text)}
+  .btn:hover,.seg button:hover,.novlista a:hover,.novdias a:hover,.bottombar a:hover,.bottombar button:hover,dialog.sheet li a:hover{background:var(--surface-raised)}
+  .btn.primario:hover{background:var(--rubric-hover);border-color:var(--rubric-hover)}
+  .cal button:hover{border-color:var(--gold);background:var(--surface-raised)}
+  .check label:hover .t{color:var(--text)}
+  .det>summary:hover,.linkbtn:hover{color:var(--text-accent)}
+}
+.btn:active,.seg button:active,.novlista a:active,.novdias a:active,.bottombar a:active,.bottombar button:active,dialog.sheet li a:active,.cal button:active,.slot:active,.temabtn:active,.rz-x:active{background:var(--surface-pressed)}
+.btn.primario:active{background:var(--rubric-hover);border-color:var(--rubric-hover)}
+.check label:active,.det>summary:active{background:var(--surface-pressed)}
+.btn,.seg button,.novlista a,.novdias a,.bottombar a,.bottombar button,dialog.sheet li a,.cal button,.slot,.linkbtn,.temabtn,.rz-x,.det>summary,.check label,textarea,input,select{-webkit-tap-highlight-color:transparent;transition:color var(--dur) var(--ease),background-color var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.bottombar :focus-visible,dialog.sheet :focus-visible,.cal button:focus-visible,.det>summary:focus-visible{outline-offset:-4px}
+.slot:focus-visible,.bead:focus-visible{outline-offset:2px}
+
 /* Dia litúrgico (Hoje): filete vertical na cor do tempo */
 .dia{position:relative;padding-left:var(--s5);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s4);align-items:start}
 .dia::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:6px;background:var(--lit-n);border:var(--bw) solid var(--gold);border-radius:1px}
@@ -204,7 +221,7 @@ b{font-weight:500}
 .novlista a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:var(--bw) solid var(--border);color:var(--text);text-decoration:none;min-height:48px;align-items:center}
 .novlista a:last-child{border-bottom:0}
 .novdias{display:flex;flex-wrap:wrap;gap:8px}
-.novdias a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:var(--bw) solid var(--border);border-radius:var(--radius-control);color:var(--text);text-decoration:none;font-variant-numeric:lining-nums tabular-nums}
+.novdias a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:var(--bw) solid var(--border-strong);border-radius:var(--radius-control);color:var(--text);text-decoration:none;font-variant-numeric:lining-nums tabular-nums}
 .novdias a[aria-current=true]{border-color:var(--gold);background:var(--surface-raised)}
 .aviso b{font-family:var(--f-display);font-size:var(--t-lg);font-weight:600}
 
@@ -265,13 +282,11 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 
 /* Botões e segmentos */
 .btn{font-family:var(--f-text);font-size:var(--t-sm);font-weight:500;font-variant-caps:all-small-caps;letter-spacing:.1em;border:var(--bw) solid var(--gold);border-radius:var(--radius-control);color:var(--text);background:transparent;padding:.4em 1.1em;min-height:var(--tap);min-width:var(--tap);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;transition:background var(--dur)}
-.btn:hover{background:var(--surface-raised)}
 .btn.primario{background:var(--rubric);border-color:var(--rubric);color:var(--on-rubric)}
-.btn.primario:hover{background:var(--rubric-hover);border-color:var(--rubric-hover)}
 .btn:disabled{opacity:.4;cursor:default}
 .btn[aria-pressed="true"]{background:var(--surface-raised)}
-.seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);max-width:100%;border:var(--bw) solid var(--border);border-radius:var(--radius-control);overflow:hidden;background:var(--surface-panel)}
-.seg button{font-family:var(--f-text);font-size:var(--t-sm);font-weight:500;font-variant-caps:all-small-caps;letter-spacing:.06em;line-height:1.2;background:transparent;border:0;border-right:var(--bw) solid var(--border);color:var(--text-muted);padding:.4em .6em;min-height:var(--tap);cursor:pointer}
+.seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);max-width:100%;border:var(--bw) solid var(--border-strong);border-radius:var(--radius-control);overflow:hidden;background:var(--surface-panel)}
+.seg button{font-family:var(--f-text);font-size:var(--t-sm);font-weight:500;font-variant-caps:all-small-caps;letter-spacing:.06em;line-height:1.2;background:transparent;border:0;border-right:var(--bw) solid var(--border-strong);color:var(--text-muted);padding:.4em .6em;min-height:var(--tap);cursor:pointer}
 .seg button:last-child{border-right:0}
 .seg button:focus-visible{outline-offset:-4px}
 .seg.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-flow:row;width:100%}
@@ -279,14 +294,16 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 .seg.dias button.hoje-d::after{content:"";position:absolute;left:50%;top:6px;width:7px;height:7px;margin-left:-4px;background:var(--rubric);transform:rotate(45deg)}
 .seg button[aria-pressed="true"]{background:var(--surface-raised);color:var(--text);box-shadow:inset 0 -2px 0 var(--gold)}
 .seg:not(.dias){width:fit-content}
+/* 320px: sete botões de 44px só cabem sangrando 14px para dentro das margens */
+@media (max-width:339px){.seg.dias{width:calc(100% + 28px);max-width:none;margin-inline:-14px;border-inline-width:0;border-radius:0}}
 @media (max-width:560px){
   .seg.dois{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row}
-  .seg.dois button:nth-child(odd){border-right:var(--bw) solid var(--border)}
+  .seg.dois button:nth-child(odd){border-right:var(--bw) solid var(--border-strong)}
   .seg.dois button:nth-child(even){border-right:0}
-  .seg.dois button:nth-child(-n+2){border-bottom:var(--bw) solid var(--border)}
+  .seg.dois button:nth-child(-n+2){border-bottom:var(--bw) solid var(--border-strong)}
 }
 /* Consciência: véu de discrição, marcas do exame e folio de alerta */
-.veu{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s4);width:100%;min-height:60vh;background:var(--surface-page);border:var(--bw) solid var(--border);border-radius:var(--radius-panel);color:var(--text-muted);font:inherit;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.veu{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s4);width:100%;min-height:60vh;background:var(--surface-page);border:var(--bw) solid var(--border-strong);border-radius:var(--radius-panel);color:var(--text-muted);font:inherit;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 .veu .cruz{font-size:3rem;line-height:1;color:var(--text-accent)}
 .veu:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .check.marca input:checked+.t{text-decoration:none;color:var(--text)}
@@ -388,7 +405,7 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 .metodo ul,.metodo ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:var(--s2)}
 .metodo ol.clausulas{gap:2px;margin-top:var(--s1)}
 .med-tempo{font-size:var(--t-xl);font-family:var(--f-display);font-variant-numeric:lining-nums tabular-nums;color:var(--text-muted)}
-.med-res{width:100%;min-height:var(--tap);font:inherit;font-size:var(--t-md);color:var(--text);background:var(--surface-page);border:var(--bw) solid var(--border);border-radius:var(--radius-control);padding:.4em .6em}
+.med-res{width:100%;min-height:var(--tap);font:inherit;font-size:var(--t-md);color:var(--text);background:var(--surface-page);border:var(--bw) solid var(--border-strong);border-radius:var(--radius-control);padding:.4em .6em}
 
 /* Calendário */
 .folio.calfolio{padding-inline:12px}
@@ -396,8 +413,7 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(var(--tap),1fr));gap:2px;min-width:300px}
 @media (max-width:420px){.folio.calfolio{padding-inline:0}.cal{gap:1px}}
 .cal .wd{font-size:var(--t-sm);font-variant-caps:all-small-caps;letter-spacing:.08em;text-align:center;color:var(--text-muted);padding-bottom:4px}
-.cal button{position:relative;min-height:48px;aspect-ratio:1/1.05;max-width:100%;border:var(--bw) solid var(--border);border-radius:var(--radius-control);background:var(--surface-panel);color:var(--text);padding:4px 2px 0;font-family:var(--f-text);font-size:var(--t-md);line-height:1.2;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;overflow:hidden;font-variant-numeric:lining-nums tabular-nums}
-.cal button:hover{border-color:var(--gold)}
+.cal button{position:relative;min-height:48px;aspect-ratio:1/1.05;max-width:100%;border:var(--bw) solid var(--border-strong);border-radius:var(--radius-control);background:var(--surface-panel);color:var(--text);padding:4px 2px 0;font-family:var(--f-text);font-size:var(--t-md);line-height:1.2;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;overflow:hidden;font-variant-numeric:lining-nums tabular-nums}
 .cal button .bar{position:absolute;left:0;right:0;bottom:0;height:7px;border-top:var(--bw) solid var(--text-muted)}
 .cal button .mk{font-size:var(--t-xs);color:var(--text-accent);letter-spacing:.02em;line-height:1;font-weight:500}
 .cal button:focus-visible{outline-offset:-3px}
@@ -415,7 +431,7 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 
 /* Formulários */
 textarea,input[type=text],input[type=search],input[type=date],select{font:inherit;font-size:var(--t-md);width:100%;background:var(--surface-page);color:var(--text);border:var(--bw) solid var(--gold);border-radius:var(--radius-control);padding:10px 12px}
-textarea:focus,input:focus,select:focus{border-color:var(--text);outline:0}
+textarea:focus,input:focus,select:focus{border-color:var(--text)}
 textarea:focus-visible,input[type=text]:focus-visible,input[type=search]:focus-visible,input[type=date]:focus-visible,select:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 input[type=date],select{min-height:var(--tap)}
 textarea{min-height:110px;resize:vertical}
@@ -2860,7 +2876,7 @@ function renderCaderno() {
     <div class="folio stack">
       <span class="rubrica">${notas.length ? notas.length + ' anotaç' + (notas.length === 1 ? 'ão' : 'ões') : 'Nenhuma anotação ainda'}</span>
       ${notas.length ? '' : vazioHTML('Caderno em branco', 'Sua primeira anotação aparece aqui. Use, por exemplo, para uma dúvida sobre jejum que queira tirar com o padre.')}
-      ${notas.map((n, i) => `<div class="note"><div class="meta"><span class="rubrica" style="font-size:.66rem">${esc(n.tipo)}</span><span class="small muted">${esc(n.data)}</span></div><p class="ptext">${esc(n.texto)}</p>
+      ${notas.map((n, i) => `<div class="note"><div class="meta"><span class="rubrica" style="font-size:var(--t-xs)">${esc(n.tipo)}</span><span class="small muted">${esc(n.data)}</span></div><p class="ptext">${esc(n.texto)}</p>
         <div>${apagar === i ? `<span class="small">Apagar mesmo? </span><button class="linkbtn" type="button" data-sim="${i}">Sim, apagar</button> · <button class="linkbtn" type="button" data-nao="1">Cancelar</button>` : `<button class="linkbtn" type="button" data-del="${i}">Apagar</button>`}</div></div>`).join('')}
     </div>
   </div>`;
@@ -2944,7 +2960,7 @@ function rota() {
 
 /* Imagem opcional: se existir img/imaculada.jpg (uma pintura em domínio público), ela substitui o emblema no frontispício. */
 const IMG_IMACULADA = 'img/imaculada.jpg';
-const APP_VERSAO = 'stp-v22';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
+const APP_VERSAO = 'stp-v24';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
 let imgImaculadaOk = null;
 /* A sonda gerava um 404 a cada carregamento: o resultado negativo fica em store ('imgImaculada') junto com a versão do app e só é refeito depois de uma atualização. */
 (function () {
