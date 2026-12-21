@@ -329,6 +329,7 @@ function renderMissa() {
     const falhou = !!MISSAL.erro;
     el.innerHTML = `<div class="stack-lg"><div class="stack"><span class="rubrica">Missal Romano de 1962</span><h1>Abrindo o missal…</h1>
       <p class="muted">${falhou ? 'Não foi possível carregar o missal. Abra o app uma vez com internet para guardá-lo no aparelho.' : 'Na primeira vez, o missal é baixado e guardado para funcionar sem internet.'}</p>
+      ${falhou ? '' : esqueletoHTML(5)}
       ${falhou ? '<div><button class="btn" type="button" id="mRetry">Tentar de novo</button></div>' : ''}</div></div>`;
     if (falhou) $('#mRetry').addEventListener('click', () => { MISSAL.erro = null; renderMissa(); });
     else carregarMissal().then(() => { if (!$('#v-missa').hidden) renderMissa(); }).catch(() => { if (!$('#v-missa').hidden) renderMissa(); });
@@ -463,7 +464,7 @@ function renderMissa() {
 let mPrepAberta = false;
 function preparacaoHTML() {
   return `<div class="folio"><details class="det" id="mPrep"${mPrepAberta ? ' open' : ''}><summary>Preparação e ação de graças</summary>
-    <div class="det-corpo" id="mPrepCorpo"><p class="small muted">Carregando…</p></div></details></div>`;
+    <div class="det-corpo" id="mPrepCorpo">${esqueletoHTML(4)}</div></details></div>`;
 }
 function ligarPreparacao() {
   const det = document.getElementById('mPrep'), corpo = document.getElementById('mPrepCorpo'); if (!det) return;
@@ -497,6 +498,7 @@ function emCasaHTML(dt) {
     <div class="grid2">
       <div class="folio stack">
         <span class="rubrica">Missa tradicional mais próxima</span>
+        ${store.get('tlm', '') ? '' : vazioHTML('Nenhuma capela anotada', 'Quando souber de uma Missa tradicional, guarde aqui.', '', true)}
         <label class="field" for="tlm"><span>Local, horário e distância</span>
           <textarea id="tlm" placeholder="Ex.: Capela de ..., 1º domingo do mês, 10h. 2h de viagem.">${esc(store.get('tlm', ''))}</textarea></label>
         <p class="small muted">Programe-se para ir de tempos em tempos e aproveite para se confessar.</p>
@@ -504,7 +506,7 @@ function emCasaHTML(dt) {
       <div class="folio stack">
         <span class="rubrica">Confissão</span>
         <label class="field" for="conf"><span>Última confissão</span><input type="date" id="conf" value="${esc(ultConf)}"></label>
-        <p class="${dias != null && dias > 30 ? 'rub' : 'muted'}">${dias == null ? 'Anote a data para acompanhar.' : dias === 0 ? 'Hoje. Deo gratias!' : 'Há ' + dias + ' dias.' + (dias > 30 ? ' Que tal marcar uma confissão?' : '')}</p>
+        ${dias == null ? vazioHTML('Sem data anotada', 'Anote a data para acompanhar.', '', true) : `<p class="${dias > 30 ? 'rub' : 'muted'}">${dias === 0 ? 'Hoje. Deo gratias!' : 'Há ' + dias + ' dias.' + (dias > 30 ? ' Que tal marcar uma confissão?' : '')}</p>`}
       </div>
     </div>`;
 }
