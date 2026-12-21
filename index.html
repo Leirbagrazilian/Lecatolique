@@ -2874,7 +2874,7 @@ function renderCaderno() {
       <div><button class="btn primario" type="submit">Guardar anotação</button></div>
     </form>
     <div class="folio stack">
-      <span class="rubrica">${notas.length ? notas.length + ' anotaç' + (notas.length === 1 ? 'ão' : 'ões') : 'Nenhuma anotação ainda'}</span>
+      <span class="rubrica">${notas.length ? notas.length + ' anotaç' + (notas.length === 1 ? 'ão' : 'ões') : 'Anotações'}</span>
       ${notas.length ? '' : vazioHTML('Caderno em branco', 'Sua primeira anotação aparece aqui. Use, por exemplo, para uma dúvida sobre jejum que queira tirar com o padre.')}
       ${notas.map((n, i) => `<div class="note"><div class="meta"><span class="rubrica" style="font-size:var(--t-xs)">${esc(n.tipo)}</span><span class="small muted">${esc(n.data)}</span></div><p class="ptext">${esc(n.texto)}</p>
         <div>${apagar === i ? `<span class="small">Apagar mesmo? </span><button class="linkbtn" type="button" data-sim="${i}">Sim, apagar</button> · <button class="linkbtn" type="button" data-nao="1">Cancelar</button>` : `<button class="linkbtn" type="button" data-del="${i}">Apagar</button>`}</div></div>`).join('')}

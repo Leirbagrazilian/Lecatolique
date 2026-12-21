@@ -498,7 +498,7 @@ function emCasaHTML(dt) {
     <div class="grid2">
       <div class="folio stack">
         <span class="rubrica">Missa tradicional mais próxima</span>
-        ${store.get('tlm', '') ? '' : vazioHTML('Nenhuma capela anotada', 'Quando souber de uma Missa tradicional, guarde aqui.', '', true)}
+        
         <label class="field" for="tlm"><span>Local, horário e distância</span>
           <textarea id="tlm" placeholder="Ex.: Capela de ..., 1º domingo do mês, 10h. 2h de viagem.">${esc(store.get('tlm', ''))}</textarea></label>
         <p class="small muted">Programe-se para ir de tempos em tempos e aproveite para se confessar.</p>
@@ -506,7 +506,7 @@ function emCasaHTML(dt) {
       <div class="folio stack">
         <span class="rubrica">Confissão</span>
         <label class="field" for="conf"><span>Última confissão</span><input type="date" id="conf" value="${esc(ultConf)}"></label>
-        ${dias == null ? vazioHTML('Sem data anotada', 'Anote a data para acompanhar.', '', true) : `<p class="${dias > 30 ? 'rub' : 'muted'}">${dias === 0 ? 'Hoje. Deo gratias!' : 'Há ' + dias + ' dias.' + (dias > 30 ? ' Que tal marcar uma confissão?' : '')}</p>`}
+        ${dias == null ? '' : `<p class="${dias > 30 ? 'rub' : 'muted'}">${dias === 0 ? 'Hoje. Deo gratias!' : 'Há ' + dias + ' dias.' + (dias > 30 ? ' Que tal marcar uma confissão?' : '')}</p>`}
       </div>
     </div>`;
 }
