@@ -32,6 +32,132 @@ Fazei brilhar a vossa face sobre o vosso servo e salvai-me pela vossa misericór
 # Postcommunio
 Sejam os vossos fiéis, ó Deus, fortalecidos pelos vossos dons, para que, recebendo-os, os desejem sempre, e, desejando-os, os recebam sem fim.
 
+=== T:Quadp1-1
+# Introitus
+@T:Quadp1-0
+# Oratio
+@T:Quadp1-0
+# Lectio
+@T:Quadp1-0
+# Graduale
+Vós sois o protetor no tempo oportuno, na tribulação; esperem em vós os que vos conhecem, porque não abandonais os que vos procuram, Senhor.
+Porque o pobre não será esquecido para sempre; a paciência dos pobres não perecerá eternamente. Levantai-vos, Senhor, não prevaleça o homem.
+# Evangelium
+@T:Quadp1-0
+# Offertorium
+@T:Quadp1-0
+# Secreta
+@T:Quadp1-0
+# Communio
+@T:Quadp1-0
+# Postcommunio
+@T:Quadp1-0
+
+=== T:Quadp1-2
+# Introitus
+@T:Quadp1-0
+# Oratio
+@T:Quadp1-0
+# Lectio
+@T:Quadp1-0
+# Graduale
+Vós sois o protetor no tempo oportuno, na tribulação; esperem em vós os que vos conhecem, porque não abandonais os que vos procuram, Senhor.
+Porque o pobre não será esquecido para sempre; a paciência dos pobres não perecerá eternamente. Levantai-vos, Senhor, não prevaleça o homem.
+# Evangelium
+@T:Quadp1-0
+# Offertorium
+@T:Quadp1-0
+# Secreta
+@T:Quadp1-0
+# Communio
+@T:Quadp1-0
+# Postcommunio
+@T:Quadp1-0
+
+=== T:Quadp1-3
+# Introitus
+@T:Quadp1-0
+# Oratio
+@T:Quadp1-0
+# Lectio
+@T:Quadp1-0
+# Graduale
+Vós sois o protetor no tempo oportuno, na tribulação; esperem em vós os que vos conhecem, porque não abandonais os que vos procuram, Senhor.
+Porque o pobre não será esquecido para sempre; a paciência dos pobres não perecerá eternamente. Levantai-vos, Senhor, não prevaleça o homem.
+# Evangelium
+@T:Quadp1-0
+# Offertorium
+@T:Quadp1-0
+# Secreta
+@T:Quadp1-0
+# Communio
+@T:Quadp1-0
+# Postcommunio
+@T:Quadp1-0
+
+=== T:Quadp1-4
+# Introitus
+@T:Quadp1-0
+# Oratio
+@T:Quadp1-0
+# Lectio
+@T:Quadp1-0
+# Graduale
+Vós sois o protetor no tempo oportuno, na tribulação; esperem em vós os que vos conhecem, porque não abandonais os que vos procuram, Senhor.
+Porque o pobre não será esquecido para sempre; a paciência dos pobres não perecerá eternamente. Levantai-vos, Senhor, não prevaleça o homem.
+# Evangelium
+@T:Quadp1-0
+# Offertorium
+@T:Quadp1-0
+# Secreta
+@T:Quadp1-0
+# Communio
+@T:Quadp1-0
+# Postcommunio
+@T:Quadp1-0
+
+=== T:Quadp1-5
+# Introitus
+@T:Quadp1-0
+# Oratio
+@T:Quadp1-0
+# Lectio
+@T:Quadp1-0
+# Graduale
+Vós sois o protetor no tempo oportuno, na tribulação; esperem em vós os que vos conhecem, porque não abandonais os que vos procuram, Senhor.
+Porque o pobre não será esquecido para sempre; a paciência dos pobres não perecerá eternamente. Levantai-vos, Senhor, não prevaleça o homem.
+# Evangelium
+@T:Quadp1-0
+# Offertorium
+@T:Quadp1-0
+# Secreta
+@T:Quadp1-0
+# Communio
+@T:Quadp1-0
+# Postcommunio
+@T:Quadp1-0
+
+=== T:Quadp1-6
+# Introitus
+@T:Quadp1-0
+# Oratio
+@T:Quadp1-0
+# Lectio
+@T:Quadp1-0
+# Graduale
+Vós sois o protetor no tempo oportuno, na tribulação; esperem em vós os que vos conhecem, porque não abandonais os que vos procuram, Senhor.
+Porque o pobre não será esquecido para sempre; a paciência dos pobres não perecerá eternamente. Levantai-vos, Senhor, não prevaleça o homem.
+# Evangelium
+@T:Quadp1-0
+# Offertorium
+@T:Quadp1-0
+# Secreta
+@T:Quadp1-0
+# Communio
+@T:Quadp1-0
+# Postcommunio
+@T:Quadp1-0
+
 === T:Quadp2-0
 # Introitus
 Levantai-vos! Por que dormis, Senhor? Levantai-vos e não nos rejeiteis para sempre. Por que escondeis a vossa face e esqueceis a nossa tribulação? O nosso corpo está colado à terra. Levantai-vos, Senhor, ajudai-nos e libertai-nos.
@@ -63,6 +189,132 @@ Subirei ao altar de Deus, a Deus que alegra a minha juventude.
 # Postcommunio
 Nós vos suplicamos, Deus todo-poderoso, que concedais benignamente aos que restaurais com os vossos sacramentos servir-vos também com costumes que vos agradem.
 
+=== T:Quadp2-1
+# Introitus
+@T:Quadp2-0
+# Oratio
+@T:Quadp2-0
+# Lectio
+@T:Quadp2-0
+# Graduale
+Saibam as nações que o vosso nome é Deus; só vós sois o Altíssimo sobre toda a terra.
+Meu Deus, tornai-os como a roda que gira, como a palha diante do vento.
+# Evangelium
+@T:Quadp2-0
+# Offertorium
+@T:Quadp2-0
+# Secreta
+@T:Quadp2-0
+# Communio
+@T:Quadp2-0
+# Postcommunio
+@T:Quadp2-0
+
+=== T:Quadp2-2
+# Introitus
+@T:Quadp2-0
+# Oratio
+@T:Quadp2-0
+# Lectio
+@T:Quadp2-0
+# Graduale
+Saibam as nações que o vosso nome é Deus; só vós sois o Altíssimo sobre toda a terra.
+Meu Deus, tornai-os como a roda que gira, como a palha diante do vento.
+# Evangelium
+@T:Quadp2-0
+# Offertorium
+@T:Quadp2-0
+# Secreta
+@T:Quadp2-0
+# Communio
+@T:Quadp2-0
+# Postcommunio
+@T:Quadp2-0
+
+=== T:Quadp2-3
+# Introitus
+@T:Quadp2-0
+# Oratio
+@T:Quadp2-0
+# Lectio
+@T:Quadp2-0
+# Graduale
+Saibam as nações que o vosso nome é Deus; só vós sois o Altíssimo sobre toda a terra.
+Meu Deus, tornai-os como a roda que gira, como a palha diante do vento.
+# Evangelium
+@T:Quadp2-0
+# Offertorium
+@T:Quadp2-0
+# Secreta
+@T:Quadp2-0
+# Communio
+@T:Quadp2-0
+# Postcommunio
+@T:Quadp2-0
+
+=== T:Quadp2-4
+# Introitus
+@T:Quadp2-0
+# Oratio
+@T:Quadp2-0
+# Lectio
+@T:Quadp2-0
+# Graduale
+Saibam as nações que o vosso nome é Deus; só vós sois o Altíssimo sobre toda a terra.
+Meu Deus, tornai-os como a roda que gira, como a palha diante do vento.
+# Evangelium
+@T:Quadp2-0
+# Offertorium
+@T:Quadp2-0
+# Secreta
+@T:Quadp2-0
+# Communio
+@T:Quadp2-0
+# Postcommunio
+@T:Quadp2-0
+
+=== T:Quadp2-5
+# Introitus
+@T:Quadp2-0
+# Oratio
+@T:Quadp2-0
+# Lectio
+@T:Quadp2-0
+# Graduale
+Saibam as nações que o vosso nome é Deus; só vós sois o Altíssimo sobre toda a terra.
+Meu Deus, tornai-os como a roda que gira, como a palha diante do vento.
+# Evangelium
+@T:Quadp2-0
+# Offertorium
+@T:Quadp2-0
+# Secreta
+@T:Quadp2-0
+# Communio
+@T:Quadp2-0
+# Postcommunio
+@T:Quadp2-0
+
+=== T:Quadp2-6
+# Introitus
+@T:Quadp2-0
+# Oratio
+@T:Quadp2-0
+# Lectio
+@T:Quadp2-0
+# Graduale
+Saibam as nações que o vosso nome é Deus; só vós sois o Altíssimo sobre toda a terra.
+Meu Deus, tornai-os como a roda que gira, como a palha diante do vento.
+# Evangelium
+@T:Quadp2-0
+# Offertorium
+@T:Quadp2-0
+# Secreta
+@T:Quadp2-0
+# Communio
+@T:Quadp2-0
+# Postcommunio
+@T:Quadp2-0
+
 === T:Quadp3-0
 # Introitus
 Sede para mim um Deus protetor e um lugar de refúgio, para me salvardes; porque vós sois o meu apoio e o meu refúgio, e, por causa do vosso nome, sereis o meu guia e me alimentareis.
@@ -93,6 +345,48 @@ Esta hóstia, Senhor, nós vos pedimos, purifique os nossos delitos e santifique
 Comeram e ficaram plenamente saciados, e o Senhor satisfez o seu desejo; não foram frustrados no seu desejo.
 # Postcommunio
 Nós vos pedimos, Deus todo-poderoso, que nós, que recebemos o alimento celeste, sejamos por ele defendidos contra todas as adversidades.
+
+=== T:Quadp3-1
+# Introitus
+@T:Quadp3-0
+# Oratio
+@T:Quadp3-0
+# Lectio
+@T:Quadp3-0
+# Graduale
+Vós sois o Deus que, só, fazeis maravilhas; manifestastes entre as nações o vosso poder.
+Com o vosso braço libertastes o vosso povo, os filhos de Israel e de José.
+# Evangelium
+@T:Quadp3-0
+# Offertorium
+@T:Quadp3-0
+# Secreta
+@T:Quadp3-0
+# Communio
+@T:Quadp3-0
+# Postcommunio
+@T:Quadp3-0
+
+=== T:Quadp3-2
+# Introitus
+@T:Quadp3-0
+# Oratio
+@T:Quadp3-0
+# Lectio
+@T:Quadp3-0
+# Graduale
+Vós sois o Deus que, só, fazeis maravilhas; manifestastes entre as nações o vosso poder.
+Com o vosso braço libertastes o vosso povo, os filhos de Israel e de José.
+# Evangelium
+@T:Quadp3-0
+# Offertorium
+@T:Quadp3-0
+# Secreta
+@T:Quadp3-0
+# Communio
+@T:Quadp3-0
+# Postcommunio
+@T:Quadp3-0
 
 === T:Quadp3-3
 # Prelude
@@ -156,6 +450,96 @@ Oremos.
 Inclinai a cabeça diante de Deus.
 Olhai propício, Senhor, para os que se inclinam diante da vossa majestade, para que, restaurados pelo dom divino, sejam sempre alimentados pelos auxílios celestes.
 
+=== T:Quadp3-4
+# Introitus
+Quando eu clamava ao Senhor, ele ouviu a minha voz contra os que me atacam, e os humilhou, aquele que existe antes dos séculos e permanece eternamente; lançai o vosso cuidado sobre o Senhor, e ele vos sustentará.
+Ouvi, ó Deus, a minha oração e não desprezeis a minha súplica; atendei-me e escutai-me.
+=1
+# Oratio
+Ó Deus, que, ofendido pela culpa, vos aplacais pela penitência, olhai propício as súplicas do vosso povo que vos implora, e afastai os flagelos da vossa ira, que merecemos pelos nossos pecados.
+# Lectio
+Leitura do Profeta Isaías
+Naqueles dias, Ezequias adoeceu até à morte; e o profeta Isaías, filho de Amós, foi ter com ele e disse-lhe: Assim diz o Senhor: Põe em ordem a tua casa, porque vais morrer e não viverás. Ezequias virou o rosto para a parede, orou ao Senhor e disse: Ó Senhor, lembrai-vos, peço-vos, de como andei diante de vós na verdade e com coração perfeito, e fiz o que era bom aos vossos olhos. E Ezequias chorou com grande pranto. Então foi dirigida a palavra do Senhor a Isaías: Vai e dize a Ezequias: Assim diz o Senhor, Deus de Davi, teu pai: Ouvi a tua oração e vi as tuas lágrimas; eis que acrescentarei aos teus dias quinze anos; livrar-te-ei da mão do rei dos assírios, a ti e a esta cidade, e a protegerei, diz o Senhor onipotente.
+# Graduale
+Lançai o vosso cuidado sobre o Senhor, e ele vos sustentará.
+Quando eu clamava ao Senhor, ele ouviu a minha voz contra os que me atacam.
+# Evangelium
+Continuação do santo Evangelho segundo São Mateus
+Naquele tempo, tendo Jesus entrado em Cafarnaum, aproximou-se dele um centurião, rogando-lhe e dizendo: Senhor, o meu servo jaz em casa paralítico e sofre terrivelmente. Jesus disse-lhe: Eu irei e o curarei. Respondendo, o centurião disse: Senhor, não sou digno de que entreis debaixo do meu teto; mas dizei somente uma palavra, e o meu servo será curado. Pois também eu sou um homem sujeito à autoridade, tenho soldados sob as minhas ordens, e digo a este: Vai, e ele vai; a outro: Vem, e ele vem; e ao meu servo: Faze isto, e ele o faz. Ouvindo isto, Jesus admirou-se e disse aos que o seguiam: Em verdade vos digo, não encontrei tamanha fé em Israel. Digo-vos que muitos virão do Oriente e do Ocidente e se assentarão à mesa com Abraão, Isaac e Jacó no reino dos céus; mas os filhos do reino serão lançados nas trevas exteriores: ali haverá choro e ranger de dentes. E Jesus disse ao centurião: Vai, e como creste, assim te seja feito. E naquela hora o servo ficou curado.
+# Offertorium
+A vós elevei a minha alma; meu Deus, em vós confio, não serei confundido; não zombem de mim os meus inimigos, pois todos os que esperam em vós não serão confundidos.
+# Secreta
+Olhai propício, Senhor, nós vos pedimos, para os presentes sacrifícios, para que sirvam à nossa devoção e à nossa salvação.
+# Communio
+Aceitareis o sacrifício de justiça, as oblações e os holocaustos, sobre o vosso altar, Senhor.
+# Postcommunio
+Recebida a bênção do dom celeste, suplicantes vos pedimos, Deus onipotente, que isto mesmo seja para nós causa de sacramento e de salvação.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Poupai, Senhor, poupai o vosso povo, para que, castigado com açoites merecidos, respire na vossa misericórdia.
+
+=== T:Quadp3-5
+# Introitus
+O Senhor ouviu e teve compaixão de mim; o Senhor tornou-se o meu auxílio.
+Exaltar-vos-ei, Senhor, porque me acolhestes e não permitistes que os meus inimigos se alegrassem sobre mim.
+=1
+# Oratio
+Acompanhai, Senhor, nós vos pedimos, com benigno favor os jejuns começados, para que a observância que praticamos no corpo possamos exercê-la também com ânimo sincero.
+# Lectio
+Leitura do Profeta Isaías
+Assim diz o Senhor Deus: Clama, não cesses; levanta a tua voz como a trombeta e anuncia ao meu povo os seus crimes e à casa de Jacó os seus pecados. Pois dia após dia me procuram e querem conhecer os meus caminhos, como uma nação que praticasse a justiça e não tivesse abandonado o juízo do seu Deus; pedem-me julgamentos justos, querem aproximar-se de Deus. Por que jejuamos, e não olhastes; humilhamos as nossas almas, e não o soubestes? Eis que no dia do vosso jejum se encontra a vossa vontade própria, e exigis de volta tudo o que vos devem. Eis que jejuais para brigas e contendas, e feris com o punho ímpio. Não jejueis como até hoje, para que a vossa voz seja ouvida no alto. Acaso é este o jejum que eu escolhi, que o homem aflija a sua alma por um dia? Que incline a cabeça como um círculo, e estenda saco e cinza? Chamarás a isto jejum e dia agradável ao Senhor? Não é antes este o jejum que eu escolhi? Desata as ligaduras da impiedade, solta os fardos que oprimem, deixa livres os que estão quebrantados e rompe todo jugo. Reparte o teu pão com o faminto, e acolhe em tua casa os pobres e os errantes; quando vires um nu, veste-o, e não desprezes a tua própria carne. Então a tua luz romperá como a aurora, e a tua saúde surgirá depressa; a tua justiça irá diante de ti, e a glória do Senhor te recolherá. Então invocarás, e o Senhor te ouvirá; clamarás, e ele dirá: Eis-me aqui. Porque eu sou misericordioso, o Senhor teu Deus.
+# Graduale
+Uma coisa pedi ao Senhor, esta procurarei: habitar na casa do Senhor,
+para contemplar as delícias do Senhor e ser protegido pelo seu santo templo.
+Senhor, não nos trateis segundo os pecados que cometemos, nem nos retribuais segundo as nossas iniquidades.
+Senhor, não vos lembreis das nossas antigas iniquidades; venham depressa ao nosso encontro as vossas misericórdias, porque estamos extremamente abatidos. (Aqui se ajoelha)
+Ajudai-nos, ó Deus, nosso Salvador, e, pela glória do vosso nome, Senhor, libertai-nos; e sede propício aos nossos pecados, por causa do vosso nome.
+# Evangelium
+Continuação do santo Evangelho segundo São Mateus
+Naquele tempo, disse Jesus aos seus discípulos: Ouvistes que foi dito: Amarás o teu próximo e odiarás o teu inimigo. Eu, porém, vos digo: Amai os vossos inimigos, fazei o bem aos que vos odeiam e orai pelos que vos perseguem e caluniam, para que sejais filhos do vosso Pai que está nos céus, o qual faz nascer o seu sol sobre bons e maus, e faz chover sobre justos e injustos. Pois, se amais os que vos amam, que recompensa tereis? Não fazem isto também os publicanos? E, se saudais somente os vossos irmãos, que fazeis de mais? Não fazem isto também os pagãos? Sede, pois, perfeitos, como é perfeito o vosso Pai celeste. Guardai-vos de praticar a vossa justiça diante dos homens, para serdes vistos por eles; de outro modo, não tereis recompensa junto do vosso Pai que está nos céus. Quando, pois, deres esmola, não toques trombeta diante de ti, como fazem os hipócritas nas sinagogas e nas ruas, para serem honrados pelos homens. Em verdade vos digo: já receberam a sua recompensa. Mas tu, quando deres esmola, que a tua mão esquerda não saiba o que faz a direita, para que a tua esmola fique em segredo, e teu Pai, que vê em segredo, te recompensará.
+# Offertorium
+Senhor, vivificai-me segundo a vossa palavra, para que eu conheça os vossos testemunhos.
+# Secreta
+Concedei, Senhor, nós vos pedimos, que o sacrifício da observância quaresmal que oferecemos torne agradáveis a vós também as nossas almas e nos dê a faculdade de uma continência mais pronta.
+# Communio
+Servi ao Senhor com temor e exultai nele com tremor; abraçai a disciplina, para que não pereçais fora do caminho justo.
+# Postcommunio
+Infundi em nós, Senhor, o espírito da vossa caridade, para que, tendo-nos saciado com o mesmo pão celeste, nos torneis concordes pela vossa bondade.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Protegei, Senhor, o vosso povo e purificai-o clemente de todos os pecados, pois nenhuma adversidade o prejudicará, se nenhuma iniquidade o dominar.
+
+=== T:Quadp3-6
+# Introitus
+O Senhor ouviu e teve compaixão de mim; o Senhor tornou-se o meu auxílio.
+Exaltar-vos-ei, Senhor, porque me acolhestes e não permitistes que os meus inimigos se alegrassem sobre mim.
+=1
+# Oratio
+Assisti, Senhor, às nossas súplicas e concedei que celebremos com serviço devoto este jejum solene, instituído salutarmente para o remédio das almas e dos corpos.
+# Lectio
+Leitura do Profeta Isaías
+Assim diz o Senhor Deus: Se tirares do teu meio a corrente, deixares de estender o dedo e de dizer o que não presta; se derramares a tua alma ao faminto e saciares a alma aflita, a tua luz nascerá nas trevas e as tuas trevas serão como o meio-dia. O Senhor te dará descanso para sempre, encherá de esplendores a tua alma e fortalecerá os teus ossos; serás como um jardim regado e como uma fonte de águas que nunca falham. Em ti se reedificarão os desertos dos séculos; levantarás os alicerces de geração em geração, e serás chamado reparador de brechas, restaurador de veredas para habitar. Se afastares o teu pé do sábado, para não fazeres a tua vontade no meu dia santo, e chamares ao sábado delicioso e ao santo do Senhor glorioso, e o glorificares, não seguindo os teus caminhos nem buscando a tua vontade, para falares palavras vãs, então te deleitarás no Senhor; far-te-ei subir sobre as alturas da terra e te alimentarei com a herança de Jacó, teu pai. Pois a boca do Senhor o disse.
+# Graduale
+Uma coisa pedi ao Senhor, esta procurarei: habitar na casa do Senhor,
+para contemplar as delícias do Senhor e ser protegido pelo seu santo templo.
+# Evangelium
+Continuação do santo Evangelho segundo São Marcos
+Naquele tempo, ao anoitecer, estava a barca no meio do mar e Jesus sozinho em terra. Vendo os seus discípulos fatigados de remar - pois o vento lhes era contrário -, perto da quarta vigília da noite foi ter com eles, andando sobre o mar, e queria passar adiante deles. Eles, porém, vendo-o andar sobre o mar, pensaram que era um fantasma e gritaram. Pois todos o viram e ficaram perturbados. Imediatamente falou-lhes e disse: Tende confiança, sou eu, não temais. E subiu para junto deles na barca, e o vento cessou. E ficaram ainda mais estupefatos, pois não tinham compreendido o milagre dos pães; o seu coração estava endurecido. Atravessado o mar, chegaram à terra de Genesaré e aportaram. Ao saírem da barca, logo o reconheceram; e, percorrendo toda aquela região, começaram a trazer em leitos os doentes aonde ouviam dizer que ele estava. E onde quer que entrava, em aldeias, em vilas ou em cidades, punham os enfermos nas praças e lhe rogavam que ao menos tocassem a orla do seu manto; e quantos o tocavam ficavam curados.
+# Offertorium
+Senhor, vivificai-me segundo a vossa palavra, para que eu conheça os vossos testemunhos.
+# Secreta
+Recebei, Senhor, o sacrifício, pela imolação do qual vos dignastes ser aplacado; concedei, nós vos pedimos, que, purificados pela sua ação, vos ofereçamos o afeto agradável da nossa alma.
+# Communio
+Servi ao Senhor com temor e exultai nele com tremor; abraçai a disciplina, para que não pereçais fora do caminho justo.
+# Postcommunio
+Revigorados pelo dom da vida celeste, nós vos pedimos, Senhor, que o que é para nós mistério na vida presente se torne auxílio para a eternidade.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Sejam os vossos fiéis, ó Deus, fortalecidos pelos vossos dons, para que, recebendo-os, os desejem sempre, e, desejando-os, os recebam sem fim.
+
 === T:Quad1-0
 # Introitus
 Ele me invocará e eu o ouvirei; livrá-lo-ei e glorificá-lo-ei; cumulá-lo-ei de longos dias.
@@ -194,6 +578,244 @@ O Senhor te cobrirá com as suas asas, e sob as suas penas encontrarás refúgio
 # Postcommunio
 Que a santa recepção do vosso sacramento nos restaure, Senhor, e, purificando-nos da antiga condição, nos faça passar à comunhão do mistério da salvação.
 
+=== T:Quad1-1
+# Introitus
+Assim como os olhos dos servos estão nas mãos dos seus senhores, assim os nossos olhos estão no Senhor nosso Deus, até que tenha piedade de nós; tende piedade de nós, Senhor, tende piedade de nós.
+A vós levantei os meus olhos, a vós que habitais nos céus.
+=1
+# Oratio
+Convertei-nos, Deus, nosso Salvador, e, para que o jejum quaresmal nos aproveite, instruí as nossas mentes com os ensinamentos celestes.
+# Lectio
+Leitura do Profeta Ezequiel
+Assim diz o Senhor Deus: Eis que eu mesmo procurarei as minhas ovelhas e as visitarei. Como o pastor visita o seu rebanho no dia em que está no meio das suas ovelhas dispersas, assim visitarei as minhas ovelhas e as livrarei de todos os lugares para onde foram dispersas no dia da nuvem e da escuridão. Tirá-las-ei dentre os povos, reuni-las-ei das terras e as conduzirei à sua terra; apascentá-las-ei nos montes de Israel, junto aos rios e em todos os lugares habitados da terra. Apascentá-las-ei em pastagens fertilíssimas, e nos altos montes de Israel estarão os seus pastos; ali repousarão em ervas verdejantes e serão apascentadas em ricas pastagens sobre os montes de Israel. Eu mesmo apascentarei as minhas ovelhas e eu as farei repousar, diz o Senhor Deus. Procurarei a que se perdeu, trarei de volta a que foi expulsa, enfaixarei a que estava quebrada, fortalecerei a que estava enferma, guardarei a gorda e a forte; e as apascentarei com justiça, diz o Senhor onipotente.
+# Graduale
+Ó Deus, nosso protetor, olhai e voltai os olhos para os vossos servos.
+Senhor, Deus dos exércitos, ouvi as preces dos vossos servos.
+Senhor, não nos trateis segundo os pecados que cometemos, nem nos retribuais segundo as nossas iniquidades.
+Senhor, não vos lembreis das nossas iniquidades passadas; venham depressa ao nosso encontro as vossas misericórdias, porque estamos reduzidos à extrema miséria. (Aqui se ajoelha)
+Ajudai-nos, ó Deus, nosso Salvador; e pela glória do vosso nome, Senhor, livrai-nos; e perdoai os nossos pecados por amor do vosso nome.
+# Evangelium
+Continuação do santo Evangelho segundo São Mateus
+Naquele tempo, disse Jesus aos seus discípulos: Quando o Filho do homem vier na sua majestade, e todos os Anjos com ele, então se assentará sobre o trono da sua majestade; e serão reunidas diante dele todas as nações, e ele separará uns dos outros, como o pastor separa as ovelhas dos cabritos; e colocará as ovelhas à sua direita e os cabritos à esquerda. Então dirá o Rei aos que estiverem à sua direita: Vinde, benditos de meu Pai, possuí o reino que vos está preparado desde a fundação do mundo. Pois tive fome, e me destes de comer; tive sede, e me destes de beber; era peregrino, e me acolhestes; estava nu, e me vestistes; doente, e me visitastes; estava na prisão, e viestes a mim. Então os justos lhe responderão: Senhor, quando te vimos com fome, e te demos de comer; com sede, e te demos de beber? Quando te vimos peregrino, e te acolhemos? Ou nu, e te vestimos? Ou quando te vimos doente ou na prisão, e fomos ter contigo? E, respondendo, o Rei lhes dirá: Em verdade vos digo: Tudo o que fizestes a um destes meus irmãos mais pequeninos, a mim o fizestes. Então dirá também aos que estiverem à esquerda: Apartai-vos de mim, malditos, para o fogo eterno, que foi preparado para o diabo e para os seus anjos. Pois tive fome, e não me destes de comer; tive sede, e não me destes de beber; era peregrino, e não me acolhestes; estava nu, e não me vestistes; doente e na prisão, e não me visitastes. Então eles também lhe responderão: Senhor, quando te vimos com fome, ou com sede, ou peregrino, ou nu, ou doente, ou na prisão, e não te servimos? Então lhes responderá: Em verdade vos digo: Tudo o que não fizestes a um destes mais pequeninos, também a mim não o fizestes. E irão estes para o suplício eterno, e os justos para a vida eterna.
+# Offertorium
+Levantarei os meus olhos e considerarei as vossas maravilhas, Senhor, para que me ensineis as vossas justiças; dai-me entendimento e aprenderei os vossos mandamentos.
+# Secreta
+Santificai, Senhor, as ofertas que vos foram apresentadas e purificai-nos das manchas dos nossos pecados.
+# Communio
+Em verdade vos digo: o que fizestes a um dos meus irmãos mais pequeninos, a mim o fizestes; vinde, benditos de meu Pai, possuí o reino preparado para vós desde o princípio do mundo.
+# Postcommunio
+Saciados com o dom do vosso Salvador, suplicantes vos pedimos, Senhor, que, alegrando-nos com o seu sabor, sejamos renovados pelo seu efeito.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Desatai, Senhor, nós vos pedimos, os laços dos nossos pecados e, propício, afastai o que por eles merecemos.
+
+=== T:Quad1-2
+# Introitus
+Senhor, vós vos fizestes o nosso refúgio de geração em geração; de século em século vós sois.
+Antes que os montes fossem feitos, ou se formasse a terra e o mundo, de século em século vós sois Deus.
+=1
+# Oratio
+Olhai, Senhor, para a vossa família e concedei que a nossa alma, que se castiga com a mortificação da carne, resplandeça diante de vós com o desejo de vós.
+# Lectio
+Leitura do Profeta Isaías
+Naqueles dias, o profeta Isaías falou, dizendo: Buscai o Senhor enquanto se pode encontrá-lo; invocai-o enquanto está perto. Deixe o ímpio o seu caminho e o homem iníquo os seus pensamentos, e volte ao Senhor, e ele terá misericórdia dele, e ao nosso Deus, porque é rico em perdoar. Pois os meus pensamentos não são os vossos pensamentos, nem os vossos caminhos são os meus caminhos, diz o Senhor. Porque, assim como os céus se elevam acima da terra, assim os meus caminhos se elevam acima dos vossos caminhos, e os meus pensamentos acima dos vossos pensamentos. E, assim como a chuva e a neve descem do céu e para lá não voltam, mas embebem a terra, a regam e a fazem germinar, e dão semente ao que semeia e pão ao que come, assim será a minha palavra que sair da minha boca: não voltará a mim vazia, mas fará tudo o que eu quis e prosperará naquilo para que a enviei, diz o Senhor onipotente.
+# Graduale
+Suba a minha oração como o incenso à vossa presença, Senhor,
+e a elevação das minhas mãos como o sacrifício da tarde.
+# Evangelium
+Continuação do santo Evangelho segundo São Mateus
+Naquele tempo, quando Jesus entrou em Jerusalém, toda a cidade se agitou, dizendo: Quem é este? E as multidões diziam: Este é Jesus, o profeta de Nazaré da Galileia. E Jesus entrou no templo de Deus e expulsou todos os que vendiam e compravam no templo; derrubou as mesas dos cambistas e as cadeiras dos que vendiam pombas; e disse-lhes: Está escrito: A minha casa será chamada casa de oração; vós, porém, fizestes dela um covil de ladrões. E aproximaram-se dele no templo cegos e coxos, e ele os curou. Vendo os príncipes dos sacerdotes e os escribas as maravilhas que ele fazia, e os meninos que clamavam no templo, dizendo: Hosana ao Filho de Davi, indignaram-se e disseram-lhe: Ouves o que estes dizem? Jesus respondeu-lhes: Sim. Nunca lestes: Da boca dos meninos e dos que mamam preparaste o louvor? E, deixando-os, saiu da cidade para Betânia, e ali ficou.
+# Offertorium
+Em vós esperei, Senhor; eu disse: Vós sois o meu Deus; nas vossas mãos estão os meus dias.
+# Secreta
+Aplacai-vos, nós vos pedimos, Senhor, com as ofertas apresentadas e defendei-nos de todos os perigos.
+# Communio
+Quando eu vos invoquei, ouvistes-me, ó Deus da minha justiça; na tribulação me deste largueza; tende piedade de mim, Senhor, e ouvi a minha oração.
+# Postcommunio
+Nós vos pedimos, Deus todo-poderoso, que alcancemos o fruto da salvação cujo penhor recebemos por estes mistérios.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Subam a vós, Senhor, as nossas preces, e afastai da vossa Igreja toda a maldade.
+
+=== T:Quad1-3
+# Introitus
+Lembrai-vos, Senhor, das vossas compaixões e das vossas misericórdias, que são desde a eternidade; não dominem jamais sobre nós os nossos inimigos; livrai-nos, ó Deus de Israel, de todas as nossas angústias.
+A vós, Senhor, elevei a minha alma; meu Deus, em vós confio, não serei confundido.
+=1
+# Oratio
+Ouvi clemente, Senhor, nós vos pedimos, as nossas preces e, contra tudo o que nos é adverso, estendei a destra da vossa majestade.
+# LectioL1
+Leitura do livro do Êxodo
+Naqueles dias, disse o Senhor a Moisés: Sobe a mim no monte e fica ali; dar-te-ei tábuas de pedra, a lei e os mandamentos que escrevi, para que os ensines aos filhos de Israel. Levantaram-se Moisés e Josué, seu ministro; e, subindo Moisés ao monte de Deus, disse aos anciãos: Esperai aqui até que voltemos a vós. Tendes convosco Aarão e Hur; se surgir alguma questão, levai-a a eles. Tendo Moisés subido, a nuvem cobriu o monte, e a glória do Senhor habitou sobre o Sinai, cobrindo-o com a nuvem durante seis dias; ao sétimo dia chamou-o do meio da escuridão. A aparência da glória do Senhor era como um fogo ardente sobre o cume do monte, à vista dos filhos de Israel. E Moisés, entrando no meio da nuvem, subiu ao monte; e esteve ali quarenta dias e quarenta noites.
+# GradualeL1
+As tribulações do meu coração se multiplicaram; das minhas necessidades livrai-me, Senhor.
+Vede a minha humildade e o meu trabalho e perdoai todos os meus pecados.
+# OratioL1
+Atendei benigno, Senhor, nós vos pedimos, à devoção do vosso povo, para que os que se mortificam no corpo pela abstinência sejam restaurados no espírito pelo fruto da boa obra.
+# Lectio
+Leitura do livro dos Reis
+Naqueles dias, Elias chegou a Bersabeia de Judá, e deixou ali o seu servo, e foi pelo deserto o caminho de um dia. Tendo chegado, sentou-se debaixo de um zimbro e pediu para a sua alma que morresse, e disse: Basta, Senhor, tira a minha vida, pois não sou melhor do que os meus pais. E, lançando-se ao chão, adormeceu à sombra do zimbro; e eis que um Anjo do Senhor o tocou e disse-lhe: Levanta-te e come. Ele olhou, e eis à sua cabeceira um pão cozido sob as cinzas e uma vasilha de água; comeu, pois, e bebeu, e adormeceu de novo. O Anjo do Senhor voltou pela segunda vez, tocou-o e disse-lhe: Levanta-te e come, pois te resta um longo caminho. Ele levantou-se, comeu e bebeu, e caminhou com a força daquele alimento quarenta dias e quarenta noites, até o monte de Deus, Horeb.
+# Graduale
+Das minhas necessidades livrai-me, Senhor; vede a minha humildade e o meu trabalho e perdoai todos os meus pecados.
+A vós, Senhor, elevei a minha alma; meu Deus, em vós confio, não serei confundido; não zombem de mim os meus inimigos.
+Pois todos os que esperam em vós não serão confundidos; sejam confundidos todos os que praticam a vaidade.
+# Evangelium
+Continuação do santo Evangelho segundo São Mateus
+Naquele tempo, alguns dos escribas e fariseus responderam a Jesus, dizendo: Mestre, queremos ver de ti um sinal. Ele, respondendo, disse-lhes: Uma geração má e adúltera pede um sinal; e não lhe será dado sinal, senão o sinal do profeta Jonas. Pois, assim como Jonas esteve no ventre da baleia três dias e três noites, assim estará o Filho do homem no coração da terra três dias e três noites. Os homens de Nínive se levantarão no juízo com esta geração e a condenarão, porque fizeram penitência com a pregação de Jonas. E eis aqui mais do que Jonas. A rainha do Sul se levantará no juízo com esta geração e a condenará, porque veio dos confins da terra para ouvir a sabedoria de Salomão. E eis aqui mais do que Salomão. Quando o espírito imundo sai do homem, anda por lugares áridos, procurando repouso, e não o encontra. Então diz: Voltarei para a minha casa, de onde saí. E, chegando, encontra-a vazia, varrida e enfeitada. Então vai e toma consigo outros sete espíritos piores do que ele, e, entrando, habitam ali; e o último estado daquele homem torna-se pior do que o primeiro. Assim será também com esta geração péssima. Enquanto ele ainda falava às multidões, eis que sua Mãe e seus irmãos estavam do lado de fora, procurando falar-lhe. Disse-lhe então alguém: Eis que a tua mãe e os teus irmãos estão lá fora, procurando-te. Ele, respondendo ao que lhe dizia isto, disse: Quem é minha mãe, e quem são meus irmãos? E, estendendo a mão para os seus discípulos, disse: Eis a minha mãe e os meus irmãos. Pois todo aquele que fizer a vontade de meu Pai que está nos céus, esse é meu irmão, minha irmã e minha mãe.
+# Offertorium
+Meditarei nos vossos mandamentos, que muito amei; e levantarei as minhas mãos para os vossos mandamentos, que amei.
+# Secreta
+Oferecemos-vos, Senhor, hóstias de propiciação, para que, compadecido, perdoeis os nossos delitos e dirijais os nossos corações vacilantes.
+# Communio
+Atendei ao meu clamor, escutai a voz da minha oração, meu Rei e meu Deus, porque a vós dirigirei a minha prece, Senhor.
+# Postcommunio
+Pela recepção do vosso sacramento, Senhor, sejamos purificados também dos nossos pecados ocultos e libertados das ciladas dos inimigos.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Iluminai as nossas mentes, Senhor, nós vos pedimos, com a luz da vossa claridade, para que possamos ver o que se deve fazer e tenhamos força para fazer o que é reto.
+
+=== T:Quad1-4
+# Introitus
+Esplendor e majestade estão diante dele; santidade e magnificência no seu santuário.
+Cantai ao Senhor um cântico novo; cantai ao Senhor, terra inteira.
+=1
+# Oratio
+Atendei benigno, Senhor, nós vos pedimos, à devoção do vosso povo, para que os que se mortificam no corpo pela abstinência sejam restaurados no espírito pelo fruto da boa obra.
+# Lectio
+Leitura do Profeta Ezequiel
+Naqueles dias, foi-me dirigida a palavra do Senhor, dizendo: Que quereis dizer com este provérbio que repetis na terra de Israel: Os pais comeram uvas verdes, e os dentes dos filhos ficaram embotados? Por minha vida, diz o Senhor Deus, não tereis mais ocasião de repetir este provérbio em Israel. Eis que todas as almas são minhas: tanto a alma do pai como a alma do filho é minha; a alma que pecar, essa morrerá. E se um homem for justo e praticar o direito e a justiça, não comer sobre os montes, não levantar os olhos para os ídolos da casa de Israel, não violar a mulher do seu próximo, nem se aproximar de mulher impura; não entristecer ninguém, restituir o penhor ao devedor, não roubar por violência coisa alguma; der o seu pão ao faminto e vestir o nu; não emprestar a juros nem receber a mais; afastar a sua mão da iniquidade e julgar com verdade entre um homem e outro; andar nos meus preceitos e guardar os meus juízos, para agir segundo a verdade: este é justo, viverá, diz o Senhor onipotente.
+# Graduale
+Guardai-me, Senhor, como a menina dos olhos; protegei-me à sombra das vossas asas.
+Que da vossa face saia a minha sentença; vejam os vossos olhos a equidade.
+# Evangelium
+Continuação do santo Evangelho segundo São Mateus
+Naquele tempo, Jesus saiu dali e retirou-se para as regiões de Tiro e de Sidônia. E eis que uma mulher cananeia, vinda daquelas terras, clamou, dizendo-lhe: Tem piedade de mim, Senhor, Filho de Davi; minha filha é cruelmente atormentada por um demônio. Ele não lhe respondeu palavra. Aproximando-se os seus discípulos, rogavam-lhe, dizendo: Despede-a, porque vem gritando atrás de nós. Ele, respondendo, disse: Não fui enviado senão às ovelhas perdidas da casa de Israel. Mas ela veio, adorou-o e disse: Senhor, ajuda-me. Ele, respondendo, disse: Não é bom tomar o pão dos filhos e lançá-lo aos cães. Ela disse: Sim, Senhor; pois também os cachorrinhos comem das migalhas que caem da mesa dos seus senhores. Então Jesus, respondendo, disse-lhe: Ó mulher, grande é a tua fé; faça-se contigo como queres. E a sua filha ficou curada desde aquela hora.
+# Offertorium
+O Anjo do Senhor acampará ao redor dos que o temem e os livrará; provai e vede como o Senhor é suave.
+# Secreta
+Salvem-nos, Senhor, nós vos pedimos, com mais eficácia estes sacrifícios, que foram instituídos juntamente com os jejuns medicinais.
+# Communio
+O pão que eu darei é a minha carne para a vida do mundo.
+# Postcommunio
+Elevai-nos, Senhor, pela generosidade dos vossos dons também com auxílios temporais e renovai-nos com os eternos.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Concedei, Senhor, nós vos pedimos, aos povos cristãos que reconheçam o que professam e amem o dom celeste que frequentam.
+
+=== T:Quad1-5
+# Introitus
+Das minhas necessidades livrai-me, Senhor; vede a minha humildade e o meu trabalho e perdoai todos os meus pecados.
+A vós, Senhor, elevei a minha alma; meu Deus, em vós confio, não serei confundido.
+=1
+# Oratio
+Sede propício, Senhor, ao vosso povo e, compadecido, reanimai com benigno auxílio aquele que fazeis ser-vos devoto.
+# Lectio
+Leitura do Profeta Ezequiel
+Assim diz o Senhor Deus: A alma que pecar, essa morrerá; o filho não carregará a iniquidade do pai, nem o pai carregará a iniquidade do filho; a justiça do justo ficará sobre ele, e a impiedade do ímpio ficará sobre ele. Mas, se o ímpio fizer penitência de todos os pecados que cometeu, guardar todos os meus preceitos e praticar o direito e a justiça, viverá e não morrerá. De todas as iniquidades que cometeu não me lembrarei; viverá pela justiça que praticou. Acaso me agrada a morte do ímpio, diz o Senhor Deus, e não que se converta dos seus caminhos e viva? Mas, se o justo se desviar da sua justiça e praticar a iniquidade segundo todas as abominações que o ímpio costuma praticar, acaso viverá? De todas as suas justiças que praticou não se fará memória; na prevaricação em que prevaricou e no pecado que cometeu, nelas morrerá. E dissestes: Não é reto o caminho do Senhor. Ouvi, pois, casa de Israel: Acaso o meu caminho não é reto, e não são antes os vossos caminhos perversos? Quando o justo se desviar da sua justiça e praticar a iniquidade, morrerá nela; na injustiça que praticou, morrerá. E quando o ímpio se afastar da impiedade que praticou e praticar o direito e a justiça, ele mesmo dará vida à sua alma. Pois, considerando e afastando-se de todas as iniquidades que praticou, viverá e não morrerá, diz o Senhor onipotente.
+# Graduale
+Salvai o vosso servo, meu Deus, que espera em vós.
+Dai ouvidos, Senhor, à minha oração.
+Senhor, não nos trateis segundo os pecados que cometemos, nem nos retribuais segundo as nossas iniquidades.
+Senhor, não vos lembreis das nossas iniquidades passadas; venham depressa ao nosso encontro as vossas misericórdias, porque estamos reduzidos à extrema miséria. (Aqui se ajoelha)
+Ajudai-nos, ó Deus, nosso Salvador; e pela glória do vosso nome, Senhor, livrai-nos; e perdoai os nossos pecados por amor do vosso nome.
+# Evangelium
+Continuação do santo Evangelho segundo São João
+Naquele tempo, houve uma festa dos judeus, e Jesus subiu a Jerusalém. Há em Jerusalém, junto à Porta das Ovelhas, uma piscina, chamada em hebraico Betesda, que tinha cinco pórticos. Neles jazia grande multidão de enfermos, cegos, coxos e paralíticos, que esperavam o movimento da água. Pois um Anjo do Senhor descia em certo tempo à piscina, e a água se agitava; e o primeiro que descia à piscina depois da agitação da água ficava curado, qualquer que fosse a doença que o detinha. Havia ali um homem que estava enfermo havia trinta e oito anos. Vendo-o Jesus deitado e sabendo que já era doente havia muito tempo, disse-lhe: Queres ficar curado? O enfermo respondeu-lhe: Senhor, não tenho ninguém que me lance na piscina quando a água é agitada; enquanto eu vou, outro desce antes de mim. Disse-lhe Jesus: Levanta-te, toma o teu leito e anda. E logo aquele homem ficou curado; tomou o seu leito e andava. Era sábado aquele dia. Diziam, pois, os judeus ao que fora curado: É sábado, não te é lícito levar o teu leito. Respondeu-lhes: Aquele que me curou disse-me: Toma o teu leito e anda. Perguntaram-lhe, pois: Quem é o homem que te disse: Toma o teu leito e anda? Mas o que fora curado não sabia quem era; pois Jesus se retirara da multidão que estava naquele lugar. Depois Jesus o encontrou no templo e disse-lhe: Eis que ficaste curado; não peques mais, para que não te suceda algo pior. Foi aquele homem e anunciou aos judeus que fora Jesus quem o curara.
+# Offertorium
+Bendize, minha alma, o Senhor, e não te esqueças de nenhum dos seus benefícios; e a tua juventude se renovará como a da águia.
+# Secreta
+Recebei, Senhor, nós vos pedimos, as ofertas apresentadas aos vossos serviços e santificai propício os vossos dons.
+# Communio
+Envergonhem-se e perturbem-se todos os meus inimigos; voltem atrás e envergonhem-se muito depressa.
+# Postcommunio
+Pela ação deste mistério, Senhor, sejam purificados os nossos vícios e se cumpram os desejos justos.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Ouvi-nos, Deus misericordioso, e mostrai às nossas mentes a luz da vossa graça.
+
+=== T:Quad1-6
+# Introitus
+Chegue a minha oração à vossa presença; inclinai o vosso ouvido à minha súplica, Senhor.
+Senhor, Deus da minha salvação, de dia clamei e de noite diante de vós.
+=1
+# Oratio
+Olhai propício, Senhor, nós vos pedimos, para o vosso povo e afastai dele clemente os flagelos da vossa ira.
+# LectioL1
+Leitura do livro do Deuteronômio
+Naqueles dias, falou Moisés ao povo, dizendo: Quando tiveres acabado de dar o dízimo de todos os teus frutos, falarás na presença do Senhor teu Deus: Tirei da minha casa o que é santificado e dei-o ao levita, ao estrangeiro, ao órfão e à viúva, como me mandaste; não transgredi os teus mandamentos, nem me esqueci da tua ordem. Obedeci à voz do Senhor meu Deus e fiz tudo como me mandaste. Olha do teu santuário e da excelsa morada dos céus, e abençoa o teu povo Israel e a terra que nos deste, como juraste aos nossos pais, terra que mana leite e mel. Hoje o Senhor teu Deus te manda que cumpras estes mandamentos e juízos; guarda-os e cumpre-os de todo o teu coração e de toda a tua alma. Hoje escolheste o Senhor para que seja o teu Deus, e andes nos seus caminhos, e guardes as suas cerimônias, mandamentos e juízos, e obedeças às suas ordens. E o Senhor te escolheu hoje para que lhe sejas um povo particular, como te falou, e guardes todos os seus preceitos; e para te fazer mais elevado do que todas as nações que criou para louvor, nome e glória sua, para que sejas povo santo do Senhor teu Deus, como falou.
+# GradualeL1
+Sede propício, Senhor, aos nossos pecados, para que as nações não digam: Onde está o seu Deus?
+Ajudai-nos, ó Deus, nosso Salvador, e, pela honra do vosso nome, Senhor, libertai-nos.
+# OratioL1
+Olhai para nós, Deus, nosso protetor, para que nós, que somos oprimidos pelo peso dos nossos males, recebida a misericórdia, vos sirvamos com ânimo livre.
+# LectioL2
+Leitura do livro do Deuteronômio
+Naqueles dias, disse Moisés aos filhos de Israel: Se guardardes os mandamentos que eu vos ordeno e os cumprirdes, para amardes o Senhor vosso Deus, andardes em todos os seus caminhos e vos apegardes a ele, o Senhor expulsará todas essas nações diante da vossa face e possuireis as que são maiores e mais fortes do que vós. Todo lugar que o vosso pé pisar será vosso. Do deserto e do Líbano, do grande rio Eufrates até o mar Ocidental, serão os vossos limites. Ninguém resistirá diante de vós; o Senhor vosso Deus lançará o vosso terror e o vosso temor sobre toda a terra que ireis pisar, como vos falou o Senhor vosso Deus.
+# GradualeL2
+Ó Deus, nosso protetor, olhai e voltai os olhos para os vossos servos.
+Senhor, Deus dos exércitos, ouvi as preces dos vossos servos.
+# OratioL2
+Assisti, Senhor, nós vos pedimos, às nossas súplicas, para que, por vossa generosidade, mereçamos ser humildes na prosperidade e seguros na adversidade.
+# LectioL3
+Leitura do livro dos Macabeus
+Naqueles dias, todos os sacerdotes faziam oração enquanto se consumava o sacrifício, começando Jônatas e respondendo os demais. E a oração de Neemias era deste modo: Senhor Deus, Criador de todas as coisas, terrível e forte, justo e misericordioso, que sois o único rei bom, o único excelente, o único justo, onipotente e eterno, que livrais Israel de todo mal, que escolhestes os nossos pais e os santificastes: recebei o sacrifício por todo o vosso povo Israel, guardai a vossa porção e santificai-a, para que as nações saibam que vós sois o nosso Deus.
+# GradualeL3
+Voltai-vos um pouco, Senhor, e deixai-vos aplacar para com os vossos servos.
+Senhor, vós fostes o nosso refúgio de geração em geração.
+# OratioL3
+Ouvi com clemência, Senhor, nós vos pedimos, as preces do vosso povo, para que nós, que somos justamente afligidos pelos nossos pecados, sejamos misericordiosamente libertados para glória do vosso nome.
+# LectioL4
+Leitura do livro da Sabedoria
+Tende piedade de nós, Deus de todas as coisas, olhai para nós e mostrai-nos a luz das vossas misericórdias; infundi o vosso temor sobre as nações que não vos buscaram, para que reconheçam que não há Deus senão vós e anunciem as vossas grandezas. Levantai a vossa mão sobre as nações estrangeiras, para que vejam o vosso poder. Pois, assim como à vista delas fostes santificado em nós, assim à nossa vista sereis engrandecido nelas, para que vos reconheçam, como nós também vos reconhecemos, porque não há Deus fora de vós, Senhor. Renovai os sinais e repeti os prodígios. Glorificai a vossa mão e o vosso braço direito. Despertai o furor e derramai a ira. Tirai o adversário e afligi o inimigo. Apressai o tempo e lembrai-vos do fim, para que anunciem as vossas maravilhas, Senhor, nosso Deus.
+# GradualeL4
+Suba a minha oração como o incenso à vossa presença, Senhor.
+e a elevação das minhas mãos como o sacrifício da tarde.
+# OratioL4
+Prevenindo as nossas ações com a vossa inspiração, nós vos pedimos, Senhor, e acompanhando-as com o vosso auxílio, fazei que toda a nossa oração e operação comece sempre em vós e por vós, começada, termine.
+# LectioL5
+Leitura do Profeta Daniel
+Naqueles dias, o Anjo do Senhor desceu com Azarias e os seus companheiros à fornalha, e afastou da fornalha a chama do fogo, e fez o meio da fornalha como um vento de orvalho que sopra. A chama, porém, elevava-se sobre a fornalha quarenta e nove côvados, e irrompeu e queimou os caldeus que encontrou junto da fornalha, servos do rei, que a acendiam. Mas o fogo não os tocou de modo algum, nem os afligiu, nem lhes causou incômodo algum. Então os três, como por uma só boca, louvavam, glorificavam e bendiziam a Deus na fornalha, dizendo:
+Bendito sois vós, Senhor, Deus de nossos pais. E digno de louvor e glorioso pelos séculos.
+E bendito seja o nome da vossa glória, que é santo. E digno de louvor e glorioso pelos séculos.
+Bendito sois vós no templo santo da vossa glória. E digno de louvor e glorioso pelos séculos.
+Bendito sois vós sobre o trono santo do vosso reino. E digno de louvor e glorioso pelos séculos.
+Bendito sois vós sobre o cetro da vossa divindade. E digno de louvor e glorioso pelos séculos.
+Bendito sois vós, que estais sentado sobre os Querubins e sondais os abismos. E digno de louvor e glorioso pelos séculos.
+Bendito sois vós, que andais sobre as asas dos ventos e sobre as ondas do mar. E digno de louvor e glorioso pelos séculos.
+Bendigam-vos todos os vossos Anjos e Santos. E vos louvem e glorifiquem pelos séculos.
+Bendigam-vos os céus, a terra, o mar e tudo o que neles existe. E vos louvem e glorifiquem pelos séculos.
+Glória ao Pai, e ao Filho, e ao Espírito Santo. E digno de louvor e glorioso pelos séculos.
+Como era no princípio, agora e sempre, e pelos séculos dos séculos. Amém. E digno de louvor e glorioso pelos séculos.
+=3
+# OratioL5
+Ó Deus, que mitigastes as chamas do fogo para os três jovens, concedei propício que não nos queime a nós, vossos servos, a chama dos vícios.
+# Lectio
+Leitura da Epístola do bem-aventurado Apóstolo Paulo aos Tessalonicenses
+Irmãos: Rogamo-vos que repreendais os inquietos, consoleis os pusilânimes, ampareis os fracos e sejais pacientes para com todos. Vede que ninguém pague a outro mal por mal, mas procurai sempre o bem uns para com os outros e para com todos. Alegrai-vos sempre. Orai sem cessar. Em tudo dai graças, pois esta é a vontade de Deus em Cristo Jesus a vosso respeito. Não extingais o Espírito. Não desprezeis as profecias. Examinai tudo: retende o que é bom. Abstende-vos de toda espécie de mal. O próprio Deus da paz vos santifique em tudo, para que todo o vosso ser, espírito, alma e corpo, seja conservado sem repreensão para a vinda de Nosso Senhor Jesus Cristo.
+# Graduale
+Louvai o Senhor, todas as nações; louvai-o, todos os povos.
+porque firmou sobre nós a sua misericórdia, e a verdade do Senhor permanece para sempre.
+# Evangelium
+Continuação do santo Evangelho segundo São Mateus
+Naquele tempo, Jesus tomou consigo Pedro, Tiago e João, seu irmão, e levou-os à parte a um monte alto; e transfigurou-se diante deles. O seu rosto resplandeceu como o sol, e as suas vestes tornaram-se brancas como a neve. E eis que lhes apareceram Moisés e Elias, conversando com ele. Pedro, tomando a palavra, disse a Jesus: Senhor, é bom estarmos aqui; se queres, façamos aqui três tendas: uma para ti, uma para Moisés e uma para Elias. Ainda ele falava, quando uma nuvem luminosa os envolveu; e eis que da nuvem saiu uma voz que dizia: Este é o meu Filho muito amado, em quem pus toda a minha complacência; ouvi-o. Ouvindo isto, os discípulos caíram com o rosto em terra e tiveram grande medo. Jesus aproximou-se, tocou-os e disse-lhes: Levantai-vos e não temais. E, erguendo os olhos, não viram ninguém senão só Jesus. Ao descerem do monte, Jesus ordenou-lhes: Não conteis a ninguém esta visão, até que o Filho do homem ressuscite dos mortos.
+# Offertorium
+Senhor, Deus da minha salvação, de dia clamei e de noite diante de vós; chegue a minha oração à vossa presença, Senhor.
+# Secreta
+Santificai, Senhor, nós vos pedimos, com os presentes sacrifícios os nossos jejuns, para que o que a nossa observância professa por fora, opere por dentro.
+# Communio
+Senhor, meu Deus, em vós esperei; livrai-me de todos os que me perseguem e arrancai-me.
+# Postcommunio
+Que, pelos vossos santos mistérios, Deus todo-poderoso, sejam curados os nossos vícios e nos venham os remédios eternos.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Confirme, ó Deus, a desejada bênção os vossos fiéis, de modo que nunca os deixe discordar da vossa vontade e os faça sempre alegrar-se com os vossos benefícios.
+
 === T:Quad2-0
 # Introitus
 Lembrai-vos, Senhor, das vossas compaixões e das vossas misericórdias, que são desde a eternidade; não dominem jamais sobre nós os nossos inimigos; livrai-nos, ó Deus de Israel, de todas as nossas angústias.
@@ -222,6 +844,189 @@ Olhai propício, Senhor, nós vos pedimos, para os presentes sacrifícios, para 
 Atendei ao meu clamor, escutai a voz da minha oração, meu Rei e meu Deus, porque a vós dirigirei a minha prece, Senhor.
 # Postcommunio
 Nós vos suplicamos, Deus todo-poderoso, que concedais benignamente aos que restaurais com os vossos sacramentos servir-vos também com costumes que vos agradem.
+
+=== T:Quad2-1
+# Introitus
+Redimi-me, Senhor, e tende piedade de mim; pois o meu pé se firmou no caminho reto; nas assembleias bendirei o Senhor.
+Julgai-me, Senhor, porque andei na minha inocência; e, esperando no Senhor, não vacilarei.
+=1
+# Oratio
+Concedei, nós vos pedimos, Deus onipotente, que a vossa família, que, afligindo a carne, se abstém dos alimentos, jejue da culpa, buscando a justiça.
+# Lectio
+Leitura do Profeta Daniel
+Naqueles dias, Daniel orou ao Senhor, dizendo: Senhor, nosso Deus, que tirastes o vosso povo da terra do Egito com mão forte e fizestes para vós um nome, como hoje se vê: pecamos, cometemos a iniquidade, Senhor, contra toda a vossa justiça; afaste-se, peço-vos, a vossa ira e o vosso furor da vossa cidade de Jerusalém e do vosso santo monte. Pois, por causa dos nossos pecados e das iniquidades dos nossos pais, Jerusalém e o vosso povo são o opróbrio de todos ao nosso redor. Agora, pois, ouvi, nosso Deus, a oração do vosso servo e as suas súplicas; fazei brilhar a vossa face sobre o vosso santuário, que está deserto, por amor de vós mesmo. Inclinai, meu Deus, o vosso ouvido e escutai; abri os vossos olhos e vede a nossa desolação e a cidade sobre a qual foi invocado o vosso nome; pois não é confiando nas nossas justiças que prostramos as nossas preces diante da vossa face, mas nas vossas muitas misericórdias. Ouvi, Senhor; aplacai-vos, Senhor; atendei e agi; não tardeis, por amor de vós mesmo, meu Deus; porque o vosso nome foi invocado sobre a vossa cidade e sobre o vosso povo, Senhor, nosso Deus.
+# Graduale
+Sede o meu auxílio e o meu libertador; Senhor, não tardeis.
+Sejam confundidos e envergonhados os meus inimigos, que procuram a minha alma.
+Senhor, não nos trateis segundo os pecados que cometemos, nem nos retribuais segundo as nossas iniquidades.
+Senhor, não vos lembreis das nossas iniquidades passadas; venham depressa ao nosso encontro as vossas misericórdias, porque estamos reduzidos à extrema miséria. (Aqui se ajoelha)
+Ajudai-nos, ó Deus, nosso Salvador; e pela glória do vosso nome, Senhor, livrai-nos; e perdoai os nossos pecados por amor do vosso nome.
+# Evangelium
+Continuação do santo Evangelho segundo São João
+Naquele tempo, disse Jesus às multidões dos judeus: Eu vou, e me procurareis, e morrereis no vosso pecado. Aonde eu vou, vós não podeis ir. Diziam, pois, os judeus: Acaso vai matar-se, pois diz: Aonde eu vou, vós não podeis ir? E ele lhes dizia: Vós sois de baixo, eu sou do alto. Vós sois deste mundo, eu não sou deste mundo. Disse-vos, pois, que morrereis nos vossos pecados; pois, se não crerdes que eu sou, morrereis no vosso pecado. Diziam-lhe, pois: Tu, quem és? Disse-lhes Jesus: O princípio, eu que também vos falo. Tenho muito que dizer e julgar a vosso respeito. Mas aquele que me enviou é verdadeiro; e eu falo ao mundo o que dele ouvi. E não compreenderam que lhes falava do Pai. Disse-lhes, pois, Jesus: Quando tiverdes elevado o Filho do homem, então conhecereis que eu sou, e nada faço por mim mesmo, mas falo como o Pai me ensinou; e aquele que me enviou está comigo, e não me deixou só, porque eu faço sempre o que lhe agrada.
+# Offertorium
+Bendirei o Senhor, que me deu entendimento; tinha sempre o Senhor diante dos meus olhos, porque ele está à minha direita, para que eu não vacile.
+# Secreta
+Que esta hóstia de propiciação e de louvor, Senhor, nos torne dignos da vossa proteção.
+# Communio
+Senhor, nosso Senhor, quão admirável é o vosso nome em toda a terra!
+# Postcommunio
+Que esta comunhão, Senhor, nos purifique da culpa e nos faça participantes do remédio celeste.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Assisti às nossas súplicas, Deus onipotente, e, a quem concedeis a confiança de esperar a vossa bondade, dai benigno o efeito da vossa costumada misericórdia.
+
+=== T:Quad2-2
+# Introitus
+Por vós disse o meu coração: Procurei o vosso rosto; o vosso rosto, Senhor, buscarei; não afasteis de mim a vossa face.
+O Senhor é a minha luz e a minha salvação: a quem temerei?
+=1
+# Oratio
+Levai a termo, nós vos pedimos, Senhor, benigno em nós, o auxílio da santa observância, para que, o que, por vossa inspiração, soubemos dever fazer, o cumpramos com a vossa ajuda.
+# Lectio
+Leitura do livro dos Reis
+Naqueles dias, foi dirigida a palavra do Senhor a Elias, o tesbita, dizendo: Levanta-te e vai a Sarepta dos sidônios, e ficarás ali; pois ordenei ali a uma mulher viúva que te alimente. Ele levantou-se e foi a Sarepta. Tendo chegado à porta da cidade, apareceu-lhe uma mulher viúva que apanhava lenha; chamou-a e disse-lhe: Dá-me um pouco de água num vaso, para que eu beba. Enquanto ela ia buscá-la, gritou atrás dela: Traze-me também, peço-te, um bocado de pão na tua mão. Ela respondeu: Vive o Senhor teu Deus, que não tenho pão, senão o punhado de farinha que cabe numa jarra e um pouco de óleo numa botija; eis que apanho dois paus, para entrar e prepará-lo para mim e para o meu filho, a fim de o comermos e morrermos. Disse-lhe Elias: Não temas, mas vai e faze como disseste; mas faze-me primeiro, dessa farinha, um pãozinho cozido sob as cinzas e traze-o a mim; depois farás para ti e para o teu filho. Pois assim diz o Senhor, Deus de Israel: A jarra de farinha não se acabará, nem a botija de óleo diminuirá, até o dia em que o Senhor mandar chuva sobre a face da terra. Ela foi e fez conforme a palavra de Elias; e comeu ele, ela e a sua casa; e daquele dia em diante a jarra de farinha não se acabou, nem a botija de óleo diminuiu, segundo a palavra do Senhor, que falara por Elias.
+# Graduale
+Lançai o vosso cuidado sobre o Senhor, e ele vos sustentará.
+Quando eu clamava ao Senhor, ele ouviu a minha voz contra os que me atacam.
+# Evangelium
+Continuação do santo Evangelho segundo São Mateus
+Naquele tempo, falou Jesus às multidões e aos seus discípulos, dizendo: Na cátedra de Moisés se assentaram os escribas e fariseus. Observai, pois, e fazei tudo o que vos disserem; mas não imiteis as suas obras, pois dizem e não fazem. Atam fardos pesados e insuportáveis e os põem sobre os ombros dos homens; mas eles mesmos nem com o dedo querem movê-los. Todas as suas obras fazem-nas para serem vistos pelos homens; alargam as suas filactérias e aumentam as franjas. Gostam dos primeiros lugares nos banquetes, das primeiras cadeiras nas sinagogas, das saudações nas praças e de serem chamados pelos homens Rabi. Vós, porém, não queirais ser chamados Rabi; pois um só é o vosso Mestre, e vós todos sois irmãos. E não chameis a ninguém pai vosso na terra, porque um só é o vosso Pai, o que está nos céus. Nem vos chameis mestres, porque um só é o vosso Mestre, o Cristo. O maior dentre vós será o vosso servo. Aquele que se exaltar será humilhado, e o que se humilhar será exaltado.
+# Offertorium
+Tende piedade de mim, Senhor, segundo a vossa grande misericórdia; apagai, Senhor, a minha iniquidade.
+# Secreta
+Operai em nós, Senhor, propício, a vossa santificação por estes mistérios, que nos purifiquem dos vícios terrenos e nos conduzam aos dons celestes.
+# Communio
+Anunciarei todas as vossas maravilhas; alegrar-me-ei e exultarei em vós; cantarei ao vosso nome, ó Altíssimo.
+# Postcommunio
+Para que nos tornemos dignos, Senhor, dos dons sagrados, fazei, nós vos pedimos, que obedeçamos sempre aos vossos mandamentos.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Sede propício, Senhor, às nossas súplicas e curai as enfermidades das nossas almas, para que, recebido o perdão, nos alegremos sempre na vossa bênção.
+
+=== T:Quad2-3
+# Introitus
+Não me abandoneis, Senhor, meu Deus, não vos afasteis de mim; acudi em meu auxílio, Senhor, força da minha salvação.
+Senhor, não me repreendais no vosso furor, nem me castigueis na vossa ira.
+=1
+# Oratio
+Olhai propício, Senhor, nós vos pedimos, para o vosso povo e concedei que aqueles a quem mandais abster-se dos alimentos carnais cessem também dos vícios nocivos.
+# Lectio
+Leitura do livro de Ester
+Naqueles dias, Mardoqueu orou ao Senhor, dizendo: Senhor, Senhor, Rei onipotente, pois todas as coisas estão postas em vosso poder, e não há quem possa resistir à vossa vontade, se decidirdes salvar Israel. Vós fizestes o céu e a terra e tudo o que se contém no âmbito do céu. Sois o Senhor de todas as coisas, e não há quem resista à vossa majestade. E agora, Senhor Rei, Deus de Abraão, tende piedade do vosso povo, porque os nossos inimigos querem perder-nos e destruir a vossa herança. Não desprezeis a vossa porção, que resgatastes para vós do Egito. Ouvi a minha súplica e sede propício à vossa sorte e ao vosso quinhão; convertei o nosso luto em alegria, para que, vivendo, louvemos o vosso nome, Senhor, e não fecheis a boca dos que vos cantam, Senhor, nosso Deus.
+# Graduale
+Salvai o vosso povo, Senhor, e abençoai a vossa herança.
+A vós, Senhor, clamei; meu Deus, não vos caleis diante de mim, para que não me torne semelhante aos que descem à cova.
+Senhor, não nos trateis segundo os pecados que cometemos, nem nos retribuais segundo as nossas iniquidades.
+Senhor, não vos lembreis das nossas iniquidades passadas; venham depressa ao nosso encontro as vossas misericórdias, porque estamos reduzidos à extrema miséria. (Aqui se ajoelha)
+Ajudai-nos, ó Deus, nosso Salvador; e pela glória do vosso nome, Senhor, livrai-nos; e perdoai os nossos pecados por amor do vosso nome.
+# Evangelium
+Continuação do santo Evangelho segundo São Mateus
+Naquele tempo, subindo Jesus a Jerusalém, tomou à parte os doze discípulos e disse-lhes: Eis que subimos a Jerusalém, e o Filho do homem será entregue aos príncipes dos sacerdotes e aos escribas, e o condenarão à morte, e o entregarão aos gentios para ser escarnecido, flagelado e crucificado, e ao terceiro dia ressuscitará. Então aproximou-se dele a mãe dos filhos de Zebedeu com os seus filhos, adorando-o e pedindo-lhe algo. Ele disse-lhe: Que queres? Ela disse: Dize que estes meus dois filhos se assentem, um à tua direita e outro à tua esquerda, no teu reino. Respondendo Jesus, disse: Não sabeis o que pedis. Podeis beber o cálice que eu vou beber? Disseram-lhe: Podemos. Disse-lhes: O meu cálice bebereis; mas assentar-se à minha direita ou à minha esquerda não me cabe dá-lo a vós, mas àqueles para quem está preparado por meu Pai. Ouvindo isto, os dez indignaram-se contra os dois irmãos. Jesus, porém, chamou-os a si e disse: Sabeis que os príncipes das nações as dominam e que os grandes exercem poder sobre elas. Entre vós não será assim; mas aquele que quiser tornar-se grande entre vós seja o vosso servo; e o que quiser ser o primeiro entre vós será o vosso escravo. Assim como o Filho do homem não veio para ser servido, mas para servir e dar a sua vida em resgate por muitos.
+# Offertorium
+A vós elevei a minha alma; meu Deus, em vós confio, não serei confundido; não zombem de mim os meus inimigos, pois todos os que esperam em vós não serão confundidos.
+# Secreta
+Olhai propício, Senhor, para as hóstias que vos oferecemos e, por este santo comércio, desatai os laços dos nossos pecados.
+# Communio
+O Senhor é justo e amou a justiça; o seu rosto viu a retidão.
+# Postcommunio
+Recebidos, Senhor, os sacramentos, nós vos pedimos que progridamos para o aumento da redenção eterna.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Ó Deus, restaurador e amante da inocência, dirigi a vós os corações dos vossos servos, para que, tendo concebido o fervor do vosso Espírito, sejam encontrados firmes na fé e eficazes nas obras.
+
+=== T:Quad2-4
+# Introitus
+Ó Deus, vinde em meu auxílio; Senhor, apressai-vos em socorrer-me; sejam confundidos e envergonhados os meus inimigos, que procuram tirar-me a vida.
+Recuem e sejam envergonhados os que tramam o mal contra mim.
+=1
+# Oratio
+Concedei-nos, nós vos pedimos, Senhor, o auxílio da vossa graça, para que, atentos como convém aos jejuns e às orações, sejamos libertados dos inimigos da alma e do corpo.
+# Lectio
+Leitura do Profeta Jeremias
+Assim diz o Senhor Deus: Maldito o homem que confia no homem, que faz da carne o seu braço e cujo coração se afasta do Senhor. Será como o tamarisco no deserto e não verá quando vier o bem; habitará na secura do deserto, numa terra salgada e inabitável. Bendito o homem que confia no Senhor, e o Senhor será a sua confiança. Será como a árvore transplantada junto às águas, que estende as suas raízes para a umidade; não temerá quando vier o calor. A sua folha será verde e, no tempo da seca, não se inquietará, nem deixará jamais de dar fruto. Enganoso é o coração de todos e insondável: quem o conhecerá? Eu, o Senhor, que perscruto o coração e provo os rins; que dou a cada um segundo o seu caminho e segundo o fruto das suas obras, diz o Senhor onipotente.
+# Graduale
+Sede propício, Senhor, aos nossos pecados, para que as nações não digam: Onde está o seu Deus?
+Ajudai-nos, ó Deus, nosso Salvador, e, pela honra do vosso nome, Senhor, libertai-nos.
+# Evangelium
+Continuação do santo Evangelho segundo São Lucas
+Naquele tempo, disse Jesus aos fariseus: Havia um homem rico, que se vestia de púrpura e de linho fino e banqueteava-se todos os dias esplendidamente. E havia um mendigo, de nome Lázaro, que jazia à sua porta, cheio de úlceras, desejando saciar-se com as migalhas que caíam da mesa do rico, e ninguém lhas dava; mas até os cães vinham e lambiam as suas úlceras. Aconteceu que morreu o mendigo e foi levado pelos Anjos ao seio de Abraão. Morreu também o rico e foi sepultado no inferno. Levantando os olhos, estando nos tormentos, viu de longe Abraão e Lázaro no seu seio; e, clamando, disse: Pai Abraão, tem piedade de mim e manda Lázaro que molhe a ponta do dedo na água para refrescar a minha língua, porque sou atormentado nesta chama. Abraão disse-lhe: Filho, lembra-te de que recebeste os teus bens em tua vida, e Lázaro igualmente os males; agora, porém, ele aqui é consolado, e tu és atormentado. E, além de tudo isto, entre nós e vós foi posto um grande abismo, de modo que os que querem passar daqui para vós não o podem, nem os de lá passar para cá. Disse ele: Rogo-te, pois, pai, que o mandes à casa de meu pai. Pois tenho cinco irmãos, para que lhes dê testemunho, a fim de que não venham também eles a este lugar de tormentos. Disse-lhe Abraão: Têm Moisés e os Profetas; que os ouçam. Mas ele disse: Não, pai Abraão; mas, se alguém dos mortos for ter com eles, farão penitência. Disse-lhe, porém: Se não ouvem Moisés e os Profetas, nem se alguém ressuscitar dos mortos acreditarão.
+# Offertorium
+Moisés orou na presença do Senhor seu Deus e disse: Por que, Senhor, te iras contra o teu povo? Acalma a ira da tua alma; lembra-te de Abraão, Isaac e Jacó, aos quais juraste dar uma terra que mana leite e mel. E o Senhor se aplacou quanto ao mal que dissera que faria ao seu povo.
+# Secreta
+Que os jejuns consagrados ao vosso nome, Senhor, nos santifiquem neste sacrifício, para que o que a nossa observância professa por fora opere por dentro com efeito.
+# Communio
+Quem come a minha carne e bebe o meu sangue permanece em mim e eu nele, diz o Senhor.
+# Postcommunio
+Que a vossa graça, nós vos pedimos, Senhor, não nos abandone, a qual nos faça dedicados ao sagrado serviço e nos alcance sempre o vosso auxílio.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Assisti, Senhor, aos vossos servos e concedei a bondade perpétua aos que a pedem, para que àqueles que se gloriam de vós como autor e governador restaureis o que foi reunido e conserveis o que foi restaurado.
+
+=== T:Quad2-5
+# Introitus
+Eu, porém, aparecerei com justiça na vossa presença; saciar-me-ei quando se manifestar a vossa glória.
+Ouvi, Senhor, a minha justiça; atendei à minha súplica.
+=1
+# Oratio
+Concedei, nós vos pedimos, Deus onipotente, que, purificando-nos o sagrado jejum, nos façais chegar com almas sinceras aos santos mistérios que virão.
+# Lectio
+Leitura do livro do Gênesis
+Naqueles dias, disse José aos seus irmãos: Ouvi o sonho que tive: Parecia-me que atávamos feixes no campo; e que o meu feixe se levantava e ficava de pé, e que os vossos feixes, em volta, adoravam o meu feixe. Responderam-lhe os irmãos: Acaso serás o nosso rei? Ou nos sujeitaremos ao teu domínio? Esta foi, pois, a causa dos sonhos e das palavras, que alimentou a inveja e o ódio. Teve ainda outro sonho, que contou aos irmãos, dizendo: Vi em sonho como que o sol, a lua e onze estrelas me adoravam. Tendo-o contado ao pai e aos irmãos, o pai o repreendeu e disse: Que quer dizer este sonho que tiveste? Acaso eu, tua mãe e teus irmãos te adoraremos sobre a terra? Seus irmãos, pois, invejavam-no; mas o pai considerava o caso em silêncio. Estando os irmãos a apascentar os rebanhos do pai em Siquém, disse-lhe Israel: Teus irmãos apascentam as ovelhas em Siquém; vem, enviar-te-ei a eles. Respondendo ele: Aqui estou, disse-lhe: Vai e vê se tudo vai bem com teus irmãos e com o gado, e traze-me notícias. Enviado do vale de Hebron, chegou a Siquém; e um homem o encontrou errando pelo campo e perguntou-lhe o que procurava. Ele respondeu: Procuro os meus irmãos; indica-me onde apascentam os rebanhos. Disse-lhe o homem: Partiram deste lugar; ouvi-os dizer: Vamos a Dotain. José foi, pois, atrás dos irmãos e encontrou-os em Dotain. Eles, vendo-o de longe, antes que se aproximasse, resolveram matá-lo e diziam uns aos outros: Eis que vem o sonhador; vinde, matemo-lo e lancemo-lo numa cisterna velha, e diremos: Uma fera péssima o devorou; e então se verá de que lhe servem os seus sonhos. Ouvindo isto, Rúben procurava livrá-lo das suas mãos e dizia: Não lhe tireis a vida, nem derrameis o sangue; mas lançai-o nesta cisterna, que está no deserto, e conservai as vossas mãos inocentes; dizia isto querendo arrancá-lo das mãos deles e devolvê-lo ao pai.
+# Graduale
+Na minha tribulação clamei ao Senhor, e ele me ouviu.
+Senhor, livrai a minha alma dos lábios iníquos e da língua enganosa.
+Senhor, não nos trateis segundo os pecados que cometemos, nem nos retribuais segundo as nossas iniquidades.
+Senhor, não vos lembreis das nossas iniquidades passadas; venham depressa ao nosso encontro as vossas misericórdias, porque estamos reduzidos à extrema miséria. (Aqui se ajoelha)
+Ajudai-nos, ó Deus, nosso Salvador; e pela glória do vosso nome, Senhor, livrai-nos; e perdoai os nossos pecados por amor do vosso nome.
+# Evangelium
+Continuação do santo Evangelho segundo São Mateus
+Naquele tempo, disse Jesus às multidões dos judeus e aos príncipes dos sacerdotes esta parábola: Havia um pai de família que plantou uma vinha, cercou-a de uma sebe, cavou nela um lagar, edificou uma torre, arrendou-a a lavradores e partiu para longe. Aproximando-se o tempo dos frutos, enviou os seus servos aos lavradores para receberem os seus frutos. Os lavradores, tendo agarrado os servos, a um espancaram, a outro mataram, a outro apedrejaram. Enviou de novo outros servos, em maior número que os primeiros, e fizeram-lhes o mesmo. Por último, enviou-lhes o seu filho, dizendo: Respeitarão o meu filho. Mas os lavradores, vendo o filho, disseram entre si: Este é o herdeiro; vinde, matemo-lo e teremos a sua herança. E, agarrando-o, lançaram-no fora da vinha e mataram-no. Quando, pois, vier o senhor da vinha, que fará àqueles lavradores? Dizem-lhe: Fará perecer miseravelmente esses maus e arrendará a sua vinha a outros lavradores, que lhe entreguem o fruto a seu tempo. Disse-lhes Jesus: Nunca lestes nas Escrituras: A pedra que os construtores rejeitaram tornou-se a pedra angular? Pelo Senhor foi feito isto, e é admirável aos nossos olhos. Por isso vos digo que vos será tirado o reino de Deus e será dado a um povo que produza os seus frutos. E quem cair sobre esta pedra será despedaçado; e aquele sobre quem ela cair será esmagado. Ouvindo os príncipes dos sacerdotes e os fariseus as suas parábolas, perceberam que falava deles. E, procurando prendê-lo, temeram as multidões, porque o consideravam profeta.
+# Offertorium
+Senhor, olhai para me socorrer; sejam confundidos e envergonhados os que procuram tirar-me a vida; Senhor, olhai para me socorrer.
+# Secreta
+Que estes sacrifícios, Deus, permaneçam em nós pela ação e se fortaleçam pela obra.
+# Communio
+Vós, Senhor, nos guardareis e nos preservareis desta geração para sempre.
+# Postcommunio
+Fazei, nós vos pedimos, Senhor, que, recebido o penhor da salvação eterna, tendamos convenientemente a ela, para podermos chegar até ela.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Dai, nós vos pedimos, Senhor, ao vosso povo a saúde da alma e do corpo, para que, perseverando nas boas obras, mereça ser sempre defendido pela proteção da vossa força.
+
+=== T:Quad2-6
+# Introitus
+A lei do Senhor é irrepreensível, converte as almas; o testemunho do Senhor é fiel, dá sabedoria aos pequeninos.
+Os céus narram a glória de Deus, e o firmamento anuncia a obra das suas mãos.
+=1
+# Oratio
+Dai, nós vos pedimos, Senhor, aos nossos jejuns um efeito salutar, para que a mortificação da carne assumida passe ao revigoramento das nossas almas.
+# Lectio
+Leitura do livro do Gênesis
+Naqueles dias, Rebeca disse ao seu filho Jacó: Ouvi teu pai falar com Esaú, teu irmão, e dizer-lhe: Traze-me da tua caça e prepara-me comida, para que eu coma e te abençoe diante do Senhor antes de morrer. Agora, pois, filho meu, acede aos meus conselhos: vai ao rebanho e traze-me dois cabritos dos melhores, para que eu faça deles a comida que o teu pai aprecia; tu a levarás e ele comerá, a fim de que te abençoe antes de morrer. Ele respondeu: Sabes que Esaú, meu irmão, é peludo, e eu sou liso; se meu pai me apalpar e perceber, receio que pense que quis enganá-lo, e traga sobre mim uma maldição em lugar de bênção. A mãe disse-lhe: Caia sobre mim essa maldição, filho meu; apenas ouve a minha voz, vai e traze o que eu disse. Foi, trouxe e deu à mãe. Ela preparou a comida como sabia que o pai gostava. E vestiu-o com as melhores roupas de Esaú, que tinha consigo em casa; cobriu-lhe as mãos com peles de cabritos e protegeu a nudez do pescoço. Deu-lhe o guisado e entregou-lhe os pães que cozera. Tendo-os levado, disse: Meu pai! Ele respondeu: Ouço. Quem és tu, meu filho? Disse Jacó: Eu sou Esaú, teu primogênito; fiz como me mandaste; levanta-te, senta-te e come da minha caça, para que a tua alma me abençoe. De novo disse Isaac ao filho: Como pudeste achar tão depressa, meu filho? Ele respondeu: Foi vontade de Deus que me viesse ao encontro depressa o que eu queria. Disse Isaac: Chega aqui, para que eu te apalpe, meu filho, e prove se és ou não o meu filho Esaú. Aproximou-se ele do pai e, apalpando-o, disse Isaac: A voz é a voz de Jacó, mas as mãos são as mãos de Esaú. E não o reconheceu, porque as mãos peludas tinham reproduzido a semelhança do irmão mais velho. Abençoando-o, pois, disse: Tu és o meu filho Esaú? Respondeu: Eu sou. Disse ele: Traze-me a comida da tua caça, meu filho, para que a minha alma te abençoe. Tendo comido o que lhe foi oferecido, ofereceu-lhe também vinho. Bebido este, disse-lhe: Chega-te a mim e dá-me um beijo, meu filho. Aproximou-se e beijou-o. E logo que sentiu a fragrância das suas vestes, abençoando-o, disse: Eis que o cheiro do meu filho é como o cheiro de um campo cheio, que o Senhor abençoou. Dê-te Deus do orvalho do céu e da gordura da terra abundância de trigo e de vinho. Sirvam-te os povos e adorem-te as tribos; sê o senhor dos teus irmãos e inclinem-se diante de ti os filhos de tua mãe. Quem te amaldiçoar seja maldito, e quem te abençoar seja cumulado de bênçãos. Mal Isaac acabara de falar, e tendo Jacó saído, veio Esaú e trouxe ao pai a comida cozida da sua caça, dizendo: Levanta-te, meu pai, e come da caça do teu filho, para que a tua alma me abençoe. Disse-lhe Isaac: Quem és tu, pois? Ele respondeu: Eu sou o teu filho primogênito Esaú. Isaac ficou tomado de enorme estupor e, admirado mais do que se pode crer, disse: Quem é, pois, aquele que há pouco me trouxe a caça apanhada, e comi de tudo antes que viesses? Abençoei-o, e será abençoado. Ouvindo Esaú as palavras do pai, soltou um grande grito e, consternado, disse: Abençoa-me também a mim, meu pai. Ele disse: Veio o teu irmão com fraude e tomou a tua bênção. Esaú acrescentou: Com razão se chamou Jacó; pois já pela segunda vez me suplantou: tomou-me o direito de primogenitura e agora me roubou a bênção. E de novo ao pai: Acaso não reservaste uma bênção também para mim? Respondeu Isaac: Constituí-o teu senhor e sujeitei todos os seus irmãos ao seu serviço; confirmei-o com trigo e vinho; e que mais posso fazer por ti, meu filho? Disse-lhe Esaú: Tens, pai, apenas uma bênção? Abençoa-me também a mim, peço-te. E, como chorasse com grande pranto, Isaac, comovido, disse-lhe: A tua bênção estará na gordura da terra e no orvalho do céu lá de cima.
+# Graduale
+É bom louvar o Senhor e cantar ao vosso nome, ó Altíssimo.
+Para anunciar de manhã a vossa misericórdia e a vossa verdade durante a noite.
+# Evangelium
+Continuação do santo Evangelho segundo São Lucas
+Naquele tempo, disse Jesus aos fariseus e aos escribas esta parábola: Um homem tinha dois filhos, e disse o mais novo deles ao pai: Pai, dá-me a parte da herança que me cabe. E ele repartiu entre eles os bens. Não muitos dias depois, juntando tudo, o filho mais novo partiu para uma região longínqua, e ali dissipou os seus bens vivendo dissolutamente. Depois de ter gasto tudo, sobreveio àquela região uma grande fome, e ele começou a passar necessidade. Foi, e agregou-se a um dos cidadãos daquela região, que o mandou para o seu campo apascentar porcos. E desejava saciar o ventre com as alfarrobas que os porcos comiam, e ninguém lhas dava. Caindo em si, disse: Quantos empregados em casa de meu pai têm pão em abundância, e eu aqui morro de fome! Levantar-me-ei, irei ter com meu pai e dir-lhe-ei: Pai, pequei contra o céu e diante de ti; já não sou digno de ser chamado teu filho; trata-me como a um dos teus empregados. E, levantando-se, foi ter com o pai. Quando ainda estava longe, viu-o o pai e compadeceu-se; correndo, lançou-se-lhe ao pescoço e beijou-o. Disse-lhe o filho: Pai, pequei contra o céu e diante de ti; já não sou digno de ser chamado teu filho. O pai, porém, disse aos seus servos: Depressa, trazei a melhor túnica e vesti-lha, ponde-lhe um anel na mão e sandálias nos pés; trazei o vitelo gordo e matai-o; comamos e festejemos, porque este meu filho estava morto e reviveu; estava perdido e foi achado. E começaram a festejar. Ora, o seu filho mais velho estava no campo; e, ao vir, aproximando-se da casa, ouviu música e danças; chamou um dos servos e perguntou o que era aquilo. Este lhe disse: Voltou o teu irmão, e teu pai matou o vitelo gordo, porque o recuperou são e salvo. Indignou-se ele e não queria entrar. Saindo então o pai, começou a rogar-lhe. Ele, respondendo, disse ao pai: Eis que há tantos anos te sirvo, e nunca transgredi um mandamento teu, e nunca me deste um cabrito para festejar com os meus amigos; mas, depois que veio este teu filho, que devorou os seus bens com meretrizes, mataste-lhe o vitelo gordo. Ele disse-lhe: Filho, tu estás sempre comigo, e tudo o que é meu é teu; mas era preciso festejar e alegrar-nos, porque este teu irmão estava morto e reviveu; estava perdido e foi achado.
+# Offertorium
+Iluminai os meus olhos, para que nunca adormeça na morte, para que o meu inimigo não diga: Prevaleci contra ele.
+# Secreta
+Concedei-nos propício, Senhor, com estes sacrifícios, que, nós que pedimos ser absolvidos dos nossos próprios delitos, não sejamos oprimidos pelos alheios.
+# Communio
+Convinha, filho, alegrares-te, porque teu irmão estava morto e reviveu; estava perdido e foi achado.
+# Postcommunio
+Que a libação divina do vosso sacramento, Senhor, penetre o íntimo do nosso coração e nos torne poderosamente participantes dele.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Guardai, nós vos pedimos, Senhor, com contínua bondade a vossa família, para que, apoiada só na esperança da graça celeste, seja munida também com a proteção celeste.
 
 === T:Quad3-0
 # Introitus
@@ -252,6 +1057,190 @@ O pássaro encontrou uma casa, e a rola um ninho, onde pôr os seus filhotes: os
 # Postcommunio
 Absolvei-nos propício, Senhor, nós vos pedimos, de todas as culpas e perigos, a nós a quem concedeis participar de tão grande mistério.
 
+=== T:Quad3-1
+# Introitus
+Em Deus louvarei a sua palavra, no Senhor louvarei o seu discurso; em Deus esperei, não temerei o que me possa fazer o homem.
+Tende piedade de mim, ó Deus, porque o homem me pisoteou; o dia inteiro, guerreando-me, me oprimiu.
+=1
+# Oratio
+Infundi benigno, nós vos pedimos, Senhor, a vossa graça nos nossos corações, para que, assim como nos abstemos dos alimentos carnais, afastemos também os nossos sentidos dos excessos nocivos.
+# Lectio
+Leitura do livro dos Reis
+Naqueles dias, Naamã, chefe do exército do rei da Síria, era um grande homem diante do seu senhor e honrado; pois por ele o Senhor dera a salvação à Síria; era homem forte e rico, mas leproso. Ora, haviam saído da Síria salteadores e tinham levado cativa da terra de Israel uma menina, que estava ao serviço da mulher de Naamã. Ela disse à sua senhora: Oxalá o meu senhor estivesse com o Profeta que está em Samaria; ele sem dúvida o curaria da lepra que tem. Entrou, pois, Naamã onde estava o seu senhor e anunciou-lhe, dizendo: Assim e assim falou a menina da terra de Israel. Disse-lhe o rei da Síria: Vai, e enviarei cartas ao rei de Israel. Ele partiu e levou consigo dez talentos de prata, seis mil moedas de ouro e dez mudas de roupa, e entregou ao rei de Israel as cartas, que diziam: Quando receberes esta carta, saibas que te enviei Naamã, meu servo, para que o cures da sua lepra. Tendo o rei de Israel lido as cartas, rasgou as suas vestes e disse: Acaso sou eu Deus, para poder matar e dar a vida, que este me envia um homem para que o cure da sua lepra? Reparai e vede como procura ocasiões contra mim. Ouvindo Eliseu, homem de Deus, que o rei de Israel rasgara as suas vestes, mandou-lhe dizer: Por que rasgaste as tuas vestes? Venha ele a mim e saiba que há um profeta em Israel. Veio, pois, Naamã com os seus cavalos e carros, e parou à porta da casa de Eliseu. Eliseu enviou-lhe um mensageiro, dizendo: Vai e lava-te sete vezes no Jordão, e a tua carne será restaurada e ficarás limpo. Naamã, irado, retirava-se, dizendo: Eu pensava que ele sairia a mim e, de pé, invocaria o nome do Senhor seu Deus, tocaria com a mão o lugar da lepra e me curaria. Acaso não são melhores o Abana e o Farfar, rios de Damasco, do que todas as águas de Israel, para que me lave neles e fique limpo? Voltando-se, pois, e partindo indignado, aproximaram-se dele os seus servos e disseram-lhe: Pai, se o profeta te tivesse mandado uma coisa difícil, certamente deverias fazê-la; quanto mais agora que te disse: Lava-te e ficarás limpo? Desceu e lavou-se sete vezes no Jordão, segundo a palavra do homem de Deus, e a sua carne ficou como a carne de um menino pequeno, e ficou limpo. Voltando ao homem de Deus com toda a sua comitiva, veio, pôs-se diante dele e disse: Verdadeiramente sei que não há outro Deus em toda a terra senão o de Israel.
+# Graduale
+Ó Deus, anunciei-vos a minha vida; pusestes as minhas lágrimas na vossa presença.
+Tende piedade de mim, Senhor, porque o homem me pisoteou; o dia inteiro, guerreando-me, me oprimiu.
+Senhor, não nos trateis segundo os pecados que cometemos, nem nos retribuais segundo as nossas iniquidades.
+Senhor, não vos lembreis das nossas iniquidades passadas; venham depressa ao nosso encontro as vossas misericórdias, porque estamos reduzidos à extrema miséria. (Aqui se ajoelha)
+Ajudai-nos, ó Deus, nosso Salvador; e pela glória do vosso nome, Senhor, livrai-nos; e perdoai os nossos pecados por amor do vosso nome.
+# Evangelium
+Continuação do santo Evangelho segundo São Lucas
+Naquele tempo, disse Jesus aos fariseus: Sem dúvida me direis este provérbio: Médico, cura-te a ti mesmo; faze também aqui na tua pátria tudo o que ouvimos que fizeste em Cafarnaum. E disse: Em verdade vos digo que nenhum profeta é bem recebido na sua pátria. Digo-vos na verdade: havia muitas viúvas em Israel nos dias de Elias, quando o céu esteve fechado por três anos e seis meses, havendo grande fome em toda a terra; e a nenhuma delas foi enviado Elias, senão a uma viúva de Sarepta de Sidônia. E havia muitos leprosos em Israel no tempo do profeta Eliseu, e nenhum deles foi purificado, senão Naamã, o sírio. Ouvindo isto, todos na sinagoga se encheram de ira. E, levantando-se, expulsaram-no da cidade e levaram-no até o cimo do monte sobre o qual a sua cidade estava edificada, para o precipitarem. Ele, porém, passando pelo meio deles, seguia o seu caminho.
+# Offertorium
+Ouvi, ó Deus, a minha oração e não desprezeis a minha súplica; atendei-me e escutai-me.
+# Secreta
+O dom que vos oferecemos, Senhor, em nosso serviço, tornai-o para nós sacramento de salvação.
+# Communio
+Quem dará de Sião a salvação a Israel? Quando o Senhor reconduzir o cativeiro do seu povo, Jacó exultará e Israel se alegrará.
+# Postcommunio
+Concedei, nós vos pedimos, Deus onipotente e misericordioso, que o que tocamos com a boca o recebamos com mente pura.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Acuda-nos, Senhor, a vossa misericórdia, para que, dos perigos iminentes dos nossos pecados, mereçamos ser arrancados pela vossa proteção e salvos pela vossa libertação.
+
+=== T:Quad3-2
+# Introitus
+Eu clamei, porque me ouvistes, ó Deus; inclinai o vosso ouvido e ouvi as minhas palavras; guardai-me, Senhor, como a pupila do olho; protegei-me à sombra das vossas asas.
+Ouvi, Senhor, a minha justiça; atendei à minha súplica.
+=1
+# Oratio
+Ouvi-nos, Deus onipotente e misericordioso, e concedei-nos propício os dons da continência salutar.
+# Lectio
+Leitura do livro dos Reis
+Naqueles dias, uma mulher clamava ao profeta Eliseu, dizendo: O teu servo, meu marido, morreu, e sabes que o teu servo temia o Senhor; e eis que veio o credor para levar os meus dois filhos como seus servos. Disse-lhe Eliseu: Que queres que te faça? Dize-me, que tens em casa? Ela respondeu: A tua serva não tem nada em casa, senão um pouco de óleo para me ungir. Disse-lhe ele: Vai, pede emprestados a todos os teus vizinhos vasos vazios, e não poucos. Entra, fecha a tua porta quando estiveres dentro, tu e os teus filhos; e deita nesses vasos todos o óleo, e, quando estiverem cheios, tira-os. Foi, pois, a mulher, e fechou a porta sobre si e sobre os filhos; eles lhe traziam os vasos e ela os enchia. Quando os vasos estavam cheios, disse ao filho: Traze-me ainda um vaso. Ele respondeu: Não há mais. E o óleo parou. Ela foi e contou ao homem de Deus. Ele disse: Vai, vende o óleo e paga ao teu credor; tu e os teus filhos vivei do resto.
+# Graduale
+Purificai-me, Senhor, das minhas faltas ocultas e poupai o vosso servo das alheias.
+Se elas não me dominarem, então serei imaculado e ficarei limpo do pecado maior.
+# Evangelium
+Continuação do santo Evangelho segundo São Mateus
+Naquele tempo, disse Jesus aos seus discípulos: Se teu irmão pecar contra ti, vai e repreende-o a sós entre ti e ele. Se te ouvir, ganhaste o teu irmão. Se não te ouvir, toma contigo ainda uma ou duas pessoas, para que pela boca de duas ou três testemunhas se confirme toda a palavra. Se não as ouvir, dize-o à Igreja. Se nem a Igreja ouvir, seja para ti como o pagão e o publicano. Em verdade vos digo: tudo o que ligardes sobre a terra será ligado também no céu; e tudo o que desligardes sobre a terra será desligado também no céu. Digo-vos ainda: se dois de vós concordarem sobre a terra acerca de qualquer coisa que pedirem, ser-lhes-á concedida por meu Pai que está nos céus. Pois onde dois ou três estão reunidos em meu nome, ali estou eu no meio deles. Então, aproximando-se Pedro, disse-lhe: Senhor, quantas vezes pecará contra mim meu irmão, e eu lhe perdoarei? Até sete vezes? Disse-lhe Jesus: Não te digo até sete vezes, mas até setenta vezes sete.
+# Offertorium
+A destra do Senhor fez proezas, a destra do Senhor exaltou-me; não morrerei, mas viverei, e contarei as obras do Senhor.
+# Secreta
+Por estes sacramentos da nossa redenção, nós vos pedimos, Senhor, venha o seu efeito, que nos afaste sempre dos excessos humanos e nos conduza aos dons salutares.
+# Communio
+Senhor, quem habitará no vosso tabernáculo? Ou quem repousará no vosso santo monte? Aquele que entra sem mancha e pratica a justiça.
+# Postcommunio
+Expiados, Senhor, pelos sagrados mistérios, alcancemos, nós vos pedimos, o perdão e a graça.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Defendei-nos, Senhor, com a vossa proteção e guardai-nos sempre de toda iniquidade.
+
+=== T:Quad3-3
+# Introitus
+Eu, porém, esperarei no Senhor; exultarei e me alegrarei na vossa misericórdia, porque olhastes para a minha humildade.
+Em vós, Senhor, esperei; não serei confundido para sempre; pela vossa justiça livrai-me e salvai-me.
+=1
+# Oratio
+Concedei-nos, nós vos pedimos, Senhor, que, instruídos pelos jejuns salutares e abstendo-nos também dos vícios nocivos, obtenhamos mais facilmente a vossa clemência.
+# Lectio
+Leitura do livro do Êxodo
+Assim diz o Senhor Deus: Honra o teu pai e a tua mãe, para que vivas longos dias sobre a terra que o Senhor teu Deus te dará. Não matarás. Não cometerás adultério. Não furtarás. Não dirás falso testemunho contra o teu próximo. Não cobiçarás a casa do teu próximo; nem desejarás a sua mulher, nem o servo, nem a serva, nem o boi, nem o jumento, nem coisa alguma que lhe pertença. Todo o povo via as vozes, os relâmpagos, o som da trombeta e o monte fumegante; e, aterrorizado e abalado de pavor, ficou ao longe, dizendo a Moisés: Fala tu conosco, e ouviremos; não nos fale o Senhor, para que não morramos. E disse Moisés ao povo: Não temais; pois Deus veio para vos provar e para que o seu temor esteja em vós e não pequeis. O povo ficou ao longe; Moisés, porém, aproximou-se da escuridão em que estava Deus. Disse ainda o Senhor a Moisés: Dirás isto aos filhos de Israel: Vós vistes que vos falei do céu. Não fareis deuses de prata, nem fareis para vós deuses de ouro. Fareis para mim um altar de terra e oferecereis sobre ele os vossos holocaustos e sacrifícios pacíficos, as vossas ovelhas e bois, em todo lugar em que for lembrado o meu nome.
+# Graduale
+Tende piedade de mim, Senhor, porque estou enfermo; curai-me, Senhor,
+pois todos os meus ossos estão perturbados e a minha alma está muito perturbada.
+Senhor, não nos trateis segundo os pecados que cometemos, nem nos retribuais segundo as nossas iniquidades.
+Senhor, não vos lembreis das nossas iniquidades passadas; venham depressa ao nosso encontro as vossas misericórdias, porque estamos reduzidos à extrema miséria. (Aqui se ajoelha)
+Ajudai-nos, ó Deus, nosso Salvador; e pela glória do vosso nome, Senhor, livrai-nos; e perdoai os nossos pecados por amor do vosso nome.
+# Evangelium
+Continuação do santo Evangelho segundo São Mateus
+Naquele tempo, aproximaram-se de Jesus, vindos de Jerusalém, escribas e fariseus, dizendo: Por que os teus discípulos transgridem a tradição dos anciãos? Pois não lavam as mãos quando comem pão. Ele, respondendo, disse-lhes: Por que também vós transgredis o mandamento de Deus por causa da vossa tradição? Pois Deus disse: Honra o pai e a mãe; e: Quem amaldiçoar o pai ou a mãe, morra de morte. Vós, porém, dizeis: Quem disser ao pai ou à mãe: Todo dom meu será para o teu proveito, não honrará seu pai ou sua mãe; e anulastes o mandamento de Deus por causa da vossa tradição. Hipócritas, bem profetizou de vós Isaías, dizendo: Este povo me honra com os lábios, mas o seu coração está longe de mim. Em vão, porém, me prestam culto, ensinando doutrinas e mandamentos dos homens. E, chamando a si as multidões, disse-lhes: Ouvi e entendei. Não é o que entra pela boca que contamina o homem, mas o que sai da boca, isso contamina o homem. Então, aproximando-se os seus discípulos, disseram-lhe: Sabes que os fariseus, ouvindo esta palavra, se escandalizaram? Ele, respondendo, disse: Toda planta que não plantou meu Pai celeste será arrancada. Deixai-os: são cegos e guias de cegos. Ora, se um cego guia outro cego, ambos caem na cova. Pedro, respondendo, disse-lhe: Explica-nos esta parábola. Ele disse: Também vós ainda estais sem entendimento? Não compreendeis que tudo o que entra pela boca vai para o ventre e é lançado fora na latrina? Mas o que sai da boca procede do coração, e isso contamina o homem; pois do coração saem os maus pensamentos, homicídios, adultérios, fornicações, furtos, falsos testemunhos, blasfêmias. Estas são as coisas que contaminam o homem. Mas comer sem lavar as mãos não contamina o homem.
+# Offertorium
+Senhor, usai comigo da vossa misericórdia, por amor do vosso nome, porque é suave a vossa misericórdia.
+# Secreta
+Recebei, nós vos pedimos, Senhor, as preces do vosso povo com as oblações das hóstias e, celebrando os vossos mistérios, defendei-nos de todos os perigos.
+# Communio
+Fizestes-me conhecer os caminhos da vida; enchereis-me de alegria com a vossa face, Senhor.
+# Postcommunio
+Santifique-nos, Senhor, a mesa celeste de que fomos alimentados e, expiados de todos os erros, torne-nos aceitos às promessas do alto.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Concedei, nós vos pedimos, Deus onipotente, que nós, que buscamos a graça da vossa proteção, libertados de todos os males, vos sirvamos com ânimo seguro.
+
+=== T:Quad3-4
+# Introitus
+Eu sou a salvação do povo, diz o Senhor; em qualquer tribulação em que clamarem a mim, eu os ouvirei, e serei o seu Senhor para sempre.
+Escuta, meu povo, a minha lei; inclinai o vosso ouvido às palavras da minha boca.
+=1
+# Oratio
+Engrandeça-vos, Senhor, a bem-aventurada solenidade dos vossos santos Cosme e Damião, na qual, por providência inefável, concedestes a eles a glória eterna e a nós o auxílio.
+# Lectio
+Leitura do Profeta Jeremias
+Naqueles dias, foi dirigida a mim a palavra do Senhor, dizendo: Põe-te à porta da casa do Senhor e prega ali esta palavra, e dize: Ouvi a palavra do Senhor, todo Judá, que entrais por estas portas para adorar o Senhor. Assim diz o Senhor dos exércitos, Deus de Israel: Emendai os vossos caminhos e as vossas obras, e habitarei convosco neste lugar. Não confieis em palavras mentirosas, dizendo: Templo do Senhor, templo do Senhor, templo do Senhor é este. Pois, se emendardes bem os vossos caminhos e as vossas obras; se fizerdes justiça entre o homem e o seu próximo; se não oprimirdes o estrangeiro, o órfão e a viúva, nem derramardes neste lugar sangue inocente, nem andardes atrás de deuses alheios para o vosso mal, habitarei convosco neste lugar, na terra que dei aos vossos pais, de século em século, diz o Senhor onipotente.
+# Graduale
+Os olhos de todos esperam em vós, Senhor, e vós lhes dais o alimento no tempo oportuno.
+Abris a vossa mão e enchis de bênção todo ser vivo.
+# Evangelium
+Continuação do santo Evangelho segundo São Lucas
+Naquele tempo, Jesus, saindo da sinagoga, entrou em casa de Simão. A sogra de Simão estava com febre alta, e rogaram-lhe por ela. Inclinando-se sobre ela, ordenou à febre, e a febre a deixou. E, levantando-se logo, ela os servia. Ao pôr do sol, todos os que tinham enfermos de diversas doenças traziam-nos a ele; e ele, impondo as mãos sobre cada um, os curava. De muitos saíam também demônios, gritando e dizendo: Tu és o Filho de Deus. Mas ele os repreendia e não os deixava falar, porque sabiam que ele era o Cristo. Ao romper do dia, saiu e foi para um lugar deserto; e as multidões o procuravam, e vieram até ele, e o retinham para que não se afastasse delas. Ele, porém, disse-lhes: É necessário que eu anuncie também a outras cidades o reino de Deus, pois para isso fui enviado. E pregava nas sinagogas da Galileia.
+# Offertorium
+Se eu andar no meio da tribulação, vós me dareis vida, Senhor; estendereis a mão contra a ira dos meus inimigos, e a vossa destra me salvará.
+# Secreta
+Na preciosa morte dos vossos justos, Senhor, oferecemos aquele sacrifício de que todo martírio tirou o seu princípio.
+# Communio
+Vós mandastes que os vossos mandamentos fossem guardados diligentemente; oxalá sejam dirigidos os meus caminhos para guardar as vossas justificações.
+# Postcommunio
+Seja-nos, Senhor, certa a salvação do vosso sacramento, a qual é implorada com os méritos dos vossos bem-aventurados Mártires Cosme e Damião.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Aumente, nós vos pedimos, Senhor, a propiciação celeste ao povo que vos está sujeito e faça-o servir sempre aos vossos mandamentos.
+
+=== T:Quad3-5
+# Introitus
+Fazei comigo, Senhor, um sinal para o bem, para que o vejam os que me odeiam e sejam confundidos, porque vós, Senhor, me ajudastes e me consolastes.
+Inclinai, Senhor, o vosso ouvido e ouvi-me, porque sou necessitado e pobre.
+=1
+# Oratio
+Acompanhai, nós vos pedimos, Senhor, com benigno favor os nossos jejuns, para que, assim como nos abstemos de alimentos no corpo, jejuemos dos vícios na alma.
+# Lectio
+Leitura do livro dos Números
+Naqueles dias, reuniram-se os filhos de Israel contra Moisés e Aarão e, revoltados, disseram: Dai-nos água para beber. Entrando Moisés e Aarão no tabernáculo da aliança, depois de despedir a multidão, caíram com o rosto em terra, clamaram ao Senhor e disseram: Senhor Deus, ouvi o clamor deste povo e abri-lhes o vosso tesouro, a fonte de água viva, para que, saciados, cesse o seu murmúrio. E a glória do Senhor apareceu sobre eles. O Senhor falou a Moisés, dizendo: Toma a vara e reúne o povo, tu e teu irmão Aarão, e falai à rocha diante deles, e ela dará água. Quando tiveres tirado água da rocha, beberá toda a multidão e os seus animais. Tomou, pois, Moisés a vara que estava na presença do Senhor, como lhe ordenara, e, reunida a multidão diante da rocha, disse-lhes: Ouvi, rebeldes e incrédulos: Poderemos nós tirar-vos água desta rocha? Tendo Moisés levantado a mão e ferido a rocha duas vezes com a vara, saíram águas abundantíssimas, de modo que bebeu o povo e os animais. E disse o Senhor a Moisés e a Aarão: Porque não crestes em mim, para me santificardes diante dos filhos de Israel, não introduzireis estes povos na terra que lhes darei. Esta é a água da contradição, onde os filhos de Israel contenderam contra o Senhor, e ele foi santificado neles.
+# Graduale
+Em Deus esperou o meu coração e fui socorrido; a minha carne refloresceu, e de todo o coração o louvarei.
+A vós, Senhor, clamei; meu Deus, não vos caleis, não vos afasteis de mim.
+Senhor, não nos trateis segundo os pecados que cometemos, nem nos retribuais segundo as nossas iniquidades.
+Senhor, não vos lembreis
+das nossas antigas iniquidades; antecipem-se depressa a nós as vossas misericórdias, porque nos tornamos muito pobres. (Aqui se faz genuflexão)
+Ajudai-nos, ó Deus, nosso Salvador; e pela glória do vosso nome, Senhor, livrai-nos; e perdoai os nossos pecados por amor do vosso nome.
+# Evangelium
+Continuação do santo Evangelho segundo São João
+Naquele tempo, Jesus chegou a uma cidade da Samaria, chamada Sicar, perto da terra que Jacó deu a seu filho José. Havia ali a fonte de Jacó. Jesus, cansado da viagem, sentou-se assim junto à fonte. Era cerca da hora sexta. Veio uma mulher da Samaria tirar água. Disse-lhe Jesus: Dá-me de beber. - Pois os seus discípulos tinham ido à cidade comprar alimentos. - Disse-lhe, pois, aquela mulher samaritana: Como tu, sendo judeu, me pedes de beber a mim, que sou mulher samaritana? Pois os judeus não se comunicam com os samaritanos. Respondeu Jesus e disse-lhe: Se conhecesses o dom de Deus e quem é o que te diz: Dá-me de beber, tu certamente lhe pedirias, e ele te daria água viva. Disse-lhe a mulher: Senhor, não tens com que tirá-la, e o poço é fundo; donde, pois, tens a água viva? Acaso és maior do que o nosso pai Jacó, que nos deu o poço e dele bebeu, ele, os seus filhos e os seus rebanhos? Respondeu Jesus e disse-lhe: Todo aquele que beber desta água terá sede de novo; mas quem beber da água que eu lhe der nunca mais terá sede; mas a água que eu lhe der se tornará nele fonte de água que jorra para a vida eterna. Disse-lhe a mulher: Senhor, dá-me dessa água, para que eu não tenha sede nem venha aqui tirá-la. Disse-lhe Jesus: Vai, chama o teu marido e vem aqui. Respondeu a mulher e disse: Não tenho marido. Disse-lhe Jesus: Disseste bem: Não tenho marido; pois tiveste cinco maridos, e o que agora tens não é teu marido; nisto disseste a verdade. Disse-lhe a mulher: Senhor, vejo que és profeta. Nossos pais adoraram neste monte, e vós dizeis que é em Jerusalém o lugar onde se deve adorar. Disse-lhe Jesus: Mulher, crê-me, vem a hora em que nem neste monte nem em Jerusalém adorareis o Pai. Vós adorais o que não conheceis; nós adoramos o que conhecemos, porque a salvação vem dos judeus. Mas vem a hora, e já é, em que os verdadeiros adoradores adorarão o Pai em espírito e verdade. Pois o Pai procura tais adoradores. Deus é espírito, e os que o adoram devem adorá-lo em espírito e verdade. Disse-lhe a mulher: Sei que vem o Messias [que se chama Cristo]; quando ele vier, nos anunciará tudo. Disse-lhe Jesus: Sou eu, que falo contigo. E logo chegaram os seus discípulos e admiravam-se de que falasse com uma mulher. Contudo, ninguém disse: Que procuras? ou: Que falas com ela? A mulher deixou, pois, o seu cântaro, foi à cidade e disse àqueles homens: Vinde e vede um homem que me disse tudo o que fiz: não será ele o Cristo? Saíram, pois, da cidade e vinham ter com ele. Entretanto, os discípulos lhe rogavam, dizendo: Rabi, come. Ele, porém, disse-lhes: Eu tenho um alimento para comer que vós não conheceis. Diziam, pois, os discípulos uns aos outros: Acaso alguém lhe trouxe de comer? Disse-lhes Jesus: O meu alimento é fazer a vontade daquele que me enviou e realizar a sua obra. Não dizeis vós que ainda faltam quatro meses e vem a colheita? Eis que vos digo: Levantai os vossos olhos e vede as regiões, que já estão brancas para a colheita. E o que ceifa recebe o salário e recolhe fruto para a vida eterna, para que se alegrem juntos o que semeia e o que ceifa. Pois nisto é verdadeira a palavra: Um é o que semeia e outro o que ceifa. Eu vos enviei a ceifar o que não trabalhastes; outros trabalharam, e vós entrastes no seu trabalho. Daquela cidade muitos samaritanos creram nele, por causa da palavra da mulher que dava testemunho: Disse-me tudo o que fiz. Tendo, pois, os samaritanos ido ter com ele, rogaram-lhe que ficasse com eles. E ficou ali dois dias. E muitos mais creram nele por causa da sua palavra. E diziam à mulher: Já não é por causa do que disseste que cremos; pois nós mesmos o ouvimos e sabemos que este é verdadeiramente o Salvador do mundo.
+# Offertorium
+Atendei à voz da minha oração, meu Rei e meu Deus, porque a vós orarei, Senhor.
+# Secreta
+Olhai propício, nós vos pedimos, Senhor, para os dons que consagramos, para que vos sejam gratos e sejam sempre salutares para nós.
+# Communio
+Quem beber da água que eu lhe der, diz o Senhor, ela se tornará nele fonte de água que jorra para a vida eterna.
+# Postcommunio
+A recepção deste sacramento, Senhor, nos purifique da culpa e nos conduza aos reinos celestes.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Concedei, nós vos pedimos, Deus onipotente, que nós, que confiamos na vossa proteção, vençamos, com a vossa ajuda, tudo o que nos é adverso.
+
+=== T:Quad3-6
+# Introitus
+Dai ouvidos às minhas palavras, Senhor, entendei o meu clamor; atendei à voz da minha oração, meu Rei e meu Deus.
+Porque a vós orarei, Senhor; de manhã ouvireis a minha voz.
+=1
+# Oratio
+Concedei, nós vos pedimos, Deus onipotente, que os que, afligindo a carne, se abstêm dos alimentos, jejuem da culpa, buscando a justiça.
+# Lectio
+Leitura do Profeta Daniel
+Naqueles dias, havia um homem que habitava em Babilônia, chamado Joaquim; e tomou por esposa uma mulher chamada Susana, filha de Helcias, muito bela e temente a Deus; pois os seus pais, sendo justos, haviam instruído a filha segundo a lei de Moisés. Era Joaquim muito rico e tinha um pomar junto à sua casa; e a ele acorriam os judeus, por ser o mais honrado de todos. Foram constituídos naquele ano dois anciãos do povo como juízes, dos quais falou o Senhor: Saiu de Babilônia a iniquidade, dos anciãos juízes que pareciam governar o povo. Estes frequentavam a casa de Joaquim, e vinham a eles todos os que tinham causas a julgar. Quando o povo voltava ao meio-dia, entrava Susana e passeava no pomar do marido. Os anciãos a viam todos os dias entrar e passear, e ardeu neles o desejo dela; perverteram o seu juízo e desviaram os olhos para não verem o céu, nem se lembrarem dos justos juízos. Aconteceu que, observando um dia oportuno, ela entrou, como na véspera e na antevéspera, só com duas moças, e quis banhar-se no pomar, pois fazia calor, e ali não havia ninguém, além dos dois anciãos escondidos que a observavam. Disse, pois, às moças: Trazei-me óleo e perfumes e fechai as portas do pomar, para que me banhe. Saídas as moças, levantaram-se os dois anciãos, correram até ela e disseram: Eis que as portas do pomar estão fechadas e ninguém nos vê, e nós estamos tomados de desejo por ti; consente, pois, e deita-te conosco. Se não quiseres, daremos testemunho contra ti de que estava contigo um jovem, e que por isso mandaste embora as moças. Susana gemeu e disse: Estou cercada de angústias por todos os lados; pois, se fizer isto, é a morte para mim; se não o fizer, não escaparei das vossas mãos. Mas é melhor para mim cair nas vossas mãos sem o fazer do que pecar na presença do Senhor. E Susana gritou em alta voz; gritaram também os anciãos contra ela. E um deles correu à porta do pomar e abriu-a. Ouvindo os servos da casa o clamor no pomar, precipitaram-se pela porta lateral para ver o que era. Depois que os anciãos falaram, os servos ficaram extremamente envergonhados, porque nunca se dissera tal coisa de Susana. Chegou o dia seguinte. Tendo vindo o povo à casa de Joaquim, seu marido, vieram também os dois anciãos, cheios de perversos pensamentos contra Susana, para a matarem. E disseram diante do povo: Mandai chamar Susana, filha de Helcias, mulher de Joaquim. E logo mandaram. Veio ela com os pais, os filhos e todos os seus parentes. Choravam os seus e todos os que a conheciam. Levantando-se os dois anciãos no meio do povo, puseram as mãos sobre a cabeça dela. Ela, chorando, levantou os olhos ao céu, pois o seu coração tinha confiança no Senhor. E disseram os anciãos: Passeando nós sozinhos no pomar, entrou esta com duas moças, fechou as portas do pomar e despediu as moças. Veio então a ela um jovem que estava escondido e deitou-se com ela. Nós, que estávamos num canto do pomar, vendo a iniquidade, corremos até eles e os vimos juntos. A ele não pudemos prender, porque era mais forte do que nós e, abertas as portas, saltou fora; mas a esta, tendo-a agarrado, perguntamos quem era o jovem, e ela não quis dizê-lo: disto somos testemunhas. A multidão acreditou neles, como em anciãos e juízes do povo, e condenaram-na à morte. Susana gritou em alta voz e disse: Deus eterno, que conheceis as coisas ocultas, que sabeis tudo antes que aconteça, vós sabeis que deram falso testemunho contra mim; e eis que morro sem ter feito nada do que estes maliciosamente inventaram contra mim. O Senhor ouviu a sua voz. E, enquanto era conduzida à morte, o Senhor suscitou o espírito santo de um jovem rapaz, chamado Daniel. Ele clamou em alta voz: Estou limpo do sangue desta mulher. E, voltando-se todo o povo para ele, disse: Que palavra é esta que disseste? Ele, de pé no meio deles, disse: Assim, tolos filhos de Israel, sem julgar nem conhecer a verdade, condenastes uma filha de Israel? Voltai ao julgamento, porque deram falso testemunho contra ela. Voltou, pois, o povo apressadamente. E disse-lhes Daniel: Separai-os um do outro, longe, e os julgarei. Estando eles separados, chamou um deles e disse-lhe: Envelhecido em dias maus, agora vieram os teus pecados, que praticavas antes: julgando julgamentos injustos, oprimindo os inocentes e deixando livres os culpados, quando o Senhor diz: Não matarás o inocente e o justo. Agora, pois, se a viste, dize sob que árvore os viste conversando. Ele disse: Sob um lentisco. Disse Daniel: Bem mentiste contra a tua própria cabeça. Eis que o Anjo de Deus, recebida a sentença dele, te partirá pelo meio. E, retirado este, mandou vir outro e disse-lhe: Raça de Canaã e não de Judá, a beleza te enganou e a concupiscência perverteu o teu coração; assim fazíeis às filhas de Israel, e elas, por medo, falavam convosco; mas a filha de Judá não suportou a vossa iniquidade. Agora, pois, dize-me sob que árvore os surpreendeste conversando. Ele disse: Sob uma azinheira. Disse-lhe Daniel: Bem mentiste também tu contra a tua própria cabeça; pois o Anjo do Senhor espera com a espada para te cortar pelo meio e matar-vos a ambos. Então toda a assembleia gritou em alta voz e bendisse a Deus, que salva os que nele esperam. E levantaram-se contra os dois anciãos [pois Daniel os convencera, por suas próprias palavras, de terem dado falso testemunho] e fizeram-lhes o que eles tinham maldosamente feito ao próximo; e mataram-nos, e foi salvo naquele dia o sangue inocente.
+# Graduale
+Ainda que eu ande no meio da sombra da morte, não temerei mal algum, porque vós estais comigo, Senhor.
+A vossa vara e o vosso cajado, eles me consolaram.
+# Evangelium
+Continuação do santo Evangelho segundo São João
+Naquele tempo, Jesus foi ao monte das Oliveiras; e ao amanhecer voltou ao templo, e todo o povo veio a ele; e, sentando-se, ensinava-os. Trazem então os escribas e fariseus uma mulher apanhada em adultério e, pondo-a no meio, disseram-lhe: Mestre, esta mulher foi agora apanhada em adultério. Ora, na lei Moisés nos mandou apedrejar as tais. Tu, pois, que dizes? Diziam isto para o tentar, a fim de poderem acusá-lo. Jesus, porém, inclinando-se, escrevia com o dedo na terra. Como insistissem em interrogá-lo, ergueu-se e disse-lhes: Aquele de vós que estiver sem pecado atire primeiro a pedra contra ela. E, inclinando-se de novo, escrevia na terra. Eles, ouvindo isto, foram saindo um após outro, começando pelos mais velhos; e ficou só Jesus, e a mulher que estava no meio. Erguendo-se Jesus, disse-lhe: Mulher, onde estão os que te acusavam? Ninguém te condenou? Ela disse: Ninguém, Senhor. Disse-lhe Jesus: Nem eu te condenarei; vai, e já não peques mais.
+# Offertorium
+Dirigi os meus passos segundo a vossa palavra, para que não domine sobre mim nenhuma injustiça, Senhor.
+# Secreta
+Concedei, nós vos pedimos, Deus onipotente, que o dom deste sacrifício oferecido purifique e fortaleça sempre a nossa fragilidade de todo mal.
+# Communio
+Ninguém te condenou, mulher? Ninguém, Senhor. Nem eu te condenarei; já não peques mais.
+# Postcommunio
+Nós vos pedimos, Deus onipotente, que sejamos contados entre os membros daquele de cujo corpo e sangue participamos.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Estendei, Senhor, aos vossos fiéis a destra do auxílio celeste, para que vos busquem de todo o coração e mereçam alcançar o que dignamente pedem.
+
 === T:Quad4-0
 # Introitus
 Alegra-te, Jerusalém, e reuni-vos, todos os que a amais; alegrai-vos com alegria, vós que estivestes na tristeza, para que exulteis e vos sacieis com os seios da vossa consolação.
@@ -278,6 +1267,198 @@ Olhai propício, Senhor, nós vos pedimos, para os presentes sacrifícios, para 
 Jerusalém, que é edificada como cidade bem unida; para lá sobem as tribos, as tribos do Senhor, para louvar o vosso nome, Senhor.
 # Postcommunio
 Concedei-nos, Deus misericordioso, nós vos pedimos, que tratemos com sincera reverência e recebamos sempre com alma fiel os vossos santos mistérios, com os quais somos continuamente saciados.
+
+=== T:Quad4-1
+# Introitus
+Ó Deus, salvai-me pelo vosso nome e livrai-me pelo vosso poder; ó Deus, ouvi a minha oração, atendei às palavras da minha boca.
+Porque estranhos se levantaram contra mim e os poderosos procuraram a minha alma.
+=1
+# Oratio
+Concedei, nós vos pedimos, Deus onipotente, que, recordando as sagradas observâncias com devoção anual, vos agrademos no corpo e na alma.
+# Lectio
+Leitura do livro dos Reis
+Naqueles dias, vieram duas mulheres meretrizes ao rei Salomão e puseram-se diante dele; uma delas disse: Peço-te, meu senhor: eu e esta mulher habitávamos numa só casa, e dei à luz junto dela no quarto. No terceiro dia depois que dei à luz, deu à luz também esta; e estávamos juntas, e ninguém mais conosco na casa, a não ser nós duas. Morreu de noite o filho desta mulher, porque, dormindo, o sufocou. E ela, levantando-se no silêncio da noite profunda, tirou o meu filho do meu lado, enquanto a tua serva dormia, e o pôs no seu seio; e o filho dela, que estava morto, pôs no meu seio. Tendo-me levantado de manhã para dar leite ao meu filho, apareceu morto; e, olhando-o mais atentamente à luz clara, reconheci que não era o meu, que eu gerara. Respondeu a outra mulher: Não é assim como dizes, mas o teu filho é que está morto, e o meu vive. Ao contrário, dizia aquela: Mentes; pois o meu filho vive, e o teu é que está morto. E assim discutiam diante do rei. Então disse o rei: Esta diz: Meu filho vive, e o teu está morto; e aquela responde: Não, mas o teu filho é que está morto, e o meu vive. Disse, pois, o rei: Trazei-me uma espada. Tendo trazido a espada diante do rei: Dividi, disse ele, o menino vivo em duas partes, e dê-se metade a uma e metade à outra. Disse então ao rei a mulher cujo filho era o vivo - pois as suas entranhas se comoveram pelo filho: - Peço-te, senhor, dai-lhe o menino vivo e não o mateis. Ao contrário, aquela dizia: Nem para mim nem para ti seja; divida-se. Respondeu o rei e disse: Dai a esta o menino vivo e não seja morto; pois esta é a sua mãe. Todo o Israel ouviu o julgamento que o rei dera, e temeram o rei, vendo que a sabedoria de Deus estava nele para fazer justiça.
+# Graduale
+Sede para mim um Deus protetor e um lugar de refúgio, para me salvardes.
+Ó Deus, em vós esperei; Senhor, não serei confundido para sempre.
+Senhor, não nos trateis segundo os pecados que cometemos, nem nos retribuais segundo as nossas iniquidades.
+Senhor, não vos lembreis das nossas iniquidades passadas; venham depressa ao nosso encontro as vossas misericórdias, porque estamos reduzidos à extrema miséria. (Aqui se ajoelha)
+Ajudai-nos, ó Deus, nosso Salvador; e pela glória do vosso nome, Senhor, livrai-nos; e perdoai os nossos pecados por amor do vosso nome.
+# Evangelium
+Continuação do santo Evangelho segundo São João
+Naquele tempo, estava próxima a Páscoa dos judeus, e Jesus subiu a Jerusalém; e encontrou no templo vendedores de bois, ovelhas e pombas, e cambistas sentados. E, tendo feito como que um chicote de cordas, expulsou a todos do templo, também as ovelhas e os bois; derramou o dinheiro dos cambistas e virou as mesas. E disse aos que vendiam pombas: Tirai isto daqui e não façais da casa de meu Pai uma casa de comércio. Lembraram-se os seus discípulos de que está escrito: O zelo da tua casa me devorou. Responderam, pois, os judeus e disseram-lhe: Que sinal nos mostras para fazeres isto? Respondeu Jesus e disse-lhes: Destruí este templo, e em três dias o levantarei. Disseram, pois, os judeus: Em quarenta e seis anos foi edificado este templo, e tu em três dias o levantarás? Ele, porém, falava do templo do seu corpo. Quando, pois, ressuscitou dos mortos, lembraram-se os seus discípulos de que dissera isto, e creram na Escritura e na palavra que Jesus dissera. Estando ele em Jerusalém na Páscoa, no dia da festa, muitos creram no seu nome, vendo os sinais que fazia. Mas o próprio Jesus não se fiava neles, porque conhecia a todos, e porque não precisava de que alguém lhe desse testemunho do homem; pois ele mesmo sabia o que havia no homem.
+# Offertorium
+Aclamai a Deus, toda a terra; servi ao Senhor com alegria; entrai na sua presença com exultação; porque o Senhor é Deus.
+# Secreta
+Que o sacrifício que vos foi oferecido, Senhor, nos vivifique sempre e nos fortaleça.
+# Communio
+Purificai-me, Senhor, das minhas faltas ocultas e poupai o vosso servo das alheias.
+# Postcommunio
+Recebidos, Senhor, os sacramentos salutares, nós vos pedimos que progridamos para o aumento da redenção eterna.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Ouvi benigno, nós vos pedimos, Senhor, a nossa súplica e, a quem concedeis o afeto de suplicar, dai o auxílio da defesa.
+
+=== T:Quad4-2
+# Introitus
+Ouvi, ó Deus, a minha oração e não desprezeis a minha súplica; atendei-me e escutai-me.
+Entristeci-me no meu exercício e perturbei-me com a voz do inimigo e com a tribulação do pecador.
+=1
+# Oratio
+Os jejuns da sagrada observância, nós vos pedimos, Senhor, nos proporcionem o aumento de uma vida piedosa e o contínuo auxílio da vossa propiciação.
+# Lectio
+Leitura do livro do Êxodo
+Naqueles dias, falou o Senhor a Moisés, dizendo: Desce do monte: pecou o teu povo, que tiraste da terra do Egito. Afastaram-se depressa do caminho que lhes mostraste; fizeram para si um bezerro fundido, adoraram-no e, imolando-lhe vítimas, disseram: Estes são os teus deuses, Israel, que te tiraram da terra do Egito. E disse de novo o Senhor a Moisés: Vejo que este povo é de dura cerviz; deixa-me, para que a minha ira se inflame contra eles e os destrua, e farei de ti uma grande nação. Moisés, porém, orava ao Senhor seu Deus, dizendo: Por que, Senhor, se inflama o teu furor contra o teu povo, que tiraste da terra do Egito com grande força e mão poderosa? Que não digam os egípcios: Astutamente os tirou para os matar nos montes e os destruir da terra; cesse a tua ira e sê aplacado quanto à maldade do teu povo. Lembra-te de Abraão, Isaac e Israel, teus servos, aos quais juraste por ti mesmo, dizendo: Multiplicarei a vossa descendência como as estrelas do céu, e toda esta terra de que falei darei à vossa descendência, e a possuireis para sempre. E o Senhor se aplacou, para não fazer o mal que dissera que faria ao seu povo.
+# Graduale
+Levantai-vos, Senhor, socorrei-nos e livrai-nos por causa do vosso nome.
+Ó Deus, ouvimos com os nossos ouvidos; os nossos pais nos anunciaram a obra que operastes nos seus dias e nos dias antigos.
+# Evangelium
+Continuação do santo Evangelho segundo São João
+Naquele tempo, já no meio da festa, subiu Jesus ao templo e ensinava. Os judeus admiravam-se e diziam: Como sabe este letras, sem as ter estudado? Respondeu-lhes Jesus e disse: A minha doutrina não é minha, mas daquele que me enviou. Se alguém quiser fazer a sua vontade, conhecerá se a doutrina vem de Deus ou se eu falo por mim mesmo. Quem fala por si mesmo busca a sua própria glória; mas quem busca a glória daquele que o enviou, esse é verdadeiro, e nele não há injustiça. Não vos deu Moisés a lei? E nenhum de vós cumpre a lei. Por que procurais matar-me? Respondeu a multidão e disse: Tens demônio; quem procura matar-te? Respondeu Jesus e disse-lhes: Fiz uma só obra, e todos vos admirais. Por isso Moisés vos deu a circuncisão - não porque venha de Moisés, mas dos patriarcas - e no sábado circuncidais um homem. Se um homem recebe a circuncisão no sábado, para que não seja violada a lei de Moisés, indignai-vos contra mim porque curei um homem inteiro no sábado? Não julgueis pelas aparências, mas julgai com justo julgamento. Diziam, pois, alguns de Jerusalém: Não é este o que procuram matar? E eis que fala publicamente, e nada lhe dizem. Acaso os príncipes reconheceram verdadeiramente que este é o Cristo? Mas deste sabemos de onde é; quando vier o Cristo, ninguém saberá de onde é. Clamava, pois, Jesus no templo, ensinando e dizendo: Vós me conheceis e sabeis de onde sou; e não vim de mim mesmo, mas aquele que me enviou é verdadeiro, e vós não o conheceis. Eu o conheço, porque dele venho, e ele me enviou. Procuravam, pois, prendê-lo; e ninguém lhe pôs as mãos, porque ainda não chegara a sua hora. Da multidão, porém, muitos creram nele.
+# Offertorium
+Esperei, esperei no Senhor, e ele olhou para mim; ouviu a minha súplica e pôs na minha boca um cântico novo, um hino ao nosso Deus.
+# Secreta
+Esta hóstia, Senhor, nós vos pedimos, purifique os nossos delitos e santifique o corpo e a alma dos vossos servos para a celebração do sacrifício.
+# Communio
+Alegrar-nos-emos na vossa salvação e seremos engrandecidos em nome do Senhor, nosso Deus.
+# Postcommunio
+A recepção deste sacramento, Senhor, nos purifique da culpa e nos conduza aos reinos celestes.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Tende piedade, Senhor, do vosso povo e concedei propício que respire quem trabalha sob contínuas tribulações.
+
+=== T:Quad4-3
+# Introitus
+Quando eu for santificado em vós, reunir-vos-ei de todas as terras; derramarei sobre vós água pura, e sereis purificados de todas as vossas imundícies, e dar-vos-ei um espírito novo.
+Bendirei o Senhor em todo tempo; o seu louvor estará sempre na minha boca.
+=1
+# Oratio
+Ó Deus, que concedeis aos justos o prêmio dos méritos e aos pecadores o perdão pelo jejum, tende piedade dos vossos suplicantes, para que a confissão da nossa culpa possa alcançar a indulgência dos delitos.
+# LectioL1
+Leitura do Profeta Ezequiel
+Assim diz o Senhor Deus: Santificarei o meu grande nome, que foi profanado entre as nações, que profanastes no meio delas, para que as nações saibam que eu sou o Senhor, quando for santificado em vós diante delas. Tirar-vos-ei, pois, do meio das nações, reunir-vos-ei de todas as terras e conduzir-vos-ei à vossa terra. Derramarei sobre vós água pura, e sereis purificados de todas as vossas imundícies, e de todos os vossos ídolos vos purificarei. Dar-vos-ei um coração novo e porei um espírito novo no meio de vós; tirarei da vossa carne o coração de pedra e dar-vos-ei um coração de carne. Porei o meu espírito no meio de vós e farei que andeis nos meus preceitos e guardeis e cumprais os meus juízos. Habitareis na terra que dei aos vossos pais; sereis o meu povo, e eu serei o vosso Deus, diz o Senhor onipotente.
+# GradualeL1
+Vinde, filhos, ouvi-me: eu vos ensinarei o temor do Senhor.
+Aproximai-vos dele e sereis iluminados, e os vossos rostos não serão confundidos.
+# OratioL1
+Concedei, nós vos pedimos, Deus onipotente, que aqueles a quem os jejuns votivos castigam sejam também alegrados pela própria santa devoção, para que, mitigadas as afeições terrenas, mais facilmente alcancemos as celestes.
+# Lectio
+Leitura do Profeta Isaías
+Assim diz o Senhor Deus: Lavai-vos, purificai-vos, tirai da minha vista a malícia dos vossos pensamentos; cessai de agir perversamente, aprendei a fazer o bem; buscai o direito, socorrei o oprimido, fazei justiça ao órfão, defendei a viúva. E vinde, e argui-me, diz o Senhor: ainda que os vossos pecados sejam como o escarlate, ficarão brancos como a neve; e, ainda que sejam vermelhos como o carmesim, ficarão como a lã branca. Se quiserdes e me ouvirdes, comereis os bens da terra, diz o Senhor onipotente.
+# Graduale
+Bem-aventurada a nação cujo Deus é o Senhor, o povo que o Senhor escolheu para sua herança.
+Pela palavra do Senhor foram firmados os céus; e pelo sopro da sua boca, todo o seu exército.
+Senhor, não nos trateis segundo os pecados que cometemos, nem nos retribuais segundo as nossas iniquidades.
+Senhor, não vos lembreis
+das nossas antigas iniquidades; antecipem-se depressa a nós as vossas misericórdias, porque nos tornamos muito pobres. (Aqui se faz genuflexão)
+Ajudai-nos, ó Deus, nosso Salvador; e pela glória do vosso nome, Senhor, livrai-nos; e perdoai os nossos pecados por amor do vosso nome.
+# Evangelium
+Continuação do santo Evangelho segundo São João
+Naquele tempo, passando Jesus, viu um homem cego de nascença; e os seus discípulos perguntaram-lhe: Rabi, quem pecou, este ou os seus pais, para que nascesse cego? Respondeu Jesus: Nem este pecou, nem os seus pais; mas é para que se manifestem nele as obras de Deus. Importa-me realizar as obras daquele que me enviou, enquanto é dia; vem a noite, quando ninguém pode trabalhar. Enquanto estou no mundo, sou a luz do mundo. Dito isto, cuspiu na terra, fez lama com a saliva, ungiu com a lama os olhos dele e disse-lhe: Vai, lava-te na piscina de Siloé ((que se interpreta Enviado)). Foi, lavou-se e voltou vendo. Então os vizinhos e os que o tinham visto antes, que era mendigo, diziam: Não é este o que se sentava e mendigava? Uns diziam: É ele. Outros: Não, mas é parecido com ele. Ele, porém, dizia: Sou eu. Diziam-lhe, pois: Como se te abriram os olhos? Respondeu: Aquele homem que se chama Jesus fez lama, ungiu os meus olhos e disse-me: Vai à piscina de Siloé e lava-te. Fui, lavei-me e vejo. E disseram-lhe: Onde está ele? Disse: Não sei. Levam aos fariseus o que fora cego. Era sábado quando Jesus fez a lama e lhe abriu os olhos. De novo, pois, os fariseus lhe perguntavam como recebera a vista. Ele disse-lhes: Pôs-me lama sobre os olhos, lavei-me e vejo. Diziam, pois, alguns dos fariseus: Este homem não é de Deus, pois não guarda o sábado. Outros diziam: Como pode um homem pecador fazer tais sinais? E havia divisão entre eles. Dizem, pois, de novo ao cego: Tu, que dizes dele, que te abriu os olhos? Ele disse: Que é profeta. Não creram, pois, os judeus que ele tivesse sido cego e visto, até que chamaram os pais do que recebera a vista, e os interrogaram, dizendo: É este o vosso filho, que dizeis ter nascido cego? Como, então, vê agora? Responderam-lhes os seus pais: Sabemos que este é o nosso filho e que nasceu cego; mas como agora vê, não sabemos; ou quem lhe abriu os olhos, nós não sabemos; interrogai-o, tem idade, fale ele de si. Isto disseram os seus pais porque temiam os judeus; pois os judeus já tinham combinado que, se alguém o confessasse como Cristo, fosse expulso da sinagoga. Por isso disseram os seus pais: Tem idade, interrogai-o. Chamaram, pois, de novo o homem que fora cego e disseram-lhe: Dá glória a Deus. Nós sabemos que este homem é pecador. Disse-lhes ele: Se é pecador, não sei; uma coisa sei: que, sendo cego, agora vejo. Disseram-lhe: Que te fez? Como te abriu os olhos? Respondeu-lhes: Já vo-lo disse e ouvistes; por que quereis ouvir de novo? Quereis também vós tornar-vos seus discípulos? Amaldiçoaram-no e disseram: Sê tu discípulo dele; nós somos discípulos de Moisés. Nós sabemos que Deus falou a Moisés; mas este não sabemos de onde é. Respondeu aquele homem e disse-lhes: Nisto é de admirar que vós não saibais de onde é, e ele me abriu os olhos; sabemos que Deus não ouve os pecadores, mas, se alguém é adorador de Deus e faz a sua vontade, a esse ele ouve. Desde o princípio do mundo nunca se ouviu que alguém abrisse os olhos de um cego de nascença. Se este não fosse de Deus, nada poderia fazer. Responderam e disseram-lhe: Nasceste todo em pecados, e tu nos ensinas? E expulsaram-no. Ouviu Jesus que o tinham expulsado e, tendo-o encontrado, disse-lhe: Crês tu no Filho de Deus? Respondeu ele e disse: Quem é, Senhor, para que eu creia nele? Disse-lhe Jesus: Tu o viste, e é o que fala contigo. Ele disse: Creio, Senhor. (Aqui se faz genuflexão) E, prostrando-se, adorou-o.
+# Offertorium
+Bendizei, nações, o Senhor, nosso Deus, e ouvi a voz do seu louvor, ele que deu vida à minha alma e não deixou vacilar os meus pés; bendito o Senhor, que não afastou de mim a minha oração nem a sua misericórdia.
+# Secreta
+Suplicantes vos pedimos, Deus onipotente, que por estes sacrifícios sejam purificados os nossos pecados; pois então nos concedeis a verdadeira saúde da alma e do corpo.
+# Communio
+O Senhor fez lama com saliva e ungiu os meus olhos; e fui, lavei-me, vi e acreditei em Deus.
+# Postcommunio
+Os sacramentos que recebemos, Senhor, nosso Deus, nos encham de alimentos espirituais e nos protejam com auxílios corporais.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Estejam abertos, Senhor, os ouvidos da vossa misericórdia às preces dos que suplicam; e, para que concedais o que desejam os que pedem, fazei que peçam o que vos agrada.
+
+=== T:Quad4-4
+# Introitus
+Alegre-se o coração dos que buscam o Senhor; buscai o Senhor e fortalecei-vos; buscai sempre a sua face.
+Louvai o Senhor e invocai o seu nome; anunciai entre as nações as suas obras.
+=1
+# Oratio
+Concedei, nós vos pedimos, Deus onipotente, que aqueles a quem os jejuns votivos castigam sejam também alegrados pela própria santa devoção, para que, mitigadas as afeições terrenas, mais facilmente alcancemos as celestes.
+# Lectio
+Leitura do livro dos Reis
+Naqueles dias, veio a mulher sunamita a Eliseu, ao monte Carmelo; e o homem de Deus, vendo-a de longe, disse a Giezi, seu servo: Eis a sunamita. Vai, pois, ao encontro dela e dize-lhe: Vai tudo bem contigo, com teu marido e com teu filho? Ela respondeu: Bem. Chegando ao homem de Deus no monte, agarrou-lhe os pés; e aproximou-se Giezi para afastá-la. Disse o homem de Deus: Deixa-a, pois a sua alma está em amargura, e o Senhor o ocultou de mim e não me revelou. Ela disse-lhe: Acaso pedi um filho ao meu senhor? Não te disse: Não me enganes? E ele disse a Giezi: Cinge os teus rins, toma na mão o meu bastão e vai. Se encontrares alguém, não o saúdes; e, se alguém te saudar, não lhe respondas; e porás o meu bastão sobre o rosto do menino. A mãe do menino disse: Vive o Senhor e vive a tua alma, não te deixarei. Levantou-se, pois, e seguiu-a. Giezi, porém, havia-se adiantado diante deles e pusera o bastão sobre o rosto do menino, mas não houve voz nem sinal de vida; voltou ao encontro dele e anunciou-lhe, dizendo: O menino não ressuscitou. Entrou, pois, Eliseu na casa, e eis que o menino morto jazia sobre o seu leito; entrou, fechou a porta sobre si e sobre o menino e orou ao Senhor. Subiu e deitou-se sobre o menino; pôs a sua boca sobre a boca dele, os seus olhos sobre os olhos dele e as suas mãos sobre as mãos dele; e inclinou-se sobre ele, e a carne do menino aqueceu. Ele, voltando, andou pela casa, uma vez de cá para lá; e subiu e deitou-se sobre ele; e o menino espirrou sete vezes e abriu os olhos. Então chamou Giezi e disse-lhe: Chama esta sunamita. Chamada, entrou ela onde ele estava. Ele disse: Toma o teu filho. Veio ela, caiu aos seus pés e adorou-o por terra; tomou o seu filho e saiu, e Eliseu voltou a Gálgala.
+# Graduale
+Olhai, Senhor, para a vossa aliança, e não esqueçais para sempre as almas dos vossos pobres.
+Levantai-vos, Senhor, julgai a vossa causa; lembrai-vos do opróbrio dos vossos servos.
+# Evangelium
+Continuação do santo Evangelho segundo São Lucas
+Naquele tempo, ia Jesus a uma cidade chamada Naim, e iam com ele os seus discípulos e uma grande multidão. Quando chegou perto da porta da cidade, eis que levavam a enterrar um defunto, filho único de sua mãe, que era viúva; e muita gente da cidade a acompanhava. Vendo-a, o Senhor moveu-se de compaixão para com ela e disse-lhe: Não chores. E, aproximando-se, tocou no esquife. Os que o levavam pararam. E ele disse: Jovem, eu te digo: levanta-te. E o que estava morto sentou-se e começou a falar. E Jesus entregou-o à sua mãe. Todos se encheram de temor e glorificavam a Deus, dizendo: Um grande profeta se levantou entre nós, e Deus visitou o seu povo.
+# Offertorium
+Senhor, apressai-vos em ajudar-me; sejam confundidos todos os que pensam mal contra os vossos servos.
+# Secreta
+Purificai-nos, Deus misericordioso, para que as preces da vossa Igreja, que vos são gratas, ao apresentarem piedosos dons, se tornem mais gratas com as almas purificadas.
+# Communio
+Senhor, recordarei somente a vossa justiça; ó Deus, vós me instruístes desde a minha juventude; e até a velhice e a idade avançada, ó Deus, não me abandoneis.
+# Postcommunio
+Aos que recebem os dons celestes, nós vos pedimos, Senhor, não permitais que sirvam para juízo aquilo que provestes para remédio dos vossos fiéis.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Ó Deus, instituidor e guia do vosso povo, afastai os pecados com que é combatido, para que seja sempre agradável a vós e esteja seguro com a vossa proteção.
+
+=== T:Quad4-5
+# Introitus
+A meditação do meu coração esteja sempre na vossa presença: Senhor, meu auxílio e meu redentor.
+Os céus narram a glória de Deus, e o firmamento anuncia a obra das suas mãos.
+=1
+# Oratio
+Ó Deus, que renovais o mundo com sacramentos inefáveis, concedei, nós vos pedimos, que a vossa Igreja progrida nas instituições eternas e não seja privada dos auxílios temporais.
+# Lectio
+Leitura do livro dos Reis
+Naqueles dias, adoeceu o filho da mulher, mãe de família, e a doença era gravíssima, de modo que não ficou nele sopro de vida. Disse, pois, a Elias: Que há entre mim e ti, homem de Deus? Entraste em minha casa para que se lembrassem as minhas iniquidades e para matares o meu filho? E Elias disse-lhe: Dá-me o teu filho. Tomou-o do seu seio, levou-o ao quarto superior onde ele habitava, pô-lo sobre o seu leito e clamou ao Senhor, dizendo: Senhor, meu Deus, até à viúva, em cuja casa de algum modo me sustento, afligiste, matando o seu filho? E estendeu-se e mediu-se sobre o menino três vezes e clamou ao Senhor, dizendo: Senhor, meu Deus, volte, peço-te, a alma deste menino às suas entranhas. O Senhor ouviu a voz de Elias; a alma do menino voltou para dentro dele, e reviveu. Elias tomou o menino, desceu-o do quarto superior para a casa de baixo e entregou-o à mãe, dizendo: Eis que o teu filho vive. Disse a mulher a Elias: Agora, por isto, conheci que és homem de Deus e que a palavra do Senhor na tua boca é verdadeira.
+# Graduale
+É bom confiar no Senhor, mais do que confiar no homem.
+É bom esperar no Senhor, mais do que esperar nos príncipes.
+Senhor, não nos trateis segundo os pecados que cometemos, nem nos retribuais segundo as nossas iniquidades.
+Senhor, não vos lembreis das nossas iniquidades passadas; venham depressa ao nosso encontro as vossas misericórdias, porque estamos reduzidos à extrema miséria. (Aqui se ajoelha)
+Ajudai-nos, ó Deus, nosso Salvador; e pela glória do vosso nome, Senhor, livrai-nos; e perdoai os nossos pecados por amor do vosso nome.
+# Evangelium
+Continuação do santo Evangelho segundo São João
+Naquele tempo, havia um doente, Lázaro, de Betânia, aldeia de Maria e de Marta, sua irmã. ((Maria era a que ungiu o Senhor com perfume e lhe enxugou os pés com os seus cabelos; seu irmão Lázaro estava doente.)) Mandaram, pois, as suas irmãs dizer-lhe: Senhor, eis que o que amas está doente. Ouvindo-o, Jesus disse-lhes: Esta doença não é para a morte, mas para a glória de Deus, para que por ela seja glorificado o Filho de Deus. Jesus amava Marta, e sua irmã Maria, e Lázaro. Quando soube que estava doente, ficou ainda dois dias no mesmo lugar. Depois disse aos seus discípulos: Vamos de novo à Judeia. Disseram-lhe os discípulos: Rabi, há pouco os judeus procuravam apedrejar-te, e de novo vais para lá? Respondeu Jesus: Não são doze as horas do dia? Se alguém andar de dia, não tropeça, porque vê a luz deste mundo; mas, se andar de noite, tropeça, porque a luz não está nele. Disse isto e depois acrescentou: Lázaro, nosso amigo, dorme; mas vou despertá-lo do sono. Disseram, pois, os seus discípulos: Senhor, se dorme, será salvo. Jesus falara da morte dele; mas eles pensaram que falava do repouso do sono. Então Jesus lhes disse claramente: Lázaro morreu; e alegro-me por vós, para que creiais, por não ter estado lá; mas vamos a ele. Disse, então, Tomé, chamado Dídimo, aos condiscípulos: Vamos também nós, para morrermos com ele. Chegou, pois, Jesus e encontrou-o já havia quatro dias no sepulcro. ((Betânia ficava perto de Jerusalém, cerca de quinze estádios.)) Muitos dos judeus tinham vindo a Marta e Maria para as consolar pelo irmão. Marta, quando soube que Jesus vinha, saiu ao seu encontro; Maria, porém, ficou sentada em casa. Disse, pois, Marta a Jesus: Senhor, se tivesses estado aqui, meu irmão não teria morrido; mas também agora sei que tudo o que pedires a Deus, Deus to concederá. Disse-lhe Jesus: Teu irmão ressuscitará. Disse-lhe Marta: Sei que ressuscitará na ressurreição, no último dia. Disse-lhe Jesus: Eu sou a ressurreição e a vida; quem crê em mim, ainda que esteja morto, viverá; e todo o que vive e crê em mim não morrerá eternamente. Crês isto? Disse-lhe ela: Sim, Senhor, eu creio que tu és o Cristo, Filho de Deus vivo, que vieste a este mundo. Dito isto, foi e chamou em silêncio Maria, sua irmã, dizendo: O Mestre está aí e te chama. Ela, quando ouviu, levantou-se depressa e foi ter com ele; pois Jesus ainda não tinha entrado na aldeia, mas estava ainda no lugar onde Marta o encontrara. Os judeus, que estavam com ela em casa e a consolavam, vendo que Maria se levantara depressa e saíra, seguiram-na, dizendo: Vai ao sepulcro para chorar ali. Maria, ao chegar onde estava Jesus, vendo-o, caiu aos seus pés e disse-lhe: Senhor, se tivesses estado aqui, meu irmão não teria morrido. Jesus, quando a viu chorar e chorar também os judeus que vinham com ela, estremeceu em espírito, perturbou-se e disse: Onde o pusestes? Disseram-lhe: Senhor, vem e vê. E Jesus chorou. Disseram, pois, os judeus: Vede como o amava. Alguns deles, porém, disseram: Não podia este, que abriu os olhos do cego de nascença, fazer que este não morresse? Jesus, de novo estremecendo em si mesmo, foi ao sepulcro. Era uma gruta, e uma pedra estava posta sobre ela. Disse Jesus: Tirai a pedra. Disse-lhe Marta, irmã do morto: Senhor, já cheira mal, pois já são quatro dias. Disse-lhe Jesus: Não te disse que, se creres, verás a glória de Deus? Tiraram, pois, a pedra; Jesus, levantando os olhos ao alto, disse: Pai, dou-te graças porque me ouviste. Eu sabia que sempre me ouves, mas disse isto por causa do povo que me rodeia, para que creiam que tu me enviaste. Dito isto, clamou em alta voz: Lázaro, vem para fora. E logo saiu o que estivera morto, atado os pés e as mãos com faixas, e o seu rosto envolvido num sudário. Disse-lhes Jesus: Desatai-o e deixai-o ir. Muitos, pois, dos judeus que tinham vindo a Maria e a Marta e viram o que Jesus fez creram nele.
+# Offertorium
+Vós salvareis o povo humilde, Senhor, e humilhareis os olhos dos soberbos; porque quem é Deus fora de vós, Senhor?
+# Secreta
+Que as ofertas apresentadas, Senhor, nós vos pedimos, nos purifiquem e vos tornem continuamente aplacado para conosco.
+# Communio
+Vendo o Senhor as irmãs de Lázaro chorando junto ao sepulcro, chorou diante dos judeus e exclamou: Lázaro, vem para fora; e saiu, atado de mãos e pés, aquele que estivera morto havia quatro dias.
+# Postcommunio
+Que esta participação do sacramento, nós vos pedimos, Senhor, nos livre sem cessar das nossas próprias culpas e nos proteja de todas as adversidades.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Dai-nos, nós vos pedimos, Deus onipotente, que, conscientes da nossa fraqueza, confiando na vossa força, nos alegremos sempre sob a vossa bondade.
+
+=== T:Quad4-6
+# Introitus
+Vós que tendes sede, vinde às águas, diz o Senhor; e vós que não tendes dinheiro, vinde e bebei com alegria.
+Escuta, meu povo, a minha lei; inclinai o vosso ouvido às palavras da minha boca.
+=1
+# Oratio
+Torne-se, Senhor, nós vos pedimos, pela vossa graça, frutuoso o afeto da nossa devoção; pois então nos aproveitarão os jejuns que assumimos, se forem agradáveis à vossa bondade.
+# Lectio
+Leitura do Profeta Isaías
+Assim diz o Senhor: No tempo favorável eu te ouvi e no dia da salvação te socorri; guardei-te e te constituí em aliança do povo, para que levantasses a terra e possuísses as heranças dissipadas; para que dissesses aos que estão presos: Saí; e aos que estão nas trevas: Aparecei. Pastarão pelos caminhos, e em todas as planícies estarão os seus pastos. Não terão fome nem sede, e não os ferirá o calor nem o sol; porque o que tem compaixão deles os guiará e os levará às fontes de água. Farei de todos os meus montes um caminho, e as minhas veredas serão elevadas. Eis que estes virão de longe, e eis que aqueles do norte e do mar, e estes da terra do sul. Louvai, ó céus, e exulta, ó terra; montes, rompei em louvor; porque o Senhor consolou o seu povo e terá compaixão dos seus pobres. E disse Sião: O Senhor me abandonou, e o Senhor se esqueceu de mim. Acaso pode uma mulher esquecer-se do seu filho, para não ter compaixão do fruto do seu ventre? E ainda que ela se esquecesse, eu não me esquecerei de ti, diz o Senhor onipotente.
+# Graduale
+A vós, Senhor, foi abandonado o pobre; ao órfão vós sereis auxílio.
+Por que, Senhor, vos afastastes para longe e desprezais nas ocasiões oportunas, na tribulação? Enquanto o ímpio se ensoberbece, o pobre é queimado.
+# Evangelium
+Continuação do santo Evangelho segundo São João
+Naquele tempo, falou Jesus às multidões dos judeus, dizendo: Eu sou a luz do mundo; quem me segue não anda nas trevas, mas terá a luz da vida. Disseram-lhe, pois, os fariseus: Tu dás testemunho de ti mesmo; o teu testemunho não é verdadeiro. Respondeu Jesus e disse-lhes: Ainda que eu dê testemunho de mim mesmo, o meu testemunho é verdadeiro, porque sei de onde vim e para onde vou; vós, porém, não sabeis de onde venho nem para onde vou. Vós julgais segundo a carne; eu não julgo ninguém; e, se eu julgo, o meu juízo é verdadeiro, porque não estou só, mas eu e o Pai que me enviou. E na vossa lei está escrito que o testemunho de dois homens é verdadeiro. Eu sou o que dou testemunho de mim mesmo, e dá testemunho de mim o Pai que me enviou. Diziam-lhe, pois: Onde está o teu Pai? Respondeu Jesus: Nem a mim conheceis nem a meu Pai; se me conhecêsseis, talvez conhecêsseis também a meu Pai. Estas palavras disse Jesus no gazofilácio, ensinando no templo; e ninguém o prendeu, porque ainda não chegara a sua hora.
+# Offertorium
+O Senhor tornou-se o meu firmamento, o meu refúgio e o meu libertador; e esperarei nele.
+# Secreta
+Aplacai-vos, Senhor, nós vos pedimos, recebendo as nossas oblações, e obrigai propício a voltar-se para vós as nossas vontades, mesmo rebeldes.
+# Communio
+O Senhor me governa, e nada me faltará; num lugar de pastagem ali me colocou; conduziu-me junto às águas do repouso.
+# Postcommunio
+Purifiquem-nos, nós vos pedimos, Senhor, os vossos santos mistérios e, pela sua ação, nos tornem agradáveis a vós.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Ó Deus, que preferis ter misericórdia dos que esperam em vós a irar-vos, dai-nos chorar dignamente os males que cometemos, para que mereçamos encontrar a graça da vossa consolação.
 
 === T:Quad5-0
 # Introitus
@@ -307,3 +1488,186 @@ Estes dons, Senhor, nós vos pedimos, desatem os laços da nossa maldade e nos a
 Este é o corpo que será entregue por vós; este cálice é o novo Testamento no meu sangue, diz o Senhor; fazei isto, todas as vezes que o receberdes, em memória de mim.
 # Postcommunio
 Assisti-nos, Senhor nosso Deus, e defendei com auxílios perpétuos aqueles que restaurastes com os vossos mistérios.
+
+=== T:Quad5-1
+# Introitus
+Tende piedade de mim, Senhor, porque o homem me pisoteou; o dia inteiro, guerreando-me, me oprimiu.
+Pisaram-me os meus inimigos o dia inteiro, porque muitos combatem contra mim.
+=1
+# Oratio
+Santificai, nós vos pedimos, Senhor, os nossos jejuns e concedei-nos propício o perdão de todas as culpas.
+# Lectio
+Leitura do Profeta Jonas
+Naqueles dias, foi dirigida a palavra do Senhor ao profeta Jonas pela segunda vez, dizendo: Levanta-te e vai a Nínive, a grande cidade, e prega nela a pregação que eu te digo. Levantou-se Jonas e foi a Nínive, segundo a palavra do Senhor. Nínive era uma grande cidade, de três dias de caminho. Começou Jonas a entrar na cidade, um dia de caminho, e clamou e disse: Ainda quarenta dias, e Nínive será destruída. Os homens de Nínive creram em Deus, proclamaram jejum e vestiram-se de saco, do maior ao menor. A palavra chegou ao rei de Nínive; ele levantou-se do seu trono, tirou de si o manto, cobriu-se de saco e sentou-se na cinza. E fez proclamar e dizer em Nínive, por ordem do rei e dos seus príncipes: Homens, animais, bois e rebanhos não provem coisa alguma, não pastem nem bebam água. Cubram-se de saco homens e animais, e clamem ao Senhor com força, e converta-se cada um do seu mau caminho e da iniquidade que há nas suas mãos. Quem sabe se Deus se voltará e perdoará, e se desviará do furor da sua ira, e não pereceremos? E Deus viu as suas obras, que se converteram do seu mau caminho; e o Senhor, nosso Deus, teve compaixão do seu povo.
+# Graduale
+Ó Deus, ouvi a minha oração; atendei às palavras da minha boca.
+Ó Deus, salvai-me pelo vosso nome e livrai-me pelo vosso poder.
+Senhor, não nos trateis segundo os pecados que cometemos, nem nos retribuais segundo as nossas iniquidades.
+Senhor, não vos lembreis das nossas iniquidades passadas; venham depressa ao nosso encontro as vossas misericórdias, porque estamos reduzidos à extrema miséria. (Aqui se ajoelha)
+Ajudai-nos, ó Deus, nosso Salvador; e pela glória do vosso nome, Senhor, livrai-nos; e perdoai os nossos pecados por amor do vosso nome.
+# Evangelium
+Continuação do santo Evangelho segundo São João
+Naquele tempo, os príncipes e os fariseus enviaram guardas para prender Jesus. Disse-lhes, pois, Jesus: Ainda estou convosco por pouco tempo, e vou para aquele que me enviou. Procurar-me-eis e não me encontrareis; e onde eu estou, vós não podeis vir. Disseram, pois, os judeus entre si: Aonde irá este que não o encontraremos? Irá porventura para a dispersão dos gentios e ensinará os gentios? Que palavra é esta que disse: Procurar-me-eis e não me encontrareis; e onde eu estou, vós não podeis vir? No último dia, o grande dia da festa, estava Jesus de pé e clamava, dizendo: Se alguém tem sede, venha a mim e beba. Quem crê em mim, como diz a Escritura, do seu ventre correrão rios de água viva. Disse isto do Espírito que haviam de receber os que cressem nele.
+# Offertorium
+Voltai-vos, Senhor, e livrai a minha alma; salvai-me pela vossa misericórdia.
+# Secreta
+Concedei-nos, Senhor, nosso Deus, que esta hóstia salutar seja purificação dos nossos delitos e propiciação da vossa majestade.
+# Communio
+O Senhor dos exércitos é o próprio Rei da glória.
+# Postcommunio
+Que a participação salutar do vosso sacramento, nós vos pedimos, Senhor, nos conceda purificação e remédio.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Dai, nós vos pedimos, Senhor, ao vosso povo a saúde da alma e do corpo, para que, perseverando nas boas obras, mereça ser sempre defendido pela vossa proteção.
+
+=== T:Quad5-2
+# Introitus
+Espera o Senhor, age com valentia; fortaleça-se o teu coração e espera o Senhor.
+O Senhor é a minha luz e a minha salvação: a quem temerei?
+=1
+# Oratio
+Sejam-vos agradáveis, Senhor, nós vos pedimos, os nossos jejuns, que, expiando-nos, nos tornem dignos da vossa graça e nos conduzam aos remédios eternos.
+# Lectio
+Leitura do Profeta Daniel
+Naqueles dias, os babilônios reuniram-se em torno do rei e disseram-lhe: Entrega-nos Daniel, que destruiu Bel e matou o dragão; senão, mataremos a ti e à tua casa. Viu o rei que se lançavam violentamente contra ele e, forçado pela necessidade, entregou-lhes Daniel. Lançaram-no na cova dos leões, e ali esteve seis dias. Na cova havia sete leões, e davam-lhes cada dia dois corpos e duas ovelhas; mas então não lhes foram dados, para que devorassem Daniel. Estava Habacuc, profeta, na Judeia, e tinha cozido um guisado e feito em pedaços pão numa tigela; e ia ao campo para levá-lo aos ceifeiros. Disse o Anjo do Senhor a Habacuc: Leva o almoço que tens a Babilônia, a Daniel, que está na cova dos leões. Disse Habacuc: Senhor, nunca vi Babilônia e não conheço a cova. O Anjo do Senhor agarrou-o pelo alto da cabeça e levou-o, pelo cabelo da cabeça, e pô-lo em Babilônia sobre a cova, com o ímpeto do seu espírito. E Habacuc clamou, dizendo: Daniel, servo de Deus, toma o almoço que Deus te enviou. Disse Daniel: Lembraste-te de mim, ó Deus, e não abandonaste os que te amam. Levantando-se Daniel, comeu. O Anjo do Senhor restituiu logo Habacuc ao seu lugar. Veio, pois, o rei no sétimo dia para chorar Daniel; chegou à cova, olhou para dentro, e eis que Daniel estava sentado no meio dos leões. E o rei exclamou em alta voz: Grande és, Senhor, Deus de Daniel. E tirou-o da cova dos leões. Aqueles que haviam sido a causa da sua perdição, fê-los lançar na cova, e foram devorados num instante diante dele. Então disse o rei: Temam o Deus de Daniel todos os habitantes de toda a terra, porque ele é o salvador, que faz sinais e prodígios na terra, que livrou Daniel da cova dos leões.
+# Graduale
+Discerni a minha causa, Senhor; livrai-me do homem iníquo e enganador.
+Enviai a vossa luz e a vossa verdade; elas me conduziram e me levaram ao vosso santo monte.
+# Evangelium
+Continuação do santo Evangelho segundo São João
+Naquele tempo, andava Jesus pela Galileia, pois não queria andar pela Judeia, porque os judeus procuravam matá-lo. Estava próxima a festa dos judeus, a dos Tabernáculos. Disseram-lhe, pois, os seus irmãos: Sai daqui e vai à Judeia, para que também os teus discípulos vejam as obras que fazes. Pois ninguém faz algo em oculto e procura ele mesmo ser conhecido em público; se fazes estas coisas, manifesta-te ao mundo. Nem os seus irmãos criam nele. Disse-lhes, pois, Jesus: O meu tempo ainda não chegou; o vosso tempo está sempre pronto. O mundo não pode odiar-vos; mas a mim odeia, porque eu dou testemunho dele de que as suas obras são más. Subi vós a esta festa; eu não subo a esta festa, porque o meu tempo ainda não se cumpriu. Dito isto, ficou ele na Galileia. Mas, depois que os seus irmãos subiram, subiu também ele à festa, não publicamente, mas como em oculto. Os judeus procuravam-no, pois, na festa e diziam: Onde está ele? E havia grande murmúrio entre a multidão a seu respeito. Alguns diziam: É bom. Outros diziam: Não, mas seduz as multidões. Ninguém, contudo, falava dele abertamente, por medo dos judeus.
+# Offertorium
+Esperem em vós todos os que conhecem o vosso nome, Senhor, porque não abandonais os que vos procuram; cantai ao Senhor que habita em Sião, porque não se esqueceu das orações dos pobres.
+# Secreta
+Levamos-vos, Senhor, hóstias para serem imoladas, que signifiquem a consolação temporal, para que não desesperemos das promessas eternas.
+# Communio
+Redimi-me, Deus de Israel, de todas as minhas angústias.
+# Postcommunio
+Concedei, nós vos pedimos, Deus onipotente, que, praticando continuamente as coisas divinas, mereçamos aproximar-nos dos dons celestes.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Dai-nos, nós vos pedimos, Senhor, a perseverança no serviço da vossa vontade, para que, nos nossos dias, o povo que vos serve aumente em mérito e em número.
+
+=== T:Quad5-3
+# Introitus
+Meu libertador dentre as nações irascíveis, dos que se levantam contra mim me exaltareis; do homem iníquo me arrancareis, Senhor.
+Amar-vos-ei, Senhor, minha força; o Senhor é o meu firmamento, o meu refúgio e o meu libertador.
+=1
+# Oratio
+Santificado este jejum, ó Deus misericordioso, iluminai os corações dos vossos fiéis e, a quem concedeis o afeto da devoção, dai benigno piedoso ouvido aos que suplicam.
+# Lectio
+Leitura do livro do Levítico
+Naqueles dias, falou o Senhor a Moisés, dizendo: Fala a toda a assembleia dos filhos de Israel e dize-lhes: Eu sou o Senhor, vosso Deus. Não furtareis. Não mentireis, nem engane cada um o seu próximo. Não jurarás falso em meu nome, nem profanarás o nome do teu Deus. Eu sou o Senhor. Não caluniarás o teu próximo, nem o oprimirás pela violência. Não ficará contigo até de manhã o salário do teu empregado. Não amaldiçoarás o surdo, nem porás tropeço diante do cego; mas temerás o Senhor teu Deus, porque eu sou o Senhor. Não farás o que é iníquo, nem julgarás injustamente. Não terás consideração pela pessoa do pobre, nem honrarás a face do poderoso. Julga com justiça o teu próximo. Não serás caluniador nem intrigante no povo. Não te levantarás contra o sangue do teu próximo. Eu sou o Senhor. Não odiarás o teu irmão no teu coração, mas repreende-o publicamente, para que não tenhas pecado por causa dele. Não procurarás vingança, nem guardarás lembrança da injúria dos teus concidadãos. Amarás o teu amigo como a ti mesmo. Eu sou o Senhor. Guardai as minhas leis. Pois eu sou o Senhor, vosso Deus.
+# Graduale
+Exaltar-vos-ei, Senhor, porque me acolhestes e não permitistes que os meus inimigos se alegrassem sobre mim.
+Senhor, meu Deus, clamei a vós, e me curastes; Senhor, tirastes a minha alma do inferno, salvastes-me dos que descem à cova.
+Senhor, não nos trateis segundo os pecados que cometemos, nem nos retribuais segundo as nossas iniquidades.
+Senhor, não vos lembreis das nossas iniquidades passadas; venham depressa ao nosso encontro as vossas misericórdias, porque estamos reduzidos à extrema miséria. (Aqui se ajoelha)
+Ajudai-nos, ó Deus, nosso Salvador; e pela glória do vosso nome, Senhor, livrai-nos; e perdoai os nossos pecados por amor do vosso nome.
+# Evangelium
+Continuação do santo Evangelho segundo São João
+Naquele tempo, celebrou-se em Jerusalém a festa da Dedicação; era inverno. E Jesus andava no templo, no pórtico de Salomão. Rodearam-no, pois, os judeus e diziam-lhe: Até quando nos manténs em suspense? Se tu és o Cristo, dize-nos abertamente. Respondeu-lhes Jesus: Falo-vos, e não credes; as obras que faço em nome de meu Pai, essas dão testemunho de mim; mas vós não credes, porque não sois das minhas ovelhas. As minhas ovelhas ouvem a minha voz; eu as conheço, e elas me seguem; e eu lhes dou a vida eterna, e não perecerão para sempre, e ninguém as arrebatará da minha mão. O que meu Pai me deu é maior do que tudo, e ninguém pode arrebatar da mão de meu Pai. Eu e o Pai somos um. Tomaram de novo pedras os judeus para o apedrejar. Respondeu-lhes Jesus: Mostrei-vos muitas obras boas da parte de meu Pai; por qual delas me apedrejais? Responderam-lhe os judeus: Não te apedrejamos por uma obra boa, mas por blasfêmia; porque tu, sendo homem, te fazes Deus. Respondeu-lhes Jesus: Não está escrito na vossa lei: Eu disse: Sois deuses? Se chamou deuses àqueles a quem foi dirigida a palavra de Deus - e a Escritura não pode ser anulada -, àquele que o Pai santificou e enviou ao mundo vós dizeis: Blasfemas, porque disse: Sou Filho de Deus? Se não faço as obras de meu Pai, não creiais em mim. Mas, se as faço, ainda que não queirais crer em mim, crede nas obras, para que conheçais e acrediteis que o Pai está em mim e eu no Pai.
+# Offertorium
+Livrai-me dos meus inimigos, meu Deus, e dos que se levantam contra mim defendei-me, Senhor.
+# Secreta
+Concedei, Deus misericordioso, que vos ofereçamos com sincera obediência as hóstias de propiciação e de louvor.
+# Communio
+Lavarei as minhas mãos entre os inocentes e rodearei o vosso altar, Senhor, para ouvir a voz do vosso louvor e narrar todas as vossas maravilhas.
+# Postcommunio
+Recebida a bênção do dom celeste, suplicantes vos pedimos, Deus onipotente, que isto mesmo seja para nós causa de sacramento e de salvação.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Assisti às nossas súplicas, Deus onipotente, e, a quem concedeis a confiança de esperar a vossa bondade, dai benigno o efeito da vossa costumada misericórdia.
+
+=== T:Quad5-4
+# Introitus
+Tudo o que nos fizestes, Senhor, o fizestes com verdadeiro juízo, porque pecamos contra vós e não obedecemos aos vossos mandamentos; mas dai glória ao vosso nome e tratai-nos segundo a multidão da vossa misericórdia.
+Bem-aventurados os que são irrepreensíveis no caminho, que andam na lei do Senhor.
+=1
+# Oratio
+Concedei, nós vos pedimos, Deus onipotente, que a dignidade da condição humana, ferida pela imoderação, seja reformada pelo cuidado de uma sobriedade medicinal.
+# Lectio
+Leitura do Profeta Daniel
+Naqueles dias, Azarias orou ao Senhor, dizendo: Senhor, nosso Deus, não nos entregueis para sempre, nós vos pedimos, por causa do vosso nome, e não dissipeis a vossa aliança; nem retireis de nós a vossa misericórdia, por amor de Abraão, vosso amado, de Isaac, vosso servo, e de Israel, vosso santo; a quem falastes, prometendo que multiplicaríeis a sua descendência como as estrelas do céu e como a areia que está na praia do mar; porque, Senhor, fomos diminuídos mais do que todas as nações e estamos hoje humilhados em toda a terra por causa dos nossos pecados. E não há neste tempo príncipe, nem chefe, nem profeta, nem holocausto, nem sacrifício, nem oblação, nem incenso, nem lugar de primícias diante de vós, para podermos encontrar a vossa misericórdia; mas sejamos acolhidos com ânimo contrito e espírito de humildade. Como em holocausto de carneiros e de touros e como em milhares de cordeiros gordos, assim seja hoje o nosso sacrifício diante de vós, para que vos agrade; porque não há confusão para os que confiam em vós. E agora seguimos-vos de todo o coração, tememos-vos e buscamos a vossa face. Não nos confundais, mas tratai-nos segundo a vossa mansidão e segundo a multidão da vossa misericórdia. Livrai-nos com as vossas maravilhas e dai glória ao vosso nome, Senhor; sejam confundidos todos os que mostram males aos vossos servos; sejam confundidos em todo o seu poder, e seja quebrada a sua força; e saibam que vós sois o Senhor, o único Deus, glorioso sobre toda a terra, Senhor, nosso Deus.
+# Graduale
+Levai hóstias e entrai nos seus átrios; adorai o Senhor no seu santo átrio.
+O Senhor descobriu os bosques densos; e no seu templo todos dirão a sua glória.
+# Evangelium
+Continuação do santo Evangelho segundo São Lucas
+Naquele tempo, um dos fariseus rogava a Jesus que comesse com ele. Entrando em casa do fariseu, pôs-se à mesa. E eis que uma mulher, que era pecadora na cidade, ao saber que ele estava à mesa em casa do fariseu, trouxe um vaso de alabastro com perfume; e, de pé atrás, junto aos seus pés, começou a regar-lhe os pés com lágrimas, e enxugava-os com os cabelos da sua cabeça, e beijava-lhe os pés e ungia-os com o perfume. Vendo isto o fariseu que o convidara, disse consigo: Se este fosse profeta, saberia certamente quem e qual é a mulher que o toca, pois é pecadora. E, respondendo, Jesus disse-lhe: Simão, tenho uma coisa a dizer-te. Ele disse: Mestre, fala. Um credor tinha dois devedores: um devia quinhentos denários, e o outro cinquenta. Não tendo eles com que pagar, perdoou a ambos. Qual deles, pois, o amará mais? Respondendo Simão, disse: Julgo que aquele a quem perdoou mais. Ele disse-lhe: Julgaste bem. E, voltando-se para a mulher, disse a Simão: Vês esta mulher? Entrei em tua casa, não me deste água para os pés; esta, porém, regou-me os pés com lágrimas e enxugou-os com os seus cabelos. Não me deste beijo; esta, porém, desde que entrou, não cessou de beijar-me os pés. Não ungiste a minha cabeça com óleo; esta, porém, ungiu-me os pés com perfume. Por isso te digo: Perdoados lhe são os seus muitos pecados, porque amou muito. Mas aquele a quem menos se perdoa, menos ama. Disse então a ela: Perdoados te são os pecados. E os que estavam à mesa com ele começaram a dizer entre si: Quem é este que até perdoa pecados? Disse, porém, à mulher: A tua fé te salvou; vai em paz.
+# Offertorium
+Junto aos rios de Babilônia, ali nos sentamos e choramos, lembrando-nos de ti, ó Sião.
+# Secreta
+Senhor, nosso Deus, que mandastes que, dentre estas criaturas que criastes para o auxílio da nossa fragilidade, fossem também oferecidos ao vosso nome os dons, concedei, nós vos pedimos, que sejam para nós auxílio da vida presente e sacramento da eternidade.
+# Communio
+Lembrai-vos, Senhor, da palavra dada ao vosso servo, na qual me destes esperança; ela me consolou na minha humilhação.
+# Postcommunio
+O que recebemos pela boca, Senhor, recebamo-lo com mente pura, e do dom temporal nos venha remédio eterno.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Sede propício, nós vos pedimos, Senhor, ao vosso povo, para que, rejeitando o que vos desagrada, se encha antes das delícias dos vossos mandamentos.
+
+=== T:Quad5-5
+# Introitus
+Tende piedade de mim, Senhor, porque estou na tribulação; livrai-me e arrancai-me das mãos dos meus inimigos e dos que me perseguem; Senhor, não serei confundido, porque vos invoquei.
+Em vós, Senhor, esperei, não serei confundido para sempre; pela vossa justiça livrai-me.
+=1
+# Oratio
+Infundi benigno, nós vos pedimos, Senhor, a vossa graça nos nossos corações, para que, refreando os nossos pecados com voluntária penitência, sejamos mortificados antes temporalmente do que destinados aos suplícios eternos.
+# Lectio
+Leitura do Profeta Jeremias
+Naqueles dias, disse Jeremias: Senhor, todos os que te abandonam serão confundidos; os que se afastam de ti serão escritos na terra, porque abandonaram o Senhor, veia de águas vivas. Cura-me, Senhor, e serei curado; salva-me, e serei salvo, porque tu és o meu louvor. Eis que eles me dizem: Onde está a palavra do Senhor? Venha. E eu não me perturbei, seguindo-te, pastor; e o dia do homem não desejei, tu o sabes. O que saiu dos meus lábios foi reto diante de ti. Não sejas tu um terror para mim; tu és a minha esperança no dia da aflição. Sejam confundidos os que me perseguem, e não seja eu confundido; espantem-se eles, e não me espante eu. Traze sobre eles o dia da aflição e destrói-os com dupla destruição, Senhor, nosso Deus.
+# Graduale
+Os meus inimigos falavam-me pacificamente, e na ira eram-me molestos.
+Vistes, Senhor, não vos caleis; não vos afasteis de mim.
+Senhor, não nos trateis segundo os pecados que cometemos, nem nos retribuais segundo as nossas iniquidades.
+Senhor, não vos lembreis das nossas iniquidades passadas; venham depressa ao nosso encontro as vossas misericórdias, porque estamos reduzidos à extrema miséria. (Aqui se ajoelha)
+Ajudai-nos, ó Deus, nosso Salvador; e pela glória do vosso nome, Senhor, livrai-nos; e perdoai os nossos pecados por amor do vosso nome.
+# Evangelium
+Continuação do santo Evangelho segundo São João
+Naquele tempo, os pontífices e os fariseus reuniram conselho contra Jesus e diziam: Que fazemos, pois este homem faz muitos sinais? Se o deixarmos assim, todos crerão nele, e virão os romanos e tomarão o nosso lugar e a nossa nação. Um deles, chamado Caifás, sendo pontífice naquele ano, disse-lhes: Vós nada sabeis, nem pensais que vos convém que um só homem morra pelo povo e não pereça toda a nação. Isto, porém, não o disse de si mesmo; mas, sendo pontífice naquele ano, profetizou que Jesus havia de morrer pela nação, e não só pela nação, mas também para reunir em um só os filhos de Deus que andavam dispersos. Desde aquele dia, pois, resolveram matá-lo. Jesus, por isso, já não andava publicamente entre os judeus, mas retirou-se para a região vizinha do deserto, para uma cidade chamada Efraim, e ali permanecia com os seus discípulos.
+# Offertorium
+Bendito sois, Senhor; ensinai-me as vossas justificações e não me entregueis aos soberbos que me caluniam; e responderei aos que me insultam.
+# Secreta
+Concedei-nos, Deus misericordioso, que mereçamos servir sempre dignamente aos vossos altares e ser salvos pela sua participação perpétua.
+# Communio
+Não me entregueis, Senhor, às almas dos que me perseguem, porque se levantaram contra mim testemunhas iníquas, e a iniquidade mentiu a si mesma.
+# Postcommunio
+Oferecido o sacrifício, Senhor, não nos abandone a vossa tutela perpétua e afaste sempre de nós tudo o que é nocivo.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Concedei, nós vos pedimos, Deus onipotente, que nós, que buscamos a graça da vossa proteção, libertados de todos os males, vos sirvamos com ânimo seguro.
+
+=== T:Quad5-6
+# Introitus
+Tende piedade de mim, Senhor, porque estou na tribulação; livrai-me e arrancai-me das mãos dos meus inimigos e dos que me perseguem; Senhor, não serei confundido, porque vos invoquei.
+Em vós, Senhor, esperei, não serei confundido para sempre; pela vossa justiça livrai-me.
+=1
+# Oratio
+Progrida, nós vos pedimos, Senhor, o povo a vós consagrado no afeto de piedosa devoção, para que, instruído pelas sagradas ações, quanto mais agradável se torna à vossa majestade, tanto mais seja enriquecido com dons maiores.
+# Lectio
+Leitura do Profeta Jeremias
+Naqueles dias, disseram os ímpios uns aos outros: Vinde, e tramemos contra o justo; pois não perecerá a lei do sacerdote, nem o conselho do sábio, nem a palavra do profeta; vinde, e firamo-lo com a língua, e não atendamos a nenhuma das suas palavras. Atendei-me, Senhor, e ouvi a voz dos meus adversários. Acaso se paga o bem com o mal, porque cavaram uma cova para a minha alma? Lembrai-vos de que estive diante de vós para falar-lhes bem e para afastar deles a vossa indignação. Por isso, entregai os seus filhos à fome e lançai-os ao poder da espada; fiquem as suas mulheres sem filhos e viúvas; sejam os seus maridos mortos de morte; os seus jovens sejam trespassados pela espada na batalha. Ouça-se o clamor das suas casas; pois trareis de repente sobre eles o salteador, porque cavaram uma cova para me prender e esconderam laços para os meus pés. Vós, porém, Senhor, conheceis todo o seu conselho contra mim para a morte; não perdoeis a sua iniquidade, e o seu pecado não seja apagado da vossa presença. Caiam diante de vós; no tempo do vosso furor, tratai-os assim, Senhor, nosso Deus.
+# Graduale
+Os meus inimigos falavam-me pacificamente, e na ira eram-me molestos.
+Vistes, Senhor, não vos caleis; não vos afasteis de mim.
+# Evangelium
+Continuação do santo Evangelho segundo São João
+Naquele tempo, os príncipes dos sacerdotes resolveram matar também Lázaro, porque muitos dos judeus, por causa dele, iam-se e criam em Jesus. No dia seguinte, a grande multidão que viera à festa, ouvindo que Jesus vinha a Jerusalém, tomou ramos de palmeira e saiu-lhe ao encontro, e clamava: Hosana, bendito o que vem em nome do Senhor, o Rei de Israel. E Jesus achou um jumentinho e sentou-se nele, como está escrito: Não temas, filha de Sião; eis que vem o teu Rei, sentado sobre o filhote de uma jumenta. Isto, os seus discípulos não compreenderam a princípio; mas, quando Jesus foi glorificado, então se lembraram de que isto estava escrito dele, e que isto lhe tinham feito. Dava, pois, testemunho a multidão que estava com ele quando chamou Lázaro do sepulcro e o ressuscitou dos mortos. Por isso também a multidão lhe saiu ao encontro, porque ouvira que ele fizera este sinal. Disseram, pois, os fariseus entre si: Vedes que nada conseguimos? Eis que o mundo todo foi atrás dele. Havia alguns gentios entre os que tinham subido para adorar na festa. Estes, pois, aproximaram-se de Filipe, que era de Betsaida da Galileia, e rogavam-lhe, dizendo: Senhor, queremos ver Jesus. Veio Filipe e disse a André; André e Filipe, por sua vez, disseram a Jesus. Jesus respondeu-lhes, dizendo: Chegou a hora em que será glorificado o Filho do homem. Em verdade, em verdade vos digo: se o grão de trigo, caindo na terra, não morrer, fica só; mas, se morrer, produz muito fruto. Quem ama a sua alma, perdê-la-á; e quem odeia a sua alma neste mundo, guarda-a para a vida eterna. Se alguém me serve, siga-me; e onde eu estou, ali estará também o meu servo. Se alguém me servir, meu Pai o honrará. Agora a minha alma está perturbada. E que direi? Pai, salva-me desta hora. Mas foi para esta hora que vim. Pai, glorifica o teu nome. Veio, então, uma voz do céu: Já o glorifiquei e de novo o glorificarei. A multidão, que estava presente e ouvira, dizia que fora um trovão. Outros diziam: Um Anjo lhe falou. Respondeu Jesus e disse: Não foi por mim que veio esta voz, mas por vossa causa. Agora é o juízo deste mundo; agora o príncipe deste mundo será lançado fora. E eu, quando for levantado da terra, atrairei tudo a mim. - Dizia isto para significar de que morte havia de morrer. - Respondeu-lhe a multidão: Nós ouvimos da lei que o Cristo permanece para sempre; como dizes tu: É preciso que o Filho do homem seja levantado? Quem é este Filho do homem? Disse-lhes, então, Jesus: Ainda por um pouco a luz está em vós. Andai enquanto tendes a luz, para que as trevas não vos apanhem; e quem anda nas trevas não sabe para onde vai. Enquanto tendes a luz, crede na luz, para que sejais filhos da luz. Disse isto Jesus, e retirou-se e escondeu-se deles.
+# Offertorium
+Bendito sois, Senhor; ensinai-me as vossas justificações e não me entregueis aos soberbos que me caluniam; e responderei aos que me insultam.
+# Secreta
+Absolvei-nos propício, nós vos pedimos, Senhor, de todas as culpas e perigos, a nós que fazeis participantes de tão grande mistério.
+# Communio
+Não me entregueis, Senhor, às almas dos que me perseguem, porque se levantaram contra mim testemunhas iníquas, e a iniquidade mentiu a si mesma.
+# Postcommunio
+Saciados com a generosidade do dom divino, nós vos pedimos, Senhor, nosso Deus, que vivamos sempre pela sua participação.
+# Super populum
+Oremos.
+Humilhai as vossas cabeças diante de Deus.
+Proteja, nós vos pedimos, Senhor, a vossa destra o povo que vos suplica e, purificado, o instrua dignamente, para que, pela consolação presente, progrida para os bens futuros.
