@@ -4,6 +4,14 @@
    estante e trilhas vêm sempre do `store` de cada aparelho. Nenhuma fala de pregador é transcrita (princípio 6):
    pregações são só links de busca no YouTube. */
 
+/* Componentes reutilizáveis: estado vazio (.vazio) e esqueleto de carregamento (.esqueleto). Só declarações. */
+function vazioHTML(titulo, frase, acao, mini) {
+  return '<div class="vazio' + (mini ? ' mini' : '') + '"><span class="orn" aria-hidden="true">❦</span><div class="tx"><h3>' + titulo + '</h3><p>' + frase + '</p></div>' + (acao || '') + '</div>';
+}
+function esqueletoHTML(n) {
+  return '<div class="esqueleto" role="status" aria-busy="true"><span class="sr">Carregando…</span>' + '<i></i>'.repeat(n || 3) + '</div>';
+}
+
 /* ---------- Estado de vida ---------- */
 const ESTADOS = [['solteiro', 'Solteiro'], ['namorando', 'Namorando'], ['casado', 'Casado'], ['discernimento', 'Discernimento vocacional (sacerdócio)']];
 const estadoDeVida = () => { const e = store.get('estado', ''); return ESTADOS.some(x => x[0] === e) ? e : ''; };
@@ -258,7 +266,7 @@ function fmCatecismoHTML() {
     <p class="muted">A doutrina cristã em perguntas e respostas. O texto original é italiano, em domínio público; a tradução para o português é de apoio, feita para este app. O nº é a numeração do app, na ordem do livro, e não a numeração oficial. As normas disciplinares são as de 1905 (jejum de Advento, abstinência também aos sábados, idades do jejum, tempos de núpcias, jejum eucarístico desde a meia-noite). O app segue a disciplina tradicional do Código de 1917, com o jejum eucarístico de Pio XII (1957), explicada na aba Jejum; onde as duas diferem, as perguntas trazem um aviso.</p>
     <div class="seg" role="group" aria-label="Idioma do Catecismo" id="catLangSeg"><button type="button" data-act="catlang" data-v="pt" aria-pressed="${lang === 'pt'}">Português</button><button type="button" data-act="catlang" data-v="it" aria-pressed="${lang === 'it'}">Italiano</button></div></div>`;
   if (!CAT) {
-    return topo + `<div class="folio stack" id="catCarga"><p class="muted" role="status">${FM.catErro ? 'Não foi possível carregar o Catecismo agora (talvez sem conexão).' : 'Carregando o Catecismo...'}</p>${FM.catErro ? '<div><button type="button" class="btn" data-act="catretry">Tentar de novo</button></div>' : ''}</div>`;
+    return topo + `<div class="folio stack" id="catCarga">${FM.catErro ? '<p class="muted" role="status">Não foi possível carregar o Catecismo agora (talvez sem conexão).</p>' : esqueletoHTML(5)}${FM.catErro ? '<div><button type="button" class="btn" data-act="catretry">Tentar de novo</button></div>' : ''}</div>`;
   }
   /* pergunta do dia */
   const idx = catDoDia(), ini = store.iso('catIni');
@@ -297,7 +305,7 @@ function fmCatBuscaHTML() {
   const q = FM.catBusca.trim();
   if (q.length < 2) return '';
   const r = catBuscar(q);
-  if (!r.length) return '<p class="muted">Nenhuma pergunta encontrada.</p>';
+  if (!r.length) return vazioHTML('Nada encontrado', 'Nenhuma pergunta com essa busca. Tente outra palavra, em português ou em italiano.');
   return `<p class="small muted">${r.length} resultado${r.length === 1 ? '' : 's'}${r.length > 30 ? ' (mostrando os 30 primeiros)' : ''}.</p>` + r.slice(0, 30).map(e => catEntradaHTML(e, true)).join('');
 }
 
@@ -320,7 +328,7 @@ function fmEstanteHTML() {
         <div><button type="submit" class="btn">Acrescentar</button></div></form>
       <div><button type="button" class="btn primario" data-act="estfechar">Pronto</button></div></div>` : '';
   return `<div class="folio stack"><span class="rubrica">A minha estante</span>
-    ${est.length ? `<ul class="list estante">${itens}</ul>` : '<p class="muted">A sua estante está vazia. Marque os livros que você tem, e as trilhas de leitura passam a sugerir só esses livros.</p>'}
+    ${est.length ? `<ul class="list estante">${itens}</ul>` : vazioHTML('Estante vazia', 'A sua estante está vazia. Marque os livros que você tem, e as trilhas de leitura passam a sugerir só esses livros.')}
     ${FM.catalogo ? '' : `<div><button type="button" class="btn${est.length ? '' : ' primario'}" data-act="estabrir">${est.length ? 'Editar a minha estante' : 'Montar a minha estante'}</button></div>`}
     ${cat}</div>`;
 }
