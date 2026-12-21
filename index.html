@@ -144,6 +144,14 @@ b{font-weight:500}
 .fio::before,.fio::after{content:"";flex:1;border-top:var(--bw) solid var(--border)}
 .fio span{font-size:var(--t-md)}
 
+/* Hierarquia de página (como num missal impresso): nível 1 = frontispício e dia; nível 2 = .folio.principal (a única folha com peso:
+   "O que fazer hoje" e, em dia de jejum, o jejum); nível 3 = .secao, seção aberta sem caixa: rubrica, conteúdo e um filete. */
+.secao{border-top:var(--bw) solid var(--border);padding-top:var(--s5)}
+.secao>.rubrica{display:block}
+.secao:not(.stack)>.rubrica{margin-bottom:10px}
+.list.compacta li{padding:6px 0}
+@media (min-width:768px){.duas>.col>.secao:first-child{border-top:0;padding-top:0}}
+
 /* Dia litúrgico (Hoje): filete vertical na cor do tempo */
 .dia{position:relative;padding-left:var(--s5);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s4);align-items:start}
 .dia::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:6px;background:var(--lit-n);border:var(--bw) solid var(--gold);border-radius:1px}
@@ -1771,33 +1779,29 @@ function renderHoje() {
     </div>
 
     </div><div class="col">
-    <div class="folio stack">
-      <span class="rubrica">${diaDeJejum ? 'Jejum e abstinência hoje' : 'Penitência de hoje'}</span>
+    <section class="${diaDeJejum ? 'folio principal stack' : 'secao stack'}" aria-labelledby="hPen">
+      <span class="rubrica" id="hPen">${diaDeJejum ? 'Jejum e abstinência hoje' : 'Penitência de hoje'}</span>
       ${diaDeJejum ? `<div class="fast"><div class="lbl">Disciplina tradicional (Código de 1917)</div><div class="st on">${statusTxt(jt)}</div><p class="small muted">${esc(jt.nota)}</p></div>` : ''}
       <p class="small muted">Penitência sugerida: <b>${esc(pen)}</b> Respeite os limites da sua saúde; penitências maiores, combine com o seu confessor.</p>
-    </div>
+    </section>
 
-    <div class="fio" aria-hidden="true"><span>❦</span></div>
-
-    <div class="folio">
-      <span class="rubrica">Meditação do dia</span>
-      <div class="stack">
-        <h2>${esc(tema.t)}</h2>
-        <p class="${capClasse(tema.d).trim()}">${esc(tema.d)}</p>
-        <p class="small muted">Para estudar: ${esc(tema.ref)}</p>
-        <div class="links small">
-          <a href="${yt('Padre Paulo Ricardo ' + tema.t)}" target="_blank" rel="noopener">Pe. Paulo Ricardo: vídeos sobre "${esc(tema.t)}"</a>
-          <a href="${yt('Dom Lefebvre sermão ' + tema.t)}" target="_blank" rel="noopener">Dom Marcel Lefebvre: sermões sobre o tema</a>
-          <a href="${yt('Padre Leonardo Wagner ' + tema.t)}" target="_blank" rel="noopener">Pe. Leonardo Wagner: vídeos sobre o tema</a>
-        </div>
+    <section class="secao stack" aria-labelledby="hMed">
+      <span class="rubrica" id="hMed">Meditação do dia</span>
+      <h2>${esc(tema.t)}</h2>
+      <p class="${capClasse(tema.d).trim()}">${esc(tema.d)}</p>
+      <p class="small muted">Para estudar: ${esc(tema.ref)}</p>
+      <div class="links small">
+        <a href="${yt('Padre Paulo Ricardo ' + tema.t)}" target="_blank" rel="noopener">Pe. Paulo Ricardo: vídeos sobre "${esc(tema.t)}"</a>
+        <a href="${yt('Dom Lefebvre sermão ' + tema.t)}" target="_blank" rel="noopener">Dom Marcel Lefebvre: sermões sobre o tema</a>
+        <a href="${yt('Padre Leonardo Wagner ' + tema.t)}" target="_blank" rel="noopener">Pe. Leonardo Wagner: vídeos sobre o tema</a>
       </div>
-    </div>
+    </section>
 
-    <div class="folio stack">
-      <span class="rubrica">Próximas datas</span>
-      <ul class="list datas">${marcos(dt, 5).map(([d, t]) => `<li><span>${esc(t)}</span><span class="when">${quando(d, dt)}</span></li>`).join('')}</ul>
+    <section class="secao stack" aria-labelledby="hDatas">
+      <span class="rubrica" id="hDatas">Próximas datas</span>
+      <ul class="list datas compacta">${marcos(dt, 5).map(([d, t]) => `<li><span>${esc(t)}</span><span class="when">${quando(d, dt)}</span></li>`).join('')}</ul>
       <div><a class="btn" href="#calendario">Ver calendário</a></div>
-    </div>
+    </section>
     </div></div>
   </div>`;
   $('#roteiro').addEventListener('change', e => {
@@ -2221,7 +2225,7 @@ function renderJejum() {
   <div class="stack-lg">
     <div class="stack"><span class="rubrica">Jejum, abstinência e penitência</span><h1>O que a disciplina tradicional pede</h1>
       <p class="muted">A disciplina tradicional da Igreja, segundo o Código de Direito Canônico de 1917.</p></div>
-    <div class="folio stack">
+    <div class="folio principal stack">
       <span class="rubrica">Disciplina tradicional (Código de 1917)</span>
       <p><b>Jejum:</b> todos os dias da Quaresma, exceto domingos; Quatro Têmporas; vigílias de Pentecostes, Assunção, Todos os Santos e Natal.</p>
       <p><b>Abstinência de carne:</b> todas as sextas-feiras; Quarta-feira de Cinzas, sextas e sábados da Quaresma; Têmporas e vigílias. Cessa quando cai num dia santo de guarda.</p>
@@ -2231,11 +2235,11 @@ function renderJejum() {
       <p class="small muted">Doença, trabalho pesado ou outra causa grave dispensam. Em caso de dúvida, e para penitências maiores, fale com o confessor.</p>
     </div>
     <div class="grid2" style="align-items:start">
-    <div class="folio">
+    <div class="secao">
       <span class="rubrica">Próximos dias de jejum</span>
       <ul class="list datas">${prox.map(([d, jt, L]) => `<li><span><b>${esc(L.titulo)}</b><br><span class="small muted">${statusTxt(jt)}</span></span><span class="when">${quando(d, hoje)}</span></li>`).join('')}</ul>
     </div>
-    <div class="folio stack">
+    <div class="secao stack">
       <span class="rubrica">Penitências para escolher</span>
       <p class="small muted">Pequenas, discretas e constantes, sempre dentro dos limites da saúde. As maiores, só com o confessor. Em dia de jejum, de doença ou de festa, dispense as de comida.</p>
       <ul class="list">${PENITENCIAS.map(p => `<li><span>${esc(p)}</span></li>`).join('')}</ul>
@@ -2374,7 +2378,7 @@ function renderDevocoes() {
   $('#v-devocoes').innerHTML = `
   <div class="stack-lg">
     <div class="stack"><span class="rubrica">Devoções</span><h1>Totus tuus</h1></div>
-    <div class="folio stack"><span class="rubrica">Consagração a Nossa Senhora (São Luís de Montfort)</span>${montHTML}</div>
+    <div class="folio principal stack"><span class="rubrica">Consagração a Nossa Senhora (São Luís de Montfort)</span>${montHTML}</div>
     <div class="grid2">
       <div class="folio stack"><span class="rubrica">Nove primeiras sextas-feiras</span>
         <p class="small">Comungar em reparação ao Sagrado Coração na primeira sexta de nove meses seguidos.</p>
@@ -2385,7 +2389,7 @@ function renderDevocoes() {
         ${slots(sabados, 5, 'sSabados')}
         <p class="small muted">Próximo: ${dataCurta(ps)} (${emDias(diff(hoje, ps))}).</p></div>
     </div>
-    <div class="folio stack"><span class="rubrica">Reinado Social de Nosso Senhor Jesus Cristo</span>
+    <div class="secao stack"><span class="rubrica">Reinado Social de Nosso Senhor Jesus Cristo</span>
       <p class="capitular">Pio XI instituiu a festa de Cristo Rei em 1925, na encíclica <i>Quas Primas</i>, para lembrar que Cristo deve reinar não só nas almas, mas também nas famílias e na sociedade. A fé não é assunto apenas privado.</p>
       <ul class="list">
         <li><span>Entronizar o Sagrado Coração de Jesus em casa.</span></li>
