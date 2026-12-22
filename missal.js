@@ -356,18 +356,13 @@ function renderMissa() {
 
   el.innerHTML = `
   <div class="stack-lg">
-    <div class="stack">
-      <span class="rubrica">Missal Romano de 1962</span>
-      <h1>${esc(L.titulo)}</h1>
+    ${heroHTML(L.cor, '', `
+      <div class="data">Missal Romano de 1962</div>
+      ${h1HTML(L.titulo)}
       <p class="mlatim"><i>${esc(m.t)}</i></p>
-      <div class="row"><span class="pill">${swatch(L.cor)} ${CORES[L.cor]}</span><span class="pill">${CLASSES[L.classe] || CLASSES[m.c]}</span><span class="pill">${dataCurta(dt)}${dt.getFullYear() !== hoje.getFullYear() ? ' de ' + dt.getFullYear() : ''}</span></div>
-      ${L.santo ? `<p class="small muted">${esc(L.santo)}</p>` : ''}
-    </div>
-    ${temPT ? '' : '<div class="aviso"><p>O Próprio desta Missa ainda está só em latim; a tradução de apoio está em andamento.</p></div>'}
-    ${chave(dt) === '10-12' ? '<div class="aviso"><p>A Missa própria de Nossa Senhora Aparecida (Brasil) não está incluída; abaixo, a Missa do dia.</p></div>' : ''}
-
-    <div class="folio stack">
-      <div class="mnav">
+      <div class="meta"><span>${CORES[L.cor]}</span><span>${CLASSES[L.classe] || CLASSES[m.c]}</span><span>${dataCurta(dt)}${dt.getFullYear() !== hoje.getFullYear() ? ' de ' + dt.getFullYear() : ''}</span></div>
+      ${L.santo ? `<p class="small">${esc(L.santo)}</p>` : ''}
+      <div class="mnav" style="margin-top:8px">
         <button class="btn" type="button" id="mPrev" aria-label="Dia anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <input type="date" id="mData" value="${iso(dt)}" aria-label="Escolher o dia">
         <button class="btn" type="button" id="mNext" aria-label="Dia seguinte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -376,9 +371,14 @@ function renderMissa() {
         <button class="btn" type="button" id="mHoje" ${same(dt, hoje) ? 'disabled' : ''}>Hoje</button>
         <button class="btn" type="button" id="mDom" ${same(dt, proxDom) ? 'disabled' : ''}>${hoje.getDay() === 0 ? 'Domingo' : 'Próximo domingo'}</button>
       </div>
+    `)}
+    ${temPT ? '' : '<div class="aviso"><p>O Próprio desta Missa ainda está só em latim; a tradução de apoio está em andamento.</p></div>'}
+    ${chave(dt) === '10-12' ? '<div class="aviso"><p>A Missa própria de Nossa Senhora Aparecida (Brasil) não está incluída; abaixo, a Missa do dia.</p></div>' : ''}
+
+    ${op.opcoes.length > 1 || c.triduo ? '<div class="stack">' : ''}
       ${op.opcoes.length > 1 ? `<div class="seg" role="group" aria-label="Escolha da Missa" id="mOp">${op.opcoes.map((o, i) => `<button type="button" data-i="${i}" aria-pressed="${o === sel}">${esc(o.rotulo)}</button>`).join('')}</div>` : ''}
       ${c.triduo ? '<p class="small muted">Neste dia a liturgia é própria e vem inteira abaixo, na ordem: não se usa o Ordinário.</p>' : ''}
-    </div>
+    ${op.opcoes.length > 1 || c.triduo ? '</div>' : ''}
 
     ${m.p.Prelude ? `<section class="folio mbloco" id="m-rito"><div class="mcab"><h2>${c.triduo ? tituloRito : 'Antes da Missa'}</h2><span class="mla">Ritus</span></div>${linhasHTML(m.p.Prelude, ptParte(m, 'Prelude'))}</section>` : ''}
     ${corpo}
@@ -394,12 +394,12 @@ function renderMissa() {
   </div></div>
 
   <dialog class="sheet" id="mIndice" aria-label="Partes da Missa">
-    <div class="sheet-head"><span class="rubrica">Partes da Missa</span><button type="button" class="linkbtn" data-fechar>Fechar</button></div>
+    <div class="sheet-head"><span class="titsec">Partes da Missa</span><button type="button" class="linkbtn" data-fechar>Fechar</button></div>
     <ul>${indice.map(([id, t]) => `<li><a href="#missa" data-alvo="${id}">${t}</a></li>`).join('')}</ul>
   </dialog>
 
   <dialog class="sheet" id="mOpts" aria-label="Opções da Missa">
-    <div class="sheet-head"><span class="rubrica">Opções</span><button type="button" class="linkbtn" data-fechar>Fechar</button></div>
+    <div class="sheet-head"><span class="titsec">Opções</span><button type="button" class="linkbtn" data-fechar>Fechar</button></div>
     <div class="opt-row">
       <div class="seg" role="group" aria-label="O que mostrar" id="mModo">${[['completa', 'Missa inteira'], ['proprio', 'Só o Próprio']].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${mModo === v}">${l}</button>`).join('')}</div>
       <div><button class="btn" type="button" id="mRub" aria-pressed="${mRub}">${mRub ? 'Rubricas: sim' : 'Rubricas: não'}</button></div>
