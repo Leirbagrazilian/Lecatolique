@@ -3,7 +3,7 @@
    Uso: node tools/testes/backup.js   (sai com código 1 se algo falhar) */
 const fs = require('fs'), path = require('path');
 const ler = f => fs.readFileSync(path.join(__dirname, '..', '..', f), 'utf8');
-const idx = ler('index.html'), form = ler('formacao.js'), mis = ler('missal.js');
+const idx = ler('index.html'), form = ler('formacao.js'), mis = ler('missal.js'), prg = ler('pregacoes.js');
 /* usa as definições reais do index.html, não cópias */
 const linha = n => { const m = new RegExp('^const ' + n + ' = .*$', 'm').exec(idx); if (!m) throw new Error('não achei ' + n); return m[0]; };
 const m = new Function(['pad', 'chave', 'iso', 'fromIso', 'isoOk', 'ehObj', 'MESES', 'TEMAS_UI', 'CONS_PARTES'].map(linha).join('\n') + '\n' + form +
@@ -75,7 +75,7 @@ ok('estado anterior intacto', cheia.foto() === antes);
 /* varredura: toda chave do código está na tabela (ou é local) */
 const usadas = new Map(), dinamicas = [];
 const VARS = ['k', 'key', 'chaveDia'];   /* repasses conhecidos: a chave literal aparece em toggle(…), gravar(…) ou chaveDia = … */
-for (const [arq, src] of [['index.html', idx], ['missal.js', mis], ['formacao.js', form]]) {
+for (const [arq, src] of [['index.html', idx], ['missal.js', mis], ['formacao.js', form], ['pregacoes.js', prg]]) {
   const re = /(?:\bstore\.(?:get|set|arr|obj|iso)|\bgravar|(?<!\.)\btoggle)\(\s*(?:(['"`])([^'"`$]*)|([^,)]+))|\bchaveDia = '([^']+)'|localStorage\.(?:get|set)Item\(\s*(?:'stp:([^']*)'|([^,)]+))/g;
   for (const a of src.matchAll(re)) {
     const lit = a[2] !== undefined ? a[2] : a[4] !== undefined ? a[4] : a[5];

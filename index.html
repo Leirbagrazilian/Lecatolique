@@ -723,6 +723,7 @@ dialog.sheet .opt-row{display:flex;flex-direction:column;gap:var(--s3);padding-b
 
 <script src="missal.js"></script>
 <script src="formacao.js"></script>
+<script src="pregacoes.js"></script>
 <script>
 /* =====================================================================
    SUB TUUM PRAESIDIUM — app pessoal de vida católica tradicional
@@ -1936,6 +1937,8 @@ function renderHoje() {
       </div>
     </section>
 
+    <section class="secao stack" id="hojePreg" aria-label="Para ler hoje" hidden></section>
+
     <section class="secao stack" aria-labelledby="hDatas">
       <span class="rubrica" id="hDatas">Próximas datas</span>
       <ul class="list datas compacta">${marcos(dt, 5).map(([d, t]) => `<li><span>${esc(t)}</span><span class="when">${quando(d, dt)}</span></li>`).join('')}</ul>
@@ -1955,6 +1958,7 @@ function renderHoje() {
     }
   });
   Promise.all([carregarCreditos(), carregarCredTempos()]).then(() => pintarFronte(dt));
+  pregConvite($('#hojePreg'), dt, 1);
 }
 /* Topo do Hoje: a gravura do dia; sem gravura (ou se falhar), o emblema. */
 function pintarFronte(dt) {
@@ -3084,7 +3088,7 @@ function rota() {
 
 /* Imagem opcional: se existir img/imaculada.jpg (uma pintura em domínio público), ela substitui o emblema no frontispício. */
 const IMG_IMACULADA = 'img/imaculada.jpg';
-const APP_VERSAO = 'stp-v26';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
+const APP_VERSAO = 'stp-v27';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
 let imgImaculadaOk = null;
 /* A sonda gerava um 404 a cada carregamento: o resultado negativo fica em store ('imgImaculada') junto com a versão do app e só é refeito depois de uma atualização. */
 (function () {

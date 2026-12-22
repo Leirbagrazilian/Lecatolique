@@ -70,6 +70,10 @@ Leia tudo antes de mexer no código.
 - Contexto pesquisado: FSSPX, IBP (Instituto do Bom Pastor), Instituto Cristo Rei, FSSP e demais
   institutos Ecclesia Dei. Diferença central: a FSSPX tem posição crítica ao Concílio e à Missa nova;
   os institutos Ecclesia Dei estão em comunhão regular com a Santa Sé e reconhecem a validade da Missa nova.
+  **Em 2026:** depois das consagrações de bispos sem mandato pontifício (1º de julho), a Santa Sé declarou a FSSPX em cisma;
+  a declaração *Gravis vulneris* (dezembro) reafirma que os seus padres não absolvem nem celebram matrimônios validamente. A FSSPX não aceita.
+  Fatos lidos na imprensa e na nota da FSSPX, não no documento integral. Pedido do usuário: "FSSPX com aviso": só a parte espiritual,
+  sem polêmica, com o aviso de `pregAvisoHTML()`, em tom neutro.
 - Escolha de modelo de IA: pensa em **Opus com esforço alto**. Recomendação feita: modelo híbrido.
   - `claude-opus-5-5` com esforço alto para direção espiritual e dúvidas doutrinárias complexas.
   - `claude-sonnet-5-5` ou `claude-haiku-5-5` para tarefas do dia a dia (liturgia do dia, orações, calendário).
@@ -122,7 +126,9 @@ HTML + CSS + JavaScript puro, sem bibliotecas, já como **PWA** instalável:
 - `manifest.json` — nome, cores e ícones para instalar no celular.
 - `service-worker.js` — cache para funcionar sem internet. **Ao mudar qualquer arquivo, aumente `VERSAO`.**
 - `data/oracoes.json` — orações maiores, carregadas sob demanda (`carregarOracoes()`) e no precache do service worker: preparação e ação de graças, ladainhas, Completas do domingo (com as quatro antífonas marianas) e bênção da mesa. Linhas `[tipo, latim, português, resposta latim, resposta português, condição]`. **Latim copiado sem alterações** do Divinum Officium (MIT) e da Wikisource latina (domínio público); português = tradução de apoio do app. Nunca escrever latim de memória: o que não tem fonte fica de fora; o mesmo vale para `ORACOES` no `index.html`: a oração de Fátima vem da Wikisource latina (*Oratio Fatimae*, copiada sem alterações), e o ato de contrição e *São José, guarda das virgens* ficam **só em português** (o latim antigo não tinha fonte). O ato de contrição da aba Consciência > Confissão usa o mesmo texto de `ORACOES.contricao`. Salve-Rainha e Pai Nosso têm um só texto em português, igual em `ORACOES` e nas Completas (*Oratio S. Thomæ ante Missam* e *Oratio S. Ambrosii* não entraram).
-- `formacao.js` — Formação e Preferências (carregado antes do script principal; só declarações). Tabela de capítulos da Bíblia, catálogo de livros, trilhas, fichas, pregações, Catecismo.
+- `formacao.js` — Formação e Preferências (carregado antes do script principal; só declarações). Tabela de capítulos da Bíblia, catálogo de livros, trilhas, fichas, Catecismo, cópia de segurança.
+- `pregacoes.js` — Pregações (`pregacoesHTML`, `pregDoDia(d)`, `pregConvite(el, d, minimo)` usado no Hoje e na Missa) e lembretes `.ics` (`lembretesICS(quais, hoje)`, `entregarArquivo`, também usado pela cópia de segurança).
+- `data/pregacoes.json` — 85 **resumos redigidos para o app** (48 publicados pela FSSPX no Brasil, muitos deles de santos e papas; 37 da FSSP), com autor, data e link. Nunca copiar o texto das páginas: o repositório é público. Campos e chaves de data no cabeçalho de `pregacoes.js`. Fato, nome ou data nova só depois de conferir na página.
 - `data/catecismo.json` — Catecismo Maior de São Pio X: `{n, parte, capitolo, sezione, domanda, risposta}` (italiano) e, quando traduzido, `{parte_pt, capitulo_pt, secao_pt, pergunta, resposta}`. Cabe no pré-cache do service worker (menos de 1,5 MB).
 - `fonts/` — fontes **hospedadas** (nada de Google Fonts): EB Garamond (normal 400–500 e itálico 400) e Cormorant Garamond (500–600), fontes variáveis em woff2, só latim e latim estendido (`unicode-range`), `font-display: swap`; licenças SIL OFL em `OFL-*.txt`. Os `@font-face` ficam no começo do `<style>` do `index.html` e os 6 arquivos (~300 KB) estão no precache. Não voltar a usar CDN de fontes.
 - `icons/` — `icon.svg` (fonte) e PNGs 180/192/512 + maskable 512, gerados a partir do SVG.
@@ -136,7 +142,7 @@ HTML + CSS + JavaScript puro, sem bibliotecas, já como **PWA** instalável:
 
 Para testar localmente: `python3 -m http.server` na pasta e abrir `http://localhost:8000`
 (o service worker não funciona abrindo o arquivo direto com `file://`).
-Para instalar no celular, o app precisa estar publicado em HTTPS (ex.: Netlify ou GitHub Pages).
+**Publicado** no GitHub Pages a partir da branch padrão: https://leirbagrazilian.github.io/Lecatolique/ (cada push publica sozinho, em um ou dois minutos).
 
 **Armazenamento (`store`):** `store.get(k, d, validador)`, `store.arr`, `store.obj`, `store.iso` (data ISO real ou `''`, nunca "NaN dias") e `store.notas()` (Caderno: valor corrompido não quebra a tela; a cópia crua fica em `stp:notas:corrompido`, que nunca é apagada). Use sempre estes leitores quando esperar lista, objeto ou data. **Chave nova = linha nova em `COPIA_CHAVES` ou `COPIA_FAMILIAS` (`formacao.js`)**, com validador: é a tabela da cópia de segurança, e o arquivo restaurado é entrada não confiável. Fora da cópia: `imgImaculada` e `ultimaCopia` (`COPIA_LOCAIS`).
 **Poda de chaves por dia** (`podarChavesDiarias()`, ao abrir o app; sem histórico): ficam só hoje e ontem de `roteiro:<ISO>`, `pureza:<ISO>`, `medRes:<ISO>` e `exPartDia:<ISO>`; `domingo:<ISO>` guarda a data do domingo da semana, então fica de ontem em diante. Notas, estante, trilhas, preferências e tudo que não tem data **não** são podados. Ao criar outra chave por dia, inclua a família na poda e nesta lista.
@@ -159,7 +165,7 @@ Ao trocar de seção, a página volta ao topo.
 | `#consciencia` | Item "Consciência" (subtítulo "exame e pureza") do menu "Mais", com **véu de discrição** ligado por padrão (toque longo de 600ms abre; fecha ao sair da aba ou ao ir para segundo plano; preferência `veu`). Três partes em `.seg` (última escolha em `consParte`): **Exame** (redigido em português neutro quanto ao gênero, para servir também a mulheres; evitar flexões masculinas e só usar "(a)" quando inevitável; Geral, Namoro, Trabalho e estudos, Exame particular; marcas só em memória, "Levar ao Caderno" só quando o usuário toca; exame particular guarda só `exPart` e `exPartDia:<ISO>`, hoje e ontem), **Pureza** (todo o conteúdo antigo de `#pureza`, mesmas chaves, mais a Novena a São José em `novJose`) e **Confissão** (como se confessar, ato de contrição só em português, o mesmo de `ORACOES.contricao`, última confissão com a chave `ultimaConfissao` da aba Missa, preferência do véu). O título do navegador (`document.title`) nunca revela o tema. |
 | `#pureza` | Rota antiga: redireciona para `#consciencia` com a parte Pureza aberta. Conteúdo da parte Pureza: seção discreta (nunca usar a palavra "pecado" no menu): abertura misericordiosa, botão "Em momento de tentação" (`.folio.alerta`, passos numerados + oração a São José), propósitos de hoje (checklist em `store` por data ISO, sem contador de dias nem registro de quedas), o que fazer após uma queda (doutrina precisa e sem alimentar escrúpulos: tentação não é pecado; pecado mortal exige matéria grave, plena advertência e pleno consentimento; na dúvida, perguntar ao confessor; contrição perfeita já e confissão em breve; Comunhão só depois de confessar quando há certeza de pecado grave; nota de que a seção não substitui o confessor), meios espirituais e práticos, penitência moderada, ajuda profissional, links de busca no YouTube e indicações de leitura (sem transcrever textos) |
 | `#caderno` | Notas para o confessor / diretor espiritual |
-| `#formacao` | Quatro partes em `.seg`: **Catecismo** (Catecismo Maior de São Pio X, 1905; `data/catecismo.json` carregado sob demanda; italiano + tradução de apoio; "Pergunta do dia" a partir de `catIni`, também item opcional do roteiro do Hoje; navegação por parte e capítulo; busca nos dois idiomas; o nº é do app, não o oficial; as perguntas de disciplina de 1905 que diferem do Código de 1917 — lista `CAT_DISC_1905` em `formacao.js` — trazem a nota "Disciplina de 1905; o app segue a do Código de 1917 (aba Jejum)", também como pergunta do dia no Hoje e na Formação); **Leituras** (estante que começa vazia e é editável, catálogo "Tenho este livro", livros próprios escapados, trilhas que só sugerem livros da estante, plano bíblico de 73 livros: Evangelhos em 90 dias e Bíblia em um ano); **Mestres** (21 fichas redigidas pelo app, sem citações); **Pregações** (só links de busca no YouTube, por instituição e por tema; nada da RCC). `#mestres` redireciona para cá |
+| `#formacao` | Quatro partes em `.seg`: **Catecismo** (Catecismo Maior de São Pio X, 1905; `data/catecismo.json` carregado sob demanda; italiano + tradução de apoio; "Pergunta do dia" a partir de `catIni`, também item opcional do roteiro do Hoje; navegação por parte e capítulo; busca nos dois idiomas; o nº é do app, não o oficial; as perguntas de disciplina de 1905 que diferem do Código de 1917 — lista `CAT_DISC_1905` em `formacao.js` — trazem a nota "Disciplina de 1905; o app segue a do Código de 1917 (aba Jejum)", também como pergunta do dia no Hoje e na Formação); **Leituras** (estante que começa vazia e é editável, catálogo "Tenho este livro", livros próprios escapados, trilhas que só sugerem livros da estante, plano bíblico de 73 livros: Evangelhos em 90 dias e Bíblia em um ano); **Mestres** (21 fichas redigidas pelo app, sem citações); **Pregações** (85 resumos com sugestão do dia, trilhas, temas, origem e busca; `#formacao/pregacoes/<id>` abre um texto e fica no endereço, para o Voltar do telefone; "Para levar" pode virar a resolução do dia, `medRes:`; aviso nos textos da FSSPX; no fim, os links de busca no YouTube; nada da RCC). `#mestres` redireciona para cá |
 | `#preferencias` | Estado de vida (`estado`: solteiro, namorando, casado, discernimento), tema, véu da Consciência, vibração no terço e **Cópia de segurança** (guardar e restaurar um arquivo `sub-tuum-AAAA-MM-DD.json`). Dados só no aparelho |
 
 ### Estrutura do script (procure pelos cabeçalhos `/* === ... === */`)
@@ -239,16 +245,14 @@ tradução. Se o latim for regenerado, rode-o de novo: linha latina alterada dei
   `Post Missam` do DO); a Apresentação do Senhor não traz a bênção das velas. Comemorações
   (2ª oração) ainda não são acrescentadas automaticamente.
 - **Imitação de Cristo**: o app indica livro e capítulo, mas não traz o texto. Usar tradução em domínio público.
-- **Notificações do Angelus** não funcionam no protótipo (o navegador bloqueia). No app real, usar notificação push.
+- **Notificações com o app fechado** exigem um servidor de push, que não existe. Saída atual: Preferências cria um `.ics` (Angelus, jejum, festas, primeiras sextas e sábados) para o calendário do telefone.
 - **Dados ficam no navegador** (`localStorage`). Se limpar os dados do navegador, as anotações somem, a não ser que haja uma cópia guardada (Preferências → Cópia de segurança). A cópia é manual e o arquivo não é cifrado.
 
 ---
 
 ## 5. Próximos passos sugeridos (em ordem)
 
-1. **PWA** — feito: `manifest.json`, ícones e `service-worker.js`. Falta publicar em HTTPS e as
-   notificações locais: Angelus 6h/12h/18h, véspera de dia de jejum, 7 dias antes da Septuagésima,
-     Cinzas, Têmporas e primeiras sextas/sábados.
+1. **PWA** — feito e publicado (GitHub Pages). Lembretes: feitos por arquivo `.ics` (Preferências), sem servidor; falta conferir num telefone real.
 2. **Separar dados em arquivos JSON** (`data/santoral.json`, `data/oracoes.json`, `data/temas.json`)
    para facilitar revisão.
 3. **Santoral completo de 1962** e precedência exata, com testes (ver seção 6).
@@ -278,6 +282,8 @@ Exceções deliberadas ficam numa lista dentro do script (hoje: Aparecida, 10-12
 `node tools/testes/precache.js` confere que todo caminho do precache do service worker existe, sem duplicatas, que as fontes estão nele e que `VERSAO` = `APP_VERSAO`.
 
 `node tools/testes/backup.js` confere a cópia de segurança: ida e volta, recusas, HTML e `__proto__`, desfazer em falha de cota, e falha se o código gravar uma chave que não esteja na tabela.
+
+`node tools/testes/pregacoes.js` confere os dados das pregações, a sugestão do dia (todo dia de 2026 a 2028 tem uma; as parábolas caem no domingo certo) e o arquivo de lembretes.
 
 `node tools/testes/biblia.js` confere a tabela de capítulos do cânon católico (73 livros, 1334 capítulos, Salmos = 150, Evangelhos 28+16+24+21 = 89) e os planos de leitura. `node tools/testes/novenas.js` confere novenas, dias de guarda e avisos.
 

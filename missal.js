@@ -383,6 +383,7 @@ function renderMissa() {
     ${m.p.Prelude ? `<section class="folio mbloco" id="m-rito"><div class="mcab"><h2>${c.triduo ? tituloRito : 'Antes da Missa'}</h2><span class="mla">Ritus</span></div>${linhasHTML(m.p.Prelude, ptParte(m, 'Prelude'))}</section>` : ''}
     ${corpo}
 
+    <section class="secao stack" id="mPreg" aria-label="Sobre este dia" hidden></section>
     ${preparacaoHTML()}
     ${emCasaHTML(dt)}
   </div>
@@ -407,6 +408,7 @@ function renderMissa() {
     </div>
   </dialog>`;
 
+  pregConvite($('#mPreg'), dt, 60);
   const ir = d => { missaDia = d; renderMissa(); window.scrollTo(0, 0); };
   $('#mPrev').addEventListener('click', () => ir(add(dt, -1)));
   $('#mNext').addEventListener('click', () => ir(add(dt, 1)));

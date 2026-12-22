@@ -428,21 +428,16 @@ function fmMestresHTML() {
   return `<p class="muted">Fichas curtas, redigidas pelo app, sem citações. Toque no nome para abrir.</p>` +
     FM_MESTRES.map(([g, lista]) => `<span class="rubrica">${esc(g)}</span>${lista.map(ficha).join('')}`).join('');
 }
-function fmPregacoesHTML() {
-  const lk = ([t, q]) => `<a href="${yt(q)}" target="_blank" rel="noopener">${esc(t)}</a>`;
-  return `<p class="muted">Os links abrem uma busca. Escolha a pregação; o app não reproduz falas.</p>
-    <div class="folio stack"><span class="rubrica">Por instituição</span><div class="links">${FM_PREG_INST.map(lk).join('')}</div></div>
-    <div class="folio stack"><span class="rubrica">Por tema</span><div class="links">${FM_PREG_TEMAS.map(lk).join('')}</div></div>`;
-}
-
 function renderFormacao() {
   const el = document.getElementById('v-formacao');
-  if (novArg && novArg[0] && FM_PARTES.some(p => p[0] === novArg[0])) { store.set('fmParte', novArg[0]); novArg = []; history.replaceState(null, '', '#formacao'); }
+  pregAntes(novArg);
+  if (novArg && novArg[0] && FM_PARTES.some(p => p[0] === novArg[0])) { store.set('fmParte', novArg[0]); if (!PG.id) history.replaceState(null, '', '#formacao'); novArg = []; }   /* um texto aberto conserva o endereço, para o Voltar do telefone */
   let parte = store.get('fmParte', 'catecismo'); if (!FM_PARTES.some(p => p[0] === parte)) parte = 'catecismo';
-  const corpo = parte === 'catecismo' ? fmCatecismoHTML() : parte === 'leituras' ? fmLeiturasHTML() : parte === 'mestres' ? fmMestresHTML() : fmPregacoesHTML();
+  const corpo = parte === 'catecismo' ? fmCatecismoHTML() : parte === 'leituras' ? fmLeiturasHTML() : parte === 'mestres' ? fmMestresHTML() : pregacoesHTML();
   el.innerHTML = `<div class="stack-lg"><div class="stack"><span class="rubrica">Formação</span><h1>Mestres, leituras e catecismo</h1>
     <div class="seg" role="group" aria-label="Parte" id="fmSeg">${FM_PARTES.map(([v, l]) => `<button type="button" data-act="parte" data-v="${v}" aria-pressed="${parte === v}">${l}</button>`).join('')}</div></div>${corpo}</div>`;
   if (!FM.ligado) { FM.ligado = true; fmLigar(el); ligarDetalhes(el); }
+  if (parte === 'pregacoes') pregDepois();
   if (parte === 'catecismo' && !CAT && !FM.catErro) {
     carregarCatecismo().then(() => { FM.catErro = false; if (vistaAtual === 'formacao' && store.get('fmParte', 'catecismo') === 'catecismo') renderFormacao(); })
       .catch(() => { FM.catErro = true; if (vistaAtual === 'formacao') renderFormacao(); });
@@ -455,7 +450,8 @@ function fmLigar(el) {
   el.addEventListener('click', e => {
     const b = e.target.closest('[data-act]'); if (!b) return;
     const act = b.dataset.act, id = b.dataset.id, v = b.dataset.v;
-    if (act === 'parte') { store.set('fmParte', v); FM.conf = null; return fmRedesenhar(); }
+    if (act.startsWith('preg') && pregClique(act, id)) return;
+    if (act === 'parte') { store.set('fmParte', v); FM.conf = null; if (PG.id) { PG.id = PG.antes = null; PG.y = 0; history.replaceState(null, '', '#formacao'); } return fmRedesenhar(); }
     if (act === 'catlang') { store.set('catLang', v); return fmRedesenhar(); }
     if (act === 'catretry') { FM.catErro = false; return renderFormacao(); }
     if (act === 'catini') { store.set('catIni', iso(HOJE())); return fmRedesenhar(); }
@@ -495,11 +491,13 @@ function fmLigar(el) {
     if (ch === 'catroteiro') store.set('catRoteiro', t.checked);
     else if (ch === 'catparte') { FM.catParte = +t.value; FM.catCap = 0; FM.catPag = 25; fmRedesenhar('#catParte'); }
     else if (ch === 'catcap') { FM.catCap = +t.value; FM.catPag = 25; fmRedesenhar('#catCap'); }
+    else if (ch === 'pregfiltro') { PG.filtro = t.value; PG.pag = PREG_PAG; pregPintarLista(); }
     else if (ch === 'minhab') { store.set('minhaBiblia', t.value); fmRedesenhar('#minhaB'); }
   });
   el.addEventListener('input', e => {
     const t = e.target;
     if (t.id === 'catBusca') { FM.catBusca = t.value; const r = document.getElementById('catResultados'); if (r) r.innerHTML = fmCatBuscaHTML(); }
+    else if (t.id === 'pregBusca') { PG.busca = t.value; PG.pag = PREG_PAG; pregPintarLista(); }
     else if (t.id === 'novoT') FM.novo.t = t.value;
     else if (t.id === 'novoA') FM.novo.a = t.value;
     else if (t.classList.contains('trLivre')) { const st = store.get('trilha:' + t.dataset.id, null); if (st) { st.livre = t.value; store.set('trilha:' + t.dataset.id, st); } }
@@ -651,18 +649,11 @@ function desenharCopia(msg, erro, pend) {
   if (pend) $('#copiaTit').focus();
 }
 async function guardarCopia() {
-  const nome = COPIA_APP + '-' + iso(HOJE()) + '.json', tipo = { type: 'application/json' };
+  const nome = COPIA_APP + '-' + iso(HOJE()) + '.json', tipo = 'application/json';
   let texto; try { texto = JSON.stringify(montarCopia(localStorage, new Date().toISOString())); } catch (e) { return desenharCopia('Não foi possível ler os dados deste navegador.', true); }
   const pronto = m => { store.set('ultimaCopia', iso(HOJE())); if ($('#prefCopia')) desenharCopia(m); };
-  let arq = null; try { arq = new File([texto], nome, tipo); } catch (e) { /* navegador sem File */ }
-  if (arq && navigator.share && navigator.canShare && navigator.canShare({ files: [arq] })) {
-    try { await navigator.share({ files: [arq] }); return pronto('Cópia guardada.'); }
-    catch (e) { if (e && (e.name === 'AbortError' || e.name === 'InvalidStateError')) return; }   /* cancelou ou a folha já está aberta; outro erro: baixa o arquivo */
-  }
-  const url = URL.createObjectURL(new Blob([texto], tipo)), a = document.createElement('a');
-  a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 60000);
-  pronto('O arquivo ' + nome + ' foi enviado para os downloads.');
+  const r = await entregarArquivo(nome, texto, tipo);
+  if (r) pronto(r === 'partilhado' ? 'Cópia guardada.' : 'O arquivo ' + nome + ' foi enviado para os downloads.');
 }
 function ligarCopia() {
   let pend = null, aviso = '';
@@ -713,12 +704,13 @@ function renderPreferencias() {
       <div class="check">
         <label for="prefVeu"><input type="checkbox" id="prefVeu" ${veu ? 'checked' : ''}><span class="t">Véu de discrição na aba Consciência<span class="sub">Cobre a tela até um toque longo. É só discrição diante de quem olha a tela.</span></span></label>
         <label for="prefVib"><input type="checkbox" id="prefVib" ${vib ? 'checked' : ''}><span class="t">Vibração leve no terço<span class="sub">No iPhone o navegador não permite vibração.</span></span></label></div></div>
+    ${lembretesHTML()}
     <div class="folio stack"><span class="rubrica">Cópia de segurança</span>
       <p class="muted">Os seus dados ficam só neste aparelho. Se limpar os dados do navegador ou trocar de telefone, só uma cópia guardada antes os traz de volta.</p>
       <p class="small">O arquivo não é cifrado e contém as anotações do Caderno: quem o abrir pode lê-las. Guarde-o em lugar reservado.</p>
       <div class="stack" id="prefCopia"></div>
       <input type="file" id="copiaArq" accept=".json,application/json" aria-label="Arquivo da cópia" hidden></div></div>`;
-  ligarCopia();
+  ligarCopia(); ligarLembretes();
   $('#prefEstado').addEventListener('change', e => { if (e.target.name === 'estado') store.set('estado', e.target.value); });
   $('#prefTema').addEventListener('click', e => { const b = e.target.closest('button[data-tema]'); if (!b) return; store.set('tema', b.dataset.tema); aplicarTema(b.dataset.tema, true); renderPreferencias(); });
   $('#prefVeu').addEventListener('change', e => store.set('veu', e.target.checked));
