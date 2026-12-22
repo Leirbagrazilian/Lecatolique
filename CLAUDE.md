@@ -216,10 +216,10 @@ férias de 7 a 12/1 e na segunda e terça das Rogações (`GLORIA_1960`); Têmpo
 com classe 2 (`FERIA_2A_CLASSE`); erros de digitação do DO só se corrigem com a grafia do próprio DO (`CORRECOES`).
 O cabeçalho da Missa mostra a classe do dia (`diaLiturgico`), não a do arquivo.
 
-**Tradução já feita:** todas as Missas de 1ª e 2ª classe do Tempo e dos Santos (domingos, oitavas de
-Páscoa e Pentecostes, Têmporas de Pentecostes, Semana Santa inteira com as Paixões, Vigília Pascal) e
-**todas as férias da Septuagésima, da Sexagésima, da Quinquagésima e da Quaresma** (as férias da pré-Quaresma
-repetem o domingo e usam `@T:` por parte). Faltam as de 3ª e 4ª classe dos Santos: o app avisa "só em latim".
+**Tradução já feita:** todas as Missas do Tempo e dos Santos. As de 1ª e 2ª classe e as férias da Septuagésima e da Quaresma
+estão em `traducao/*.txt`; as demais vêm da **memória de tradução** (`traducao/linhas/*.tsv`, `latim<TAB>português`): cada linha
+latina se traduz uma só vez e o compilador completa todas as Missas que a repetem. `compilar_traducao.py --faltam` lista o que não tem
+tradução. Se o latim for regenerado, rode-o de novo: linha latina alterada deixa a Missa sem tradução até ser traduzida.
 
 ---
 
@@ -228,7 +228,7 @@ repetem o domingo e usam `@T:` por parte). Faltam as de 3ª e 4ª classe dos San
 - **Precedência litúrgica:** corrigida e conferida com o Divinum Officium (rubricas de 1960): transferência das festas de 1ª classe impedidas (São José, Anunciação, etc.; Finados em domingo → 3/11), Têmporas × festas de 2ª classe, ano bissexto (Matias e Gabriel), 29 a 31/12 na oitava do Natal, "Comemoração" só onde as rubricas de 1960 a admitem, vigília em domingo (sem antecipar o jejum). **Conferido com as rubricas de 1960** (textos do DO em `horas/Help/Rubrics/`: `General Rubrics.html` = RG, `Missal1960 rubrics.html` = RM, `Breviary 1960.html` = RB): férias de 17 a 23/12 e Têmporas do Advento, Quaresma e Setembro são de 2ª classe (RG 24; corrigidos os dados do Missal e o cabeçalho da Missa); segunda e terça das Rogações são férias de 4ª classe (RG 26; a Missa roxa das Rogações é votiva de 2ª classe, só com procissão, RM 346); domingos retomados da Epifania (RG 18: com 25 a 28 domingos, o 24º em diante é o 6º, 5º… que sobrou; o 24º fica por último), agora com o nome de qual domingo é; Glória e Credo nas férias (RM 431–432, 475–476, RB 237–238: sem Glória nas férias per annum, do Advento, da Septuagésima, da Quaresma, nas Têmporas roxas e nas vigílias roxas; com Glória nas do Tempo do Natal até 13/1 e do Tempo Pascal, Rogações inclusive; Credo só nas oitavas de Natal, Páscoa e Pentecostes; corrigidos 2–5/1, 7–12/1, Rogações, férias depois da Ascensão e da antiga oitava de Corpus Christi); antífona mariana: Ave Regina já nas Completas de 2/2 (DO, `cgi-bin/horas/specials.pl`); festa transferida: 1ª classe, só comemoração privilegiada (RG 99, 108, 111a), então comemora a féria do Advento ou da Quaresma e não o santo deslocado; "me de duxérunt" era erro do próprio DO (`Tempora/Quad5-0.txt`, linha 17), corrigido no gerador com a grafia do DO para o mesmo versículo. **Ainda a conferir:** nas Têmporas de Pentecostes o DO põe o Glória depois da leitura (no `GradualeL`), não no lugar de sempre; o app segue o DO.
 - **Santoral** cobre as festas principais de cada mês, não todas as comemorações (todas as de 1ª a 3ª classe do kalendarium estão presentes; a 4ª é parcial).
 - **Nossa Senhora Aparecida (10-12, 1ª classe, próprio do Brasil)** está no santoral, mas não há Missa própria nos dados: a aba Missa avisa e mostra a Missa do dia. Não inventar o texto.
-- **Missal:** a tradução de apoio cobre as Missas de 1ª e 2ª classe e as férias da Septuagésima e da Quaresma; o resto (Santos de 3ª e 4ª classe) está em latim.
+- **Missal:** a tradução de apoio cobre todas as Missas, mas não passou por revisor humano; o texto que vale é o latino.
   A Quinta-feira Santa já tem Cânon próprio (Communicantes, Hanc igitur, Qui pridie), sem bênção final nem Último Evangelho, mas não traz o Lava-pés nem a trasladação do Santíssimo (seções `Maundi` e
   `Post Missam` do DO); a Apresentação do Senhor não traz a bênção das velas. Comemorações
   (2ª oração) ainda não são acrescentadas automaticamente.
@@ -246,8 +246,7 @@ repetem o domingo e usam `@T:` por parte). Faltam as de 3ª e 4ª classe dos San
 2. **Separar dados em arquivos JSON** (`data/santoral.json`, `data/oracoes.json`, `data/temas.json`)
    para facilitar revisão.
 3. **Santoral completo de 1962** e precedência exata, com testes (ver seção 6).
-4. **Missal** — feito para domingos e festas de 1ª/2ª classe. Falta: tradução das Missas de 3ª/4ª classe,
-   comemorações, Lava-pés e bênção das velas.
+4. **Missal** — feito para domingos e festas de 1ª/2ª classe. Falta: comemorações, Lava-pés e bênção das velas.
 5. **Catecismos em perguntas e respostas** (São Pio X; Romano de Trento), com busca.
 6. **Exercícios Espirituais de Santo Inácio**: roteiro de meditação (preparação, pontos, colóquio).
 7. **Novenas** e plano de leitura bíblica (como no Mapa do Católico), na tradução que o usuário escolher.
