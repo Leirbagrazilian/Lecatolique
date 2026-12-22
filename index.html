@@ -27,25 +27,26 @@ try { var t = JSON.parse(localStorage.getItem('stp:tema')); if (t === 'dia') doc
 @font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/eb-garamond-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500 600;font-display:swap;src:url(fonts/cormorant-garamond-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500 600;font-display:swap;src:url(fonts/cormorant-garamond-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-/* Estética (Fase 1): missal encadernado, em dois temas. Dia = pergaminho; Vigília = ébano sépia.
-   Tokens abaixo; cantos de 4px (controles) e 6px (folios e folhas); filetes de 1px; NENHUMA sombra
-   (exceções: sublinhado interno do .seg); sem gradientes. Tipos: EB Garamond (texto, versaletes) e Cormorant Garamond (títulos). */
+/* Estética (Fase 3): missal vivo, em dois temas. Dia = folhas claras sobre pergaminho; Vigília = ébano sépia.
+   A cor litúrgica do dia tinge o cabeçalho, o topo das telas e o indicador da barra (tokens --dia-*, por [data-cor]).
+   Folhas sem contorno, com sombra leve; leitura corrida sem caixa. Gradiente só no pé da gravura do topo. Tipos: EB Garamond e Cormorant Garamond. */
 :root{
   color-scheme: light;
-  --bg:#F6F2E9; --surface:#EFE9DC; --surface-2:#E6DECD;
+  --bg:#F4EEE1; --surface:#FFFCF5; --surface-2:#EBE2CF;
   --ink:#1A1715; --ink-soft:#5E554B;
-  --rubric:#8B1E24; --rubric-orn:#8B1E24; --on-rubric:#F6F2E9; --rubric-hover:#6F171C;
+  --rubric:#8B1E24; --rubric-orn:#8B1E24; --on-rubric:#F6F2E9;
   --gold:#A67C37; --gold-text:#7A5A24;
+  --acao:#8B1E24; --sobre-acao:#FFF8F0; --acao-toque:#6F171C; --seg-ativo:#FFFCF5;
   --mat:#FBF8F0; --img-filter:none;
   --line:#D9CFBC; --line-strong:#857860; --press:#DDD3BE; --focus:#8B1E24;
   --lit-v:#5B3A7A; --lit-w:#F2EEE3; --lit-g:#3F5E3A; --lit-r:#8B1E24; --lit-p:#E8B4C4; --lit-n:#1A1715;
   --f-text:'EB Garamond', Garamond, 'Times New Roman', serif;
   --f-display:'Cormorant Garamond', 'EB Garamond', serif;
-  --t-xs:13px; --t-sm:15px; --t-md:18px; --t-lg:21.6px; --t-xl:26px; --t-2xl:31px; --t-3xl:37px;
+  --t-xs:14px; --t-sm:16px; --t-md:18.5px; --t-lg:23px; --t-xl:29px; --t-2xl:40px; --t-3xl:52px;
   --lh-text:1.55; --lh-tight:1.15; --measure:34em;
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
-  --gutter:20px; --r-0:0; --r-1:4px; --r-2:6px; --bw:1px; --tap:44px; --bar:64px; --dur:150ms;
-  --veil:rgba(26,23,21,.45);
+  --gutter:20px; --r-0:0; --r-1:8px; --r-2:16px; --bw:1px; --tap:44px; --bar:64px; --dur:150ms;
+  --veil:rgba(26,23,21,.5); --sombra:0 1px 2px rgba(70,50,20,.07),0 6px 20px rgba(70,50,20,.07);
   --thumb:60px;
   /* Tokens semânticos: o CSS usa só estes nomes; a paleta acima (por tema) é a única que muda entre Dia e Vigília. */
   --text:var(--ink); --text-muted:var(--ink-soft); --text-accent:var(--rubric); --text-link:var(--gold-text);
@@ -54,36 +55,56 @@ try { var t = JSON.parse(localStorage.getItem('stp:tema')); if (t === 'dia') doc
   --radius-control:var(--r-1); --radius-panel:var(--r-2);
   --ease:ease;
   /* Papéis tipográficos (escala --t-*):
-     --t-xs 13px legendas e créditos de gravura · --t-sm 15px rótulos em versaletes, meta, notas · --t-md 18px texto corrido
-     --t-lg 21.6px títulos de bloco, h3, nomes · --t-xl 26px h2, números de mistério · --t-2xl 31px h1 de aba e do dia
-     --t-3xl 37px h1 do dia em tablet. Texto: EB Garamond (--f-text); títulos e capitulares: Cormorant (--f-display). */
+     --t-xs 14px créditos e marcas · --t-sm 16px meta, notas e botões · --t-md 18,5px texto corrido
+     --t-lg 23px títulos de seção e nomes · --t-xl 29px h2 · --t-2xl 40px h1 das telas e do dia · --t-3xl 52px h1 em tablet. */
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme: dark;
-    --bg:#12100E; --surface:#1B1815; --surface-2:#24201B;
+    --bg:#12100E; --surface:#1E1A16; --surface-2:#2B2620;
     --ink:#E8E2D5; --ink-soft:#A89F8E;
-    --rubric:#DA6268; --rubric-orn:#C23C43; --on-rubric:#12100E; --rubric-hover:#E58B8F;
+    --rubric:#DA6268; --rubric-orn:#C23C43; --on-rubric:#12100E;
     --gold:#C29B52; --gold-text:#C29B52;
-    --mat:#CBC2AE; --img-filter:brightness(.85);
-    --line:#3A332B; --line-strong:#7F7462; --press:#2E2923; --focus:#C29B52;
+    --acao:#B93B43; --sobre-acao:#FFF6F0; --acao-toque:#9E2F37; --seg-ativo:#4A4036; --mat:#CBC2AE; --img-filter:brightness(.85);
+    --line:#3A332B; --line-strong:#7F7462; --press:#38312A; --focus:#C29B52;
     --lit-v:#8A64AE; --lit-w:#EDE7D8; --lit-g:#5C8A56; --lit-r:#B3303A; --lit-p:#E8B4C4; --lit-n:#0B0A09;
-    --veil:rgba(0,0,0,.65);
+    --veil:rgba(0,0,0,.7); --sombra:none;
   }
 }
 :root[data-theme="dark"]{
   color-scheme: dark;
-  --bg:#12100E; --surface:#1B1815; --surface-2:#24201B;
+  --bg:#12100E; --surface:#1E1A16; --surface-2:#2B2620;
   --ink:#E8E2D5; --ink-soft:#A89F8E;
-  --rubric:#DA6268; --rubric-orn:#C23C43; --on-rubric:#12100E; --rubric-hover:#E58B8F;
+  --rubric:#DA6268; --rubric-orn:#C23C43; --on-rubric:#12100E;
   --gold:#C29B52; --gold-text:#C29B52;
-  --mat:#CBC2AE; --img-filter:brightness(.85);
-  --line:#3A332B; --line-strong:#7F7462; --press:#2E2923; --focus:#C29B52;
+  --acao:#B93B43; --sobre-acao:#FFF6F0; --acao-toque:#9E2F37; --seg-ativo:#4A4036; --mat:#CBC2AE; --img-filter:brightness(.85);
+  --line:#3A332B; --line-strong:#7F7462; --press:#38312A; --focus:#C29B52;
   --lit-v:#8A64AE; --lit-w:#EDE7D8; --lit-g:#5C8A56; --lit-r:#B3303A; --lit-p:#E8B4C4; --lit-n:#0B0A09;
-  --veil:rgba(0,0,0,.65);
+  --veil:rgba(0,0,0,.7); --sombra:none;
 }
+/* Cor litúrgica do dia: --dia-fundo (pano do cabeçalho e do topo), --dia-tinta (texto sobre ele, ≥ 7:1), --dia-papel (papel sob a gravura),
+   --dia-marca (indicador e ícones sobre as superfícies, ≥ 4,5:1). Vale para o <html> (dia de hoje) e para qualquer bloco com data-cor. */
+[data-cor="v"]{--dia-fundo:#432A5E;--dia-tinta:#F6F0FA;--dia-papel:#A98BC9;--dia-marca:#5B3A7A;--dia-esquema:dark}
+[data-cor="w"]{--dia-fundo:#E9D9AE;--dia-tinta:#2B2112;--dia-papel:#F8EFD6;--dia-marca:#7A5A24;--dia-esquema:light}
+[data-cor="g"]{--dia-fundo:#2C4729;--dia-tinta:#F1F5EA;--dia-papel:#8FB085;--dia-marca:#3F5E3A;--dia-esquema:dark}
+[data-cor="r"]{--dia-fundo:#74171D;--dia-tinta:#FBEFEA;--dia-papel:#D98B85;--dia-marca:#8B1E24;--dia-esquema:dark}
+[data-cor="p"]{--dia-fundo:#E5AFC0;--dia-tinta:#3A1420;--dia-papel:#F6D9E1;--dia-marca:#93435F;--dia-esquema:light}
+[data-cor="n"]{--dia-fundo:#1F1B18;--dia-tinta:#F2ECDF;--dia-papel:#9A9084;--dia-marca:#1A1715;--dia-esquema:dark}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"])[data-cor="v"],:root:not([data-theme="light"]) [data-cor="v"]{--dia-fundo:#2C1B41;--dia-tinta:#EFE6F7;--dia-papel:#7F60A3;--dia-marca:#B79AD6;--dia-esquema:dark}
+  :root:not([data-theme="light"])[data-cor="w"],:root:not([data-theme="light"]) [data-cor="w"]{--dia-fundo:#352B18;--dia-tinta:#F3E8CC;--dia-papel:#B39D66;--dia-marca:#D3B06A;--dia-esquema:dark}
+  :root:not([data-theme="light"])[data-cor="g"],:root:not([data-theme="light"]) [data-cor="g"]{--dia-fundo:#1B2F19;--dia-tinta:#E9F0E2;--dia-papel:#5F8258;--dia-marca:#8DB886;--dia-esquema:dark}
+  :root:not([data-theme="light"])[data-cor="r"],:root:not([data-theme="light"]) [data-cor="r"]{--dia-fundo:#451116;--dia-tinta:#F8E6E1;--dia-papel:#AF5054;--dia-marca:#E07A7F;--dia-esquema:dark}
+  :root:not([data-theme="light"])[data-cor="p"],:root:not([data-theme="light"]) [data-cor="p"]{--dia-fundo:#4A2532;--dia-tinta:#F8E3EA;--dia-papel:#BC7D92;--dia-marca:#E8B4C4;--dia-esquema:dark}
+  :root:not([data-theme="light"])[data-cor="n"],:root:not([data-theme="light"]) [data-cor="n"]{--dia-fundo:#080706;--dia-tinta:#EDE7D8;--dia-papel:#6A6258;--dia-marca:#E8E2D5;--dia-esquema:dark}
+}
+:root[data-theme="dark"][data-cor="v"],:root[data-theme="dark"] [data-cor="v"]{--dia-fundo:#2C1B41;--dia-tinta:#EFE6F7;--dia-papel:#7F60A3;--dia-marca:#B79AD6;--dia-esquema:dark}
+:root[data-theme="dark"][data-cor="w"],:root[data-theme="dark"] [data-cor="w"]{--dia-fundo:#352B18;--dia-tinta:#F3E8CC;--dia-papel:#B39D66;--dia-marca:#D3B06A;--dia-esquema:dark}
+:root[data-theme="dark"][data-cor="g"],:root[data-theme="dark"] [data-cor="g"]{--dia-fundo:#1B2F19;--dia-tinta:#E9F0E2;--dia-papel:#5F8258;--dia-marca:#8DB886;--dia-esquema:dark}
+:root[data-theme="dark"][data-cor="r"],:root[data-theme="dark"] [data-cor="r"]{--dia-fundo:#451116;--dia-tinta:#F8E6E1;--dia-papel:#AF5054;--dia-marca:#E07A7F;--dia-esquema:dark}
+:root[data-theme="dark"][data-cor="p"],:root[data-theme="dark"] [data-cor="p"]{--dia-fundo:#4A2532;--dia-tinta:#F8E3EA;--dia-papel:#BC7D92;--dia-marca:#E8B4C4;--dia-esquema:dark}
+:root[data-theme="dark"][data-cor="n"],:root[data-theme="dark"] [data-cor="n"]{--dia-fundo:#080706;--dia-tinta:#EDE7D8;--dia-papel:#6A6258;--dia-marca:#E8E2D5;--dia-esquema:dark}
 @media (min-width:700px){ :root{ --gutter:32px; } }
-
 *{box-sizing:border-box}
 html{background:var(--surface-page);-webkit-text-size-adjust:100%;scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--s4));scroll-padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom,0px) + var(--s4))}
 html:has(#mThumb){scroll-padding-bottom:calc(var(--bar) + var(--thumb) + env(safe-area-inset-bottom,0px) + var(--s4))}
@@ -91,15 +112,16 @@ body{
   margin:0; background:var(--surface-page); color:var(--text);
   font-family:var(--f-text); font-size:var(--t-md); line-height:var(--lh-text); font-variant-numeric:oldstyle-nums;
   padding-left:max(var(--gutter),env(safe-area-inset-left,0px)); padding-right:max(var(--gutter),env(safe-area-inset-right,0px));
-  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:clip;
 }
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface-page)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--dia-fundo,var(--surface-page))}
 .wrap{max-width:860px;margin:0 auto;padding-block:0 calc(var(--bar) + 40px + env(safe-area-inset-bottom,0px));position:relative;z-index:1}
 a{color:var(--text-link);text-decoration-color:var(--gold);text-underline-offset:3px}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
 ::selection{background:var(--rubric);color:var(--surface-page)}
 h1,h2,h3{font-family:var(--f-display);font-weight:600;text-wrap:balance;margin:0;line-height:var(--lh-tight)}
-h1{font-size:var(--t-2xl)}
+h1{font-size:var(--t-2xl);line-height:1.02;letter-spacing:-.012em}
 h2{font-size:var(--t-xl)}
 h3{font-size:var(--t-lg)}
 p{margin:0}
@@ -110,50 +132,48 @@ b{font-weight:500}
 .alvo{display:inline-flex;align-items:center;min-height:var(--tap)}
 .small{font-size:var(--t-sm)}
 .stack{display:flex;flex-direction:column;gap:var(--s3)}
-.stack-lg{display:flex;flex-direction:column;gap:var(--s5)}
+.stack-lg{display:flex;flex-direction:column;gap:var(--s6)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-/* Rótulos de seção: versaletes verdadeiros */
-.rubrica{font-family:var(--f-text);font-size:var(--t-sm);font-weight:500;font-variant-caps:all-small-caps;letter-spacing:.1em;color:var(--text-accent)}
+/* Títulos de seção em Cormorant vermelha (rubrica); fora de seção, .rubrica é só um rótulo pequeno. */
+.rubrica{font-family:var(--f-text);font-size:var(--t-sm);font-weight:500;line-height:1.3;color:var(--text-accent)}
+.folio>.rubrica,.secao>.rubrica,.titsec{font-family:var(--f-display);font-weight:600;font-size:25px;line-height:1.12;text-wrap:balance}
+.folio>.rubrica:has(+h2),.secao>.rubrica:has(+h2){font-family:var(--f-text);font-weight:500;font-size:var(--t-sm)}
 .rub,.mrub{color:var(--text-accent);font-style:italic;font-size:var(--t-sm)}
 .vr{color:var(--text-accent);font-style:normal}
-/* Título único de cada aba: rubrica + h1 + filete de ouro */
-.view .rubrica+h1::after{content:"";display:block;width:48px;height:1px;background:var(--gold);margin-top:var(--s2)}
-.view .rubrica+h1{margin-top:2px}
-
-/* Cabeçalho: uma linha de 48px */
-.top{display:flex;align-items:center;justify-content:space-between;min-height:calc(48px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);margin-bottom:var(--s4);border-bottom:var(--bw) solid var(--border)}
-.brand{display:flex;align-items:center;min-height:var(--tap);text-decoration:none;color:var(--text);font-family:var(--f-display);font-weight:600;font-size:var(--t-lg);letter-spacing:.01em;white-space:nowrap}
-.brand .cruz{color:var(--rubric-orn);margin-right:.4em;font-size:.9em}
-.temabtn{display:inline-flex;align-items:center;justify-content:center;width:var(--tap);height:var(--tap);margin-right:-10px;background:none;border:0;color:var(--text);cursor:pointer;border-radius:var(--radius-control);-webkit-tap-highlight-color:transparent}
+/* Título único de cada aba: rótulo + h1 */
+.view .rubrica+h1{margin-top:-6px}
+/* Cabeçalho: faixa de 52px no pano da cor litúrgica do dia, de borda a borda */
+.top{display:flex;align-items:center;justify-content:space-between;min-height:calc(52px + env(safe-area-inset-top,0px));margin:0 calc(50% - 50vw) var(--s5);padding:env(safe-area-inset-top,0px) calc(50vw - 50%) 0;background:var(--dia-fundo,var(--surface-panel));color:var(--dia-tinta,var(--text));transition:background-color .3s var(--ease)}
+.top :focus-visible,.hero :focus-visible{outline-color:var(--dia-tinta)}
+body:has(#v-hoje:not([hidden]),#v-missa:not([hidden]) .hero,#v-rosario:not([hidden])) .top{margin-bottom:0}
+.brand{display:flex;align-items:center;min-height:var(--tap);text-decoration:none;color:inherit;font-family:var(--f-display);font-weight:600;font-size:var(--t-lg);letter-spacing:.01em;white-space:nowrap}
+.brand .cruz{color:inherit;margin-right:.4em;font-size:.9em}
+.temabtn{display:inline-flex;align-items:center;justify-content:center;width:var(--tap);height:var(--tap);margin-right:-10px;background:none;border:0;color:inherit;cursor:pointer;border-radius:var(--radius-control);-webkit-tap-highlight-color:transparent}
 .temabtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:square;stroke-linejoin:miter}
-.toast{position:fixed;z-index:40;right:max(var(--gutter),env(safe-area-inset-right,0px));top:calc(52px + env(safe-area-inset-top,0px));background:var(--text);color:var(--surface-page);border-radius:var(--radius-control);padding:6px 14px;font-size:var(--t-sm);font-variant-caps:all-small-caps;letter-spacing:.1em;opacity:0;pointer-events:none;transition:opacity var(--dur)}
+.toast{position:fixed;z-index:40;right:max(var(--gutter),env(safe-area-inset-right,0px));top:calc(52px + env(safe-area-inset-top,0px));background:var(--text);color:var(--surface-page);border-radius:var(--radius-control);padding:6px 14px;font-size:var(--t-sm);opacity:0;pointer-events:none;transition:opacity var(--dur)}
 .toast.on{opacity:1}
-
-/* Folio: página de missal */
-.folio{background:var(--surface-panel);border:var(--bw) solid var(--border);border-radius:var(--radius-panel);padding:var(--s5)}
-.folio.principal{outline:var(--bw) solid var(--gold);outline-offset:3px}
+/* Folio: folha clara, sem contorno. Em telas de leitura (.aberto e as regras mais abaixo) vira seção sem caixa. */
+.folio{background:var(--surface-panel);border-radius:var(--radius-panel);padding:var(--s5);box-shadow:var(--sombra)}
+.secao.folio{border-top:0}
 .folio>.rubrica{display:block;margin-bottom:10px}
 .folio.stack>.rubrica,.folio.stack-lg>.rubrica{margin-bottom:0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
 .grid2>*{min-width:0}
 @media (max-width:620px){.grid2{grid-template-columns:1fr}}
-@media (max-width:560px){.folio{padding:18px 16px 20px}}
+@media (max-width:560px){.folio{padding:22px 18px 22px}}
 /* Divisor: dois filetes com ornamento de ouro */
 .fio{display:flex;align-items:center;gap:var(--s4);color:var(--gold);line-height:1;margin-block:2px}
 .fio::before,.fio::after{content:"";flex:1;border-top:var(--bw) solid var(--border)}
 .fio span{font-size:var(--t-md)}
-
-/* Hierarquia de página (como num missal impresso): nível 1 = frontispício e dia; nível 2 = .folio.principal (a única folha com peso:
-   "O que fazer hoje" e, em dia de jejum, o jejum); nível 3 = .secao, seção aberta sem caixa: rubrica, conteúdo e um filete. */
-.secao{border-top:var(--bw) solid var(--border);padding-top:var(--s5)}
+/* Hierarquia de página: nível 1 = topo (.hero) e ação do momento (.agora); nível 2 = .folio, a folha com o que se marca ou escolhe;
+   nível 3 = .secao e folios de leitura, sem caixa: título, conteúdo e um filete. */
+.secao{border-top:var(--bw) solid var(--border);padding-top:var(--s6)}
 .secao>.rubrica{display:block}
 .secao:not(.stack)>.rubrica{margin-bottom:10px}
 .list.compacta li{padding:6px 0}
 @media (min-width:768px){.duas>.col>.secao:first-child{border-top:0;padding-top:0}}
-
-
 /* Estados vazios (.vazio): ornamento de ouro, título em Cormorant, uma frase e no máximo uma ação. Tom sempre gentil, nunca cobrança. */
-.vazio{display:flex;flex-direction:column;align-items:center;gap:var(--s2);text-align:center;padding:var(--s5) var(--s4);border:var(--bw) dashed var(--border-strong);border-radius:var(--radius-panel)}
+.vazio{display:flex;flex-direction:column;align-items:center;gap:var(--s2);text-align:center;padding:var(--s5) var(--s4);background:var(--surface-raised);border-radius:var(--radius-panel)}
 .vazio .orn{color:var(--gold);font-size:var(--t-xl);line-height:1}
 .vazio .tx{display:flex;flex-direction:column;gap:var(--s1);align-items:center}
 .vazio.mini .tx{align-items:flex-start}
@@ -167,70 +187,97 @@ b{font-weight:500}
 .esqueleto i{display:block;height:calc(var(--t-md) * var(--lh-text));background:var(--surface-pressed);border-radius:var(--radius-control);width:90%;animation:pulso 1.2s ease-in-out infinite alternate}
 .esqueleto i:nth-child(2){width:78%}.esqueleto i:nth-child(3){width:86%}.esqueleto i:nth-child(4){width:58%}.esqueleto i:nth-child(5){width:72%}
 @keyframes pulso{from{opacity:1}to{opacity:.55}}
-
-
 /* Interação: hover só onde existe ponteiro fino (nunca "gruda" no toque); :active dá o feedback do toque, sem transform e sem sombra.
    Foco visível: anel de 2px (--focus, ≥ 6:1 nos dois temas) em tudo; dentro de caixas com overflow o anel vai para dentro. */
 @media (hover:hover) and (pointer:fine){
   a:hover{text-decoration-color:var(--text)}
-  .btn:hover,.seg button:hover,.novlista a:hover,.novdias a:hover,.bottombar a:hover,.bottombar button:hover,dialog.sheet li a:hover{background:var(--surface-raised)}
-  .btn.primario:hover{background:var(--rubric-hover);border-color:var(--rubric-hover)}
-  .cal button:hover{border-color:var(--gold);background:var(--surface-raised)}
+  .btn:hover,.atalho:hover,.seg button:hover,.novlista a:hover,.novdias a:hover,.bottombar a:hover,.bottombar button:hover,dialog.sheet li a:hover{background:var(--surface-raised)}
+  .btn.primario:hover{background:var(--acao-toque);border-color:var(--acao-toque)}
+  .cal button:hover{background:var(--surface-raised)}
   .check label:hover .t{color:var(--text)}
   .det>summary:hover,.linkbtn:hover{color:var(--text-accent)}
 }
-.btn:active,.seg button:active,.novlista a:active,.novdias a:active,.bottombar a:active,.bottombar button:active,dialog.sheet li a:active,.cal button:active,.slot:active,.temabtn:active,.rz-x:active{background:var(--surface-pressed)}
-.btn.primario:active{background:var(--rubric-hover);border-color:var(--rubric-hover)}
+.btn:active,.atalho:active,.mais-lista a:active,.seg button:active,.novlista a:active,.novdias a:active,.bottombar a:active,.bottombar button:active,dialog.sheet li a:active,.cal button:active,.slot:active,.temabtn:active,.rz-x:active{background:var(--surface-pressed)}
+.btn.primario:active{background:var(--acao-toque);border-color:var(--acao-toque)}
 .check label:active,.det>summary:active{background:var(--surface-pressed)}
 .btn,.seg button,.novlista a,.novdias a,.bottombar a,.bottombar button,dialog.sheet li a,.cal button,.slot,.linkbtn,.temabtn,.rz-x,.det>summary,.check label,textarea,input,select{-webkit-tap-highlight-color:transparent;transition:color var(--dur) var(--ease),background-color var(--dur) var(--ease),border-color var(--dur) var(--ease)}
 .bottombar :focus-visible,dialog.sheet :focus-visible,.cal button:focus-visible,.det>summary:focus-visible{outline-offset:-4px}
 .slot:focus-visible,.bead:focus-visible{outline-offset:2px}
-
-/* Dia litúrgico (Hoje): filete vertical na cor do tempo */
-.dia{position:relative;padding-left:var(--s5);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s4);align-items:start}
-.dia::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:6px;background:var(--lit-n);border:var(--bw) solid var(--gold);border-radius:1px}
-.dia[data-cor="v"]::before{background:var(--lit-v)}.dia[data-cor="w"]::before{background:var(--lit-w)}.dia[data-cor="g"]::before{background:var(--lit-g)}
-.dia[data-cor="r"]::before{background:var(--lit-r)}.dia[data-cor="p"]::before{background:var(--lit-p)}.dia[data-cor="n"]::before{background:var(--lit-n)}
-.dia>*{min-width:0}
-.dia .data{font-size:var(--t-sm);font-weight:500;font-variant-caps:all-small-caps;letter-spacing:.1em;color:var(--text-muted)}
-.dia h1{font-size:var(--t-2xl);margin-top:2px}
-.dia .meta{font-size:var(--t-sm);font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--text-muted)}
-.dia .jej{font-size:var(--t-sm);color:var(--text-accent);font-variant-caps:all-small-caps;letter-spacing:.08em;font-weight:500}
-.dia{grid-template-columns:minmax(0,1fr)}
-@media (min-width:700px){.dia h1{font-size:var(--t-3xl)}}
-/* Estampas: gravura sobre passe-partout (--mat). Vigília: a gravura escurece um pouco (--img-filter), sem sombra. */
-.topo{display:grid;gap:var(--s5)}
-.estampa{margin:0;padding:var(--s3);display:flex;flex-direction:column;align-items:center;gap:var(--s2);min-height:var(--s7)}
-.estampa .mat{align-self:stretch;display:flex;align-items:center;justify-content:center;background:var(--mat);border:var(--bw) solid var(--gold);border-radius:var(--radius-control);padding:var(--s3)}
-.estampa img{display:block;max-width:100%;max-height:38vh;width:auto;height:auto;object-fit:contain;filter:var(--img-filter)}
-.estampa .mat svg{display:block;height:min(38vh,320px);width:auto;max-width:100%}
-.estampa figcaption{font-size:var(--t-xs);font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--text-muted);text-align:center;line-height:1.3}
-.estampa.vazia{min-height:min(38vh,320px)}
-.estampa.vazia .mat{align-self:stretch;min-height:min(38vh,320px);background:var(--surface-pressed);border-color:var(--border);animation:pulso 1.2s ease-in-out infinite alternate}
-@media (orientation:landscape) and (max-height:520px){
-  .topo{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}
-  .estampa img{max-height:56vh}.estampa .mat svg{height:min(56vh,320px)}.estampa.vazia,.estampa.vazia .mat{min-height:56vh}
+/* Topo das telas (.hero): a gravura sangra na largura, impressa sobre papel tingido na cor do dia, e se dissolve no pano onde fica o título. */
+.hero{position:relative;margin:0 calc(50% - 50vw);background:var(--dia-fundo);color:var(--dia-tinta);--gold:#D8B565;--surface-page:var(--dia-fundo)}
+:root:not([data-theme="dark"]) .hero:is([data-cor="w"],[data-cor="p"]){--gold:#7A5A24}
+.hero-fig{position:relative;margin:0;height:min(38svh,360px);overflow:hidden;background:var(--dia-papel)}
+.hero-fig img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.07);mix-blend-mode:multiply;filter:grayscale(1) contrast(1.12)}
+.hero-fig::after{content:"";position:absolute;inset:35% 0 -1px;background:linear-gradient(to bottom,transparent,var(--dia-fundo) 66%)}
+.hero-fig.emblema{background:var(--dia-fundo)}
+.hero-fig.emblema::after{display:none}
+.hero-fig.emblema svg{display:block;height:calc(100% - 96px);margin:12px auto 0}
+.hero-fig.emblema img{object-fit:contain;mix-blend-mode:normal;filter:none;transform:none;height:calc(100% - 84px)}
+.dia{position:relative;display:flex;flex-direction:column;gap:4px;padding:0 max(var(--gutter),50vw - 430px,env(safe-area-inset-left,0px)) 58px}
+.hero-fig+.dia{margin-top:-68px}
+.dia h1{font-size:clamp(36px,11.4vw,48px)}
+.dia h1.longo{font-size:clamp(30px,8.6vw,40px)}
+.dia .data{font-weight:500}
+.dia .meta,.dia .small{font-size:var(--t-sm)}
+.dia .muted{color:inherit}
+.dia .meta{display:flex;flex-wrap:wrap;gap:2px 14px}
+.dia .jej{font-weight:500;padding-left:12px;border-left:3px solid currentColor}
+.dia .mlatim{color:inherit}
+.hero.faixa .dia{padding-top:var(--s4);padding-bottom:var(--s5);gap:var(--s2)}
+.hero .btn{border-color:currentColor;color:inherit}
+.hero .btn:active{background:transparent;text-decoration:underline}
+.hero input[type=date]{background:transparent;color:inherit;border-color:currentColor;color-scheme:var(--dia-esquema)}
+.view .cred{max-width:none}
+.cred{font-size:var(--t-xs);color:var(--text-muted);text-align:center;line-height:1.35}
+.cred:empty{display:none}
+/* Ação do momento: a única folha que sobe sobre o topo */
+.agora{position:relative;margin-top:-68px;background:var(--surface-panel);border-radius:var(--radius-panel);box-shadow:var(--sombra);padding:18px;display:flex;flex-direction:column;gap:var(--s4)}
+.agora .qd{font-size:var(--t-sm);color:var(--text-muted);line-height:1.3}
+.agora h2{font-size:32px;line-height:1.05}
+.agora .btn.primario,.btn.grande{min-height:54px;font-size:20px;width:100%}
+.atalhos{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin-top:calc(-1 * var(--s5) + var(--s3))}
+.stack-lg>.agora+.atalhos{margin-top:calc(-1 * var(--s6) + var(--s3))}
+.atalho{display:flex;align-items:center;gap:10px;min-height:68px;padding:10px 12px;border-radius:var(--radius-panel);background:var(--surface-raised);color:var(--text);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:background-color var(--dur) var(--ease)}
+.atalho svg,.mais-lista svg{flex:none;width:28px;height:28px;fill:none;stroke:var(--dia-marca);stroke-width:1.25;stroke-linecap:square;stroke-linejoin:miter}
+.atalho b{display:block;font-family:var(--f-display);font-weight:600;font-size:20px;line-height:1.1}
+.atalho span span{display:block;font-size:var(--t-xs);line-height:1.25;color:var(--text-muted);margin-top:2px}
+@media (max-width:359px){.atalho{flex-direction:column;align-items:flex-start;gap:6px}}
+.hero+.mbloco,.hero+.folio{border-top:0!important;padding-top:0!important}
+/* Paisagem e tablet: texto à esquerda, gravura à direita */
+@media (min-width:600px){
+  .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch;min-height:min(62svh,420px)}
+  .hero-fig{grid-column:2;grid-row:1;height:auto;min-height:0}
+  .hero-fig img,.hero-fig svg{position:absolute;inset:0}
+  .hero-fig img{transform:scale(1.14)!important}
+  .hero-fig.emblema img,.hero-fig.emblema svg{height:calc(100% - 68px);inset:12px 0 auto;margin:0 auto}
+  .hero-fig::after{inset:0 45% 0 -1px;background:linear-gradient(to left,transparent,var(--dia-fundo) 92%)}
+  .hero-fig+.dia{grid-column:1;grid-row:1;margin-top:0;padding-top:var(--s5);padding-right:0;justify-content:center}
+  .hero.faixa{display:block;min-height:0}
+  .agora{flex-direction:row;align-items:center;justify-content:space-between;margin-top:-64px}
+  .agora.col{flex-direction:column;align-items:stretch}
+  .agora:not(.col) .btn.primario{width:auto;min-width:220px}
 }
-.pill{display:inline-flex;align-items:center;gap:8px;font-size:var(--t-xs);font-variant-caps:all-small-caps;letter-spacing:.1em;border:var(--bw) solid var(--border);border-radius:var(--radius-control);padding:2px 10px;color:var(--text)}
+@media (min-width:768px){.dia h1{font-size:var(--t-3xl)}.dia h1.longo{font-size:42px}}
+@media (max-height:500px){.dia h1,.dia h1.longo{font-size:34px}.hero{min-height:180px}.hero-fig+.dia{padding-top:var(--s3);padding-bottom:76px}.agora{padding-block:12px}}
+/* 320px: a folha do Rosário alarga para caber sete dias de 44px */
+@media (max-width:339px){.agora.col{margin-inline:-14px}.agora.col .seg.dias{width:auto;margin-inline:-18px}}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:var(--t-sm);border-radius:999px;background:var(--surface-raised);padding:2px 12px;color:var(--text)}
 .sw{width:10px;height:10px;border:var(--bw) solid var(--gold);flex:none;display:inline-block;transform:rotate(45deg)}
 .sw-v{background:var(--lit-v)}.sw-w{background:var(--lit-w)}.sw-g{background:var(--lit-g)}.sw-r{background:var(--lit-r)}.sw-p{background:var(--lit-p)}.sw-n{background:var(--lit-n)}
-
 /* Avisos */
-.aviso{border:var(--bw) solid var(--border);border-left:2px solid var(--rubric);border-radius:var(--radius-control);background:var(--surface-raised);padding:12px 16px}
-.linha-aviso{border-left:2px solid var(--rubric);padding:2px 0 2px 12px;margin:0;color:var(--text-muted)}
+.aviso{border-left:3px solid var(--rubric);padding:2px 0 2px 16px}
+.linha-aviso{border-left:3px solid var(--rubric);padding:2px 0 2px 16px;margin:0}
 .novlista a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:var(--bw) solid var(--border);color:var(--text);text-decoration:none;min-height:48px;align-items:center}
 .novlista a:last-child{border-bottom:0}
 .novdias{display:flex;flex-wrap:wrap;gap:8px}
 .novdias a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:var(--bw) solid var(--border-strong);border-radius:var(--radius-control);color:var(--text);text-decoration:none;font-variant-numeric:lining-nums tabular-nums}
 .novdias a[aria-current=true]{border-color:var(--gold);background:var(--surface-raised)}
 .aviso b{font-family:var(--f-display);font-size:var(--t-lg);font-weight:600}
-
 /* Jejum */
-.fast{border:var(--bw) solid var(--border);border-radius:var(--radius-control);padding:12px 16px;background:var(--surface-raised)}
-.fast .lbl{font-size:var(--t-sm);font-variant-caps:all-small-caps;letter-spacing:.1em;color:var(--text-muted)}
+.fast{border-radius:var(--radius-control);padding:14px 16px;background:var(--surface-raised)}
+.fast .lbl{font-size:var(--t-sm);color:var(--text-muted)}
 .fast .st{font-family:var(--f-display);font-size:var(--t-xl);font-weight:600;margin-top:2px;line-height:1.2}
 .st.on{color:var(--text-accent)}
-
 /* Roteiro e listas marcáveis: losango */
 .check{display:flex;flex-direction:column}
 .check label,.check .ang-row{display:flex;gap:14px;align-items:flex-start;min-height:52px;padding:12px 0;border-bottom:var(--bw) solid var(--border);cursor:pointer}
@@ -238,17 +285,17 @@ b{font-weight:500}
 .check .ang-row{cursor:default;flex-wrap:wrap;align-items:center}
 .check .ang-row .t{flex:1 1 130px}
 .check .angs{display:flex;gap:6px;flex:none}
-.check .angs label{display:flex;min-height:var(--tap);min-width:var(--tap);padding:0 12px;gap:10px;align-items:center;border:var(--bw) solid var(--gold);border-radius:var(--radius-control);font-size:var(--t-sm);font-variant-caps:all-small-caps;letter-spacing:.06em;color:var(--text);font-variant-numeric:lining-nums tabular-nums}
-.check .angs label:last-child{border-bottom:var(--bw) solid var(--gold)}
+.check .angs label{display:flex;min-height:var(--tap);min-width:var(--tap);padding:0 12px;gap:10px;align-items:center;border:var(--bw) solid var(--border-strong);border-radius:var(--radius-control);font-size:var(--t-sm);color:var(--text);font-variant-numeric:lining-nums tabular-nums}
+.check .angs label:last-child{border-bottom:var(--bw) solid var(--border-strong)}
 .check .angs label:has(input:checked){background:var(--surface-raised)}
 .check .angs input{margin:0}
 .check label:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
 .check .sub{display:block;font-size:var(--t-sm);color:var(--text-muted)}
 .check .h a{display:inline-flex;align-items:center;min-height:var(--tap);margin:-12px -4px;padding:0 4px}
-.check input{appearance:none;-webkit-appearance:none;width:14px;height:14px;border:var(--bw) solid var(--gold);margin:7px 4px 0;flex:none;cursor:pointer;background:transparent;transform:rotate(45deg);border-radius:0}
+.check input{appearance:none;-webkit-appearance:none;width:16px;height:16px;border:1.5px solid var(--gold);margin:6px 4px 0;flex:none;cursor:pointer;background:transparent;transform:rotate(45deg);border-radius:0}
 .check input:checked{background:var(--gold)}
 .check .t{flex:1;min-width:0}
-.check .h{font-size:var(--t-sm);font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--text-muted);white-space:nowrap;line-height:1.7}
+.check .h{font-size:var(--t-sm);color:var(--text-muted);white-space:nowrap;line-height:1.7}
 @media (min-width:700px) and (max-width:767px){
   #roteiro label{display:grid;grid-template-columns:64px 22px minmax(0,1fr);align-items:start;column-gap:14px}
   #roteiro .h{order:-1}#roteiro input{grid-column:2}#roteiro .t{grid-column:3}
@@ -257,18 +304,18 @@ b{font-weight:500}
   #roteiro .angs label{display:flex;align-items:center}
 }
 /* Roteiro do Hoje agrupado por período: o atual abre, os outros ficam recolhidos */
-.grupo>summary .cont{margin-left:auto;font-family:var(--f-text);font-weight:400;font-size:var(--t-sm);font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--text-muted);font-variant-numeric:lining-nums tabular-nums}
+.grupo>summary .cont{margin-left:auto;font-family:var(--f-text);font-weight:400;font-size:var(--t-sm);color:var(--text-muted);font-variant-numeric:lining-nums tabular-nums}
 .grupo>summary .cont.ok{color:var(--text-link)}
 .grupo .check{padding-bottom:var(--s2)}
 .check input:checked+.t{color:var(--text-muted);text-decoration:line-through;text-decoration-color:var(--gold)}
-
 /* Listas */
 .list{list-style:none;margin:0;padding:0}
 ol.passos{margin:0;padding-left:28px;display:flex;flex-direction:column;gap:12px}
 ol.passos li::marker{color:var(--text-accent);font-weight:500}
-.list li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:var(--bw) solid var(--border)}
+.list li{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:var(--bw) solid var(--border)}
 .list li:last-child{border-bottom:0}
 .list li>span:first-child{min-width:0}
+.list li>.btn,.list li>.linkbtn{flex:none;align-self:center}
 .list .when{font-size:var(--t-sm);color:var(--text-muted);white-space:nowrap;text-align:right}
 .links{display:flex;flex-direction:column;gap:0}
 .links a{display:inline-flex;gap:10px;align-items:center;min-height:var(--tap)}
@@ -276,40 +323,35 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 .list.datas li{align-items:center}
 @media (max-width:560px){.list.datas li{flex-direction:column;gap:2px;align-items:flex-start}.list.datas .when{text-align:left}.list.datas .when .rel{display:inline;margin-left:.7em}}
 .links a::before{content:"✠";color:var(--rubric-orn);font-size:.8em}
-
 /* Capitular: Cormorant vermelha, só quando o primeiro caractere é letra */
 .capitular::first-letter{font-family:var(--f-display);font-weight:600;color:var(--rubric-orn);float:left;font-size:3.4em;line-height:.82;padding:.04em .1em 0 0}
-
 /* Botões e segmentos */
-.btn{font-family:var(--f-text);font-size:var(--t-sm);font-weight:500;font-variant-caps:all-small-caps;letter-spacing:.1em;border:var(--bw) solid var(--gold);border-radius:var(--radius-control);color:var(--text);background:transparent;padding:.4em 1.1em;min-height:var(--tap);min-width:var(--tap);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;transition:background var(--dur)}
-.btn.primario{background:var(--rubric);border-color:var(--rubric);color:var(--on-rubric)}
+.btn{font-family:var(--f-text);font-size:17px;line-height:1.2;font-weight:500;border:var(--bw) solid var(--border-strong);border-radius:var(--radius-control);color:var(--text);background:transparent;padding:.4em 1.1em;min-height:var(--tap);min-width:var(--tap);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;transition:background var(--dur)}
+.btn.primario{background:var(--acao);border-color:var(--acao);color:var(--sobre-acao)}
 .btn:disabled{opacity:.4;cursor:default}
 .btn[aria-pressed="true"]{background:var(--surface-raised)}
-.seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);max-width:100%;border:var(--bw) solid var(--border-strong);border-radius:var(--radius-control);overflow:hidden;background:var(--surface-panel)}
-.seg button{font-family:var(--f-text);font-size:var(--t-sm);font-weight:500;font-variant-caps:all-small-caps;letter-spacing:.06em;line-height:1.2;background:transparent;border:0;border-right:var(--bw) solid var(--border-strong);color:var(--text-muted);padding:.4em .6em;min-height:var(--tap);cursor:pointer}
-.seg button:last-child{border-right:0}
+.seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);max-width:100%;border-radius:12px;padding:3px;background:var(--surface-raised)}
+.seg button{font-family:var(--f-text);font-size:var(--t-sm);font-weight:500;border-radius:9px;line-height:1.2;background:transparent;border:0;color:var(--text-muted);padding:.4em .5em;min-height:var(--tap);cursor:pointer}
 .seg button:focus-visible{outline-offset:-4px}
 .seg.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-flow:row;width:100%}
-.seg.dias button{padding:.4em 0;letter-spacing:.02em;position:relative}
-.seg.dias button.hoje-d::after{content:"";position:absolute;left:50%;top:6px;width:7px;height:7px;margin-left:-4px;background:var(--rubric);transform:rotate(45deg)}
-.seg button[aria-pressed="true"]{background:var(--surface-raised);color:var(--text);box-shadow:inset 0 -2px 0 var(--gold)}
+.seg.dias button{padding:.4em 0;position:relative}
+.seg.dias button.hoje-d::after{content:"";position:absolute;left:50%;top:4px;width:6px;height:6px;margin-left:-3px;background:var(--rubric);transform:rotate(45deg)}
+.seg button[aria-pressed="true"]{background:var(--seg-ativo);color:var(--text);box-shadow:0 1px 3px rgba(40,28,10,.18)}
+.seg button:disabled{cursor:default}
 .seg:not(.dias){width:fit-content}
+@media (max-width:359px){.seg:not(.dias) button{padding-inline:.1em;font-size:14.5px}}
 /* 320px: sete botões de 44px só cabem sangrando 14px para dentro das margens */
-@media (max-width:339px){.seg.dias{width:calc(100% + 28px);max-width:none;margin-inline:-14px;border-inline-width:0;border-radius:0}}
+@media (max-width:339px){.seg.dias{width:calc(100% + 28px);max-width:none;margin-inline:-14px;padding-inline:0;border-radius:0}}
 @media (max-width:560px){
   .seg.dois{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row}
-  .seg.dois button:nth-child(odd){border-right:var(--bw) solid var(--border-strong)}
-  .seg.dois button:nth-child(even){border-right:0}
-  .seg.dois button:nth-child(-n+2){border-bottom:var(--bw) solid var(--border-strong)}
 }
 /* Consciência: véu de discrição, marcas do exame e folio de alerta */
-.veu{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s4);width:100%;min-height:60vh;background:var(--surface-page);border:var(--bw) solid var(--border-strong);border-radius:var(--radius-panel);color:var(--text-muted);font:inherit;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.veu{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s4);width:100%;min-height:60vh;border:0;background:var(--surface-panel);border-radius:var(--radius-panel);color:var(--text-muted);font:inherit;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 .veu .cruz{font-size:3rem;line-height:1;color:var(--text-accent)}
 .veu:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .check.marca input:checked+.t{text-decoration:none;color:var(--text)}
-.folio.alerta{border-color:var(--rubric)}
+.folio.alerta{box-shadow:inset 3px 0 0 var(--rubric),var(--sombra)}
 .stack>.seg:not(.dias){width:100%}
-
 /* Orações */
 .prayer{display:flex;flex-direction:column;gap:6px}
 .prayer h3{font-size:var(--t-lg)}
@@ -329,7 +371,7 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 @media (max-width:620px){.par{grid-template-columns:1fr;gap:2px}.par.dois>*+*{border-left:var(--bw) solid var(--gold);padding-left:12px;color:var(--text-muted);font-size:16px;margin-bottom:4px}}
 .det{border-top:var(--bw) solid var(--border)}
 .det:first-of-type{border-top:0}
-.det>summary{min-height:var(--tap);display:flex;align-items:center;justify-content:space-between;gap:var(--s3);cursor:pointer;list-style:none;font-family:var(--f-display);font-weight:600;font-size:var(--t-lg);line-height:var(--lh-tight);padding:var(--s2) 0}
+.det>summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);cursor:pointer;list-style:none;font-family:var(--f-display);font-weight:600;font-size:var(--t-lg);line-height:var(--lh-tight);padding:var(--s2) 0}
 .det>summary::-webkit-details-marker{display:none}
 .det>summary::after{content:"+";flex:none;color:var(--text-link);font-family:var(--f-text);font-weight:400}
 .det[open]>summary::after{content:"\2212"}
@@ -337,49 +379,44 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 .jac{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
 .jac li{padding:var(--s2) 0;border-bottom:var(--bw) solid var(--border)}
 .jac li:last-child{border-bottom:0}
-
 /* Mistérios */
-.myst{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-bottom:var(--bw) solid var(--border)}
+.myst{display:flex;gap:var(--s4);align-items:flex-start;padding:var(--s5) 0;border-bottom:var(--bw) solid var(--border)}
 .myst:last-child{border-bottom:0}
 .myst>*{min-width:0}
-.myst .n{font-family:var(--f-display);font-weight:600;color:var(--text-accent);font-size:var(--t-xl);line-height:1.2;text-align:center}
-.myst .ref{font-size:var(--t-sm);font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--text-muted)}
+.myst .n{font-family:var(--f-display);font-weight:600;color:var(--text-accent);font-size:var(--t-lg);line-height:1}
+.myst .ref{font-size:var(--t-sm);color:var(--text-muted)}
 .fruto{font-style:italic;color:var(--text-link)}
-@media (max-width:560px){.myst{grid-template-columns:32px 1fr;gap:10px}.myst .n{font-size:var(--t-lg)}}
-.myst-cab{display:flex;gap:var(--s3);align-items:center}
-.myst-cab>div{min-width:0;display:flex;flex-direction:column;gap:4px}
-.myst-th{flex:none;width:64px;height:64px;padding:2px;background:var(--mat);border:var(--bw) solid var(--gold);border-radius:var(--radius-control);display:block}
+.myst h3{font-size:25px}
+.myst-th{flex:none;width:92px;height:124px;overflow:hidden;background:var(--mat);border-radius:var(--radius-control);display:block}
 .myst-th:empty{display:none}
-.myst-th img{display:block;width:100%;height:100%;object-fit:cover;filter:var(--img-filter)}
-
+.myst-th img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.08);filter:var(--img-filter)}
 /* Terço guiado */
-.guided{border:var(--bw) solid var(--gold);border-radius:var(--radius-panel);padding:var(--s5);background:var(--surface-raised)}
+.guided{border-radius:var(--radius-panel);padding:var(--s5);background:var(--surface-panel);box-shadow:var(--sombra)}
 .beads{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0}
 .bead{width:9px;height:9px;transform:rotate(45deg);border:var(--bw) solid var(--gold)}
 .bead.big{width:13px;height:13px}
 .bead.done{background:var(--gold)}
 .bead.cur{background:var(--rubric);border-color:var(--rubric)}
-.gstep{font-size:var(--t-sm);font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--text-muted);font-variant-numeric:lining-nums tabular-nums}
-
+.gstep{font-size:var(--t-sm);color:var(--text-muted);font-variant-numeric:lining-nums tabular-nums}
 /* Rosário: modo Rezar (tela cheia), preferências, métodos e meditação */
 .rezar{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:var(--surface-page);color:var(--text);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 .rz-top{flex:0 0 54%;min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;gap:var(--s1);padding:env(safe-area-inset-top,0px) var(--gutter) var(--s2);text-align:center}
 .rz-bar{display:flex;align-items:center;justify-content:space-between;min-height:var(--tap);flex:none}
-.rz-mist{font-size:var(--t-sm);font-variant-caps:all-small-caps;letter-spacing:.1em;color:var(--text-accent)}
+.rz-mist{font-size:var(--t-sm);font-weight:500;color:var(--text-accent)}
 .rz-x{width:var(--tap);height:var(--tap);margin-right:-10px;background:none;border:0;color:var(--text);font:inherit;font-size:var(--t-lg);cursor:pointer}
 .rz-fig{margin:0;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:var(--s1)}
-.rz-img{flex:1 1 auto;min-height:0;border:var(--bw) solid var(--gold);border-radius:var(--radius-control);background:var(--mat);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:var(--s2)}
+.rz-img{flex:1 1 auto;min-height:0;border-radius:var(--radius-control);background:var(--mat);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:var(--s2)}
 .rz-img img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;filter:var(--img-filter)}
 .rz-img svg{height:100%;width:auto;display:block}
 .rz-fig figcaption{flex:none;font-size:var(--t-xs);color:var(--text-muted);line-height:1.3}
-.rz-cab{display:flex;flex-direction:column;align-items:center;gap:var(--s1);max-width:30em}
-.rz-cab h2{font-family:var(--f-display);font-weight:600;font-size:var(--t-lg);line-height:var(--lh-tight);margin:0}
+.rz-cab{text-align:center;display:flex;flex-direction:column;align-items:center;gap:var(--s1);max-width:30em}
+.rz-cab h2{font-family:var(--f-display);font-weight:600;font-size:27px;line-height:var(--lh-tight);margin:0}
 .rz-ref{margin:0;font-style:italic;color:var(--text-muted);font-size:var(--t-sm)}
 .rz-zona{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;gap:var(--s2);overflow:auto;padding:var(--s3) var(--gutter) calc(var(--s4) + env(safe-area-inset-bottom,0px));background:var(--surface-panel);border-top:var(--bw) solid var(--border);cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .rz-zona:focus-visible{outline:2px solid var(--focus);outline-offset:-4px}
 .rz-zona>:first-child{margin-top:auto}.rz-zona>:last-child{margin-bottom:auto}
 .rz-zona .beads{margin:0;justify-content:center;gap:10px;min-height:13px}
-.rz-txt{font-size:20px;line-height:1.42;text-align:center;white-space:pre-line;max-width:30em}
+.rz-txt{font-size:21px;line-height:1.42;text-align:center;white-space:pre-line;max-width:30em}
 .rz-txt .clausula{font-style:italic;color:var(--text-link)}
 .rz-dica{margin:0;font-size:var(--t-xs);color:var(--text-muted);text-align:center}
 .rz-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -398,7 +435,7 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
   .rz-top{flex:0 0 46%}
   .rz-zona{flex:1 1 auto;border-top:0;border-left:var(--bw) solid var(--border);padding-top:calc(var(--s3) + env(safe-area-inset-top,0px))}
 }
-.pref summary{min-height:var(--tap);display:flex;align-items:center;cursor:pointer;font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--text-muted)}
+.pref summary{min-height:var(--tap);display:flex;align-items:center;cursor:pointer;color:var(--text-link);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
 .pref label{display:flex;gap:12px;align-items:flex-start;min-height:var(--tap);padding:8px 0;cursor:pointer}
 .pref input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--text-link)}
 .pref .small{display:block;color:var(--text-muted)}
@@ -406,47 +443,44 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 .metodo ol.clausulas{gap:2px;margin-top:var(--s1)}
 .med-tempo{font-size:var(--t-xl);font-family:var(--f-display);font-variant-numeric:lining-nums tabular-nums;color:var(--text-muted)}
 .med-res{width:100%;min-height:var(--tap);font:inherit;font-size:var(--t-md);color:var(--text);background:var(--surface-page);border:var(--bw) solid var(--border-strong);border-radius:var(--radius-control);padding:.4em .6em}
-
 /* Calendário */
 .folio.calfolio{padding-inline:12px}
 .cal-scroll{overflow-x:auto}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(var(--tap),1fr));gap:2px;min-width:300px}
-@media (max-width:420px){.folio.calfolio{padding-inline:0}.cal{gap:1px}}
-.cal .wd{font-size:var(--t-sm);font-variant-caps:all-small-caps;letter-spacing:.08em;text-align:center;color:var(--text-muted);padding-bottom:4px}
-.cal button{position:relative;min-height:48px;aspect-ratio:1/1.05;max-width:100%;border:var(--bw) solid var(--border-strong);border-radius:var(--radius-control);background:var(--surface-panel);color:var(--text);padding:4px 2px 0;font-family:var(--f-text);font-size:var(--t-md);line-height:1.2;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;overflow:hidden;font-variant-numeric:lining-nums tabular-nums}
-.cal button .bar{position:absolute;left:0;right:0;bottom:0;height:7px;border-top:var(--bw) solid var(--text-muted)}
-.cal button .mk{font-size:var(--t-xs);color:var(--text-accent);letter-spacing:.02em;line-height:1;font-weight:500}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(var(--tap),1fr));gap:4px 2px;min-width:300px}
+@media (max-width:339px){.folio.calfolio.folio{margin-inline:-14px;padding-inline:0}}
+@media (max-width:420px){.folio.calfolio{margin-inline:-10px;padding-inline:4px}.cal{gap:4px 0}}
+.cal .wd{font-size:var(--t-sm);text-align:center;color:var(--text-muted);padding-bottom:4px}
+.cal button{position:relative;min-height:58px;max-width:100%;border:0;border-radius:10px;background:transparent;color:var(--text);padding:6px 0 0;font-family:var(--f-text);font-size:20px;line-height:1.15;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;overflow:hidden;font-variant-numeric:lining-nums tabular-nums}
+.cal button .bar{position:absolute;left:50%;width:22px;margin-left:-11px;bottom:5px;height:6px;border-radius:3px;box-shadow:0 0 0 1px var(--border-strong)}
+.cal button .mk{font-size:13px;color:var(--text-accent);letter-spacing:.02em;line-height:1;font-weight:500}
 .cal button:focus-visible{outline-offset:-3px}
-.cal button.today{border-color:var(--gold)}
-.cal button.today::before{content:"";position:absolute;left:4px;top:4px;width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
-.cal button.sel{background:var(--surface-raised);border-color:var(--text)}
+.cal button.today>span:first-child{background:var(--rubric);color:var(--on-rubric);border-radius:6px;padding:0 6px}
+.cal button.sel .mk{color:var(--text)}
+.cal button.sel{background:var(--surface-raised);box-shadow:inset 0 0 0 1.5px var(--text)}
 .cal button.sun{font-weight:500;color:var(--text-accent)}
 .cal .empty{visibility:hidden}
-.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:var(--t-sm);color:var(--text)}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px 16px;font-size:var(--t-sm);color:var(--text)}
 .legend>span{display:inline-flex;align-items:center;gap:8px}
 .legend .sw{width:12px;height:12px}
 .legend .lg-hoje,.legend .lg-sel{width:12px;height:12px;display:inline-block;flex:none}
-.legend .lg-hoje{border:var(--bw) solid var(--gold);background:var(--surface-panel)}
-.legend .lg-sel{background:var(--surface-raised);border:var(--bw) solid var(--text)}
-
+.legend .lg-hoje{background:var(--rubric);border-radius:3px}
+.legend .lg-sel{background:var(--surface-raised);border:1.5px solid var(--text);border-radius:3px}
 /* Formulários */
-textarea,input[type=text],input[type=search],input[type=date],select{font:inherit;font-size:var(--t-md);width:100%;background:var(--surface-page);color:var(--text);border:var(--bw) solid var(--gold);border-radius:var(--radius-control);padding:10px 12px}
+textarea,input[type=text],input[type=search],input[type=date],select{font:inherit;font-size:var(--t-md);width:100%;background:var(--surface-page);color:var(--text);border:var(--bw) solid var(--border-strong);border-radius:var(--radius-control);padding:10px 12px}
 textarea:focus,input:focus,select:focus{border-color:var(--text)}
 textarea:focus-visible,input[type=text]:focus-visible,input[type=search]:focus-visible,input[type=date]:focus-visible,select:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 input[type=date],select{min-height:var(--tap)}
 textarea{min-height:110px;resize:vertical}
 .field{display:flex;flex-direction:column;gap:6px}
-.field>span{font-size:var(--t-sm);font-variant-caps:all-small-caps;letter-spacing:.1em;color:var(--text-muted)}
+.field>span{font-size:var(--t-sm);color:var(--text-muted)}
 .note{border-top:var(--bw) solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:6px}
 .note .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .linkbtn{background:none;border:0;color:var(--text-accent);font:inherit;font-size:var(--t-sm);cursor:pointer;padding:12px 6px;min-height:var(--tap);min-width:var(--tap);display:inline-flex;align-items:center;justify-content:center;text-decoration:underline;text-underline-offset:3px}
-
 .slots{display:flex;flex-wrap:wrap;gap:8px}
-.slot{width:var(--tap);height:var(--tap);border:var(--bw) solid var(--gold);border-radius:var(--radius-control);background:transparent;color:var(--text);font-family:var(--f-text);font-size:var(--t-sm);cursor:pointer;font-variant-numeric:lining-nums tabular-nums}
+.slot{width:var(--tap);height:var(--tap);border:var(--bw) solid var(--border-strong);border-radius:var(--radius-control);background:transparent;color:var(--text);font-family:var(--f-text);font-size:var(--t-sm);cursor:pointer;font-variant-numeric:lining-nums tabular-nums}
 .slot.on{background:var(--gold);border-color:var(--gold);color:var(--surface-page)}
 .bar-prog{height:4px;background:var(--border);overflow:hidden}
 .bar-prog i{display:block;height:100%;background:var(--gold)}
-
 .cat-q{border-top:var(--bw) solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:6px}
 .cat-q .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
 .cat-sec{font-size:var(--t-md);margin-top:var(--s3)}
@@ -463,28 +497,28 @@ textarea{min-height:110px;resize:vertical}
 input[type=search]{min-height:var(--tap)}
 .master{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start}
 .master>*{min-width:0}
-.master .seal{width:52px;height:52px;border:var(--bw) solid var(--gold);border-radius:var(--radius-control);outline:var(--bw) solid var(--border);outline-offset:-5px;display:grid;place-items:center;font-family:var(--f-display);font-weight:600;color:var(--text-accent);font-size:var(--t-lg);background:var(--surface-page)}
-
+.master .seal{width:52px;height:52px;border-radius:var(--radius-control);display:grid;place-items:center;font-family:var(--f-display);font-weight:600;color:var(--text-accent);font-size:var(--t-lg);background:var(--surface-raised)}
 /* Marca d'água: o emblema da Imaculada, muito discreto, em telas largas */
 .watermark{position:fixed;right:max(32px,env(safe-area-inset-right,0px));bottom:40px;width:min(24vw,320px);height:auto;opacity:.07;pointer-events:none;z-index:0;display:none}
 @media (min-width:1240px){.watermark{display:block}}
 .watermark-l{left:max(32px,env(safe-area-inset-left,0px));right:auto;opacity:.05}
-
 footer{margin-top:var(--s7);text-align:center;font-style:italic;color:var(--text-muted);display:flex;flex-direction:column;gap:6px;align-items:center}
 footer .cross{color:var(--rubric-orn);font-style:normal}
-@media (prefers-reduced-motion:no-preference){.view:not([hidden]){animation:fade .3s ease}@keyframes fade{from{opacity:.5}to{opacity:1}}}
+@media (prefers-reduced-motion:no-preference){.view:not([hidden]){animation:fade .24s ease}@keyframes fade{from{opacity:0}to{opacity:1}}
+  dialog.sheet[open]{animation:sobe .24s cubic-bezier(.2,.8,.3,1)}dialog.sheet[open]::backdrop{animation:fade .24s ease}@keyframes sobe{from{transform:translateY(40px);opacity:.3}to{transform:none;opacity:1}}
+  .det[open]>.det-corpo{animation:fade .24s ease}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-
 /* Navegação inferior: a única navegação (o app é só para celular e tablet). 4 botões + "Mais". */
 .bottombar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:20;
   background:var(--surface-panel);border-top:var(--bw) solid var(--border);height:calc(var(--bar) + env(safe-area-inset-bottom,0px));
   padding:0 max(0px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(0px,env(safe-area-inset-left,0px))}
 .bottombar a,.bottombar button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:var(--bar);padding:6px 2px;
   background:none;border:0;border-radius:0;color:var(--text-muted);text-decoration:none;cursor:pointer;
-  font-family:var(--f-text);font-size:var(--t-sm);font-weight:500;font-variant-caps:all-small-caps;letter-spacing:.05em;-webkit-tap-highlight-color:transparent}
+  font-family:var(--f-text);font-size:15px;line-height:1.1;font-weight:500;-webkit-tap-highlight-color:transparent}
 .bottombar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:square;stroke-linejoin:miter}
 .bottombar [aria-current="page"]{color:var(--text)}
-.bottombar [aria-current="page"]::before{content:"";position:absolute;left:18%;right:18%;top:-1px;height:3px;background:var(--gold)}
+.bottombar [aria-current="page"] svg{stroke:var(--dia-marca);stroke-width:1.6}
+.bottombar [aria-current="page"]::before{content:"";position:absolute;left:50%;width:32px;margin-left:-16px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--dia-marca)}
 /* Paisagem baixa: cabeçalho e barra inferior compactos */
 @media (max-height:500px){
   :root{--bar:48px}
@@ -494,34 +528,43 @@ footer .cross{color:var(--rubric-orn);font-style:normal}
   .bottombar svg{width:20px;height:20px}
   .wrap{padding-bottom:calc(var(--bar) + 24px + env(safe-area-inset-bottom,0px))}
 }
-
 /* Folhas (dialog) */
 dialog.sheet{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:640px;max-height:85vh;max-height:85dvh;overflow:auto;
-  background:var(--surface-panel);color:var(--text);border:var(--bw) solid var(--border);border-top-color:var(--gold);border-bottom:0;border-radius:var(--radius-panel) var(--radius-panel) 0 0;
+  background:var(--surface-panel);color:var(--text);border:0;border-radius:var(--radius-panel) var(--radius-panel) 0 0;
   padding:18px max(20px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
 dialog.sheet::backdrop{background:var(--veil)}
 dialog.sheet .sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 dialog.sheet ul{list-style:none;margin:0;padding:0}
 dialog.sheet li a{display:grid;grid-template-columns:1fr auto;column-gap:12px;row-gap:2px;align-items:center;min-height:56px;padding:10px 2px;border-bottom:var(--bw) solid var(--border);
-  text-decoration:none;color:var(--text);font-size:var(--t-md);font-weight:500;font-variant-caps:all-small-caps;letter-spacing:.1em}
+  text-decoration:none;color:var(--text);font-size:20px;font-weight:500}
 dialog.sheet li:last-child a{border-bottom:0}
-dialog.sheet li a span{grid-column:1;font-style:italic;font-variant-caps:normal;font-weight:400;letter-spacing:0;font-size:var(--t-sm);color:var(--text-muted)}
+dialog.sheet li a span{grid-column:1;font-style:italic;font-weight:400;font-size:var(--t-sm);color:var(--text-muted)}
 dialog.sheet li a[aria-current="page"]{color:var(--text-accent)}
-dialog.sheet li a::after{content:"✠";color:var(--rubric-orn);font-size:var(--t-sm);grid-column:2;grid-row:1/span 2}
+/* Mais: duas seções em grade e as Preferências numa linha */
+.mais-lista h2{font-size:var(--t-sm);font-family:var(--f-text);font-weight:500;color:var(--text-muted);margin:var(--s4) 0 var(--s2);line-height:1.2}
+dialog.sheet .mais-lista ul{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+dialog.sheet .mais-lista li a{display:flex;flex-direction:column;align-items:flex-start;gap:4px;height:100%;padding:14px;border:0;border-radius:14px;background:var(--surface-raised);font-family:var(--f-display);font-weight:600;font-size:23px;line-height:1.1;transition:background-color var(--dur) var(--ease)}
+dialog.sheet .mais-lista li a span{font-family:var(--f-text);font-style:normal;font-size:15px;line-height:1.25}
+dialog.sheet .mais-lista li a[aria-current="page"]{color:var(--text);box-shadow:inset 0 0 0 2px var(--dia-marca)}
+dialog.sheet .mais-lista .linha{grid-column:1/-1}
+dialog.sheet .mais-lista .linha a{display:grid;grid-template-columns:28px 1fr;column-gap:14px;align-items:center}
+dialog.sheet .mais-lista .linha a svg{grid-row:1/span 2}
+dialog.sheet .mais-lista .linha a span{grid-column:2}
+@media (min-width:600px){dialog.sheet .mais-lista ul{grid-template-columns:repeat(4,1fr)}dialog.sheet .mais-lista .ano{grid-template-columns:1fr 1fr}}
 dialog.sheet .opt-row{display:flex;flex-direction:column;gap:var(--s3);padding-block:var(--s3)}
-
 /* Missal */
 .mlatim{color:var(--text-muted);font-style:italic}
+.hero .mnav{max-width:440px}
 .mnav{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
 .mnav input{text-align:center}
 .mnav .btn{padding:0}
 .btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:square;stroke-linejoin:miter}
 .mbloco{display:flex;flex-direction:column;gap:10px;scroll-margin-top:12px}
-.mcab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:var(--bw) solid var(--border);padding-bottom:8px;margin-bottom:2px}
-.mcab h2{font-size:var(--t-xl)}
-.mla{font-size:var(--t-sm);font-variant-caps:all-small-caps;letter-spacing:.1em;color:var(--text-accent)}
-.mpos{font-size:var(--t-sm);font-variant-caps:all-small-caps;letter-spacing:.1em;color:var(--text-link)}
-.mparte{font-family:var(--f-text);font-size:var(--t-sm);font-weight:500;font-variant-caps:all-small-caps;letter-spacing:.1em;color:var(--text-accent);margin-top:6px}
+.mcab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:2px}
+.mcab h2{font-size:31px}
+.mla{font-size:var(--t-sm);font-style:italic;color:var(--text-muted)}
+.mpos{font-size:var(--t-sm);font-weight:500;color:var(--text-link)}
+.mparte{font-family:var(--f-display);font-size:var(--t-lg);font-weight:600;color:var(--text-accent);margin-top:var(--s3)}
 .mlin{line-height:var(--lh-text)}
 .mlin.par{display:grid;grid-template-columns:1fr;gap:3px;margin-block:6px}
 .mlin.par>*{min-width:0}
@@ -548,15 +591,29 @@ dialog.sheet .opt-row{display:flex;flex-direction:column;gap:var(--s3);padding-b
 .thumbbar.oculta{transform:translateY(calc(100% + var(--bar) + env(safe-area-inset-bottom,0px) + 4px))}
 .thumb-in{display:flex;gap:8px;align-items:center;justify-content:center;max-width:860px;margin:0 auto}
 .thumb-in .seg{flex:1 1 auto;min-width:0;max-width:none;width:auto}
-.thumb-in .seg button{padding:.4em .35em;letter-spacing:.03em;font-size:var(--t-xs)}
-.thumb-in .btn{flex:none;padding:.4em .7em;letter-spacing:.06em}
-.thumb-in .seg button[aria-pressed="true"]{font-weight:500}
+.thumb-in .seg button{padding:.4em .2em;font-size:15px}
+.thumb-in .btn{flex:none;padding:.4em .75em;font-size:15px}
+@media (max-width:359px){.thumb-in{gap:5px}.thumb-in .seg button{font-size:14px}.thumb-in .btn{font-size:14px;padding:.4em .5em}}
 #v-missa{padding-bottom:calc(var(--bar) + 8px)}
+#mHoje:disabled{display:none}
 /* Paisagem baixa: barra do polegar compacta (alvos continuam de 44px) */
 @media (max-height:500px){
   .thumbbar{padding-top:2px;padding-bottom:2px}
   .thumb-in{gap:6px}
 }
+/* Telas de leitura: sem caixa, só título, texto e um filete entre as partes */
+#v-missa .stack-lg>.mbloco,#v-missa .stack-lg>.folio,#v-oracoes .stack-lg>.folio,#v-rosario .aberto,#v-jejum .folio.aberto,#v-formacao .folio.aberto{background:none;box-shadow:none;border-radius:0;padding:var(--s6) 0 0;border-top:var(--bw) solid var(--border)}
+#v-oracoes .stack-lg>.folio>.rubrica,#v-missa .stack-lg>.folio>.rubrica,#v-rosario .aberto>.rubrica{font-size:31px;line-height:1.08}
+#v-oracoes .prayer h3{font-size:var(--t-lg)}
+.saltos{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.saltos button{min-height:var(--tap);padding:0 14px;border:0;border-radius:999px;background:var(--surface-raised);color:var(--text);font:inherit;font-size:var(--t-sm);font-weight:500;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.saltos button:active{background:var(--surface-pressed)}
+.dados{display:grid;grid-template-columns:auto 1fr;gap:6px var(--s4);margin:0;font-size:var(--t-sm)}
+.dados dt{color:var(--text-muted)}.dados dd{margin:0;font-weight:500}
+.hoje-jejum .st{font-family:var(--f-display);font-weight:600;font-size:34px;line-height:1.08}
+/* Preferências e escolhas: linha escolhida com fundo */
+.check.marca label{border-bottom:0;border-radius:12px;padding-inline:12px;margin-inline:-12px}
+.check.marca label:has(input:checked){background:var(--surface-raised)}
 /* Tablet: duas colunas em Hoje, Orações e Formação (a barra inferior continua a única navegação) */
 .duas,.duas>.col{display:contents}
 @media (min-width:768px){
@@ -645,16 +702,22 @@ dialog.sheet .opt-row{display:flex;flex-direction:column;gap:var(--s3);padding-b
 </nav>
 
 <dialog class="sheet" id="maisSheet" aria-label="Outras seções">
-  <div class="sheet-head"><span class="rubrica">Outras seções</span><button type="button" class="linkbtn" id="maisFechar">Fechar</button></div>
-  <ul>
-    <li><a href="#calendario">Calendário <span>tempos e festas de 1962</span></a></li>
-    <li><a href="#jejum">Jejum <span>jejum, abstinência e penitência</span></a></li>
-    <li><a href="#devocoes">Devoções <span>consagração, primeiras sextas e sábados</span></a></li>
-    <li><a href="#consciencia">Consciência <span>exame e pureza</span></a></li>
-    <li><a href="#caderno">Caderno <span>notas para o confessor</span></a></li>
-    <li><a href="#formacao">Formação <span>mestres, leituras e catecismo</span></a></li>
-    <li><a href="#preferencias">Preferências <span>estado de vida, tema e discrição</span></a></li>
-  </ul>
+  <div class="sheet-head"><span class="titsec">Outras seções</span><button type="button" class="linkbtn" id="maisFechar">Fechar</button></div>
+  <div class="mais-lista">
+    <h2>O ano da Igreja</h2>
+    <ul class="ano">
+      <li><a href="#calendario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h17v15h-17zM3.5 10h17M8 3v4.5M16 3v4.5M12 12v6M9.5 14.2h5"/></svg>Calendário <span>tempos e festas de 1962</span></a></li>
+      <li><a href="#jejum"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5h18c0 4.500-3.500 7.500-9 7.500s-9-3-9-7.500zM8 21h8M12 8.500v-5M9.800 5.500h4.400"/></svg>Jejum <span>jejum, abstinência e penitência</span></a></li>
+    </ul>
+    <h2>Vida interior e estudo</h2>
+    <ul>
+      <li><a href="#devocoes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500C6 16 4 13.300 4 10.500 4 8.300 5.700 7 7.500 7c2 0 3.500 1.300 4.500 3 1-1.700 2.500-3 4.500-3C18.300 7 20 8.300 20 10.500c0 2.800-2 5.500-8 10zM12 6.500V2M10 3.800h4"/></svg>Devoções <span>consagração, primeiras sextas e sábados</span></a></li>
+      <li><a href="#consciencia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 10.500h5v10h-5zM7 20.500h10M12 10.500V8.500M12 8c-1.800-1.500-1.500-3.200 0-5 1.500 1.800 1.800 3.500 0 5z"/></svg>Consciência <span>exame e pureza</span></a></li>
+      <li><a href="#caderno"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 3.500h13v17h-13zM8.500 3.500v17M11.500 8.500h4.500M11.500 12h4.500"/></svg>Caderno <span>notas para o confessor</span></a></li>
+      <li><a href="#formacao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 4h4v16.500h-4zM8.500 6.500h4v14h-4zM13.200 6.800l3.700-1.200 4 14-3.700 1.200zM4.500 8h4M8.500 10h4"/></svg>Formação <span>mestres, leituras e catecismo</span></a></li>
+      <li class="linha"><a href="#preferencias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 7h9M16.500 7h4M3.500 17h4M11.500 17h9M12.500 5h4v4h-4zM7.500 15h4v4h-4z"/></svg>Preferências <span>estado de vida, tema e discrição</span></a></li>
+    </ul>
+  </div>
 </dialog>
 
 <script src="missal.js"></script>
@@ -1608,6 +1671,8 @@ const store = {
 
 /* Tema: "auto" | "dia" | "vigilia" em store("tema"). O <head> já aplicou data-theme antes da primeira pintura. */
 const TEMAS_UI = { auto: 'Automático', dia: 'Dia', vigilia: 'Vigília' };
+/* Barra do sistema no pano do dia: os mesmos valores de --dia-fundo no CSS, [Dia, Vigília] */
+const COR_BARRA = { v: ['#432A5E', '#2C1B41'], w: ['#E9D9AE', '#352B18'], g: ['#2C4729', '#1B2F19'], r: ['#74171D', '#451116'], p: ['#E5AFC0', '#4A2532'], n: ['#1F1B18', '#080706'] };
 const TEMA_ICONE = {
   auto: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/>',
   dia: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
@@ -1617,8 +1682,8 @@ function aplicarTema(t, aviso) {
   if (!TEMAS_UI[t]) t = 'auto';
   const r = document.documentElement;
   if (t === 'dia') r.setAttribute('data-theme', 'light'); else if (t === 'vigilia') r.setAttribute('data-theme', 'dark'); else r.removeAttribute('data-theme');
-  const cor = { dia: '#F6F2E9', vigilia: '#12100E' }[t];
-  document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', cor || (m.media.includes('dark') ? '#12100E' : '#F6F2E9')));
+  const par = COR_BARRA[r.dataset.cor] || ['#F4EEE1', '#12100E'], cor = { dia: par[0], vigilia: par[1] }[t];
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', cor || (m.media.includes('dark') ? par[1] : par[0])));
   const b = document.getElementById('temaBtn');
   if (b) {
     b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${TEMA_ICONE[t]}</svg>`;
@@ -1749,6 +1814,45 @@ const PERIODO_ITEM = { oferecimento: 'manha', meditacao: 'manha', sacerdotes: 'm
 const periodoDe = id => id.startsWith('nov-') ? 'manha' : PERIODO_ITEM[id] || 'dia';
 const ANGELUS = [['ang6', '6h'], ['ang12', '12h'], ['ang18', '18h']];   /* cada marcação guarda a sua chave */
 
+/* Topo das telas: gravura sangrada (ou o emblema) e o título no pano da cor. id = figura a pintar depois; sem id, só a faixa. */
+const heroHTML = (cor, id, corpo) => `<div class="hero${id ? '' : ' faixa'}" data-cor="${cor}">${id ? `<figure class="hero-fig" id="${id}"></figure>` : ''}<div class="dia">${corpo}</div></div>`;
+const h1HTML = t => `<h1${t.length > 26 ? ' class="longo"' : ''}>${esc(t)}</h1>`;
+/* Altura (em %) do que importa em cada gravura, para o recorte não cortar rostos */
+const FOCO = { 'gozoso-1': 100, 'gozoso-2': 62, 'gozoso-3': 88, 'gozoso-4': 86, 'gozoso-5': 66, 'doloroso-1': 22, 'doloroso-2': 30, 'doloroso-3': 60, 'doloroso-4': 72, 'doloroso-5': 6, 'glorioso-1': 18, 'glorioso-2': 30, 'glorioso-3': 6, 'glorioso-4': 12, 'glorioso-5': 8, 'cristo-rei': 8, defuntos: 30, epifania: 72, 'sermao-montanha': 45, tentacao: 20, 'todos-santos': 40 };
+/* As que têm as figuras no pé da folha ganham aproximação [escala, origem], para subirem acima do título */
+const FOCO_ZOOM = { 'gozoso-1': [1.5, '46% 118%'], 'gozoso-5': [1.25, '50% 130%'], 'gozoso-3': [1.25, '40% 150%'], 'gozoso-4': [1.25, '50% 150%'], epifania: [1.2, '50% 150%'] };
+const focoCSS = id => (FOCO_ZOOM[id] ? `transform:scale(${FOCO_ZOOM[id][0]});transform-origin:${FOCO_ZOOM[id][1]};` : '') + 'object-position:50% ' + (FOCO[id] != null ? FOCO[id] : 30) + '%';
+function pintarHero(fig, id, src, alt, cred) {
+  const cr = fig.closest('.view').querySelector('.cred');
+  const emblema = () => {
+    fig.classList.add('emblema'); if (cr) cr.textContent = '';
+    fig.innerHTML = imgImaculadaOk ? `<img src="${IMG_IMACULADA}" alt="Nossa Senhora Imaculada">` : EMBLEMA_SVG;
+  };
+  if (!src) { emblema(); return; }
+  fig.classList.remove('emblema');
+  fig.innerHTML = `<img src="${src}" alt="${esc(alt)}, gravura" style="${focoCSS(id)}">`;
+  if (cr) cr.innerHTML = 'Gravura: ' + creditoMin(cred);
+  fig.querySelector('img').addEventListener('error', emblema);
+}
+/* Oração do momento, pela hora do aparelho: [quando, título, linha de apoio, destino, botão] */
+function oracaoDoMomento(now, mist, pascal) {
+  const h = now.getHours() + now.getMinutes() / 60, ang = pascal ? 'Regina Caeli' : 'Angelus';
+  if (h >= 3 && h < 11) return ['Para esta manhã', 'Oração da manhã', 'Sinal da Cruz, oferecimento do dia e Sub tuum praesidium', '#oracoes/manha', 'Rezar agora'];
+  if (h >= 11 && h < 14) return ['Ao meio-dia', ang, 'Às 6h, às 12h e às 18h', '#oracoes/angelus', 'Rezar o ' + ang];
+  if (h >= 17.5 && h < 19) return ['Ao cair da tarde', ang, 'Às 6h, às 12h e às 18h', '#oracoes/angelus', 'Rezar o ' + ang];
+  if (h >= 14 && h < 21) return [h < 18 ? 'Para esta tarde' : 'Para esta noite', 'Santo Terço', mist.nome, '#rosario/rezar', 'Rezar o terço'];
+  return ['Antes de dormir', 'Completas', 'A oração da noite', '#oracoes/completas', 'Rezar as Completas'];
+}
+const ICONE = {
+  missa: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2"/><path d="M6.5 8.5h11c0 4-2.5 6.5-5.5 6.5s-5.5-2.5-5.5-6.5zM12 15v4.5M8 21h8M9.5 19.5h5"/></svg>'
+};
+/* Rola até um bloco e leva o foco junto (atalhos de Orações) */
+function irPara(id) {
+  const el = document.getElementById(id); if (!el) return;
+  el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true });
+  el.scrollIntoView({ block: 'start' });
+}
+
 function renderHoje() {
   const dt = HOJE(), L = diaLiturgico(dt), jt = jejumTradicional(dt);
   const tema = temaDoDia(dt), imi = imitacaoDoDia(dt), mist = MISTERIOS[MISTERIO_DO_DIA[dt.getDay()]];
@@ -1758,7 +1862,7 @@ function renderHoje() {
   const ang = proximoAngelus();
   const pascal = L.tempo.id === 'pascoa' || L.tempo.id === 'pentecostes';
   const av = avisos(dt);
-  const linhaAviso = avisoDoDia(dt, store.iso('ultimaConfissao'));
+  const linhaAviso = avisoDoDia(dt, store.iso('ultimaConfissao')), mom = oracaoDoMomento(new Date(), mist, pascal);
   const guarda = diaSantoDeGuarda(dt);
   const novs = novenasEm(dt);
   const roteiro = ROTEIRO.slice(); roteiro.splice(2, 0, ...novs.map(({ n, dia }) => ['nov-' + n.id, n.nome, '<a href="#novena/' + n.id + '">abrir</a>', 'Dia ' + dia + ' de 9']));
@@ -1777,31 +1881,30 @@ function renderHoje() {
   };
   $('#v-hoje').innerHTML = `
   <div class="stack-lg">
-    <div class="topo">
-    <figure class="folio estampa vazia" id="fronte" aria-label="Gravura do dia" role="status" aria-busy="true"><div class="mat"><span class="sr">Carregando…</span></div></figure>
-    <div class="dia" data-cor="${L.cor}">
-      <div class="stack" style="gap:4px">
-        <div class="data">${dataLonga(dt)}</div>
-        <h1>${esc(L.titulo)}</h1>
-        ${L.secundario ? `<p class="muted"><i>${esc(L.secundario)}</i></p>` : ''}
-        <div class="meta">${CLASSES[L.classe]} · ${CORES[L.cor]} · ${esc(L.tempo.nome)}</div>
-        ${L.santo ? `<p class="small muted">${esc(L.santo)}</p>` : ''}
+    ${heroHTML(L.cor, 'fronte', `
+        <div class="data">${DIAS[dt.getDay()][0].toUpperCase() + dataLonga(dt).slice(1)}</div>
+        ${h1HTML(L.titulo)}
+        ${L.secundario ? `<p><i>${esc(L.secundario)}</i></p>` : ''}
+        <div class="meta"><span>${CLASSES[L.classe]}</span><span>${CORES[L.cor]}</span><span>${esc(L.tempo.nome)}</span></div>
+        ${L.santo ? `<p class="small">${esc(L.santo)}</p>` : ''}
         ${diaDeJejum ? `<div class="jej">${statusTxt(jt)} hoje</div>` : ''}
-        ${guarda ? `<div class="jej">Dia santo de guarda</div>` : ''}
-      </div>
-    </div>
-    </div>
+        ${guarda ? `<div class="jej">Dia santo de guarda</div>` : ''}`)}
 
-    ${linhaAviso ? `<p class="small linha-aviso" id="linhaAviso">${esc(linhaAviso)}</p>` : ''}
+    <section class="agora" aria-labelledby="hAgora">
+      <div><p class="qd">${mom[0]}</p><h2 id="hAgora">${mom[1]}</h2><p class="small muted">${mom[2]}</p></div>
+      <a class="btn primario" id="agoraBtn" href="${mom[3]}">${mom[4]}</a>
+    </section>
+    <nav class="atalhos" aria-label="Atalhos de hoje">
+      <a class="atalho" href="#missa">${ICONE.missa}<span><b>Missa de hoje</b><span>Missal de 1962</span></span></a>
+      <a class="atalho" href="#rosario">${document.querySelector('.bottombar a[href="#rosario"] svg').outerHTML}<span><b>Terço de hoje</b><span>${mist.nome.replace('Mistérios ', '')}</span></span></a>
+    </nav>
 
-    ${av.map(([t, d]) => `<div class="aviso"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}
-
-    <div class="fio" aria-hidden="true"><span>✠</span></div>
+    ${linhaAviso || av.length ? `<div class="stack">${linhaAviso ? `<p class="linha-aviso" id="linhaAviso">${esc(linhaAviso)}</p>` : ''}
+    ${av.map(([t, d]) => `<div class="aviso"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}</div>` : ''}
 
     <div class="duas"><div class="col">
     <div class="folio principal">
       <span class="rubrica">O que fazer hoje</span>
-      <p class="small muted" style="margin-bottom:6px">Intenção do dia: <b>${esc(intencao)}</b>. Devoção do dia: ${DEVOCAO_SEMANA[dt.getDay()]}. Devoção do mês: ${DEVOCAO_MES[dt.getMonth()]}.</p>
       ${store.get('medRes:' + iso(dt), '') ? `<p class="small" id="resHoje"><b>Resolução de hoje:</b> ${esc(store.get('medRes:' + iso(dt), ''))}</p>` : ''}
       <div id="roteiro">
         ${PERIODOS.map(([pid, pnome]) => {
@@ -1811,6 +1914,7 @@ function renderHoje() {
         }).join('')}
       </div>
     </div>
+    <dl class="dados"><dt>Intenção do dia</dt><dd>${esc(intencao)}</dd><dt>Devoção do dia</dt><dd>${DEVOCAO_SEMANA[dt.getDay()]}</dd><dt>Devoção do mês</dt><dd>${DEVOCAO_MES[dt.getMonth()]}</dd></dl>
 
     </div><div class="col">
     <section class="${diaDeJejum ? 'folio principal stack' : 'secao stack'}" aria-labelledby="hPen">
@@ -1837,6 +1941,7 @@ function renderHoje() {
       <div><a class="btn" href="#calendario">Ver calendário</a></div>
     </section>
     </div></div>
+    <p class="cred"></p>
   </div>`;
   $('#roteiro').addEventListener('change', e => {
     const id = e.target.dataset.id; if (!id) return;
@@ -1850,24 +1955,16 @@ function renderHoje() {
   });
   Promise.all([carregarCreditos(), carregarCredTempos()]).then(() => pintarFronte(dt));
 }
-/* Frontispício do Hoje: gravura do dia sobre passe-partout, com crédito em versaletes; sem gravura (ou se falhar), o emblema, maior. */
+/* Topo do Hoje: a gravura do dia; sem gravura (ou se falhar), o emblema. */
 function pintarFronte(dt) {
   const fig = $('#fronte'); if (!fig) return;
-  fig.removeAttribute('role'); fig.removeAttribute('aria-busy');
-  const emblema = () => {
-    fig.className = 'folio estampa emblema';
-    fig.innerHTML = `<div class="mat">${imgImaculadaOk ? `<img src="${IMG_IMACULADA}" alt="Nossa Senhora Imaculada">` : EMBLEMA_SVG}</div>`;
-  };
   const g = gravuraDoDia(dt);
-  if (!g) { emblema(); return; }
-  fig.className = 'folio estampa';
-  fig.innerHTML = `<div class="mat"><img src="${g.src}" alt="${esc(g.cred.titulo || 'Gravura do dia')}, gravura"></div><figcaption>${creditoMin(g.cred)}</figcaption>`;
-  fig.querySelector('img').addEventListener('error', emblema);
+  pintarHero(fig, g && g.id, g && g.src, g && (g.cred.titulo || 'Gravura do dia'), g && g.cred);
 }
 
 /* renderMissa(): está em missal.js (Missal Romano de 1962) */
 
-let rosDia = null, guia = null;
+let rosDia = null, guia = null, rosPref = false;
 
 /* === Rosário: gravuras, modo Rezar, métodos e meditação ================ */
 const CLAUSULAS = {
@@ -1899,11 +1996,11 @@ function carregarCredTempos() {
   credTPromessa = lerCreditos('img/tempos/creditos.json').then(o => { CRED_T = o; });
   return credTPromessa;
 }
-/* Miniaturas (64px) ao lado de cada mistério, só das gravuras listadas em creditos.json */
+/* Miniaturas ao lado de cada mistério, só das gravuras listadas em creditos.json */
 function pintarMiniaturas() {
   document.querySelectorAll('.myst-th[data-id]').forEach(el => {
     const id = el.dataset.id, c = CRED && CRED[id]; if (!c || el.firstChild) return;
-    const im = new Image(); im.loading = 'lazy'; im.alt = el.dataset.t + ', gravura'; im.src = 'img/misterios/' + id + '.jpg';
+    const im = new Image(); im.loading = 'lazy'; im.style.objectPosition = '50% ' + (FOCO[id] != null ? FOCO[id] : 30) + '%'; im.alt = el.dataset.t + ', gravura'; im.src = 'img/misterios/' + id + '.jpg';
     im.addEventListener('error', () => im.remove());
     el.appendChild(im);
   });
@@ -1998,7 +2095,7 @@ function abrirRezar(setId) {
   document.body.appendChild(box);
   const wrap = document.querySelector('.wrap'); if (wrap) wrap.inert = true;
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-  box.querySelector('#rzX').addEventListener('click', fecharRezar);
+  box.querySelector('#rzX').addEventListener('click', () => fecharRezar());
   const z = box.querySelector('#rzZona'); let p0 = null;
   z.addEventListener('pointerdown', e => { p0 = { x: e.clientX, y: e.clientY }; });
   z.addEventListener('pointercancel', () => { p0 = null; });
@@ -2068,6 +2165,8 @@ function passosTerco(set) {
 }
 function renderRosario() {
   const hoje = HOJE().getDay();
+  const rezarJa = novArg[0] === 'rezar';   /* #rosario/rezar: vem do botão do Hoje e abre direto o modo Rezar */
+  if (rezarJa) { novArg = []; rosDia = hoje; history.replaceState(null, '', '#rosario'); }
   if (rosDia == null) rosDia = hoje;
   const setId = MISTERIO_DO_DIA[rosDia], set = MISTERIOS[setId];
   const passos = passosTerco(set);
@@ -2093,26 +2192,32 @@ function renderRosario() {
   }
   $('#v-rosario').innerHTML = `
   <div class="stack-lg">
-    <div class="stack">
-      <span class="rubrica">Santo Rosário</span>
-      <h1>${set.nome}</h1>
-      <p class="muted"><i>${set.la}</i>. Segunda e quinta: gozosos. Terça e sexta: dolorosos. Quarta, sábado e domingo: gloriosos.</p>
+    ${heroHTML(diaLiturgico(HOJE()).cor, 'rosFig', `
+        <div class="data">Santo Rosário</div>
+        <h1>${set.nome}</h1>
+        <p><i>${set.la}</i></p>`)}
+    <div class="agora col">
+      <button class="btn primario" type="button" id="rzIni">Rezar o terço</button>
       <div class="seg dias" role="group" aria-label="Dia da semana" id="rosDias">${DIAS.map((d, i) => `<button type="button" data-d="${i}" class="${i === hoje ? 'hoje-d' : ''}" aria-pressed="${i === rosDia}"${i === hoje ? ` aria-label="${d} (hoje)"` : ''}>${d.slice(0, 3)}</button>`).join('')}</div>
-      <div class="row">${segLang('langRos')}</div>
-      <div class="row"><button class="btn primario" type="button" id="rzIni">Rezar o terço</button>${guia == null ? '<button class="btn" type="button" id="gIni">Passo a passo na página</button>' : ''}</div>
-      <details class="pref"><summary>Preferências</summary>
+      <p class="small muted">Segunda e quinta: gozosos. Terça e sexta: dolorosos. Quarta, sábado e domingo: gloriosos.</p>
+    </div>
+    ${guiaHTML}
+    <div class="aberto">
+      <span class="rubrica">Os cinco mistérios</span>
+      ${set.itens.map(([t, ref, med, fruto], i) => `<div class="myst"><span class="myst-th" data-id="${idGravura(setId, i)}" data-t="${esc(t)}"></span><div class="stack" style="gap:6px"><span class="n">${['I','II','III','IV','V'][i]}</span><h3>${esc(t)}</h3><span class="ref">${esc(ref)}</span><p>${esc(med)}</p><p class="fruto">Fruto: ${esc(fruto)}</p></div></div>`).join('')}
+    </div>
+    <div class="folio stack">
+      <span class="rubrica">Do seu jeito</span>
+      ${segLang('langRos')}
+      ${guia == null ? '<div><button class="btn" type="button" id="gIni">Passo a passo na página</button></div>' : ''}
+      <details class="pref"${rosPref ? ' open' : ''}><summary>Preferências</summary>
         <label><input type="checkbox" id="prefVibrar" ${store.get('vibrar', false) ? 'checked' : ''}><span>Vibração leve<span class="small">10 ms a cada conta e 30 ms no fim da dezena; também uma vibração ao fim da meditação. No iPhone o navegador não permite vibração.</span></span></label>
         <label><input type="checkbox" id="prefClausulas" ${store.get('clausulas', false) ? 'checked' : ''}><span>Cláusulas de Montfort na Ave-Maria<span class="small">Mostra, depois de “Jesus”, uma breve lembrança do mistério. Só em português.</span></span></label>
       </details>
     </div>
-    ${guiaHTML}
-    <div class="folio">
-      <span class="rubrica">Os cinco mistérios</span>
-      ${set.itens.map(([t, ref, med, fruto], i) => `<div class="myst"><div class="n">${['I','II','III','IV','V'][i]}</div><div class="stack" style="gap:4px"><div class="myst-cab"><span class="myst-th" data-id="${idGravura(setId, i)}" data-t="${esc(t)}"></span><div><h3>${esc(t)}</h3><span class="ref">${esc(ref)}</span></div></div><p>${esc(med)}</p><p class="fruto">Fruto: ${esc(fruto)}</p></div></div>`).join('')}
-    </div>
 
-    <div class="folio stack metodo">
-      <span class="rubrica">Como rezar o terço</span>
+    <div class="folio" id="rosMais">
+      ${detHTML('ros-como', 'Como rezar o terço', `<div class="stack metodo">
       <p><b>Segundo São Luís Maria Grignion de Montfort</b> (no <i>Segredo Admirável do Santíssimo Rosário</i> ele propõe vários métodos):</p>
       <ul>
         <li>Antes de cada dezena, ofereça-a pedindo <b>o fruto do mistério</b> (já mostrado em cada mistério).</li>
@@ -2121,9 +2226,8 @@ function renderRosario() {
           <span class="small muted">No modo Rezar, a opção “Cláusulas de Montfort”, em Preferências, mostra a cláusula no texto da Ave-Maria, depois de “Jesus”. Em latim, não aparece: não há tradução latina verificada.</span></li>
         <li>Reze <b>devagar e com atenção</b>: vale mais uma dezena bem rezada do que muitas às pressas.</li>
       </ul>
-    </div>
-    <div class="folio stack metodo">
-      <span class="rubrica">Meditação de 15 minutos</span>
+    </div>`)}
+      ${detHTML('ros-med', 'Meditação de 15 minutos', `<div class="stack metodo">
       <p class="small muted">Método da <i>Filoteia</i> (São Francisco de Sales, parte II). Matéria de hoje: ${set.nome}.</p>
       <ol>
         <li><b>Preparação</b>: pôr-se na presença de Deus; pedir a graça de rezar bem; imaginar a cena do mistério.</li>
@@ -2134,17 +2238,25 @@ function renderRosario() {
       </ol>
       <div class="stack" id="medTimer">${medTimerHTML()}</div>
       <label class="stack" style="gap:4px"><span class="small muted">Resolução de hoje (uma linha, só para você)</span><input class="med-res" id="medRes" type="text" maxlength="160" autocomplete="off"></label>
-    </div>
-    <div class="folio stack-lg">
-      <span class="rubrica">Orações do terço</span>
+    </div>`)}
+      ${detHTML('ros-ora', 'Orações do terço', `<div class="stack metodo">
       ${['sinal', 'credo', 'pai', 'ave', 'gloria', 'fatima', 'salve'].map(id => oracaoHTML(id)).join('<div class="fio" aria-hidden="true"><span>✠</span></div>')}
+    </div>`)}
     </div>
+    <p class="cred"></p>
   </div>`;
   ligarLang('langRos', renderRosario);
   $('#rzIni').addEventListener('click', () => abrirRezar(setId));
   $('#prefVibrar').addEventListener('change', e => store.set('vibrar', e.target.checked));
   $('#prefClausulas').addEventListener('change', e => store.set('clausulas', e.target.checked));
-  ligarMed(); carregarCreditos().then(pintarMiniaturas);
+  ligarMed(); ligarDetalhes($('#rosMais'));
+  document.querySelector('#v-rosario .pref').addEventListener('toggle', e => { rosPref = e.target.open; });
+  carregarCreditos().then(() => {
+    pintarMiniaturas();
+    const fig = $('#rosFig'), id = idGravura(setId, 0), c = CRED && CRED[id];
+    if (fig && !fig.firstChild) pintarHero(fig, id, c && 'img/misterios/' + id + '.jpg', set.itens[0][0], c);
+  });
+  if (rezarJa) abrirRezar(setId);
   $('#rosDias').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (!b) return; rosDia = +b.dataset.d; guia = null; renderRosario(); });
   const ini = $('#gIni'); if (ini) ini.addEventListener('click', () => { guia = 0; renderRosario(); $('#guia').scrollIntoView({ block: 'start' }); });
   if (guia != null) {
@@ -2173,16 +2285,11 @@ function renderCalendario() {
   $('#v-calendario').innerHTML = `
   <div class="stack-lg">
     <div class="row" style="justify-content:space-between">
-      <div class="stack" style="gap:4px"><span class="rubrica">Calendário de 1962</span><h1>${MESES[m][0].toUpperCase() + MESES[m].slice(1)} de ${y}</h1></div>
-      <div class="row"><button class="btn" type="button" id="cPrev" aria-label="Mês anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="btn" type="button" id="cHoje">Hoje</button><button class="btn" type="button" id="cNext" aria-label="Próximo mês"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <div class="stack"><span class="rubrica">Calendário de 1962</span><h1>${MESES[m][0].toUpperCase() + MESES[m].slice(1)} de ${y}</h1></div>
+      <div class="row"><button class="btn seta" type="button" id="cPrev" aria-label="Mês anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="btn" type="button" id="cHoje">Hoje</button><button class="btn seta" type="button" id="cNext" aria-label="Próximo mês"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
     <div class="folio calfolio">
       <div class="cal-scroll"><div class="cal" id="calGrid">${['D','S','T','Q','Q','S','S'].map(w => `<span class="wd">${w}</span>`).join('')}${cells.join('')}</div></div>
-      <div class="legend" style="margin-top:12px">
-        <span>${swatch('v')} violeta</span><span>${swatch('w')} branco</span><span>${swatch('g')} verde</span><span>${swatch('r')} vermelho</span><span>${swatch('p')} rosa</span><span>${swatch('n')} preto</span>
-        <span><b class="vr">J</b> jejum</span><span><b class="vr">T</b> Têmporas</span><span><b class="vr">V</b> vigília</span><span><b class="vr">G</b> dia santo de guarda</span><span><b class="vr">N</b> novena</span>
-        <span><i class="lg-hoje" aria-hidden="true"></i> hoje</span><span><i class="lg-sel" aria-hidden="true"></i> selecionado</span>
-      </div>
     </div>
     <div class="folio stack">
       <span class="rubrica">${dataLonga(calSel)}</span>
@@ -2194,13 +2301,19 @@ function renderCalendario() {
       ${snv.map(({ n, dia }) => `<p class="small">Novena ${esc(n.curto)}, dia ${dia} de 9. <a class="alvo" href="#novena/${n.id}/${dia}">Abrir a novena</a></p>`).join('')}
       <p class="small muted">Mistérios do terço: ${MISTERIOS[MISTERIO_DO_DIA[calSel.getDay()]].nome}.</p>
     </div>
-    <div class="folio stack">
+    <div class="secao" id="calLeg">${detHTML('cal-leg', 'Cores e letras do calendário', `<div class="legend">
+        <span>${swatch('v')} violeta</span><span>${swatch('w')} branco</span><span>${swatch('g')} verde</span><span>${swatch('r')} vermelho</span><span>${swatch('p')} rosa</span><span>${swatch('n')} preto</span>
+        <span><b class="vr">J</b> jejum</span><span><b class="vr">T</b> Têmporas</span><span><b class="vr">V</b> vigília</span><span><b class="vr">G</b> dia santo de guarda</span><span><b class="vr">N</b> novena</span>
+        <span><i class="lg-hoje" aria-hidden="true"></i> hoje</span><span><i class="lg-sel" aria-hidden="true"></i> selecionado</span>
+      </div>`)}</div>
+    <div class="secao stack">
       <span class="rubrica">Dias santos de guarda</span>
       <p class="small">${esc(LISTA_GUARDA)}</p>
       <p class="small muted">${esc(NOTA_GUARDA)}</p>
       <p class="small"><a class="alvo" href="#novena">Ver todas as novenas</a></p>
     </div>
   </div>`;
+  ligarDetalhes($('#calLeg'));
   $('#calGrid').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (!b) return; calSel = D(y, m + 1, +b.dataset.d); renderCalendario(); });
   $('#cPrev').addEventListener('click', () => { calMes = D(y, m, 1); renderCalendario(); });
   $('#cNext').addEventListener('click', () => { calMes = D(y, m + 2, 1); renderCalendario(); });
@@ -2251,7 +2364,7 @@ function renderNovena() {
 }
 
 function renderJejum() {
-  const hoje = HOJE(), prox = [];
+  const hoje = HOJE(), prox = [], hj = jejumTradicional(hoje);
   for (let i = 0; i < 420 && prox.length < 12; i++) {
     const d = add(hoje, i), jt = jejumTradicional(d);
     if (jt.jejum) prox.push([d, jt, diaLiturgico(d)]);
@@ -2260,7 +2373,8 @@ function renderJejum() {
   <div class="stack-lg">
     <div class="stack"><span class="rubrica">Jejum, abstinência e penitência</span><h1>O que a disciplina tradicional pede</h1>
       <p class="muted">A disciplina tradicional da Igreja, segundo o Código de Direito Canônico de 1917.</p></div>
-    <div class="folio principal stack">
+    <div class="folio stack hoje-jejum"><span class="small muted">Hoje, ${dataCurta(hoje)}</span><div class="st${hj.jejum || hj.abst ? ' on' : ''}">${statusTxt(hj)}</div><p class="small muted">${esc(hj.nota)}</p></div>
+    <div class="folio aberto stack">
       <span class="rubrica">Disciplina tradicional (Código de 1917)</span>
       <p><b>Jejum:</b> todos os dias da Quaresma, exceto domingos; Quatro Têmporas; vigílias de Pentecostes, Assunção, Todos os Santos e Natal.</p>
       <p><b>Abstinência de carne:</b> todas as sextas-feiras; Quarta-feira de Cinzas, sextas e sábados da Quaresma; Têmporas e vigílias. Cessa quando cai num dia santo de guarda.</p>
@@ -2347,9 +2461,9 @@ function oracoesExtraHTML(d, lang) {
   const lits = d.ladainhas.map(l => detHTML('lit-' + l.id, l.t, parHTML(l.rows, lang))).join('');
   const mesa = d.mesa.map(m => `<h3 class="par-h">${esc(m.t)}</h3>${parHTML(m.rows, lang)}`).join('');
   return `
-    <div class="folio stack"><span class="rubrica">Ladainhas</span>${lits}</div>
-    <div class="folio stack"><span class="rubrica">Completas</span>${detHTML('completas', 'Completas do domingo', completasHTML(d, lang))}</div>
-    <div class="folio stack"><span class="rubrica">Bênção da mesa</span>${detHTML('mesa', 'Antes e depois das refeições', mesa)}</div>`;
+    <div class="folio stack" id="or-ladainhas"><span class="rubrica">Ladainhas</span>${lits}</div>
+    <div class="folio stack" id="or-completas"><span class="rubrica">Completas</span>${detHTML('completas', 'Completas do domingo', completasHTML(d, lang))}</div>
+    <div class="folio stack" id="or-mesa"><span class="rubrica">Bênção da mesa</span>${detHTML('mesa', 'Antes e depois das refeições', mesa)}</div>`;
 }
 function ligarDetalhes(el) {
   el.addEventListener('toggle', e => { const dt = e.target.closest && e.target.closest('details[data-det]'); if (dt) { if (dt.open) DET_ABERTOS.add(dt.dataset.det); else DET_ABERTOS.delete(dt.dataset.det); } }, true);
@@ -2360,11 +2474,13 @@ function renderOracoes() {
   const sep = '<div class="fio" aria-hidden="true"><span>✠</span></div>';
   $('#v-oracoes').innerHTML = `
   <div class="stack-lg">
-    <div class="stack"><span class="rubrica">Orações</span><h1>O ritmo do dia</h1>${segLang('langOr')}</div>
-    <div class="folio stack-lg"><span class="rubrica">Manhã</span>${oracaoHTML('sinal')}${sep}${oracaoHTML('oferecimento')}${sep}${oracaoHTML('subtuum')}</div>
-    <div class="folio stack-lg"><span class="rubrica">6h · 12h · 18h</span>${oracaoHTML(pascal ? 'reginacaeli' : 'angelus')}
+    <div class="stack"><span class="rubrica">Orações</span><h1>O ritmo do dia</h1>
+      <nav class="saltos" id="orSaltos" aria-label="Ir para">${[['manha', 'Manhã'], ['angelus', pascal ? 'Regina Caeli' : 'Angelus'], ['noite', 'Noite'], ['completas', 'Completas'], ['ladainhas', 'Ladainhas'], ['mesa', 'Bênção da mesa'], ['jaculatorias', 'Jaculatórias']].map(([v, l]) => `<button type="button" data-ir="${v}">${l}</button>`).join('')}</nav>
+      ${segLang('langOr')}</div>
+    <div class="folio stack-lg" id="or-manha"><span class="rubrica">Manhã</span>${oracaoHTML('sinal')}${sep}${oracaoHTML('oferecimento')}${sep}${oracaoHTML('subtuum')}</div>
+    <div class="folio stack-lg" id="or-angelus"><span class="rubrica">6h, 12h e 18h</span>${oracaoHTML(pascal ? 'reginacaeli' : 'angelus')}
       <p class="small muted">${pascal ? 'No Tempo Pascal reza-se o Regina Caeli em lugar do Angelus.' : 'Do domingo da Páscoa até o sábado depois de Pentecostes, reza-se o Regina Caeli.'}</p></div>
-    <div class="folio stack larga">
+    <div class="folio stack larga" id="or-noite">
       <span class="rubrica">Noite: exame de consciência</span>
       <div class="links small"><a href="#consciencia" id="exCompleto">Exame completo</a></div>
       ${EXAME.map(([t, qs]) => `<div><h3>${esc(t)}</h3><ul style="margin:4px 0 0;padding-left:20px">${qs.map(q => `<li>${esc(q)}</li>`).join('')}</ul></div>`).join('')}
@@ -2372,7 +2488,7 @@ function renderOracoes() {
     </div>
     <div class="folio stack-lg"><span class="rubrica">Marianas</span>${oracaoHTML('salve')}</div>
     <div class="folio stack-lg"><span class="rubrica">Pelos defuntos e pelos sacerdotes</span>${oracaoHTML('requiem')}${sep}${oracaoHTML('sacerdotes')}</div>
-    <div class="folio stack larga"><span class="rubrica">Jaculatórias</span><p class="small muted">Orações curtas, para repetir ao longo do dia.</p>
+    <div class="folio stack larga" id="or-jaculatorias"><span class="rubrica">Jaculatórias</span><p class="small muted">Orações curtas, para repetir ao longo do dia.</p>
       <ul class="jac">${JACULATORIAS.map(j => `<li>${esc(j)}</li>`).join('')}</ul></div>
     <div id="oraExtra" class="stack-lg">${esqueletoHTML(5)}</div>
     <p class="small muted">As indulgências seguem hoje o <i>Enchiridion Indulgentiarum</i>; as contagens em dias da antiga <i>Raccolta</i> são históricas.
@@ -2381,7 +2497,12 @@ function renderOracoes() {
   $('#exCompleto').addEventListener('click', () => store.set('consParte', 'exame'));
   ligarLang('langOr', renderOracoes);
   const extra = $('#oraExtra'); ligarDetalhes(extra);
-  carregarOracoes().then(d => { if (extra.isConnected) extra.innerHTML = oracoesExtraHTML(d, LANG); })
+  /* #oracoes/<parte> (botão do Hoje) e os atalhos do topo: as partes de baixo só existem depois de carregar oracoes.json */
+  const alvo = novArg[0]; let pend = null;
+  const ir = v => { const d = document.querySelector('#or-' + v + ' details'); if (d && v !== 'ladainhas') d.open = true; if ($('#or-' + v)) irPara('or-' + v); else { pend = v; irPara('oraExtra'); } };
+  $('#orSaltos').addEventListener('click', e => { const b = e.target.closest('button[data-ir]'); if (b) ir(b.dataset.ir); });
+  if (alvo) { novArg = []; history.replaceState(null, '', '#oracoes'); if (/^(manha|angelus|noite|completas|ladainhas|mesa|jaculatorias)$/.test(alvo)) requestAnimationFrame(() => ir(alvo)); }
+  carregarOracoes().then(d => { if (extra.isConnected) { extra.innerHTML = oracoesExtraHTML(d, LANG); if (pend) { const v = pend; pend = null; ir(v); } } })
     .catch(() => { if (extra.isConnected) extra.innerHTML = '<p class="small muted">Não foi possível carregar essas orações. Abra o app uma vez com internet para guardá-las no aparelho.</p>'; });
 }
 
@@ -2907,6 +3028,8 @@ const MAIS = ['calendario', 'jejum', 'devocoes', 'consciencia', 'caderno', 'form
 let vistaAtual = null, diaDaTela = null;
 function rota() {
   diaDaTela = iso(HOJE());
+  const corDia = diaLiturgico(HOJE()).cor;   /* a cor litúrgica de hoje tinge o app inteiro */
+  if (document.documentElement.dataset.cor !== corDia) { document.documentElement.dataset.cor = corDia; aplicarTema(store.get('tema', 'auto'), false); }
   fecharRezar(true);
   let h = (location.hash || '#hoje').slice(1);
   [h, ...novArg] = h.split('/');

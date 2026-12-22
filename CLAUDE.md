@@ -24,34 +24,40 @@ Leia tudo antes de mexer no código.
 6. **Não inventar citações** de pessoas reais (Dom Lefebvre, Pe. Paulo Ricardo, Pe. Leonardo Wagner).
    Para conteúdo deles, usar links de busca no YouTube ou textos verificados com fonte.
 7. **Estética de missal, em dois temas** (Fase 1; substitui a decisão anterior de tema escuro único).
-   **Dia** (claro, pergaminho `#F6F2E9`) e **Vigília** (escuro, ébano sépia `#12100E`). A escolha fica em
+   **Dia** (claro, pergaminho `#F4EEE1`) e **Vigília** (escuro, ébano sépia `#12100E`). A escolha fica em
    **Automático / Dia / Vigília** (`store` chave `tema`, valores `auto`, `dia`, `vigilia`); um script no `<head>`
    aplica `data-theme` antes da primeira pintura. Tudo usa os **tokens** de `:root` (`--bg`, `--surface`, `--ink`,
    `--rubric`, `--gold`, `--line`, `--lit-*`, escala de texto `--t-*`, espaços `--s*`); **não escrever cor solta**.
-   Vermelho das rubricas (℣ ℟ ✠ em `.vr`, rubricas em itálico `.rub`), ouro só em filetes e ornamentos
-   (texto em ouro usa `--gold-text`), texto em tinta. Cantos de **4px** (controles) e **6px** (folios e folhas),
-   bordas de 1px, **nenhuma sombra** (única exceção: o sublinhado interno de ouro do `.seg` ativo), nada de gradientes,
-   círculos, emoji ou ícones preenchidos (ícones de traço, ponta quadrada). Texto nunca abaixo de 13px; alvos de toque de 44px.
-   Tipos: **EB Garamond** (texto e versaletes verdadeiros nos rótulos) e **Cormorant Garamond** (títulos e capitulares
-   vermelhas). Cinzel e Fraktur saíram. Componentes: `.folio`, `.dia[data-cor]`, `.fio`, `.btn`, `.seg`, losango marcável.
-   **Botão principal em vermelho de rubrica** (`.btn.primario`: fundo `--rubric`, texto `--on-rubric`, hover `--rubric-hover`;
-   contraste do texto medido ≥ 4,5:1 nos dois temas: Dia 8,1:1, Vigília 4,8:1, por isso no Vigília `--on-rubric` é escuro).
-   **Arte sacra grande:** as gravuras ficam sobre um **passe-partout** (`--mat`, claro nos dois temas; no Vigília um pergaminho
-   apagado) e, no Vigília, ganham `filter: var(--img-filter)` (`brightness(.85)`); nunca `invert`, nunca sombra.
+   Vermelho das rubricas (℣ ℟ ✠ em `.vr`, rubricas em itálico `.rub`) e nos títulos de seção; ouro só em ornamentos
+   (texto em ouro usa `--gold-text`), texto em tinta. **Fase 3 (missal vivo):** cantos de **8px** (controles) e **16px** (folhas), sombra leve
+   só nas folhas do tema Dia (`--sombra`), **folhas sem contorno**; texto de oração e da Missa fica **sem caixa**, só título e filete.
+   Gradiente só no pé da gravura do topo (`.hero-fig::after`). Sem emoji nem ícones preenchidos (traço, ponta quadrada). Texto nunca abaixo de 13px; alvos de toque de 44px.
+   **Cor litúrgica do dia:** `rota()` põe `data-cor` no `<html>`; dele vêm `--dia-fundo` (pano do cabeçalho e do topo), `--dia-tinta` (texto sobre ele),
+   `--dia-papel` (papel sob a gravura, que entra em `multiply`) e `--dia-marca` (aba ativa, ícones). Um bloco com `data-cor` próprio (Missa de outro dia) muda só ali.
+   `COR_BARRA` no script repete `--dia-fundo` para a barra do sistema: mude os dois juntos.
+   **Topo das telas:** `heroHTML()` + `pintarHero()` (`.hero`) em Hoje e Rosário (gravura sangrada; recorte em `FOCO`/`FOCO_ZOOM`) e em faixa, sem gravura, na Missa.
+   **Hoje:** abaixo do topo, `.agora` traz a oração do momento (`oracaoDoMomento`: manhã 3h às 11h, Angelus ou Regina Caeli 11h às 14h e 17h30 às 19h,
+   terço nas outras horas da tarde e da noite, Completas a partir das 21h) e `.atalhos` leva à Missa e ao Terço. Rotas: `#oracoes/<parte>` e `#rosario/rezar`.
+   Versaletes só dentro do texto da Missa e em poucos rótulos; botões, abas e barra em caixa normal.
+   Tipos: **EB Garamond** (texto) e **Cormorant Garamond** (títulos e capitulares
+   vermelhas). Cinzel e Fraktur saíram. Componentes: `.hero`, `.agora`, `.atalho`, `.folio`, `.fio`, `.btn`, `.seg`, losango marcável.
+   **Botão principal em vermelho de rubrica** (`.btn.primario`: fundo `--acao`, texto `--sobre-acao`, toque `--acao-toque`; texto claro nos dois temas, ≥ 4,5:1).
+   **Arte sacra grande:** no modo Rezar as gravuras ficam sobre um **passe-partout** (`--mat`, claro nos dois temas; no Vigília um pergaminho
+   apagado) e, no Vigília, ganham `filter: var(--img-filter)` (`brightness(.85)`); nunca `invert`.
    A Imaculada (Ap 12,1) aparece como **emblema gravado**: arco gótico, raios, coroa de doze estrelas, monograma
    mariano (M + barra + cruz) e lua sob os pés; é o frontispício do Hoje quando não há gravura do dia, e fica em tamanho grande.
    Se existir `img/imaculada.jpg` (pintura em **domínio público**), ela substitui o emblema.
-   **Contraste e cores (Vigília):** `--rubric` `#DA6268` (≥ 4,99:1 sobre `--bg`/`--surface`, 4,57:1 sobre `--surface-2`; texto de `.btn.primario` 5,4:1),
+   **Contraste e cores (Vigília):** `--rubric` `#DA6268` (≥ 4,99:1 sobre `--bg`/`--surface`, 4,57:1 sobre `--surface-2`),
    `--rubric-orn` `#C23C43` (✠ decorativos ≥ 3,1:1 em qualquer fundo). Texto de rubrica sempre usa `--rubric`, nunca `--rubric-orn`.
-   Os `--lit-*` têm valores próprios nos dois temas (rosa `#E8B4C4`, bem mais claro que o vermelho); no Calendário a barra da cor
-   litúrgica tem 7px e filete `--ink-soft` (o branco litúrgico não some no pergaminho).
+   Os `--lit-*` têm valores próprios nos dois temas (rosa `#E8B4C4`, bem mais claro que o vermelho); no Calendário a marca da cor
+   litúrgica tem 22x6px e filete `--border-strong` (o branco litúrgico não some na folha).
    **Alvos de toque** ≥ 44px também em paisagem (`.brand`, `.alvo` para links soltos, células do calendário `minmax(var(--tap),1fr)`).
-   Rótulos da barra inferior em 15px; ícone de Hoje = horizonte com meio sol (o sol inteiro é só do botão de tema); "Mais" = três quadradinhos de traço.
+   Rótulos da barra inferior em 15px, caixa normal; ícone de Hoje = horizonte com meio sol (o sol inteiro é só do botão de tema); "Mais" = três quadradinhos de traço.
    `html` tem `scroll-padding-top/bottom` iguais às barras fixas (inclui a barra do polegar da Missa, `--thumb`).
-   **Tokens semânticos (Fase 2):** o CSS usa só os nomes semânticos de `:root`, que apontam para a paleta por tema: `--text`, `--text-muted`, `--text-accent` (vermelho de rubrica em texto), `--text-link`; `--surface-page`, `--surface-panel`, `--surface-raised`, `--surface-pressed` (toque, mais escuro que o `raised`); `--border` (filetes) e `--border-strong` (contorno de controles: ≥ 3:1 sobre as superfícies nos dois temas, WCAG 1.4.11); `--radius-control` (4px), `--radius-panel` (6px); `--ease`. Os papéis tipográficos de `--t-*` estão num comentário em `:root`. Paleta crua (`--ink`, `--bg`, `--line`…) só dentro de `:root`; não usá-la nas regras.
-   **Hierarquia (Hoje, Jejum, Devoções):** nível 1 = frontispício e dia litúrgico; nível 2 = `.folio.principal`, a única folha com peso ("O que fazer hoje"; em dia de jejum, também o jejum; Consagração em Devoções; Disciplina em Jejum); nível 3 = `.secao`, seção aberta sem caixa (rubrica, conteúdo, filete de 1px acima). Não empilhar `.folio` idênticos: escolha o nível.
-   **Estados vazios e carregamento:** `vazioHTML(titulo, frase, acao, mini)` → `.vazio` (ornamento ❦ de ouro `aria-hidden`, título em Cormorant, uma frase, no máximo um botão; tom gentil, nunca cobrança; `.mini` é a variante em linha; campos de formulário vazios não levam `.vazio`, o próprio campo já é o estado vazio). `esqueletoHTML(n)` → `.esqueleto` (`role="status"`, `aria-busy`, `.sr` "Carregando…"; barras `--surface-pressed` com a altura da linha, pulso de opacidade 1→.55 em 1,2s, sem gradiente; sem animação em `prefers-reduced-motion`). Os dois helpers ficam em `formacao.js`. O frontispício do Hoje mostra um passe-partout em esqueleto até a gravura chegar.
-   **Interação:** `:hover` só dentro de `@media (hover:hover) and (pointer:fine)`; `:active` troca o fundo para `--surface-pressed` (sem transform, sem sombra; `-webkit-tap-highlight-color: transparent`); transições de 150ms só em cor, fundo e borda; `:focus-visible` com anel de 2px `--focus` (≥ 6:1) em tudo, com `outline-offset` negativo dentro de barras, folhas, `.seg` e calendário. Em 320px o `.seg.dias` sangra 14px para caber sete alvos de 44px.
+   **Tokens semânticos (Fase 2):** o CSS usa só os nomes semânticos de `:root`, que apontam para a paleta por tema: `--text`, `--text-muted`, `--text-accent` (vermelho de rubrica em texto), `--text-link`; `--surface-page`, `--surface-panel`, `--surface-raised`, `--surface-pressed` (toque, mais escuro que o `raised`); `--border` (filetes) e `--border-strong` (contorno de controles: ≥ 3:1 sobre as superfícies nos dois temas, WCAG 1.4.11); `--radius-control` (8px), `--radius-panel` (16px); `--ease`. Os papéis tipográficos de `--t-*` estão num comentário em `:root`. Paleta crua (`--ink`, `--bg`, `--line`…) só dentro de `:root`; não usá-la nas regras.
+   **Hierarquia:** nível 1 = topo e ação do momento; nível 2 = `.folio`, a folha com o que se marca ou escolhe; nível 3 = `.secao`, `.aberto` e os folios de leitura, sem caixa. Conteúdo secundário longo fica recolhido (`detHTML`), nunca antes da ação principal. O texto do dia não vem depois de aviso ou explicação.
+   **Estados vazios e carregamento:** `vazioHTML(titulo, frase, acao, mini)` → `.vazio` (ornamento ❦ de ouro `aria-hidden`, título em Cormorant, uma frase, no máximo um botão; tom gentil, nunca cobrança; `.mini` é a variante em linha; campos de formulário vazios não levam `.vazio`, o próprio campo já é o estado vazio). `esqueletoHTML(n)` → `.esqueleto` (`role="status"`, `aria-busy`, `.sr` "Carregando…"; barras `--surface-pressed` com a altura da linha, pulso de opacidade 1→.55 em 1,2s, sem gradiente; sem animação em `prefers-reduced-motion`). Os dois helpers ficam em `formacao.js`.
+   **Interação:** `:hover` só dentro de `@media (hover:hover) and (pointer:fine)`; `:active` troca o fundo para `--surface-pressed` (sem transform; `-webkit-tap-highlight-color: transparent`); transições de 150ms só em cor, fundo e borda; `:focus-visible` com anel de 2px `--focus` (≥ 6:1) em tudo, com `outline-offset` negativo dentro de barras, folhas, `.seg` e calendário. Em 320px a folha do Rosário alarga 14px para caber sete alvos de 44px.
    **Tablet (≥ 768px):** Hoje (`.duas`/`.col`), Orações e Formação em duas colunas por CSS grid (folios `.larga` ocupam a linha toda); novenas e Missa ficam numa coluna. Sem abas no topo.
 
 ---
