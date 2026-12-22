@@ -514,6 +514,185 @@ function fmLigar(el) {
   });
 }
 
+/* ---------- Cópia de segurança (Preferências) ----------
+   Arquivo: { app, formato, criado, dados }, com `dados` = chave sem o prefixo stp: -> valor já lido do JSON.
+   O arquivo que volta é entrada não confiável: só entra o que passa por esta tabela. Chave nova gravada no `store`
+   precisa de uma linha aqui (tools/testes/backup.js falha se faltar). Cada validador devolve o valor limpo,
+   ou undefined para recusar; `ig(n)` soma itens recusados dentro de uma lista ou objeto. */
+const COPIA_APP = 'sub-tuum', COPIA_FORMATO = 1, COPIA_MAX = 5 * 1024 * 1024;
+const COPIA_LOCAIS = ['imgImaculada', 'ultimaCopia'];   /* só deste aparelho: não saem no arquivo nem são tocadas ao restaurar */
+const cpBool = v => typeof v === 'boolean' ? v : undefined;
+const cpTexto = max => v => typeof v === 'string' && v.length <= max ? v : undefined;
+const cpUm = lista => v => lista().includes(v) ? v : undefined;
+const cpData = v => v === '' || isoOk(v) ? v : undefined;
+const cpInt = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
+const cpLista = (v, ig, limpar) => {
+  if (!Array.isArray(v)) return undefined;
+  const bons = v.map(limpar).filter(x => x !== undefined); ig(v.length - bons.length); return bons;
+};
+/* marcas do dia: { id: true|false } */
+const cpMarcas = (v, ig) => {
+  if (!ehObj(v)) return undefined;
+  const todos = Object.entries(v), bons = todos.filter(([k, x]) => /^[A-Za-z0-9][\w-]{0,40}$/.test(k) && typeof x === 'boolean');
+  ig(todos.length - bons.length); return Object.fromEntries(bons);
+};
+/* datas por extenso das primeiras sextas e sábados ("4 de dezembro de 2026") ou null */
+const cpFeitos = n => v => Array.isArray(v) && v.length <= n && v.every(x => x === null ||
+  (typeof x === 'string' && (m => !!m && MESES.includes(m[1]))(/^\d{1,2} de ([a-zç]+) de \d{4}$/.exec(x)))) ? v : undefined;
+const cpNota = n => ehObj(n) && typeof n.texto === 'string' && [n.tipo, n.data].every(x => typeof x === 'string' && x.length <= 60)
+  ? { tipo: n.tipo, texto: n.texto, data: n.data } : undefined;
+const cpLivro = x => {
+  if (!ehObj(x) || typeof x.id !== 'string') return undefined;
+  if (x.proprio !== true) return fmCat(x.id) ? { id: x.id } : undefined;
+  return /^p[a-z0-9]{1,30}$/.test(x.id) && cpTexto(120)(x.titulo) && cpTexto(80)(x.autor) !== undefined
+    ? { id: x.id, titulo: x.titulo, autor: x.autor, proprio: true } : undefined;
+};
+const COPIA_CHAVES = {
+  'notas': (v, ig) => cpLista(v, ig, cpNota),
+  'notas:corrompido': v => typeof v === 'string' ? v : undefined,   /* texto cru, não é JSON */
+  'estante': (v, ig) => cpLista(v, ig, cpLivro),
+  'estado': cpUm(() => ['', ...ESTADOS.map(x => x[0])]),
+  'minhaBiblia': cpUm(() => ['', ...FM_CATALOGO.filter(c => c.biblia).map(c => c.id)]),
+  'fmPlano': cpUm(() => BIB_PLANOS.map(p => p[0])),
+  'fmParte': cpUm(() => FM_PARTES.map(p => p[0])),
+  'catIni': cpData, 'catRoteiro': cpBool, 'catLang': cpUm(() => ['pt', 'it']),
+  'tema': cpUm(() => Object.keys(TEMAS_UI)), 'veu': cpBool, 'vibrar': cpBool,
+  'lang': cpUm(() => ['la', 'pt', 'ambos']), 'clausulas': cpBool, 'rosDica': cpBool, 'medDur': cpUm(() => [10, 15, 20]),
+  'missaLang': cpUm(() => ['la', 'pt', 'ambos']), 'missaModo': cpUm(() => ['completa', 'proprio']), 'missaRub': cpBool, 'tlm': cpTexto(20000),
+  'consParte': cpUm(() => CONS_PARTES.map(p => p[0])), 'exPart': cpTexto(200),
+  'montfortInicio': cpData, 'novJose': cpData, 'ultimaConfissao': cpData,
+  'primeirasSextas': cpFeitos(9), 'primeirosSabados': cpFeitos(5)
+};
+/* famílias "prefixo:sufixo": [o sufixo é aceito?, validador(valor, ig, sufixo)] */
+const COPIA_FAMILIAS = {
+  'trilha:': [s => FM_TRILHAS.some(t => t.id === s), (v, ig, s) => ehObj(v) && cpData(v.ini) !== undefined &&
+    cpInt(v.e, FM_TRILHAS.find(t => t.id === s).etapas.length - 1) && cpInt(v.c, 999) && cpTexto(80)(v.livre) !== undefined && typeof v.fim === 'boolean'
+    ? { ini: v.ini, e: v.e, c: v.c, livre: v.livre, fim: v.fim } : undefined],
+  'biblia:': [s => BIB_PLANOS.some(p => p[0] === s), v => ehObj(v) && cpData(v.ini) !== undefined && cpInt(v.lido, 2000) ? { ini: v.ini, lido: v.lido } : undefined],
+  'roteiro:': [s => isoOk(s), cpMarcas], 'pureza:': [s => isoOk(s), cpMarcas], 'domingo:': [s => isoOk(s), cpMarcas],
+  'medRes:': [s => isoOk(s), cpTexto(20000)], 'exPartDia:': [s => isoOk(s), cpTexto(300)]
+};
+/* validador da chave, ou null se ela não estiver na tabela */
+function copiaValidador(k) {
+  const tem = (o, x) => Object.prototype.hasOwnProperty.call(o, x);
+  if (tem(COPIA_CHAVES, k)) return COPIA_CHAVES[k];
+  const i = k.indexOf(':') + 1, fam = k.slice(0, i), suf = k.slice(i);
+  return i && tem(COPIA_FAMILIAS, fam) && COPIA_FAMILIAS[fam][0](suf) ? (v, ig) => COPIA_FAMILIAS[fam][1](v, ig, suf) : null;
+}
+/* chaves deste app no aparelho que a cópia cobre, com o texto cru: [[chave, cru]] */
+function copiaLer(ls) {
+  const r = [];
+  for (let i = 0; i < ls.length; i++) { const c = ls.key(i); if (c.startsWith('stp:') && copiaValidador(c.slice(4))) r.push([c.slice(4), ls.getItem(c)]); }
+  return r;
+}
+function montarCopia(ls, criado) {
+  const dados = {}, lidas = copiaLer(ls);
+  lidas.forEach(([k, cru]) => {
+    if (k === 'notas:corrompido') { dados[k] = cru; return; }
+    try { dados[k] = JSON.parse(cru); }
+    catch (e) { if (k === 'notas' && !lidas.some(x => x[0] === 'notas:corrompido')) dados['notas:corrompido'] = cru; }   /* Caderno ilegível: vai o texto cru */
+  });
+  return { app: COPIA_APP, formato: COPIA_FORMATO, criado, dados };
+}
+/* texto do arquivo -> { erro } ou { criado: Date|null, dados: Map(chave -> valor limpo), ignorados } */
+function validarCopia(texto) {
+  if (texto.length > COPIA_MAX) return { erro: 'O arquivo é grande demais (o limite é 5 MB). Confira se escolheu a cópia certa.' };
+  let c; try { c = JSON.parse(texto.replace(/^\uFEFF/, '')); } catch (e) { return { erro: 'Não foi possível ler o arquivo. Ele está incompleto ou não é uma cópia deste app.' }; }
+  if (!ehObj(c) || c.app !== COPIA_APP) return { erro: 'Este arquivo não é uma cópia deste app.' };
+  if (!Number.isInteger(c.formato) || c.formato < 1 || !ehObj(c.dados)) return { erro: 'A cópia está danificada e não pode ser restaurada.' };
+  if (c.formato > COPIA_FORMATO) return { erro: 'Esta cópia foi feita por uma versão mais nova do app. Atualize o app e tente de novo.' };
+  const dados = new Map(); let ignorados = 0;
+  Object.keys(c.dados).forEach(k => {
+    const f = copiaValidador(k), v = f ? f(c.dados[k], n => { ignorados += n; }) : undefined;
+    if (v === undefined) ignorados++; else dados.set(k, v);
+  });
+  if (!dados.size) return { erro: 'A cópia não tem dados que possam ser restaurados.' };
+  const d = typeof c.criado === 'string' && /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/.test(c.criado) ? new Date(c.criado) : null;
+  return { criado: d && !isNaN(d) ? d : null, dados, ignorados };
+}
+/* Troca os dados atuais pelos da cópia. Se alguma gravação falhar, volta tudo ao que era.
+   stp:notas:corrompido que já exista no aparelho fica: nunca é apagada. Devolve 'ok', 'desfeito' ou 'falha'. */
+function aplicarCopia(ls, dados) {
+  const antes = copiaLer(ls), fica = k => k === 'notas:corrompido' && antes.some(x => x[0] === k);
+  const novas = [...dados].filter(([k]) => !fica(k));
+  try {
+    antes.forEach(([k]) => { if (!fica(k)) ls.removeItem('stp:' + k); });
+    novas.forEach(([k, v]) => ls.setItem('stp:' + k, k === 'notas:corrompido' ? v : JSON.stringify(v)));
+    return 'ok';
+  } catch (e) {
+    try {
+      novas.forEach(([k]) => ls.removeItem('stp:' + k));
+      antes.forEach(([k, cru]) => ls.setItem('stp:' + k, cru));
+      return 'desfeito';
+    } catch (x) { return 'falha'; }
+  }
+}
+
+const COPIA_AVISO = 'stp:avisoCopia';   /* sessionStorage: recado de uma só vez depois de recarregar */
+const cpNum = (n, um, varios) => n + ' ' + (n === 1 ? um : varios);
+const cpDia = d => dataCurta(d) + ' de ' + d.getFullYear();
+/* msg: recado; erro: se o recado é de erro; pend: cópia validada à espera da confirmação */
+function desenharCopia(msg, erro, pend) {
+  const el = $('#prefCopia'), ult = store.iso('ultimaCopia');
+  let corpo;
+  if (pend) {
+    const n = (pend.dados.get('notas') || []).length, l = (pend.dados.get('estante') || []).length, aqui = store.notas().length;
+    corpo = `<div class="stack" role="group" aria-labelledby="copiaTit"><h3 id="copiaTit" tabindex="-1">Restaurar esta cópia?</h3>
+      <p>${pend.criado ? 'Cópia de ' + esc(cpDia(pend.criado)) : 'Cópia sem data'}, com ${cpNum(n, 'anotação', 'anotações')} no Caderno e ${cpNum(l, 'livro', 'livros')} na estante.</p>
+      <p>Os dados atuais deste aparelho serão substituídos pelos da cópia. ${aqui ? (aqui === 1 ? 'A anotação que está aqui será substituída.' : 'As ' + aqui + ' anotações que estão aqui serão substituídas.') : 'Não há anotações neste aparelho.'}</p>
+      ${pend.ignorados ? `<p class="small">${pend.ignorados === 1 ? '1 item do arquivo não foi reconhecido e ficará de fora.' : pend.ignorados + ' itens do arquivo não foram reconhecidos e ficarão de fora.'}</p>` : ''}
+      <div class="row"><button type="button" class="btn primario" data-cp="sim">Substituir e restaurar</button><button type="button" class="linkbtn" data-cp="nao">Cancelar</button></div></div>`;
+  } else {
+    corpo = `<div class="row"><button type="button" class="btn" data-cp="guardar">Guardar cópia</button><button type="button" class="btn" data-cp="escolher">Restaurar cópia</button></div>
+      <p class="small muted">${ult ? 'Última cópia feita neste aparelho: ' + esc(cpDia(fromIso(ult))) + '.' : 'Nenhuma cópia feita neste aparelho.'}</p>`;
+  }
+  el.innerHTML = `${corpo}<p class="small" id="copiaMsg" role="${erro ? 'alert' : 'status'}">${esc(msg || '')}</p>`;
+  if (pend) $('#copiaTit').focus();
+}
+async function guardarCopia() {
+  const nome = COPIA_APP + '-' + iso(HOJE()) + '.json', tipo = { type: 'application/json' };
+  let texto; try { texto = JSON.stringify(montarCopia(localStorage, new Date().toISOString())); } catch (e) { return desenharCopia('Não foi possível ler os dados deste navegador.', true); }
+  const pronto = m => { store.set('ultimaCopia', iso(HOJE())); if ($('#prefCopia')) desenharCopia(m); };
+  let arq = null; try { arq = new File([texto], nome, tipo); } catch (e) { /* navegador sem File */ }
+  if (arq && navigator.share && navigator.canShare && navigator.canShare({ files: [arq] })) {
+    try { await navigator.share({ files: [arq] }); return pronto('Cópia guardada.'); }
+    catch (e) { if (e && (e.name === 'AbortError' || e.name === 'InvalidStateError')) return; }   /* cancelou ou a folha já está aberta; outro erro: baixa o arquivo */
+  }
+  const url = URL.createObjectURL(new Blob([texto], tipo)), a = document.createElement('a');
+  a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  pronto('O arquivo ' + nome + ' foi enviado para os downloads.');
+}
+function ligarCopia() {
+  let pend = null, aviso = '';
+  try { aviso = sessionStorage.getItem(COPIA_AVISO) ? 'Cópia restaurada.' : ''; sessionStorage.removeItem(COPIA_AVISO); } catch (e) { /* sem armazenamento */ }
+  desenharCopia(aviso);
+  const arq = $('#copiaArq');
+  $('#prefCopia').addEventListener('click', e => {
+    const b = e.target.closest('button[data-cp]'); if (!b) return;
+    const act = b.dataset.cp;
+    if (act === 'guardar') guardarCopia();
+    else if (act === 'escolher') arq.click();
+    else if (act === 'nao') { pend = null; desenharCopia('Nada foi alterado.'); $('#prefCopia [data-cp="escolher"]').focus(); }
+    else if (act === 'sim' && pend) {
+      let r; try { r = aplicarCopia(localStorage, pend.dados); } catch (x) { r = 'desfeito'; }
+      pend = null;
+      if (r === 'ok') { try { sessionStorage.setItem(COPIA_AVISO, '1'); } catch (x) { /* só perde o recado */ } location.reload(); return; }
+      desenharCopia(r === 'desfeito' ? 'Não foi possível gravar a cópia neste navegador, talvez por falta de espaço. Os seus dados continuam como estavam.'
+        : 'A gravação falhou e parte dos dados pode ter se perdido. Guarde bem o arquivo da cópia e tente restaurar de novo.', true);
+    }
+  });
+  arq.addEventListener('change', async () => {
+    const f = arq.files[0]; arq.value = ''; if (!f) return;
+    let r;
+    if (f.size > COPIA_MAX) r = { erro: 'O arquivo é grande demais (o limite é 5 MB). Confira se escolheu a cópia certa.' };
+    else { try { r = validarCopia(await f.text()); } catch (e) { r = { erro: 'Não foi possível abrir o arquivo.' }; } }
+    if (!arq.isConnected) return;   /* a tela foi redesenhada enquanto o arquivo era lido */
+    pend = r.erro ? null : r;
+    desenharCopia(r.erro, !!r.erro, pend);
+  });
+}
+
 /* ---------- Preferências (#preferencias) ---------- */
 function renderPreferencias() {
   const est = estadoDeVida();
@@ -533,7 +712,12 @@ function renderPreferencias() {
       <div class="check">
         <label for="prefVeu"><input type="checkbox" id="prefVeu" ${veu ? 'checked' : ''}><span class="t">Véu de discrição na aba Consciência<span class="sub">Cobre a tela até um toque longo. É só discrição diante de quem olha a tela.</span></span></label>
         <label for="prefVib"><input type="checkbox" id="prefVib" ${vib ? 'checked' : ''}><span class="t">Vibração leve no terço<span class="sub">No iPhone o navegador não permite vibração.</span></span></label></div></div>
-    <p class="small muted">Os seus dados ficam só neste aparelho: estado de vida, estante, trilhas, anotações. Se limpar os dados do navegador, eles somem.</p></div>`;
+    <div class="folio stack"><span class="rubrica">Cópia de segurança</span>
+      <p class="muted">Os seus dados ficam só neste aparelho. Se limpar os dados do navegador ou trocar de telefone, só uma cópia guardada antes os traz de volta.</p>
+      <p class="small">O arquivo não é cifrado e contém as anotações do Caderno: quem o abrir pode lê-las. Guarde-o em lugar reservado.</p>
+      <div class="stack" id="prefCopia"></div>
+      <input type="file" id="copiaArq" accept=".json,application/json" aria-label="Arquivo da cópia" hidden></div></div>`;
+  ligarCopia();
   $('#prefEstado').addEventListener('change', e => { if (e.target.name === 'estado') store.set('estado', e.target.value); });
   $('#prefTema').addEventListener('click', e => { const b = e.target.closest('button[data-tema]'); if (!b) return; store.set('tema', b.dataset.tema); aplicarTema(b.dataset.tema, true); renderPreferencias(); });
   $('#prefVeu').addEventListener('change', e => store.set('veu', e.target.checked));
