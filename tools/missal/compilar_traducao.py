@@ -18,6 +18,9 @@ Citações bíblicas, rubricas e conclusões ("Per Dominum...") não se traduzem
 Uso:
     python3 -I tools/missal/compilar_traducao.py               compila e valida
     python3 -I tools/missal/compilar_traducao.py T:Pent24-0    mostra o latim numerado, para traduzir
+    python3 -I tools/missal/compilar_traducao.py --faltam      lista as linhas latinas sem tradução (sem repetição)
+
+Missas fora dos .txt são preenchidas pela memória de tradução (ver completar()).
 """
 import glob
 import json
@@ -145,13 +148,62 @@ def compilar(latim):
     return saida, erros
 
 
+def completar(latim, saida):
+    """Memória de tradução: a mesma linha latina recebe sempre a mesma tradução.
+
+    Fontes: as Missas traduzidas nos .txt e data/missal/traducao/linhas/*.tsv (latim<TAB>português).
+    Preenche as Missas que não estão nos .txt; só entra Missa com todas as linhas traduzidas.
+    Devolve as linhas que faltam, sem repetição, na ordem do Missal."""
+    memoria, erros = {}, []
+    for fonte in saida:
+        for k, partes in saida[fonte].items():
+            for p, txt in partes.items():
+                for la, pt in zip(linhas_latinas(latim[fonte][k], p), txt):
+                    memoria.setdefault(la, pt)
+    for arq in sorted(glob.glob(os.path.join(DADOS, 'traducao', 'linhas', '*.tsv'))):
+        with open(arq, encoding='utf-8') as f:
+            for n, ln in enumerate(f, 1):
+                ln = ln.rstrip('\n')
+                if not ln:
+                    continue
+                la, sep, pt = ln.partition('\t')
+                if not sep or not pt.strip() or '\t' in pt:
+                    erros.append('%s:%d: esperado latim<TAB>português' % (os.path.basename(arq), n))
+                    continue
+                memoria.setdefault(la, pt.strip())
+    faltam = {}
+    for fonte in ('T', 'S'):
+        for k, m in latim[fonte].items():
+            if 'ref' in m or k in saida[fonte]:
+                continue
+            res, ok = {}, True
+            for p in list(m['p']) + ['P:' + x for x in (m.get('pP') or {})]:
+                lat = linhas_latinas(m, p)
+                for la in lat:
+                    if la not in memoria:
+                        ok = False
+                        faltam.setdefault(la, '%s:%s %s' % (fonte, k, p))
+                if lat:
+                    res[p] = [memoria.get(la, '') for la in lat]
+            if ok and res:
+                saida[fonte][k] = res
+    return faltam, erros
+
+
 def main():
     latim = carregar_latim()
+    if sys.argv[1:] == ['--faltam']:
+        faltam, _ = completar(latim, compilar(latim)[0])
+        for la, onde in faltam.items():
+            print(onde + '\t' + la)
+        return
     if len(sys.argv) > 1:
         for chave in sys.argv[1:]:
             modelo(chave, latim)
         return
     saida, erros = compilar(latim)
+    faltam, erros2 = completar(latim, saida)
+    erros += erros2
     for e in erros:
         print('ERRO', e)
     if erros:
@@ -161,6 +213,8 @@ def main():
         with open(os.path.join(DADOS, nome), 'w', encoding='utf-8') as f:
             json.dump(saida[fonte], f, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
         print('%-16s %3d Missas traduzidas' % (nome, len(saida[fonte])))
+    if faltam:
+        print('Faltam %d linhas latinas (veja com --faltam)' % len(faltam))
 
 
 if __name__ == '__main__':
