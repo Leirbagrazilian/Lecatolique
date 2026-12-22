@@ -308,6 +308,7 @@ body:has(#v-hoje:not([hidden]),#v-missa:not([hidden]) .hero,#v-rosario:not([hidd
 .grupo>summary .cont.ok{color:var(--text-link)}
 .grupo .check{padding-bottom:var(--s2)}
 .check input:checked+.t{color:var(--text-muted);text-decoration:line-through;text-decoration-color:var(--gold)}
+#v-preferencias .check input:checked+.t{color:inherit;text-decoration:none}   /* opção ligada, não tarefa feita */
 /* Listas */
 .list{list-style:none;margin:0;padding:0}
 ol.passos{margin:0;padding-left:28px;display:flex;flex-direction:column;gap:12px}
@@ -3083,7 +3084,7 @@ function rota() {
 
 /* Imagem opcional: se existir img/imaculada.jpg (uma pintura em domínio público), ela substitui o emblema no frontispício. */
 const IMG_IMACULADA = 'img/imaculada.jpg';
-const APP_VERSAO = 'stp-v25';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
+const APP_VERSAO = 'stp-v26';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
 let imgImaculadaOk = null;
 /* A sonda gerava um 404 a cada carregamento: o resultado negativo fica em store ('imgImaculada') junto com a versão do app e só é refeito depois de uma atualização. */
 (function () {
