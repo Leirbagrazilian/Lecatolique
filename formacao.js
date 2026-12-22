@@ -230,7 +230,7 @@ function catEntradaHTML(e, ctx) {
   const lang = store.get('catLang', 'pt') === 'it' ? 'it' : 'pt', pt = catTemPt(e), usaPt = lang === 'pt' && pt;
   const q = usaPt ? e.pergunta : e.domanda, r = usaPt ? e.resposta : e.risposta;
   return `<div class="cat-q"><div class="meta"><span class="rubrica">nº ${e.n}</span>${lang === 'pt' && !pt ? '<span class="small muted">tradução em preparo</span>' : ''}</div>
-    ${ctx ? `<p class="small muted">${esc(catRotulo(e, 'parte') + (e.capitolo ? ' · ' + catRotulo(e, 'capitulo') : ''))}</p>` : ''}
+    ${ctx ? `<p class="small muted">${esc(catRotulo(e, 'parte') + (e.capitolo ? ' · ' + catRotulo(e, 'capitolo') : ''))}</p>` : ''}
     <p${usaPt ? '' : ' lang="it"'}><b>${esc(q)}</b></p><p class="ptext"${usaPt ? '' : ' lang="it"'}>${esc(r)}</p>${catDisc1905(e.n) ? `<p class="small muted"><i>${esc(CAT_DISC_NOTA)}</i></p>` : ''}</div>`;
 }
 function catRotulo(e, campo) {
