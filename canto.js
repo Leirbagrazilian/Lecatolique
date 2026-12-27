@@ -15,6 +15,7 @@
   function cantoTexto(gabc) {
     const corpo = String(gabc).split('%%').slice(1).join('%%');
     return corpo
+      .replace(/<i>[^<]*<\/i>/gi, '')              /* rubricas em itálico (Ps. 50, iij., Repetitur Ant.): não são texto cantado */
       .replace(/\([^)]*\)/g, '')                   /* notas */
       .replace(/<\/?[a-z][a-z0-9-]*>/gi, '')       /* <sc>, <sp>, <i>, <nlba>… */
       .replace(/\{([^}]*)\}/g, '$1')               /* {ia}: sílabas sob outra marca, o texto conta */
@@ -98,6 +99,8 @@ const TAMANHO = w => (w < 360 ? 18.4 : 20), ESCALA_NOTAS = 1.2, MARGEM = 18, REC
       ctxt.textColor = cor.tinta;
       ctxt.setFont("'EB Garamond', Georgia, serif", fs);
       ctxt.setRubricColor(cor.rubrica);
+      /* <sc>l</sc> (Alma Redemptoris): o desenhador encolhe a versalete; aqui ela fica do tamanho da letra, em maiúscula, como nas sílabas capitais de TE lucis */
+      ctxt.fontStyleDictionary.sc = { 'font-variant': 'normal', 'text-transform': 'uppercase' };
       ctxt.neumeLineColor = cor.tinta;
       ctxt.dividerLineColor = cor.tinta;
       ctxt.staffLineColor = cor.rubrica;
@@ -182,11 +185,11 @@ const TAMANHO = w => (w < 360 ? 18.4 : 20), ESCALA_NOTAS = 1.2, MARGEM = 18, REC
     return `<p class="canto-cred">${esc(p.livro ? 'Fonte da melodia: ' + p.livro.replace(/\s*&\s*/g, '; ') + '.' : '')} Partitura (GABC) de <a href="${esc(p.url)}" rel="noopener" target="_blank">${esc(p.fonte)}</a>, transcrição de ${esc(p.transcritor || 'autor não informado')}. Licença: ${esc(p.licenca)}. Desenhada pelo exsurge (MIT).</p>`;
   }
   /* Bloco recolhível "Partitura". Os créditos entram quando a peça é carregada (credito()), com o conteúdo do bloco. */
-  function cantoDet(id) {
+  function cantoDet(id, rotulo) {
     iniciar();
     const corpo = caixaHTML(id) + `<div class="canto-creditos" data-canto-cred="${esc(id)}"></div>`;
-    const html = typeof detHTML === 'function' ? detHTML('canto-' + id, 'Partitura', corpo)
-      : `<details class="det"><summary>Partitura</summary><div class="det-corpo">${corpo}</div></details>`;
+    const html = typeof detHTML === 'function' ? detHTML('canto-' + id, rotulo || 'Partitura', corpo)
+      : `<details class="det"><summary>${esc(rotulo || 'Partitura')}</summary><div class="det-corpo">${corpo}</div></details>`;
     cantoDados().then(d => { const p = d.pecas.find(x => x.id === id); if (p) preencherCred(id, p); }).catch(() => {});
     return html;
   }

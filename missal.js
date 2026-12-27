@@ -307,7 +307,7 @@ function blocoHTML(b, m, c) {
   return `<section class="folio mbloco" id="m-${b.id}">
     <div class="mcab"><h2>${esc(b.titulo)}</h2><span class="mla">${esc(b.la)}</span></div>
     ${(b.pos && mRub) ? `<p class="mpos">${esc(b.pos)}</p>` : ''}${(b.nota && mRub) ? `<p class="small muted">${esc(b.nota)}</p>` : ''}
-    ${itens}</section>`;
+    ${itens}${typeof cantoDet === 'function' && (b.id === 'asperges' || b.id === 'kyrie') ? (b.id === 'kyrie' ? cantoDet('kyrie-viii', 'Partitura: Kyrie VIII') : cantoDet(c.pascal ? 'vidi-aquam' : 'asperges')) : ''}</section>`;   /* canto.js: partitura recolhível */
 }
 
 const PARTES_PROPRIO = [['Introitus', 'Intróito'], ['Oratio', 'Coleta'], ['Lectio', 'Epístola'], ['Graduale', 'Gradual'], ['Evangelium', 'Evangelho'], ['Offertorium', 'Ofertório'], ['Secreta', 'Secreta'], ['_prefacio', 'Prefácio'], ['Communio', 'Comunhão'], ['Postcommunio', 'Pós-Comunhão']];
