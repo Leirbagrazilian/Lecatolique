@@ -428,6 +428,18 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 .cab-idioma{display:flex;align-items:center;justify-content:space-between;gap:var(--s2) var(--s3);flex-wrap:wrap}
 .cab-idioma .rubrica{font-family:var(--f-display);font-weight:600;font-size:22px;line-height:1.12}
 .cab-idioma .seg button{padding:.4em .55em;font-size:15px}
+/* Página final do Rezar */
+.rz-fim{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:var(--s4);padding:calc(var(--s6) + env(safe-area-inset-top,0px)) var(--gutter) calc(var(--s5) + env(safe-area-inset-bottom,0px));background:var(--surface-page);text-align:center;overflow:auto;animation:rz-fim-entra .6s var(--ease) both}
+.rz-fim>:first-child{margin-top:auto}.rz-fim>:last-child{margin-bottom:auto}
+.rz-fim .orn{color:var(--gold);font-size:56px;line-height:1}
+.rz-fim h2{font-size:clamp(28px,8vw,36px)}
+.rz-fim-txt{display:flex;flex-direction:column;gap:var(--s3);max-width:26em}
+.rz-fim-txt p{font-size:var(--t-md);line-height:1.5;text-wrap:balance;max-width:none}
+.rz-fim-txt .la{font-style:italic;color:var(--text-muted)}
+.rz-fim .btn{width:min(100%,320px);margin-top:var(--s3)}
+@keyframes rz-fim-entra{from{opacity:0}}
+@media (max-height:520px){.rz-fim{gap:var(--s2);padding-top:calc(var(--s3) + env(safe-area-inset-top,0px));padding-bottom:var(--s3)}.rz-fim .orn{font-size:30px}.rz-fim h2{font-size:26px}.rz-fim-txt{gap:var(--s1);max-width:36em}.rz-fim-txt p{font-size:var(--t-sm);line-height:1.4}.rz-fim .btn{min-height:var(--tap);margin-top:var(--s1)}}
+@media (prefers-reduced-motion:reduce){.rz-fim{animation:none}}
 /* Visor de gravuras */
 .ver-cobre{position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;margin:0;padding:0;border:0;background:transparent;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
 .ver-cobre:focus-visible{outline:2px solid var(--focus);outline-offset:-4px}
@@ -2167,15 +2179,48 @@ function avancarRezar() {
   if (!rez) return;
   if (!store.get('rosDica', false)) { store.set('rosDica', true); }
   const [tipo, , i, tot] = rez.passos[rez.i];
-  if (rez.i >= rez.passos.length - 1) { fecharRezar(); return; }
+  if (rez.i >= rez.passos.length - 1) { pintarFimRezar(); return; }
   if (tipo === 'ave') vibrar(i === tot && tot === 10 ? 30 : 10);
   rez.i++; pintarRezar();
 }
-function voltarRezar() { if (rez && rez.i > 0) { rez.i--; pintarRezar(); } }
+function voltarRezar() {
+  if (!rez) return;
+  if (rez.fim) { desfazerFimRezar(); return; }
+  if (rez.i > 0) { rez.i--; pintarRezar(); }
+}
+/* Página final: um fecho quieto depois da última oração. Sem contagem, sem elogio; o texto é o do próprio app (Sub tuum praesidium). */
+function pintarFimRezar() {
+  const box = $('#rezar'); if (!box || !rez || rez.fim) return;
+  rez.fim = true;
+  const o = ORACOES.subtuum, la = LANG !== 'pt' && o.la, pt = LANG !== 'la' || !o.la;
+  const f = document.createElement('div');
+  f.className = 'rz-fim'; f.id = 'rzFim';
+  f.innerHTML = `<span class="orn" aria-hidden="true">❦</span>
+    <h2 id="rzFimTit">${esc(o.t)}</h2>
+    <div class="rz-fim-txt">${la ? `<p class="la" lang="la">${esc(o.la)}</p>` : ''}${pt ? `<p>${esc(o.pt)}</p>` : ''}</div>
+    <button class="btn primario grande" type="button" id="rzHoje">Voltar ao Hoje</button>`;
+  box.appendChild(f);
+  box.querySelector('.rz-top').inert = true; box.querySelector('#rzZona').inert = true;
+  box.setAttribute('aria-label', 'Fim do terço');
+  let p0 = null;
+  f.addEventListener('pointerdown', e => { p0 = { x: e.clientX, y: e.clientY }; });
+  f.addEventListener('pointerup', e => { if (!p0) return; const dx = e.clientX - p0.x, dy = e.clientY - p0.y; p0 = null; if (dx > 60 && Math.abs(dx) > Math.abs(dy)) voltarRezar(); });
+  f.querySelector('#rzHoje').addEventListener('click', () => fecharRezar(false, () => { location.hash = '#hoje'; }));
+  f.querySelector('#rzHoje').focus({ preventScroll: true });
+}
+function desfazerFimRezar() {
+  const box = $('#rezar'); if (!box || !rez || !rez.fim) return;
+  rez.fim = false;
+  const f = box.querySelector('#rzFim'); if (f) f.remove();
+  box.querySelector('.rz-top').inert = false; box.querySelector('#rzZona').inert = false;
+  box.setAttribute('aria-label', 'Rezar o terço');
+  const z = box.querySelector('#rzZona'); if (z) z.focus({ preventScroll: true });
+}
 function teclaRezar(e) {
   if (!rez || vis) return;
   if (e.key === 'Escape') { e.preventDefault(); fecharRezar(); return; }
   if (e.target.closest && e.target.closest('button')) return;   /* o ✕ trata a própria tecla */
+  if (rez.fim && !/^(ArrowLeft|ArrowUp|Backspace|PageUp)$/.test(e.key)) return;
   if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); avancarRezar(); }
   else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'Backspace' || e.key === 'PageUp') { e.preventDefault(); voltarRezar(); }
 }
@@ -2206,15 +2251,18 @@ function abrirRezar(setId) {
   pintarRezar(); carregarCreditos(); pedirWakeLock();
 }
 /* Voltar do Android: abrir o Rezar empurra uma entrada no histórico (mesmo hash); voltar a fecha. */
-function fecharRezar(semVoltar) {
+function fecharRezar(semVoltar, depois) {
   if (!rez) return;
   const voltar = !semVoltar && history.state && history.state.rezar;
   rez = null; soltarWakeLock();
   document.removeEventListener('keydown', teclaRezar);
   const box = $('#rezar'); if (box) box.remove();
   const wrap = document.querySelector('.wrap'); if (wrap) wrap.inert = false;
-  const b = $('#rzIni'); if (b) b.focus({ preventScroll: true });
-  if (voltar) history.back();   /* tira a entrada empurrada: nenhuma entrada morta no histórico */
+  const b = $('#rzIni'); if (b && !depois) b.focus({ preventScroll: true });
+  if (voltar) {   /* tira a entrada empurrada: nenhuma entrada morta no histórico */
+    if (depois) window.addEventListener('popstate', depois, { once: true });
+    history.back();
+  } else if (depois) depois();
 }
 window.addEventListener('popstate', () => {
   if (popIgnorar > 0) { popIgnorar--; return; }   /* o history.back() que o próprio visor pediu */
