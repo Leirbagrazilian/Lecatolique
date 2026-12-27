@@ -560,7 +560,8 @@ const COPIA_CHAVES = {
   'missaLang': cpUm(() => ['la', 'pt', 'ambos']), 'missaModo': cpUm(() => ['completa', 'proprio']), 'missaRub': cpBool, 'tlm': cpTexto(20000),
   'consParte': cpUm(() => CONS_PARTES.map(p => p[0])), 'exPart': cpTexto(200),
   'montfortInicio': cpData, 'novJose': cpData, 'ultimaConfissao': cpData,
-  'primeirasSextas': cpFeitos(9), 'primeirosSabados': cpFeitos(5)
+  'primeirasSextas': cpFeitos(9), 'primeirosSabados': cpFeitos(5),
+  'caminhos': (v, ig) => cpLista(v, ig, x => ['advento', 'quaresma'].includes(x) ? x : undefined), 'vsDica': cpBool   /* caminhos.js */
 };
 /* famílias "prefixo:sufixo": [o sufixo é aceito?, validador(valor, ig, sufixo)] */
 const COPIA_FAMILIAS = {

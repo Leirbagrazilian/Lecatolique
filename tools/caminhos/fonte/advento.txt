@@ -1,0 +1,143 @@
+# Caminho do Advento: um passo por dia, do 1º Domingo do Advento à Vigília do Natal (chave especial v24).
+# Formato igual ao de quaresma.txt. Os textos partem do Evangelho ou da Epístola da féria em data/missal/pt-tempora.json
+# (e, para a Vigília do Natal, de data/missal/pt-sancti.json, chave 12-24).
+
+=== Adv1-0
+T: Levantai a cabeça
+M: O Evangelho fala de sinais no sol, na lua e nas estrelas, e de homens que desfalecem de medo. Para os discípulos, porém, Jesus diz outra coisa: olhai para cima e levantai a cabeça, porque se aproxima a vossa redenção. O Advento começa com esta esperança. Não vivemos de olhos baixos, esperando o pior, mas voltados para Aquele que vem. Comecemos o ano da Igreja com confiança.
+P: Acender uma vela, ou fazer um momento de silêncio, e rezar: Vinde, Senhor Jesus.
+
+=== Adv1-1
+T: Já é hora de despertar
+M: Paulo escreve que já é hora de despertarmos do sono, pois a salvação está mais perto do que quando abraçamos a fé. A noite vai adiantada, e o dia se aproxima. Despertar não é inquietar-se, mas viver atento. O Advento nos pede a pequena vigilância de cada dia: levantar com uma oração, cumprir o dever, não deixar o coração dormir.
+P: Fazer o oferecimento do dia assim que acordar.
+
+=== Adv1-2
+T: As armas da luz
+M: Deixemos as obras das trevas e vistamos as armas da luz, diz Paulo. A luz não faz barulho: aparece na paciência com quem está ao lado, na palavra verdadeira, na fidelidade escondida. À medida que o dia do Natal se aproxima, a Igreja nos convida a limpar a casa do coração. Que obra de trevas, pequena que seja, posso deixar hoje?
+P: Escolher um hábito que me afasta de Deus e dar hoje um passo para deixá-lo.
+
+=== Adv1-3
+T: Como em pleno dia
+M: Andemos honestamente, como em pleno dia, escreve Paulo: sem comilanças e bebedeiras, sem contendas e invejas. Há uma coerência que não precisa de testemunhas: viver de dia e de noite do mesmo modo, na presença de Deus. A moderação no comer e no beber, as palavras medidas e a paz em casa são o modo discreto de preparar o Natal.
+P: Fazer hoje as refeições com sobriedade e sem queixas.
+
+=== Adv1-4
+T: Revesti-vos de Cristo
+M: A Epístola termina com um pedido: revesti-vos de Nosso Senhor Jesus Cristo. Revestir-se é deixar que o modo de pensar e de agir dele se torne o nosso. No Advento, a Igreja nos prepara para receber o Menino de Belém, e a melhor preparação é parecer-se com Ele em mansidão e humildade. Perguntemo-nos hoje: como Jesus reagiria no meu lugar?
+P: Antes de uma resposta difícil, parar e perguntar a Jesus como ele agiria.
+
+=== Adv1-5
+T: A figueira dá brotos
+M: Jesus propõe uma comparação: quando a figueira dá brotos, sabemos que o verão está perto. Do mesmo modo, os sinais lembram que o reino de Deus se aproxima. Quem presta atenção percebe os pequenos sinais de Deus no dia a dia: um bom pensamento, um convite à oração, uma pessoa que precisa de nós. O Advento nos ensina a ver o que está brotando.
+P: Anotar, à noite, um sinal da presença de Deus no dia.
+
+=== Adv1-6
+T: As minhas palavras não passarão
+M: O céu e a terra passarão, mas as palavras do Senhor não passarão. Num mundo em que quase tudo muda depressa, a palavra de Deus permanece como chão firme. Encerramos a primeira semana do Advento agradecendo por essa segurança. Quem se apoia no que passa vive inquieto; quem se apoia na Palavra aprende a esperar sem pressa.
+P: Ler um trecho do Evangelho e escolher uma frase para guardar no domingo.
+
+=== Adv2-0
+T: Aquele que há de vir
+M: João, no cárcere, manda perguntar a Jesus: És tu aquele que há de vir, ou devemos esperar outro? O Senhor responde com obras: os cegos veem, os coxos andam, os leprosos são purificados, os surdos ouvem, os mortos ressuscitam, o Evangelho é anunciado aos pobres. A resposta de Deus está nos fatos. No Advento, olhemos para os sinais da sua presença e confiemos.
+P: Agradecer a Deus por uma graça concreta que já recebi.
+
+=== Adv2-1
+T: Esperança pela Escritura
+M: Tudo o que foi escrito, foi escrito para a nossa instrução, diz Paulo, para que, pela paciência e pela consolação das Escrituras, tenhamos esperança. A esperança cristã não é otimismo, mas confiança nas promessas de Deus, já cumpridas e ainda por cumprir. Uma leitura calma da Palavra, todos os dias do Advento, alimenta essa esperança.
+P: Ler hoje com calma o Evangelho do dia.
+
+=== Adv2-2
+T: Acolhei-vos uns aos outros
+M: Acolhei-vos uns aos outros, escreve Paulo, como Cristo vos acolheu, para a glória de Deus. Cristo nos acolheu quando éramos distantes. No Advento, preparemos a casa para recebê-lo também nos que moram conosco e nos que passam por nós. Um sorriso, uma escuta sem pressa, um perdão dado depressa: eis o jeito concreto de acolher.
+P: Receber hoje com delicadeza uma pessoa que costuma ser difícil.
+
+=== Adv2-3
+T: Que fostes ver no deserto?
+M: Jesus pergunta à multidão o que foi ver no deserto: uma cana agitada pelo vento? Um homem vestido de roupas finas? Não: um profeta, e mais do que profeta. João Batista não se dobrava ao vento nem buscava conforto. O Advento pede firmeza: não ser cana agitada por modas e humores, mas ficar de pé na verdade.
+P: Manter hoje uma decisão boa, mesmo que ninguém note.
+
+=== Adv2-4
+T: Os cegos veem
+M: Entre os sinais que Jesus aponta a João, está a cura de cegos, de coxos e de surdos. Cada sinal é também um convite interior: ver o que Deus quer, andar no seu caminho, ouvir a sua voz. Peçamos no Advento olhos para ver, pés para caminhar, ouvidos para escutar, e um coração aberto para acolher o Salvador.
+P: Rezar: Senhor, abri os meus olhos, os meus pés e os meus ouvidos para vós.
+
+=== Adv2-5
+T: Eu envio o meu anjo
+M: Jesus diz que João é aquele de quem está escrito: Eis que eu envio o meu anjo diante de ti, que preparará o teu caminho. Todo precursor serve e depois desaparece. Também nós podemos preparar o caminho de Cristo na vida dos outros, com um bom exemplo, uma oração, uma palavra de fé. Não precisa aparecer: basta servir.
+P: Rezar por uma pessoa que precisa se reaproximar de Deus.
+
+=== Adv2-6
+T: Alegria e paz na fé
+M: A Epístola termina com um voto: O Deus da esperança vos encha de toda alegria e paz na fé, para que abundeis na esperança e na virtude do Espírito Santo. É o que a Igreja pede a todos no fim da segunda semana. A alegria cristã não depende de as coisas correrem bem, mas da certeza de que Deus vem e permanece.
+P: Fazer um pequeno gesto de alegria hoje: cantar, agradecer ou ligar a alguém.
+
+=== Adv3-0
+T: Alegrai-vos no Senhor
+M: Neste domingo, chamado Gaudete, a Igreja se alegra: Alegrai-vos sempre no Senhor; de novo vos digo: alegrai-vos. O Senhor está perto. Paulo acrescenta: não vos inquieteis com nada, mas em toda oração apresentai os vossos pedidos a Deus, e a paz de Deus guardará os vossos corações. No meio do Advento, a alegria é fruto da confiança.
+P: Entregar a Deus, numa oração, uma preocupação que me inquieta.
+
+=== Adv3-1
+T: Alegria que não depende
+M: Alegrai-vos sempre no Senhor, diz Paulo. A palavra sempre desafia: não só quando tudo vai bem. A alegria cristã tem raiz no Senhor, e por isso resiste às contrariedades. Hoje, quando algo contrariar, tentemos encontrar nele um motivo de agradecimento: ao menos o de ter alguém a quem confiar o aborrecimento.
+P: Dizer hoje, diante de uma contrariedade: Obrigado, Senhor, mesmo assim.
+
+=== Adv3-2
+T: A vossa modéstia
+M: Seja a vossa modéstia conhecida de todos os homens: o Senhor está perto. Modéstia aqui é mansidão, moderação, bom trato. É o contrário da pressa e do alvoroço do fim do ano, que muitas vezes escondem o Natal. Preparemos a festa com simplicidade, sem gastos que pesam nem agitação que cansa, deixando espaço para o silêncio de Belém.
+P: Simplificar uma tarefa ou compra de Natal e poupar o tempo para rezar.
+
+=== Adv3-3
+T: Ave, cheia de graça
+M: Hoje é quarta-feira de Têmporas do Advento. O Evangelho narra a Anunciação: o Anjo Gabriel saúda Maria, e ela, perturbada, pensa que saudação seria aquela. O Anjo diz: Não temas, Maria, porque achaste graça diante de Deus. Conceberás e darás à luz um filho. Peçamos a Nossa Senhora a docilidade que prepara a vinda do Filho, e rezemos pelos sacerdotes, nestas Têmporas.
+P: Rezar o Angelus, e uma Ave-Maria pelos sacerdotes.
+
+=== Adv3-4
+T: Eu sou a voz
+M: Quando lhe perguntam quem é, João responde: Eu sou a voz do que clama no deserto: Endireitai o caminho do Senhor. Diz também que no meio deles está alguém que não conhecem, de quem ele não é digno de desatar a correia do calçado. João sabe o seu lugar e o aponta para Cristo. Que a nossa vida também aponte para o Senhor e não para nós.
+P: Procurar hoje, numa conversa, uma ocasião de dar glória a Deus.
+
+=== Adv3-5
+T: A visita de Maria
+M: Maria se levanta e vai apressadamente às montanhas visitar Isabel. A criança exulta no seio de Isabel, que se enche do Espírito Santo e proclama: Bendita és tu entre as mulheres. Quando Maria chega, leva Cristo consigo, e a casa se enche de alegria. Hoje, sexta de Têmporas, peçamos a graça de levar Cristo aos outros, com visitas, orações e boas obras.
+P: Visitar ou telefonar a alguém que está só.
+
+=== Adv3-6
+T: Que ninguém vos engane
+M: Paulo pede aos tessalonicenses que não se deixem abalar nem perturbar por rumores sobre o dia do Senhor, e acrescenta: Que ninguém de modo algum vos engane. No fim da terceira semana, hoje sábado de Têmporas, a Igreja nos recorda a serenidade: o que importa é a fidelidade de cada dia, sem alarmes. O Senhor vem, mas na sua hora e do seu modo.
+P: Evitar hoje notícias alarmistas e dedicar o tempo à oração e a um dever.
+
+=== Adv4-0
+T: Dispensadores dos mistérios
+M: Assim nos considere cada um, escreve Paulo: ministros de Cristo e dispensadores dos mistérios de Deus. O que se requer deles é que sejam fiéis. Neste domingo a Igreja nos prepara para o Natal com o apelo à fidelidade. Quem recebeu a fé, e a dá aos filhos, aos colegas ou aos amigos, é também dispensador dos mistérios de Deus. Que sejamos achados fiéis.
+P: Rezar por quem me transmitiu a fé, e agradecer.
+
+=== Adv4-1
+T: Quem me julga é o Senhor
+M: Pouco me importa ser julgado por vós ou por algum tribunal humano, diz Paulo. Nem ele se julga: a consciência nada lhe acusa, mas isso não basta; quem o julga é o Senhor. Esta liberdade interior faz bem às vésperas do Natal: não viver à mercê da opinião dos outros nem da própria vaidade, mas diante de Deus, que vê e conhece.
+P: Fazer o exame de consciência da noite, apresentando tudo ao Senhor com confiança.
+
+=== Adv4-2
+T: O ano décimo quinto
+M: O Evangelho situa com precisão a pregação de João: no ano décimo quinto do reinado de Tibério César, sendo Pilatos governador da Judeia. A salvação acontece na história concreta, com nomes e datas. O Natal também: o Filho de Deus nasce num tempo e num lugar. Deus entra na nossa vida de cada dia, e é nela que o esperamos.
+P: Agradecer a Deus pelo dia de hoje, com seus compromissos e rostos.
+
+=== Adv4-3
+T: A palavra veio a João
+M: A palavra do Senhor veio a João, filho de Zacarias, no deserto. É no silêncio que a palavra de Deus se faz ouvir. Os últimos dias do Advento são propícios: o ruído do fim do ano costuma crescer, e a Igreja nos chama ao deserto. Reservemos hoje, nem que seja por um quarto de hora, um espaço de silêncio.
+P: Passar quinze minutos em silêncio e oração, sem aparelhos.
+
+=== Adv4-4
+T: Voz do que clama
+M: João prega o batismo de penitência para a remissão dos pecados, como está escrito em Isaías: Voz do que clama no deserto: Preparai o caminho do Senhor, endireitai as suas veredas. Preparar o caminho é converter-se. Um bom exame, uma boa confissão antes do Natal, é a melhor maneira de endireitar a vereda e de receber o Menino com o coração limpo.
+P: Pensar em quando fazer a confissão antes do Natal e marcar a data.
+
+=== Adv4-5
+T: Os caminhos tortos serão retos
+M: Todo vale será aterrado, e todo monte e colina serão abaixados; os caminhos tortos se tornarão retos, e os ásperos, planos. O profeta descreve o que a graça faz: nivela o que nos separa de Deus e dos outros. Hoje podemos aplainar uma aspereza: pedir perdão, desculpar, ceder. E toda carne verá a salvação de Deus.
+P: Procurar a reconciliação com alguém, com um gesto ou uma palavra simples.
+
+=== v24
+T: Não temas receber Maria
+M: Na Vigília, o Evangelho conta que José, sendo justo e não querendo difamar Maria, resolve deixá-la em segredo. Um Anjo lhe diz em sonho: José, filho de Davi, não temas receber Maria, tua esposa, pois o que nela foi gerado é do Espírito Santo. Ela dará à luz um filho, a quem porás o nome de Jesus. Preparemos o coração, com ele, em silêncio e confiança.
+P: Rezar uma invocação a São José e uma Ave-Maria, e preparar o presépio ou um lugar de oração em casa.

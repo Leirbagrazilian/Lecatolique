@@ -1,0 +1,388 @@
+{
+ "formato": 1,
+ "fontes": {
+  "seq-09-15": {
+   "titulo": "Sequência Stabat Mater (Missa de Nossa Senhora das Dores, 15 de setembro)",
+   "url": "https://raw.githubusercontent.com/DivinumOfficium/divinum-officium/master/web/www/missa/Latin/Sancti/09-15.txt",
+   "no_app": "data/missal/la-sancti.json, chave 09-15, parte Sequentia",
+   "traducao": "data/missal/pt-sancti.json, chave 09-15, parte Sequentia (tradução de apoio do app)"
+  },
+  "adoramus": {
+   "titulo": "Versículo Adorámus te, Christe (ação litúrgica da Sexta-feira da Paixão)",
+   "url": "https://raw.githubusercontent.com/DivinumOfficium/divinum-officium/master/web/www/missa/Latin/Tempora/Quad6-5r.txt",
+   "no_app": "data/missal/la-tempora.json, chave Quad6-5, parte Prelude",
+   "traducao": "tradução de apoio redigida para o app"
+  },
+  "super-populum": {
+   "titulo": "Oração sobre o povo da Quarta-feira Santa (Réspice, quǽsumus, Dómine)",
+   "url": "https://raw.githubusercontent.com/DivinumOfficium/divinum-officium/master/web/www/missa/Latin/Tempora/Quad6-3.txt",
+   "no_app": "data/missal/la-tempora.json, chave Quad6-3, parte Super populum",
+   "traducao": "data/missal/pt-tempora.json, chave Quad6-3, parte Super populum (tradução de apoio do app)"
+  },
+  "qui-tecum": {
+   "titulo": "Conclusão Qui tecum",
+   "url": "https://github.com/DivinumOfficium/divinum-officium/tree/master/web/www/missa/Latin/Ordo",
+   "no_app": "data/missal/la-ordo.json, chave or:Qui tecum; português em data/missal/ordinario.json, chave or:Qui tecum",
+   "traducao": "data/missal/ordinario.json (tradução de apoio do app)"
+  },
+  "oracoes-app": {
+   "titulo": "Sinal da Cruz, Pai-Nosso, Ave-Maria e Glória ao Pai: texto de ORACOES no index.html",
+   "url": "",
+   "no_app": "index.html, constante ORACOES (já existente; reaproveitado em tempo de execução, não copiado aqui)",
+   "traducao": ""
+  }
+ },
+ "sinal": "oracoes-app",
+ "versiculo": {
+  "la": "Adorámus te, Christe, et benedícimus tibi, quia per Crucem tuam redemísti mundum.",
+  "pt": "Adoramos-vos, Cristo, e vos bendizemos, porque pela vossa Cruz remistes o mundo.",
+  "fonte": "adoramus"
+ },
+ "abertura": [
+  "Senhor Jesus Cristo, vamos percorrer convosco o caminho que fizestes por amor de nós. Dai-nos olhos para ver o que sofrestes e um coração que responda a tanto amor.",
+  "Pela intercessão da vossa Mãe, que esteve junto à Cruz, concedei-nos o fruto desta devoção: arrependimento sincero, amor a vós e vontade de recomeçar."
+ ],
+ "fecho": {
+  "pt": [
+   "Senhor Jesus, que a vossa Paixão não seja para nós apenas uma lembrança. Fazei que ela nos ensine a amar, a perdoar e a perseverar. Nossa Senhora das Dores, rogai por nós."
+  ],
+  "colecta": {
+   "la": [
+    "Réspice, quǽsumus, Dómine, super hanc famíliam tuam, pro qua Dóminus noster Jesus Christus non dubitávit mánibus tradi nocéntium, et Crucis subíre torméntum:",
+    "Qui tecum vivit et regnat in unitáte Spíritus Sancti Deus per ómnia sǽcula sæculórum."
+   ],
+   "pt": [
+    "Olhai, Senhor, nós vos pedimos, para esta vossa família, pela qual Nosso Senhor Jesus Cristo não hesitou em ser entregue nas mãos dos malfeitores e sofrer o tormento da Cruz.",
+    "Que convosco vive e reina na unidade do Espírito Santo, Deus, por todos os séculos dos séculos."
+   ],
+   "fonte": [
+    "super-populum",
+    "qui-tecum"
+   ]
+  }
+ },
+ "estacoes": [
+  {
+   "n": 1,
+   "titulo": "Jesus é condenado à morte",
+   "origem": "evangelho",
+   "ref": "Mt 27,22-26; Jo 19,13-16",
+   "nota": "",
+   "med": "Pilatos reconhece que não encontra culpa em Jesus e, por medo da multidão, entrega o inocente para ser crucificado. O Senhor não se defende com palavras de poder: cala-se e aceita. Diante do tribunal dos homens, quem é justo parece vencido; diante de Deus, é o contrário. Quantas vezes cedemos ao que dizem os outros, quando a consciência pede firmeza? Peçamos a graça de preferir a verdade ao aplauso, ainda que custe.",
+   "fruto": "Preferir a verdade ao aplauso.",
+   "estrofe": {
+    "n": 1,
+    "la": [
+     "Stabat Mater dolorósa",
+     "Juxta Crucem lacrimósa,",
+     "Dum pendébat Fílius."
+    ],
+    "pt": [
+     "Estava a Mãe dolorosa",
+     "junto à Cruz, chorando,",
+     "enquanto o Filho pendia."
+    ],
+    "fonte": "seq-09-15"
+   }
+  },
+  {
+   "n": 2,
+   "titulo": "Jesus toma a Cruz sobre os ombros",
+   "origem": "evangelho",
+   "ref": "Jo 19,16-17",
+   "nota": "",
+   "med": "Os soldados levam Jesus, e Ele, carregando a própria Cruz, sai para o lugar chamado Calvário. Não a arrasta como quem cumpre um castigo alheio: carrega-a por nós, que éramos devedores. Cada um de nós tem a sua cruz de cada dia: a doença, o cansaço, a convivência difícil, o dever a cumprir. Que a recebamos em união com o Senhor, sem acrescentar peso e sem pressa de largá-la.",
+   "fruto": "Aceitar a cruz de cada dia.",
+   "estrofe": {
+    "n": 2,
+    "la": [
+     "Cujus ánimam geméntem,",
+     "Contristátam et doléntem",
+     "Pertransívit gládius."
+    ],
+    "pt": [
+     "A sua alma gemente,",
+     "entristecida e dolorida,",
+     "uma espada a traspassou."
+    ],
+    "fonte": "seq-09-15"
+   }
+  },
+  {
+   "n": 3,
+   "titulo": "Jesus cai pela primeira vez",
+   "origem": "tradicao",
+   "ref": "",
+   "nota": "A queda sob a Cruz vem da tradição piedosa; o Evangelho não a narra.",
+   "med": "A tradição piedosa recorda que Jesus, enfraquecido pelos açoites, caiu sob o peso do madeiro. O Evangelho não conta a queda, mas o Senhor, verdadeiro homem, conheceu o esgotamento do corpo. Ele se levanta e segue. Quando caímos nas mesmas fraquezas, não nos cabe o desânimo, e sim o recomeço: pedir perdão, procurar o confessor se for preciso, e pôr-se de pé com a ajuda da graça.",
+   "fruto": "Recomeçar sem desanimar.",
+   "estrofe": {
+    "n": 3,
+    "la": [
+     "O quam tristis et afflícta",
+     "Fuit illa benedícta",
+     "Mater Unigéniti!"
+    ],
+    "pt": [
+     "Ó quão triste e aflita",
+     "esteve aquela bendita",
+     "Mãe do Unigênito!"
+    ],
+    "fonte": "seq-09-15"
+   }
+  },
+  {
+   "n": 4,
+   "titulo": "Jesus encontra sua Mãe",
+   "origem": "tradicao",
+   "ref": "",
+   "nota": "O encontro no caminho vem da tradição piedosa; o Evangelho mostra Maria junto à Cruz (Jo 19,25).",
+   "med": "A tradição recorda o encontro de Jesus com a sua Mãe no caminho. O Evangelho a mostra junto à Cruz, e ali se cumpre o que Simeão anunciara: uma espada atravessaria a sua alma (Lc 2,35). Maria não impede nada nem se afasta: caminha com o Filho em silêncio. Aprendamos dela a fidelidade que permanece quando já não há o que dizer, e a oferecer a Deus as dores de quem amamos.",
+   "fruto": "Permanecer fiel junto a quem sofre.",
+   "estrofe": {
+    "n": 5,
+    "la": [
+     "Quis est homo, qui non fleret,",
+     "Matrem Christi si vidéret",
+     "In tanto supplício?"
+    ],
+    "pt": [
+     "Que homem não choraria",
+     "se visse a Mãe de Cristo",
+     "em tão grande suplício?"
+    ],
+    "fonte": "seq-09-15"
+   }
+  },
+  {
+   "n": 5,
+   "titulo": "Simão de Cirene ajuda Jesus a levar a Cruz",
+   "origem": "evangelho",
+   "ref": "Mt 27,32; Mc 15,21; Lc 23,26",
+   "nota": "",
+   "med": "Os soldados obrigam um homem que voltava do campo, Simão de Cirene, a levar a Cruz atrás de Jesus. Ele não se ofereceu: foi requisitado. Muitas vezes a cruz chega assim, sem ser escolhida, pela mão dos outros. Ao carregá-la atrás do Senhor, fez o que Ele pede a quem quer segui-lo. Aceitemos com boa vontade os encargos que não pedimos e ajudemos quem anda curvado pelo peso.",
+   "fruto": "Ajudar sem esperar agradecimento.",
+   "estrofe": {
+    "n": 6,
+    "la": [
+     "Quis non posset contristári,",
+     "Christi Matrem contemplári",
+     "Doléntem cum Fílio?"
+    ],
+    "pt": [
+     "Quem não se entristeceria",
+     "ao contemplar a Mãe de Cristo",
+     "sofrendo com o Filho?"
+    ],
+    "fonte": "seq-09-15"
+   }
+  },
+  {
+   "n": 6,
+   "titulo": "Verônica enxuga o rosto de Jesus",
+   "origem": "tradicao",
+   "ref": "",
+   "nota": "O gesto de Verônica vem da tradição piedosa; o Evangelho não o narra.",
+   "med": "Uma antiga tradição fala de uma mulher que, abrindo caminho entre a multidão, enxugou o rosto ferido de Jesus. O Evangelho não a nomeia, e a Igreja guarda o gesto como sinal: um ato pequeno de compaixão, feito sem medo do que dirão. O Senhor se deixa tocar pela nossa ternura. Cada gesto de caridade a quem sofre chega até Ele. Peçamos olhos atentos para quem precisa de consolo ao nosso lado.",
+   "fruto": "Consolar com gestos simples.",
+   "estrofe": {
+    "n": 10,
+    "la": [
+     "Fac, ut árdeat cor meum",
+     "In amándo Christum Deum,",
+     "Ut sibi compláceam."
+    ],
+    "pt": [
+     "Fazei que o meu coração arda",
+     "no amor de Cristo Deus,",
+     "para que eu lhe agrade."
+    ],
+    "fonte": "seq-09-15"
+   }
+  },
+  {
+   "n": 7,
+   "titulo": "Jesus cai pela segunda vez",
+   "origem": "tradicao",
+   "ref": "",
+   "nota": "A segunda queda vem da tradição piedosa; o Evangelho não a narra.",
+   "med": "Segundo a tradição, Jesus cai outra vez. O caminho é longo, a Cruz pesa, e Ele já está sem forças. Nada disso o faz largar a obra que o Pai lhe deu. Há quedas que parecem se repetir, e a vontade fraqueja. Lembremo-nos de que o Senhor sabe o que é cair e nos espera de pé. Perseverar não é nunca falhar, mas nunca deixar de recomeçar, com confiança e com a ajuda dos sacramentos.",
+   "fruto": "Perseverar apesar das quedas.",
+   "estrofe": {
+    "n": 7,
+    "la": [
+     "Pro peccátis suæ gentis",
+     "Vidit Jesum in torméntis",
+     "Et flagéllis súbditum."
+    ],
+    "pt": [
+     "Pelos pecados do seu povo",
+     "viu Jesus nos tormentos",
+     "e sujeito aos açoites."
+    ],
+    "fonte": "seq-09-15"
+   }
+  },
+  {
+   "n": 8,
+   "titulo": "Jesus consola as mulheres de Jerusalém",
+   "origem": "evangelho",
+   "ref": "Lc 23,27-31",
+   "nota": "",
+   "med": "Uma grande multidão seguia Jesus, e mulheres choravam por Ele. O Senhor se volta e as exorta a chorar por si mesmas e por seus filhos. Mesmo a caminho da morte, pensa nelas e na salvação delas. A compaixão é boa, mas Ele a conduz mais fundo, até a conversão. Peçamos lágrimas sinceras pelas nossas faltas e pelas almas que se afastam de Deus, mais do que emoções passageiras.",
+   "fruto": "Converter-se de coração.",
+   "estrofe": {
+    "n": 13,
+    "la": [
+     "Fac me tecum pie flere,",
+     "Crucifíxo condolére,",
+     "Donec ego víxero."
+    ],
+    "pt": [
+     "Fazei-me chorar piedosamente convosco",
+     "e compadecer-me do Crucificado",
+     "enquanto eu viver."
+    ],
+    "fonte": "seq-09-15"
+   }
+  },
+  {
+   "n": 9,
+   "titulo": "Jesus cai pela terceira vez",
+   "origem": "tradicao",
+   "ref": "",
+   "nota": "A terceira queda vem da tradição piedosa; o Evangelho não a narra.",
+   "med": "A tradição recorda uma terceira queda, já perto do Calvário. É a mais dura: o corpo quase não obedece. E, no entanto, Jesus se levanta e chega ao fim. Há momentos em que o cansaço é tanto que parece impossível continuar. Ele conhece esse ponto e sustenta quem o chama. Quando faltarem as forças, pedir ajuda já é um passo: uma Ave-Maria, o nome de Jesus, e recomeçar.",
+   "fruto": "Pedir ajuda a Deus quando faltam as forças.",
+   "estrofe": {
+    "n": 12,
+    "la": [
+     "Tui Nati vulneráti,",
+     "Tam dignáti pro me pati,",
+     "Pœnas mecum dívide."
+    ],
+    "pt": [
+     "Do vosso Filho ferido,",
+     "que se dignou sofrer tanto por mim,",
+     "reparti comigo as penas."
+    ],
+    "fonte": "seq-09-15"
+   }
+  },
+  {
+   "n": 10,
+   "titulo": "Jesus é despojado das vestes",
+   "origem": "evangelho",
+   "ref": "Mt 27,33-35; Jo 19,23-24",
+   "nota": "",
+   "med": "Chegados ao Calvário, os soldados despojam Jesus das vestes e as repartem, lançando sortes sobre a túnica sem costura. O Senhor é privado de tudo, até da honra aos olhos dos homens. Aceita a humilhação para nos revestir de graça. Peçamos o desapego dos bens, da fama e do juízo alheio, e o pudor que guarda o corpo e a alma como coisas sagradas, templo de Deus.",
+   "fruto": "Desapegar-se do que passa.",
+   "estrofe": {
+    "n": 11,
+    "la": [
+     "Sancta Mater, istud agas,",
+     "Crucifixi fige plagas",
+     "Cordi meo válide."
+    ],
+    "pt": [
+     "Santa Mãe, fazei isto:",
+     "gravai fortemente em meu coração",
+     "as chagas do Crucificado."
+    ],
+    "fonte": "seq-09-15"
+   }
+  },
+  {
+   "n": 11,
+   "titulo": "Jesus é pregado na Cruz",
+   "origem": "evangelho",
+   "ref": "Lc 23,33-34; Jo 19,18",
+   "nota": "",
+   "med": "Jesus é estendido sobre a Cruz e pregado, entre dois malfeitores. Do alto, em vez de maldição, pede ao Pai que perdoe os que o crucificam, porque não sabem o que fazem. É o ápice da obediência e do amor. Ao pé da Cruz aprende-se o que é perdoar de verdade. Peçamos a graça de perdoar a quem nos ofendeu, sem esperar que nos peça perdão, e de rezar por essa pessoa.",
+   "fruto": "Perdoar de coração.",
+   "estrofe": {
+    "n": 16,
+    "la": [
+     "Fac, ut portem Christi mortem,",
+     "Passiónis fac consórtem",
+     "Et plagas recólere."
+    ],
+    "pt": [
+     "Fazei que eu traga a morte de Cristo,",
+     "fazei-me participante da sua paixão",
+     "e que eu medite as suas chagas."
+    ],
+    "fonte": "seq-09-15"
+   }
+  },
+  {
+   "n": 12,
+   "titulo": "Jesus morre na Cruz",
+   "origem": "evangelho",
+   "ref": "Lc 23,44-46; Jo 19,28-30",
+   "nota": "Neste ponto costuma-se ajoelhar e fazer um momento de silêncio.",
+   "med": "Do meio-dia às três da tarde, as trevas cobrem a terra. Jesus entrega o espírito ao Pai e morre; o centurião, ao ver como Ele expirou, reconhece nele um justo. Naquele madeiro foi paga a nossa dívida. De joelhos, agradeçamos. Peçamos a graça de uma boa morte e de viver cada dia como quem pertence a Cristo, que nos amou e se entregou por nós.",
+   "fruto": "Agradecer e viver para Cristo.",
+   "estrofe": {
+    "n": 14,
+    "la": [
+     "Juxta Crucem tecum stare",
+     "Et me tibi sociáre",
+     "In planctu desídero."
+    ],
+    "pt": [
+     "Estar convosco junto à Cruz",
+     "e associar-me a vós",
+     "no pranto, é o que desejo."
+    ],
+    "fonte": "seq-09-15"
+   }
+  },
+  {
+   "n": 13,
+   "titulo": "Jesus é descido da Cruz e entregue à sua Mãe",
+   "origem": "evangelho",
+   "ref": "Mt 27,57-59; Jo 19,38-40",
+   "nota": "Que Maria tenha recebido o corpo do Filho nos braços é imagem da tradição piedosa.",
+   "med": "José de Arimateia pede o corpo a Pilatos e, com Nicodemos, o desce da Cruz. A tradição piedosa imagina Maria a receber nos braços o Filho morto. A espada anunciada por Simeão chegou ao fim. Ela não se revolta: guarda em silêncio a esperança. Peçamos a Nossa Senhora que nos ensine a acolher Jesus com reverência, na Comunhão e nos que sofrem, e a confiar nele até na hora mais escura.",
+   "fruto": "Acolher Jesus com reverência.",
+   "estrofe": {
+    "n": 4,
+    "la": [
+     "Quæ mærébat et dolébat,",
+     "Pia Mater, dum vidébat",
+     "Nati pœnas íncliti."
+    ],
+    "pt": [
+     "Ela se afligia e sofria,",
+     "a piedosa Mãe, ao ver",
+     "as penas do Filho glorioso."
+    ],
+    "fonte": "seq-09-15"
+   }
+  },
+  {
+   "n": 14,
+   "titulo": "Jesus é sepultado",
+   "origem": "evangelho",
+   "ref": "Mt 27,59-60; Jo 19,41-42",
+   "nota": "",
+   "med": "O corpo de Jesus é envolto em panos, com aromas, e posto num sepulcro novo, onde ninguém ainda fora sepultado; uma grande pedra o fecha. Parece o fim, mas a semente lançada à terra dará fruto. O Sábado Santo é a vigília da esperança. Ao terminar, peçamos a graça de morrer para o pecado a fim de ressuscitar com Cristo, e guardemos o coração em silêncio, à espera.",
+   "fruto": "Esperar em silêncio a Ressurreição.",
+   "estrofe": {
+    "n": 19,
+    "la": [
+     "Christe, cum sit hinc exíre.",
+     "Da per Matrem me veníre",
+     "Ad palmam victóriæ."
+    ],
+    "pt": [
+     "Ó Cristo, quando eu tiver de partir daqui,",
+     "concedei-me, pela vossa Mãe, chegar",
+     "à palma da vitória."
+    ],
+    "fonte": "seq-09-15"
+   }
+  }
+ ]
+}

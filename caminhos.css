@@ -1,0 +1,127 @@
+/* Sub Tuum Praesidium — estilos da Via Sacra e dos Caminhos (caminhos.js). Só tokens de :root; nenhuma cor solta. */
+
+/* ---------- Via Sacra: modo Rezar (tela cheia, uma estação por tela) ---------- */
+.vs{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:var(--surface-page);color:var(--text);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.vs:focus{outline:none}
+.vs-top{flex:0 0 40%;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:var(--s1);padding:env(safe-area-inset-top,0px) var(--gutter) var(--s2)}
+.vs-bar{display:flex;align-items:center;gap:var(--s2);min-height:var(--tap);flex:none}
+.vs-rot{flex:1;min-width:0;font-size:var(--t-sm);font-weight:500;color:var(--text-accent)}
+.vs-lang,.vs-x{height:var(--tap);min-width:var(--tap);background:none;border:0;border-radius:var(--radius-control);color:var(--text);font:inherit;cursor:pointer}
+.vs-lang{font-size:var(--t-xs);font-weight:500;letter-spacing:.04em;padding:0 var(--s2);border:var(--bw) solid var(--border-strong)}
+.vs-x{font-size:var(--t-lg);margin-right:-10px}
+.vs-fig{margin:0;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:var(--s1)}
+.vs-img{flex:1 1 auto;min-height:0;border-radius:var(--radius-control);background:var(--mat);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:var(--s2)}
+.vs-img img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;filter:var(--img-filter)}
+.vs-fig figcaption{flex:none;font-size:var(--t-xs);color:var(--text-muted);line-height:1.3}
+/* Placa desenhada (sem gravura): arco de missal, cruz traçada e numeral romano. O passe-partout é claro nos dois temas; o traço usa o vermelho de ação, que dá ≥ 3:1 sobre ele. */
+.vs-placa{height:100%;width:auto;max-width:100%;display:block}
+.vs-arco{fill:none;stroke:var(--acao);stroke-width:1.3}
+.vs-arco.f{stroke-width:.5}
+.vs-cruz,.vs-chao{fill:none;stroke:var(--acao);stroke-width:2.4;stroke-linecap:square}
+.vs-chao{stroke-width:.8}
+.vs-num{font-family:var(--f-display);font-weight:600;font-size:25px;fill:var(--acao)}
+.vs-meio{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;background:var(--surface-panel);border-top:var(--bw) solid var(--border)}
+.vs-zona{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:var(--s3);padding:var(--s4) var(--gutter) var(--s3);width:100%;max-width:38em;align-self:center;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.vs-zona:focus-visible{outline:2px solid var(--focus);outline-offset:-4px}
+.vs-cab{display:flex;flex-direction:column;gap:var(--s1)}
+.vs-cab h2{font-size:27px;line-height:var(--lh-tight)}
+.vs-orig{font-size:var(--t-sm);color:var(--text-muted);font-style:italic}
+.vs-orig.tr{color:var(--text-accent)}
+.vs-ver{font-size:19px;line-height:1.4}
+.vs-vers{font-style:italic}
+.vs-med{display:flex;flex-direction:column;gap:var(--s2);font-size:20px;line-height:1.45}
+.vs-fruto{font-size:var(--t-md);font-style:italic;color:var(--text-link)}
+.vs-fruto b{font-style:normal}
+.vs-orac{border-top:var(--bw) solid var(--border);border-bottom:var(--bw) solid var(--border);cursor:default}
+.vs-orac>summary{min-height:var(--tap);display:flex;align-items:center;justify-content:space-between;gap:var(--s3);cursor:pointer;list-style:none;font-size:var(--t-sm);font-weight:500;color:var(--text-link)}
+.vs-orac>summary::-webkit-details-marker{display:none}
+.vs-orac>summary::after{content:"+";flex:none;font-weight:400}
+.vs-orac[open]>summary::after{content:"\2212"}
+.vs-orac-corpo{display:flex;flex-direction:column;gap:var(--s3);padding:0 0 var(--s3);font-size:var(--t-md);user-select:text;-webkit-user-select:text}
+.vs-orac-corpo .prayer h3{font-size:var(--t-md)}
+.vs-estrofe{display:flex;flex-direction:column;gap:var(--s2);font-size:19px;line-height:1.4}
+.vs-rot{font-weight:500}
+.vs-estrofe .vs-rot{font-size:var(--t-sm);color:var(--text-accent);flex:none}
+.vs-est.la,.vs-orac.la{font-style:italic}
+.vs-dica{margin:0;font-size:var(--t-xs);color:var(--text-muted);text-align:center;padding:0 var(--gutter);min-height:0}
+.vs-dica:empty{display:none}
+.vs-nav{flex:none;display:flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s3) calc(var(--s2) + env(safe-area-inset-bottom,0px));width:100%;max-width:38em;align-self:center}
+.vs-seta{flex:none;width:56px;height:52px;border:var(--bw) solid var(--border-strong);border-radius:var(--radius-control);background:transparent;color:var(--text);font:inherit;font-size:28px;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vs-seta:disabled{opacity:.35;cursor:default}
+#vsProx{background:var(--acao);border-color:var(--acao);color:var(--sobre-acao);font-size:24px}
+.vs-pts{flex:1;display:flex;justify-content:center;align-items:center;gap:5px;min-width:0}
+.vs-pts i{display:block;width:6px;height:6px;transform:rotate(45deg);border:var(--bw) solid var(--gold);flex:none}
+.vs-pts i.feito{background:var(--gold)}
+.vs-pts i.cur{width:9px;height:9px;background:var(--rubric);border-color:var(--rubric)}
+.vs-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vs-lang:active,.vs-x:active,.vs-seta:active{background:var(--surface-pressed)}
+#vsProx:active{background:var(--acao-toque);border-color:var(--acao-toque)}
+@media (hover:hover) and (pointer:fine){.vs-lang:hover,.vs-x:hover,.vs-seta:hover:not(:disabled){background:var(--surface-raised)}#vsProx:hover:not(:disabled){background:var(--acao-toque);border-color:var(--acao-toque)}}
+.vs :focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+/* Telas baixas em retrato: gravura menor, texto um pouco menor */
+@media (max-height:700px) and (orientation:portrait){
+  .vs-top{flex:0 0 34%}
+  .vs-cab h2{font-size:24px}
+  .vs-med{font-size:18.5px;line-height:1.4}
+  .vs-ver,.vs-estrofe{font-size:17.5px}
+  .vs-zona{gap:var(--s2);padding-top:var(--s3)}
+}
+/* Paisagem baixa: a gravura à esquerda, texto e botões à direita */
+@media (orientation:landscape) and (max-height:520px){
+  .vs{flex-direction:row}
+  .vs-top{flex:0 0 36%}
+  .vs-meio{border-top:0;border-left:var(--bw) solid var(--border)}
+  .vs-zona{padding-top:calc(var(--s3) + env(safe-area-inset-top,0px))}
+}
+/* Tablet: gravura maior e texto mais solto */
+@media (min-width:700px) and (min-height:900px){
+  .vs-top{flex-basis:46%}
+  .vs-cab h2{font-size:34px}
+  .vs-med{font-size:23px}
+  .vs-ver,.vs-estrofe{font-size:21px}
+  .vs-zona{padding-top:var(--s5)}
+}
+@media (prefers-reduced-motion:no-preference){.vs-zona{scroll-behavior:auto}}
+
+/* ---------- Via Sacra: página (rota #devocoes/viasacra) ---------- */
+.vs-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.vs-lista li{border-bottom:var(--bw) solid var(--border)}
+.vs-lista li:last-child{border-bottom:0}
+.vs-item{display:flex;align-items:center;gap:var(--s3);width:100%;min-height:56px;padding:var(--s2) 0;background:none;border:0;color:var(--text);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color var(--dur) var(--ease)}
+.vs-item:active{background:var(--surface-pressed)}
+.vs-item:focus-visible{outline-offset:-2px}
+.vs-n{flex:none;width:46px;font-family:var(--f-display);font-weight:600;font-size:var(--t-lg);line-height:1;color:var(--text-accent);text-align:center;font-variant-numeric:lining-nums}
+.vs-t{display:flex;flex-direction:column;min-width:0}
+.vs-tt{font-size:var(--t-md);line-height:1.25}
+@media (hover:hover) and (pointer:fine){.vs-item:hover{background:var(--surface-raised)}}
+
+/* ---------- Caminhos (rota #caminho) ---------- */
+.cam-lista{list-style:none;margin:0;padding:0}
+.cam-lista li+li{border-top:var(--bw) solid var(--border)}
+.cam-item{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);min-height:60px;padding:var(--s3) 0;text-decoration:none;color:var(--text);-webkit-tap-highlight-color:transparent;transition:background-color var(--dur) var(--ease)}
+.cam-item:active{background:var(--surface-pressed)}
+.cam-item:focus-visible{outline-offset:-2px}
+@media (hover:hover) and (pointer:fine){.cam-item:hover{background:var(--surface-raised)}}
+.cam-passo .rub{margin:0}
+.cam-pratica{border-left:2px solid var(--gold);padding-left:var(--s3);display:flex;flex-direction:column;gap:var(--s1)}
+.cam-pratica .rubrica{font-size:var(--t-sm)}
+.cam-nav{display:flex;justify-content:space-between;gap:var(--s3)}
+/* A fila de losangos: uma linha por semana, domingo na primeira coluna. Só marca o dia de hoje; não conta nada. */
+.cam-tira{display:grid;grid-template-columns:repeat(7,24px);gap:7px 6px;justify-content:start;padding:var(--s1) 0}
+.cam-tira i,.cam-grade a i{display:block;width:9px;height:9px;margin:auto;transform:rotate(45deg);border:var(--bw) solid var(--gold)}
+.cam-tira i.dom,.cam-grade a i.dom{width:12px;height:12px}
+.cam-tira i.hoje{background:var(--rubric);border-color:var(--rubric)}
+.cam-tira i.sel{box-shadow:0 0 0 3px var(--surface-page),0 0 0 4.5px var(--text)}
+.cam-grade{display:grid;grid-template-columns:repeat(7,minmax(var(--tap),1fr));gap:2px 0;max-width:420px}
+.cam-grade .wd{font-size:var(--t-xs);text-align:center;color:var(--text-muted);padding-bottom:var(--s1)}
+.cam-grade a{display:flex;align-items:center;justify-content:center;min-height:var(--tap);border-radius:var(--radius-control);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:background-color var(--dur) var(--ease)}
+.cam-grade a:active{background:var(--surface-pressed)}
+.cam-grade a:focus-visible{outline-offset:-3px}
+.cam-grade a.hoje i{background:var(--rubric);border-color:var(--rubric)}
+.cam-grade a[aria-current="true"]{box-shadow:inset 0 0 0 1.5px var(--text)}
+@media (hover:hover) and (pointer:fine){.cam-grade a:hover{background:var(--surface-raised)}}
+.det>.det-corpo .cam-grade{margin-inline:-6px}
+@media (max-width:360px){.det>.det-corpo .cam-grade{margin-inline:-20px}}
+
+/* a barra inferior do app fica atrás da Via Sacra aberta: fora da vista e do leitor de tela */
+.vs-aberto .bottombar{visibility:hidden}

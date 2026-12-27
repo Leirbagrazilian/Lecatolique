@@ -19,6 +19,7 @@ try { var t = JSON.parse(localStorage.getItem('stp:tema')); if (t === 'dia') doc
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="preload" href="fonts/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="caminhos.css">
 <style>
 /* Fontes hospedadas (SIL OFL, ver fonts/OFL-*.txt): fontes variáveis, só latim e latim estendido (æ, ǽ, macrons do latim litúrgico). */
 @font-face{font-family:'EB Garamond';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/eb-garamond-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -689,6 +690,7 @@ dialog.sheet .opt-row{display:flex;flex-direction:column;gap:var(--s3);padding-b
     <section class="view" id="v-caderno" hidden></section>
     <section class="view" id="v-formacao" hidden></section>
     <section class="view" id="v-preferencias" hidden></section>
+    <section class="view" id="v-caminho" hidden></section>
   </main>
 
   <footer><span class="cross" aria-hidden="true">✠</span><span>Sancta Maria, Mater Dei, ora pro nobis.</span></footer>
@@ -724,6 +726,7 @@ dialog.sheet .opt-row{display:flex;flex-direction:column;gap:var(--s3);padding-b
 <script src="missal.js"></script>
 <script src="formacao.js"></script>
 <script src="pregacoes.js"></script>
+<script src="caminhos.js"></script>
 <script>
 /* =====================================================================
    SUB TUUM PRAESIDIUM — app pessoal de vida católica tradicional
@@ -1938,6 +1941,7 @@ function renderHoje() {
     </section>
 
     <section class="secao stack" id="hojePreg" aria-label="Para ler hoje" hidden></section>
+    <section class="secao stack" id="hojeCaminho" aria-label="Via Sacra e caminho do tempo litúrgico" hidden></section>
 
     <section class="secao stack" aria-labelledby="hDatas">
       <span class="rubrica" id="hDatas">Próximas datas</span>
@@ -1959,6 +1963,7 @@ function renderHoje() {
   });
   Promise.all([carregarCreditos(), carregarCredTempos()]).then(() => pintarFronte(dt));
   pregConvite($('#hojePreg'), dt, 1);
+  caminhoConvite($('#hojeCaminho'), dt);   /* caminhos.js */
 }
 /* Topo do Hoje: a gravura do dia; sem gravura (ou se falhar), o emblema. */
 function pintarFronte(dt) {
@@ -2512,6 +2517,7 @@ function renderOracoes() {
 }
 
 function renderDevocoes() {
+  if (novArg[0] === 'viasacra') return renderViaSacra(novArg[1] === 'rezar');   /* caminhos.js */
   const hoje = HOJE();
   const inicio = store.iso('montfortInicio');
   let montHTML;
@@ -2550,6 +2556,9 @@ function renderDevocoes() {
         ${slots(sabados, 5, 'sSabados')}
         <p class="small muted">Próximo: ${dataCurta(ps)} (${emDias(diff(hoje, ps))}).</p></div>
     </div>
+    <div class="folio stack"><span class="rubrica">Via Sacra e caminhos do ano litúrgico</span>
+      <p class="small">As quatorze estações do caminho do Senhor até o sepulcro, e um passo por dia no Advento, na Septuagésima e na Quaresma.</p>
+      <div class="row"><a class="btn" href="#devocoes/viasacra">Via Sacra</a><a class="btn" href="#caminho">Caminhos do ano litúrgico</a></div></div>
     <div class="secao stack"><span class="rubrica">Reinado Social de Nosso Senhor Jesus Cristo</span>
       <p class="capitular">Pio XI instituiu a festa de Cristo Rei em 1925, na encíclica <i>Quas Primas</i>, para lembrar que Cristo deve reinar não só nas almas, mas também nas famílias e na sociedade. A fé não é assunto apenas privado.</p>
       <ul class="list">
@@ -3028,7 +3037,7 @@ function renderCaderno() {
 let cadernoLigado = false;
 
 /* === 8. ROTEADOR ===================================================== */
-const VIEWS = { hoje: renderHoje, missa: renderMissa, rosario: renderRosario, calendario: renderCalendario, novena: renderNovena, jejum: renderJejum, oracoes: renderOracoes, devocoes: renderDevocoes, consciencia: renderConsciencia, caderno: renderCaderno, formacao: renderFormacao, preferencias: renderPreferencias };
+const VIEWS = { hoje: renderHoje, missa: renderMissa, rosario: renderRosario, calendario: renderCalendario, novena: renderNovena, jejum: renderJejum, oracoes: renderOracoes, devocoes: renderDevocoes, consciencia: renderConsciencia, caderno: renderCaderno, formacao: renderFormacao, preferencias: renderPreferencias, caminho: renderCaminho };
 const MAIS = ['calendario', 'jejum', 'devocoes', 'consciencia', 'caderno', 'formacao', 'preferencias'];
 let vistaAtual = null, diaDaTela = null;
 function rota() {
@@ -3036,6 +3045,7 @@ function rota() {
   const corDia = diaLiturgico(HOJE()).cor;   /* a cor litúrgica de hoje tinge o app inteiro */
   if (document.documentElement.dataset.cor !== corDia) { document.documentElement.dataset.cor = corDia; aplicarTema(store.get('tema', 'auto'), false); }
   fecharRezar(true);
+  if (typeof fecharViaSacra === 'function') fecharViaSacra(true);   /* caminhos.js */
   let h = (location.hash || '#hoje').slice(1);
   [h, ...novArg] = h.split('/');
   if (h === 'mestres') { history.replaceState(null, '', '#formacao'); h = 'formacao'; novArg = ['mestres']; }   /* rota antiga */
