@@ -410,6 +410,19 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 .gal-i .n{font-family:var(--f-display);font-weight:600;color:var(--text-accent);font-size:var(--t-md);line-height:1}
 .gal-i .gt{font-family:var(--f-display);font-weight:600;font-size:19px;line-height:1.08;text-wrap:balance}
 @media (min-width:700px){.galeria{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-inline:0;padding-inline:0;overflow:visible}.galeria li{width:auto}}
+/* Transição entre abas (document.startViewTransition): opacidade e um pequeno deslocamento; sem nada em movimento reduzido */
+@media (prefers-reduced-motion:no-preference){
+  ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+  ::view-transition-group(vista){animation-duration:240ms;animation-timing-function:var(--ease)}
+  ::view-transition-old(vista){animation:vt-sai 140ms var(--ease) both}
+  ::view-transition-new(vista){animation:vt-entra 240ms var(--ease) both}
+  html.vt-abrir::view-transition-new(vista){animation-name:vt-abrir}
+  html.vt-abrir::view-transition-old(vista){animation-name:vt-sai-lado}
+}
+@keyframes vt-sai{to{opacity:0;transform:translateY(-4px)}}
+@keyframes vt-entra{from{opacity:0;transform:translateY(10px)}}
+@keyframes vt-abrir{from{opacity:0;transform:translateX(16px)}}
+@keyframes vt-sai-lado{to{opacity:0;transform:translateX(-10px)}}
 /* Visor de gravuras */
 .ver-cobre{position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;margin:0;padding:0;border:0;background:transparent;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
 .ver-cobre:focus-visible{outline:2px solid var(--focus);outline-offset:-4px}
@@ -3233,14 +3246,35 @@ function rota() {
   if (h === 'pureza') { store.set('consParte', 'pureza'); history.replaceState(null, '', '#consciencia'); h = 'consciencia'; }   /* rota antiga */
   const v = Object.prototype.hasOwnProperty.call(VIEWS, h) ? h : 'hoje';   /* #constructor, #__proto__ etc. caem em Hoje */
   if (v !== 'consciencia') { veuAberto = false; exMarcas.clear(); }
-  document.querySelectorAll('.view').forEach(s => { s.hidden = s.id !== 'v-' + v; });
-  document.querySelectorAll('.bottombar a, #maisSheet a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
-  $('#maisBtn').setAttribute('aria-current', MAIS.includes(v) ? 'page' : 'false');
-  const sheet = $('#maisSheet'); if (sheet.open) sheet.close();
-  VIEWS[v]();
-  if (vistaAtual !== null && vistaAtual !== v) window.scrollTo(0, 0);
+  const mudou = vistaAtual !== null && vistaAtual !== v, args = novArg, antes = vistaAtual;
+  const trocar = () => {
+    novArg = args;
+    document.querySelectorAll('.view').forEach(s => { s.hidden = s.id !== 'v-' + v; });
+    document.querySelectorAll('.bottombar a, #maisSheet a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
+    $('#maisBtn').setAttribute('aria-current', MAIS.includes(v) ? 'page' : 'false');
+    const sheet = $('#maisSheet'); if (sheet.open) sheet.close();
+    VIEWS[v]();
+    if (mudou) window.scrollTo(0, 0);
+  };
   vistaAtual = v;
+  if (vtAtual) { try { vtAtual.skipTransition(); } catch (e) {} vtAtual = null; }
+  if (!mudou || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { trocar(); return; }
+  /* Transição entre abas: só o conteúdo da aba (primeiro filho da vista) ganha nome, para as barras fixas ficarem quietas. */
+  const raiz = document.documentElement, miolo = el => el && el.querySelector(':scope > :first-child');
+  const velho = miolo(document.querySelector('.view:not([hidden])'));
+  if (velho) velho.style.viewTransitionName = 'vista';
+  raiz.classList.toggle('vt-abrir', antes === 'hoje' && v === 'missa');
+  let novo = null;
+  const t = vtAtual = document.startViewTransition(() => {
+    trocar();
+    if (velho) velho.style.viewTransitionName = '';
+    novo = miolo(document.getElementById('v-' + v));
+    if (novo) novo.style.viewTransitionName = 'vista';
+  });
+  const limpar = () => { if (velho) velho.style.viewTransitionName = ''; if (novo) novo.style.viewTransitionName = ''; raiz.classList.remove('vt-abrir'); if (vtAtual === t) vtAtual = null; };
+  t.finished.then(limpar, limpar);
 }
+let vtAtual = null;
 
 /* Botão de tema: Automático -> Dia -> Vigília */
 (function () {
