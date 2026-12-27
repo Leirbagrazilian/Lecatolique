@@ -65,9 +65,10 @@ function bibRef(caps) {
   caps.forEach(([i, c]) => { const g = grupos[grupos.length - 1]; if (g && g.i === i && g.b === c - 1) { g.b = c; } else grupos.push({ i, a: c, b: c }); });
   return grupos.map(g => BIB_LIVROS[g.i][1] + ' ' + (g.a === g.b ? bibRot(g.i, g.a) : bibRot(g.i, g.a) + '–' + bibRot(g.i, g.b))).join('; ');
 }
-const BIB_PLANOS = [['evangelhos', 'Evangelhos em 90 dias'], ['ano', 'Bíblia em um ano']];
+const BIB_PLANOS = [['historia', 'História da salvação'], ['ano', 'Ordem da Bíblia'], ['evangelhos', 'Evangelhos em 90 dias']];   /* a tela e os dois planos novos estão em biblia.js; 'ano' = ordem do cânon, o plano antigo */
 /* Cada dia: { ref, caps }. Evangelhos: 89 capítulos, um por dia, e o dia 90 é de recapitulação.
-   Bíblia em um ano: os 1334 capítulos em ordem canônica, repartidos igualmente em 365 dias (3 ou 4 por dia). */
+   'ano' ("Ordem da Bíblia"): os 1334 capítulos em ordem canônica, repartidos igualmente em 365 dias (3 ou 4 por dia); fica para quem já começou por ele.
+   O plano principal, "História da salvação" (3 leituras por dia, equilibradas em palavras), vem de data/biblia.json e é montado em biblia.js. */
 function bibPlano(id) {
   const todos = bibCapitulos();
   if (id === 'evangelhos') {
@@ -383,31 +384,9 @@ const FM_NOTA_BIBLIA = {
   'b-avemaria': 'Na Ave-Maria, a numeração dos Salmos segue a Vulgata, como neste plano.'
 };
 function fmBibliaHTML() {
-  let plano = store.get('fmPlano', 'evangelhos'); if (!BIB_PLANOS.some(p => p[0] === plano)) plano = 'evangelhos';
-  const dias = bibPlano(plano), M = dias.length;
-  let st = store.get('biblia:' + plano, null); if (st && typeof st !== 'object') st = null;
-  const lido = st ? Math.max(0, Math.min(M, +st.lido || 0)) : 0;
-  let ctl;
-  if (!st) ctl = `<p class="muted">Um trecho por dia, quando puder. Só as referências: o texto está na sua Bíblia.</p><div><button type="button" class="btn primario" data-act="bibini">Começar hoje</button></div>`;
-  else if (lido >= M) ctl = `<p>Plano concluído. Deo gratias.</p>`;
-  else {
-    const d = dias[lido];
-    ctl = `<p class="small muted">Dia ${lido + 1} de ${M}${isoOk(st.ini) ? ' · começou em ' + esc(dataCurta(fromIso(st.ini))) : ''}</p>
-      ${d.ref ? `<p class="bib-ref">${esc(d.ref)}</p>` : `<p>${esc(d.nota)}</p>`}
-      <div class="bar-prog" aria-hidden="true"><i style="width:${Math.round(lido / M * 100)}%"></i></div>
-      <div class="row"><button type="button" class="btn primario" data-act="bibli">${d.ref ? 'Li hoje' : 'Feito'}</button>${lido > 0 ? '<button type="button" class="linkbtn" data-act="bibvolta">Voltar um dia</button>' : ''}</div>
-      <p class="small muted">Sem pressa: se parou, retome de onde parou.</p>`;
-  }
-  const reinicio = st ? (FM.conf === 'bib:' + plano
-    ? `<p class="small">Recomeçar este plano? <button type="button" class="linkbtn" data-act="bibreset">Sim, recomeçar</button> · <button type="button" class="linkbtn" data-act="cancela">Cancelar</button></p>`
-    : `<div><button type="button" class="linkbtn" data-act="bibconf">Recomeçar o plano</button></div>`) : '';
-  const b = fmMinhaBiblia();
-  const sel = `<label class="field" for="minhaB"><span>Minha Bíblia</span><select id="minhaB" data-ch="minhab"><option value="">(não escolhida)</option>${FM_CATALOGO.filter(c => c.biblia).map(c => `<option value="${c.id}"${c.id === b ? ' selected' : ''}>${esc(c.t)}</option>`).join('')}</select></label>`;
-  const nota = b ? `<p class="small muted">${esc(FM_NOTA_BIBLIA[b])}</p>` : '';
-  return `<div class="folio stack"><span class="rubrica">Plano bíblico</span>
-    <div class="seg" role="group" aria-label="Plano" id="bibSeg">${BIB_PLANOS.map(([v, l]) => `<button type="button" data-act="plano" data-v="${v}" aria-pressed="${plano === v}">${l}</button>`).join('')}</div>
-    <p class="small muted">Cânon católico de 73 livros. Salmos pela numeração da Vulgata, com a hebraica entre parênteses${plano === 'ano' ? '. Os livros seguem a ordem do cânon; Ester e Daniel com os acréscimos' : ''}.</p>
-    ${ctl}${reinicio}${sel}${nota}</div>`;
+  return `<div class="folio stack"><span class="rubrica">Bíblia em um ano</span>
+    <p class="muted">Agora tem tela própria: três leituras por dia (história da salvação, Novo Testamento, Salmos e Sabedoria), com páginas e minutos, e o plano acompanha você, não o calendário. Também estão lá a Ordem da Bíblia e os Evangelhos em 90 dias.</p>
+    <div><a class="btn primario" href="#biblia">Abrir a Bíblia em um ano</a></div></div>`;
 }
 function fmLeiturasHTML() {
   const e = estadoDeVida(), sug = e ? FM_SUGESTOES[e] : null;
@@ -470,15 +449,6 @@ function fmLigar(el) {
     }
     if (act === 'trconf') { FM.conf = 'tr:' + id; return fmRedesenhar(); }
     if (act === 'trreset') { try { localStorage.removeItem('stp:trilha:' + id); } catch (x) { /* sem armazenamento */ } FM.conf = null; return fmRedesenhar(); }
-    if (act === 'plano') { store.set('fmPlano', v); FM.conf = null; return fmRedesenhar(); }
-    const plano = () => { const p = store.get('fmPlano', 'evangelhos'); return BIB_PLANOS.some(x => x[0] === p) ? p : 'evangelhos'; };
-    if (act === 'bibini') { store.set('biblia:' + plano(), { ini: iso(HOJE()), lido: 0 }); return fmRedesenhar(); }
-    if (act === 'bibli' || act === 'bibvolta') {
-      const p = plano(), st = store.get('biblia:' + p, null); if (!st) return;
-      st.lido = Math.max(0, (+st.lido || 0) + (act === 'bibli' ? 1 : -1)); store.set('biblia:' + p, st); return fmRedesenhar();
-    }
-    if (act === 'bibconf') { FM.conf = 'bib:' + plano(); return fmRedesenhar(); }
-    if (act === 'bibreset') { try { localStorage.removeItem('stp:biblia:' + plano()); } catch (x) { /* sem armazenamento */ } FM.conf = null; return fmRedesenhar(); }
     if (act === 'cancela') { FM.conf = null; return fmRedesenhar(); }
   });
   el.addEventListener('change', e => {
@@ -492,7 +462,6 @@ function fmLigar(el) {
     else if (ch === 'catparte') { FM.catParte = +t.value; FM.catCap = 0; FM.catPag = 25; fmRedesenhar('#catParte'); }
     else if (ch === 'catcap') { FM.catCap = +t.value; FM.catPag = 25; fmRedesenhar('#catCap'); }
     else if (ch === 'pregfiltro') { PG.filtro = t.value; PG.pag = PREG_PAG; pregPintarLista(); }
-    else if (ch === 'minhab') { store.set('minhaBiblia', t.value); fmRedesenhar('#minhaB'); }
   });
   el.addEventListener('input', e => {
     const t = e.target;
@@ -553,6 +522,7 @@ const COPIA_CHAVES = {
   'estado': cpUm(() => ['', ...ESTADOS.map(x => x[0])]),
   'minhaBiblia': cpUm(() => ['', ...FM_CATALOGO.filter(c => c.biblia).map(c => c.id)]),
   'fmPlano': cpUm(() => BIB_PLANOS.map(p => p[0])),
+  'bibEd': cpUm(() => ['', ...FM_CATALOGO.filter(c => c.biblia).map(c => c.id), 'jerusalem', 'outra']), 'bibPag': v => cpInt(v, 5000) ? v : undefined, 'bibFim': cpData,
   'fmParte': cpUm(() => FM_PARTES.map(p => p[0])),
   'catIni': cpData, 'catRoteiro': cpBool, 'catLang': cpUm(() => ['pt', 'it']),
   'tema': cpUm(() => Object.keys(TEMAS_UI)), 'veu': cpBool, 'vibrar': cpBool,
@@ -568,7 +538,8 @@ const COPIA_FAMILIAS = {
   'trilha:': [s => FM_TRILHAS.some(t => t.id === s), (v, ig, s) => ehObj(v) && cpData(v.ini) !== undefined &&
     cpInt(v.e, FM_TRILHAS.find(t => t.id === s).etapas.length - 1) && cpInt(v.c, 999) && cpTexto(80)(v.livre) !== undefined && typeof v.fim === 'boolean'
     ? { ini: v.ini, e: v.e, c: v.c, livre: v.livre, fim: v.fim } : undefined],
-  'biblia:': [s => BIB_PLANOS.some(p => p[0] === s), v => ehObj(v) && cpData(v.ini) !== undefined && cpInt(v.lido, 2000) ? { ini: v.ini, lido: v.lido } : undefined],
+  'biblia:': [s => BIB_PLANOS.some(p => p[0] === s), v => ehObj(v) && cpData(v.ini) !== undefined && cpInt(v.lido, 2000) && (v.ult === undefined || cpData(v.ult) !== undefined)
+    ? (v.ult === undefined ? { ini: v.ini, lido: v.lido } : { ini: v.ini, lido: v.lido, ult: v.ult }) : undefined],
   'roteiro:': [s => isoOk(s), cpMarcas], 'pureza:': [s => isoOk(s), cpMarcas], 'domingo:': [s => isoOk(s), cpMarcas],
   'medRes:': [s => isoOk(s), cpTexto(20000)], 'exPartDia:': [s => isoOk(s), cpTexto(300)]
 };
