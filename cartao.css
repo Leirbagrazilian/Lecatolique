@@ -28,8 +28,9 @@
 }
 :root[data-letra] :is(#v-missa,#v-oracoes,#v-novena,#v-rosario,#v-formacao,.rezar) :is(.seg,.btn,.linkbtn,.thumbbar,dialog.sheet,.rz-x,.saltos,.pill,.cal,.legend,input,textarea,select,.hero,.cred,.temabtn,.letra){
   --t-xs:14px; --t-sm:16px; --t-md:18.5px; --t-lg:23px; --t-xl:29px;
-  font-size:var(--t-md);
 }
+/* :where = sem peso: o controle que tem corpo próprio (ex.: 15px na barra do polegar) o mantém */
+:where(:root[data-letra] :is(#v-missa,#v-oracoes,#v-novena,#v-rosario,#v-formacao,.rezar) :is(.seg,.btn,.linkbtn,.thumbbar,dialog.sheet,.rz-x,.saltos,.pill,.cal,.legend,input,textarea,select,.hero,.cred,.temabtn,.letra)){font-size:var(--t-md)}
 :root[data-letra] .rz-txt{font-size:calc(21px * var(--ls))}
 :root[data-letra] .rz-cab h2{font-size:calc(27px * var(--ls))}
 :root[data-letra] .mlin.par .mp,:root[data-letra] .pcols.two>*+*,:root[data-letra] .par.dois>*+*{font-size:calc(16px * var(--ls))}

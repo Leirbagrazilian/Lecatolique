@@ -450,7 +450,7 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 /* Visor de gravuras */
 .ver-cobre{position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;margin:0;padding:0;border:0;background:transparent;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
 .ver-cobre:focus-visible{outline:2px solid var(--focus);outline-offset:-4px}
-.hero-fig .ver-cobre svg{position:absolute;top:10px;right:max(var(--gutter),10px);width:36px;height:36px;padding:8px;box-sizing:border-box;border-radius:var(--radius-control);background:color-mix(in srgb,var(--dia-fundo) 78%,transparent);color:var(--dia-tinta);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter}
+.hero-fig .ver-cobre svg{position:absolute;inset:10px max(var(--gutter),10px) auto auto;width:36px;height:36px;padding:8px;box-sizing:border-box;border-radius:var(--radius-control);background:color-mix(in srgb,var(--dia-fundo) 78%,transparent);color:var(--dia-tinta);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter}
 .hero-fig.emblema .ver-cobre{display:none}
 .rz-img{position:relative}
 .visor{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;background:var(--surface-page);color:var(--text);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);transition:opacity .22s var(--ease)}
@@ -830,6 +830,7 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 <script src="missal.js"></script>
 <script src="formacao.js"></script>
 <script src="pregacoes.js"></script>
+<script src="canto.js"></script>
 <script>
 /* =====================================================================
    SUB TUUM PRAESIDIUM — app pessoal de vida católica tradicional
@@ -2720,7 +2721,8 @@ function completasHTML(d, lang) {
   const fim = a
     ? `<h3 class="par-h">Antífona mariana: ${esc(a.t)}</h3><p class="par-r">Hoje (${esc(tp.nome)}). ${esc(a.quando)}.</p>${parHTML(a.rows, lang)}`
     : '<h3 class="par-h">Antífona mariana</h3><p class="par-r">Da Quinta-feira Santa ao Sábado Santo não se reza antífona mariana.</p>';
-  return parHTML(d.completas.rows, lang, { laus }) + fim +
+  const canto = typeof cantoDet === 'function' ? cantoDet : () => '';   /* canto.js: partitura recolhível */
+  return parHTML(d.completas.rows, lang, { laus }) + canto('te-lucis') + fim + (mk ? canto(mk.replace(/-.*/, '')) : '') +
     '<p class="par-r">A antífona final troca conforme o tempo: Alma Redemptoris (do Advento às Vésperas de 2 de fevereiro), Ave, Regina caelorum (das Completas de 2 de fevereiro até a Quarta-feira Santa), Regina caeli (Tempo Pascal) e Salve, Regina (o resto do ano).</p>';
 }
 const JACULATORIAS = ['Jesus, Maria, José.', 'Ó Maria concebida sem pecado, rogai por nós que recorremos a vós.', 'Sagrado Coração de Jesus, eu confio em vós.', 'Meu Jesus, misericórdia.',
@@ -2739,13 +2741,14 @@ function ligarDetalhes(el) {
 }
 
 function renderOracoes() {
+  if (novArg[0] === 'canto' && typeof cantoPagina === 'function') return cantoPagina($('#v-oracoes'));   /* #oracoes/canto: partituras (canto.js) */
   const L = diaLiturgico(HOJE()), pascal = L.tempo.id === 'pascoa' || L.tempo.id === 'pentecostes';
   const sep = '<div class="fio" aria-hidden="true"><span>✠</span></div>';
   $('#v-oracoes').innerHTML = `
   <div class="stack-lg">
     <div class="stack"><span class="rubrica">Orações</span><h1>O ritmo do dia</h1>
       <nav class="saltos" id="orSaltos" aria-label="Ir para">${[['manha', 'Manhã'], ['angelus', pascal ? 'Regina Caeli' : 'Angelus'], ['noite', 'Noite'], ['completas', 'Completas'], ['ladainhas', 'Ladainhas'], ['mesa', 'Bênção da mesa'], ['jaculatorias', 'Jaculatórias']].map(([v, l]) => `<button type="button" data-ir="${v}">${l}</button>`).join('')}</nav>
-      ${segLang('langOr')}</div>
+      ${segLang('langOr')}<a class="alvo" href="#oracoes/canto">Partituras do canto gregoriano ›</a></div>
     <div class="folio stack-lg" id="or-manha"><span class="rubrica">Manhã</span>${oracaoHTML('sinal')}${sep}${oracaoHTML('oferecimento')}${sep}${oracaoHTML('subtuum')}</div>
     <div class="folio stack-lg" id="or-angelus"><span class="rubrica">6h, 12h e 18h</span>${oracaoHTML(pascal ? 'reginacaeli' : 'angelus')}
       <p class="small muted">${pascal ? 'No Tempo Pascal reza-se o Regina Caeli em lugar do Angelus.' : 'Do domingo da Páscoa até o sábado depois de Pentecostes, reza-se o Regina Caeli.'}</p></div>
@@ -3374,7 +3377,7 @@ let vtAtual = null;
 
 /* Imagem opcional: se existir img/imaculada.jpg (uma pintura em domínio público), ela substitui o emblema no frontispício. */
 const IMG_IMACULADA = 'img/imaculada.jpg';
-const APP_VERSAO = 'stp-v29';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
+const APP_VERSAO = 'stp-v30';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
 let imgImaculadaOk = null;
 /* A sonda gerava um 404 a cada carregamento: o resultado negativo fica em store ('imgImaculada') junto com a versão do app e só é refeito depois de uma atualização. */
 (function () {
