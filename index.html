@@ -410,6 +410,24 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 .gal-i .n{font-family:var(--f-display);font-weight:600;color:var(--text-accent);font-size:var(--t-md);line-height:1}
 .gal-i .gt{font-family:var(--f-display);font-weight:600;font-size:19px;line-height:1.08;text-wrap:balance}
 @media (min-width:700px){.galeria{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-inline:0;padding-inline:0;overflow:visible}.galeria li{width:auto}}
+/* Visor de gravuras */
+.ver-cobre{position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;margin:0;padding:0;border:0;background:transparent;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.ver-cobre:focus-visible{outline:2px solid var(--focus);outline-offset:-4px}
+.hero-fig .ver-cobre svg{position:absolute;top:10px;right:max(var(--gutter),10px);width:36px;height:36px;padding:8px;box-sizing:border-box;border-radius:var(--radius-control);background:color-mix(in srgb,var(--dia-fundo) 78%,transparent);color:var(--dia-tinta);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter}
+.hero-fig.emblema .ver-cobre{display:none}
+.rz-img{position:relative}
+.visor{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;background:var(--surface-page);color:var(--text);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);transition:opacity .22s var(--ease)}
+.visor.entrando{opacity:0}
+.vs-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:calc(var(--tap) + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) var(--gutter) 0}
+.vs-tit{font-family:var(--f-display);font-weight:600;font-size:var(--t-lg);line-height:1.1;min-width:0;text-wrap:balance}
+.vs-palco{flex:1 1 auto;min-height:0;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--mat);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.vs-palco:focus-visible{outline:2px solid var(--focus);outline-offset:-4px}
+.vs-img{display:block;max-width:calc(100% - 2 * var(--s4));max-height:calc(100% - 2 * var(--s4));width:auto;height:auto;object-fit:contain;filter:var(--img-filter);transform-origin:50% 50%;will-change:transform;-webkit-user-drag:none}
+.vs-pe{flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s2) var(--gutter) calc(var(--s2) + env(safe-area-inset-bottom,0px))}
+.vs-cred{margin:0;font-size:var(--t-xs);line-height:1.35;color:var(--text-muted);max-width:none!important}
+.vs-zoom{flex:none;display:flex;gap:var(--s2)}
+@media (orientation:landscape) and (max-height:520px){.vs-bar{min-height:var(--tap)}.vs-tit{font-size:var(--t-md)}}
+@media (prefers-reduced-motion:reduce){.visor{transition:none}}
 /* Terço guiado */
 .guided{border-radius:var(--radius-panel);padding:var(--s5);background:var(--surface-panel);box-shadow:var(--sombra)}
 .beads{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0}
@@ -1885,6 +1903,11 @@ function pintarHero(fig, id, src, alt, cred) {
   fig.innerHTML = `<img src="${src}" alt="${esc(alt)}, gravura" style="${focoCSS(id)}">`;
   if (cr) cr.innerHTML = 'Gravura: ' + creditoMin(cred);
   fig.querySelector('img').addEventListener('error', emblema);
+  const ver = document.createElement('button');
+  ver.type = 'button'; ver.className = 'ver-cobre'; ver.setAttribute('aria-label', 'Ver a gravura em tela cheia: ' + alt);
+  ver.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  ver.addEventListener('click', () => abrirVisor({ src, titulo: alt, cred, abridor: ver }));
+  fig.appendChild(ver);
 }
 /* Oração do momento, pela hora do aparelho: [quando, título, linha de apoio, destino, botão] */
 function oracaoDoMomento(now, mist, pascal) {
@@ -2107,7 +2130,8 @@ function pintarRezar() {
     const id = idGravura(setId, m);
     if (fig.dataset.id !== id) {
       fig.dataset.id = id;
-      fig.innerHTML = `<div class="rz-img"><img src="img/misterios/${id}.jpg" alt="${esc(ref[0])}, gravura"></div><figcaption>${creditoMin(cred)}</figcaption>`;
+      fig.innerHTML = `<div class="rz-img"><img src="img/misterios/${id}.jpg" alt="${esc(ref[0])}, gravura"><button type="button" class="ver-cobre" aria-label="Ver a gravura em tela cheia: ${esc(ref[0])}"></button></div><figcaption>${creditoMin(cred)}</figcaption>`;
+      fig.querySelector('.ver-cobre').addEventListener('click', e => abrirVisor({ src: 'img/misterios/' + id + '.jpg', titulo: ref[0], cred, abridor: e.currentTarget }));
       fig.querySelector('img').addEventListener('error', () => { fig.dataset.id = ''; fig.innerHTML = `<div class="rz-img">${EMBLEMA_SVG}</div>`; });
     }
   } else if (fig.dataset.id !== 'emblema') { fig.dataset.id = 'emblema'; fig.innerHTML = `<div class="rz-img">${EMBLEMA_SVG}</div>`; }
@@ -2131,7 +2155,7 @@ function avancarRezar() {
 }
 function voltarRezar() { if (rez && rez.i > 0) { rez.i--; pintarRezar(); } }
 function teclaRezar(e) {
-  if (!rez) return;
+  if (!rez || vis) return;
   if (e.key === 'Escape') { e.preventDefault(); fecharRezar(); return; }
   if (e.target.closest && e.target.closest('button')) return;   /* o ✕ trata a própria tecla */
   if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); avancarRezar(); }
@@ -2174,8 +2198,117 @@ function fecharRezar(semVoltar) {
   const b = $('#rzIni'); if (b) b.focus({ preventScroll: true });
   if (voltar) history.back();   /* tira a entrada empurrada: nenhuma entrada morta no histórico */
 }
-window.addEventListener('popstate', () => { if (rez) fecharRezar(true); });
+window.addEventListener('popstate', () => {
+  if (popIgnorar > 0) { popIgnorar--; return; }   /* o history.back() que o próprio visor pediu */
+  if (vis) { fecharVisor(true); return; }          /* o Voltar fecha só a gravura; o Rezar continua por baixo */
+  if (rez) fecharRezar(true);
+});
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pedirWakeLock(); });
+
+/* Visor de gravuras: tela cheia sobre o passe-partout, com pinça, toque duplo e arrastar.
+   Segue o padrão do modo Rezar: abrir empurra uma entrada no histórico (mesmo hash) e o Voltar do Android a fecha. */
+let vis = null, popIgnorar = 0;
+const ZOOM_MAX = 5;
+function abrirVisor(o) {
+  if (vis || !o.src) return;
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const el = document.createElement('div');
+  el.className = 'visor'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Gravura: ' + o.titulo);
+  const mais = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>', menos = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>';
+  el.innerHTML = `<div class="vs-bar"><span class="vs-tit">${esc(o.titulo)}</span><button class="rz-x" type="button" data-vs="x" aria-label="Fechar a gravura">✕</button></div>
+    <div class="vs-palco" role="group" tabindex="0" aria-label="Gravura ampliável. Com o teclado, + e − ampliam, as setas movem e 0 volta ao tamanho inicial."><img class="vs-img" src="${esc(o.src)}" alt="${esc(o.titulo)}, gravura" draggable="false"></div>
+    <div class="vs-pe"><p class="vs-cred">${o.cred ? 'Gravura: ' + creditoCurto(o.cred) : ''}</p>
+      <div class="vs-zoom"><button class="btn" type="button" data-vs="menos" aria-label="Reduzir" disabled>${menos}</button><button class="btn" type="button" data-vs="mais" aria-label="Ampliar">${mais}</button></div></div>
+    <p class="sr" role="status" id="vsLive"></p>`;
+  document.body.appendChild(el);
+  const palco = el.querySelector('.vs-palco'), img = el.querySelector('.vs-img');
+  const bMenos = el.querySelector('[data-vs=menos]'), bMais = el.querySelector('[data-vs=mais]');
+  const wrap = document.querySelector('.wrap'), rezBox = document.getElementById('rezar');
+  const antes = { wrap: wrap && wrap.inert, rez: rezBox && rezBox.inert };
+  if (wrap) wrap.inert = true; if (rezBox) rezBox.inert = true;
+  vis = { el, antes, abridor: o.abridor || document.activeElement, voltarFoco: o.voltarFoco };
+  let sc = 1, x = 0, y = 0;
+  const limitar = () => {
+    const W = palco.clientWidth, H = palco.clientHeight, w = img.offsetWidth * sc, h = img.offsetHeight * sc;
+    const mx = Math.max(0, (w - W) / 2), my = Math.max(0, (h - H) / 2);
+    x = Math.min(mx, Math.max(-mx, x)); y = Math.min(my, Math.max(-my, y));
+  };
+  const aplicar = anim => {
+    limitar();
+    img.style.transition = anim && !reduz ? 'transform .2s var(--ease)' : 'none';
+    img.style.transform = `translate3d(${x}px,${y}px,0) scale(${sc})`;
+    bMenos.disabled = sc <= 1.001; bMais.disabled = sc >= ZOOM_MAX - 0.001;
+  };
+  /* fx, fy: ponto fixo do zoom, em relação ao centro do palco */
+  const zoomEm = (ns, fx, fy, anim) => {
+    ns = Math.min(ZOOM_MAX, Math.max(1, ns));
+    const r = ns / sc; x = fx - (fx - x) * r; y = fy - (fy - y) * r; sc = ns;
+    if (sc === 1) { x = 0; y = 0; }
+    aplicar(anim);
+    el.querySelector('#vsLive').textContent = sc === 1 ? 'Tamanho inicial' : 'Ampliada ' + sc.toFixed(1).replace('.', ',') + ' vezes';
+  };
+  const centro = () => { const r = palco.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  const pts = new Map(); let ult = null, ultToque = null, mov = 0, t0 = 0;
+  const dist = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+  const meio = () => { const [a, b] = [...pts.values()]; return [(a.x + b.x) / 2, (a.y + b.y) / 2]; };
+  palco.addEventListener('pointerdown', e => {
+    palco.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 1) { mov = 0; t0 = Date.now(); }
+    if (pts.size === 2) { ult = { d: dist(), m: meio() }; mov = 99; }
+  });
+  palco.addEventListener('pointermove', e => {
+    const p = pts.get(e.pointerId); if (!p) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; mov += Math.abs(dx) + Math.abs(dy);
+    if (pts.size === 2 && ult) {
+      const d = dist(), m = meio(), [cx, cy] = centro();
+      x += m[0] - ult.m[0]; y += m[1] - ult.m[1];
+      zoomEm(sc * d / ult.d, m[0] - cx, m[1] - cy, false); ult = { d, m };
+    } else if (pts.size === 1 && sc > 1) { x += dx; y += dy; aplicar(false); }
+  });
+  const soltar = e => {
+    if (!pts.has(e.pointerId)) return;
+    const eraUm = pts.size === 1; pts.delete(e.pointerId); ult = null;
+    if (!eraUm || e.type === 'pointercancel' || mov > 10 || Date.now() - t0 > 350) { ultToque = null; return; }
+    const agora = Date.now();
+    if (ultToque && agora - ultToque.t < 320 && Math.hypot(e.clientX - ultToque.x, e.clientY - ultToque.y) < 32) {
+      const [cx, cy] = centro(); ultToque = null;
+      if (sc > 1) zoomEm(1, 0, 0, true); else zoomEm(2.5, e.clientX - cx, e.clientY - cy, true);
+    } else ultToque = { t: agora, x: e.clientX, y: e.clientY };
+  };
+  palco.addEventListener('pointerup', soltar); palco.addEventListener('pointercancel', soltar);
+  palco.addEventListener('wheel', e => { e.preventDefault(); const [cx, cy] = centro(); zoomEm(sc * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX - cx, e.clientY - cy, false); }, { passive: false });
+  bMais.addEventListener('click', () => zoomEm(sc * 1.6, 0, 0, true));
+  bMenos.addEventListener('click', () => zoomEm(sc / 1.6, 0, 0, true));
+  el.querySelector('[data-vs=x]').addEventListener('click', () => fecharVisor());
+  vis.tecla = e => {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); fecharVisor(); return; }
+    if (e.target.closest && e.target.closest('button')) return;
+    if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomEm(sc * 1.4, 0, 0, true); }
+    else if (e.key === '-' || e.key === '_') { e.preventDefault(); zoomEm(sc / 1.4, 0, 0, true); }
+    else if (e.key === '0') { e.preventDefault(); zoomEm(1, 0, 0, true); }
+    else if (sc > 1 && /^Arrow/.test(e.key)) { e.preventDefault(); const k = 60; if (e.key === 'ArrowLeft') x += k; if (e.key === 'ArrowRight') x -= k; if (e.key === 'ArrowUp') y += k; if (e.key === 'ArrowDown') y -= k; aplicar(true); }
+  };
+  document.addEventListener('keydown', vis.tecla, true);
+  window.addEventListener('resize', aplicar.bind(null, false));
+  vis.aplicar = aplicar;
+  try { history.pushState({ visor: 1 }, ''); } catch (e) {}
+  if (!reduz) { el.classList.add('entrando'); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('entrando'))); }
+  el.querySelector('[data-vs=x]').focus({ preventScroll: true });
+}
+function fecharVisor(semVoltar) {
+  if (!vis) return;
+  const { el, antes, abridor, voltarFoco, tecla, aplicar } = vis;
+  const voltar = !semVoltar && history.state && history.state.visor;
+  vis = null;
+  document.removeEventListener('keydown', tecla, true);
+  window.removeEventListener('resize', aplicar);
+  el.remove();
+  const wrap = document.querySelector('.wrap'), rezBox = document.getElementById('rezar');
+  if (wrap) wrap.inert = !!antes.wrap; if (rezBox) rezBox.inert = !!antes.rez;
+  const alvo = abridor && abridor.isConnected ? abridor : voltarFoco && document.querySelector(voltarFoco);
+  if (alvo) alvo.focus({ preventScroll: true });
+  if (voltar) { popIgnorar++; history.back(); }
+}
 
 /* Meditação: temporizador silencioso (o estado fica aqui, então sobrevive a novo desenho da tela) */
 const MED = { dur: [10, 15, 20].includes(store.get('medDur', 15)) ? store.get('medDur', 15) : 15, fim: null, id: null, fim_ok: false };
@@ -2305,7 +2438,12 @@ function renderRosario() {
   $('#rzIni').addEventListener('click', () => abrirRezar(setId));
   $('#prefVibrar').addEventListener('change', e => store.set('vibrar', e.target.checked));
   $('#prefClausulas').addEventListener('change', e => store.set('clausulas', e.target.checked));
-  $('#rosGaleria').addEventListener('click', e => { const b = e.target.closest('.gal-i'); if (!b) return; const d = document.getElementById('myst-' + b.dataset.m); if (d) { d.setAttribute('tabindex', '-1'); d.focus({ preventScroll: true }); d.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } });
+  $('#rosGaleria').addEventListener('click', e => {
+    const b = e.target.closest('.gal-i'); if (!b) return;
+    const f = b.querySelector('.gal-fig'), id = f.dataset.id, c = CRED && CRED[id];
+    if (c && f.querySelector('img')) abrirVisor({ src: 'img/misterios/' + id + '.jpg', titulo: f.dataset.t, cred: c, abridor: b, voltarFoco: '.gal-i[data-m="' + b.dataset.m + '"]' });
+    else { const d = document.getElementById('myst-' + b.dataset.m); if (d) { d.setAttribute('tabindex', '-1'); d.focus({ preventScroll: true }); d.scrollIntoView({ block: 'start' }); } }
+  });
   ligarMed(); ligarDetalhes($('#rosMais'));
   document.querySelector('#v-rosario .pref').addEventListener('toggle', e => { rosPref = e.target.open; });
   carregarCreditos().then(() => {
@@ -3087,7 +3225,7 @@ function rota() {
   diaDaTela = iso(HOJE());
   const corDia = diaLiturgico(HOJE()).cor;   /* a cor litúrgica de hoje tinge o app inteiro */
   if (document.documentElement.dataset.cor !== corDia) { document.documentElement.dataset.cor = corDia; aplicarTema(store.get('tema', 'auto'), false); }
-  fecharRezar(true);
+  fecharVisor(true); fecharRezar(true);
   { const tp = document.querySelector('.top'); if (tp) tp.removeAttribute('data-cor'); }   /* a Missa de outro dia tinge a faixa só dentro dela */
   let h = (location.hash || '#hoje').slice(1);
   [h, ...novArg] = h.split('/');
