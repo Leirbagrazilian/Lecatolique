@@ -12,6 +12,10 @@
 /* Tema antes da primeira pintura: lê stp:tema (mesmo formato do store: JSON). "dia" | "vigilia" | "auto". */
 try { var t = JSON.parse(localStorage.getItem('stp:tema')); if (t === 'dia') document.documentElement.setAttribute('data-theme', 'light'); else if (t === 'vigilia') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
 </script>
+<script>
+/* Tamanho do texto de leitura antes da primeira pintura (stp:letra, 0 a 3; ver cartao.js / cartao.css). */
+try { (function () { var l = JSON.parse(localStorage.getItem('stp:letra')); if (l === 1 || l === 2 || l === 3) document.documentElement.setAttribute('data-letra', String(l)); })(); } catch (e) {}
+</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Sub Tuum">
@@ -628,6 +632,7 @@ dialog.sheet .opt-row{display:flex;flex-direction:column;gap:var(--s3);padding-b
   #v-oracoes>.stack-lg>.folio:not(.larga) .pcols.two>*+*{border-left:var(--bw) solid var(--gold);padding-left:12px;color:var(--text-muted);font-size:16px;margin-bottom:6px}
 }
 </style>
+<link rel="stylesheet" href="cartao.css">
 </head>
 <body>
 
@@ -3142,5 +3147,6 @@ document.addEventListener('visibilitychange', () => {
 });
 rota();
 </script>
+<script src="cartao.js"></script>
 </body>
 </html>

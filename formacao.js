@@ -519,7 +519,7 @@ function fmLigar(el) {
    precisa de uma linha aqui (tools/testes/backup.js falha se faltar). Cada validador devolve o valor limpo,
    ou undefined para recusar; `ig(n)` soma itens recusados dentro de uma lista ou objeto. */
 const COPIA_APP = 'sub-tuum', COPIA_FORMATO = 1, COPIA_MAX = 5 * 1024 * 1024;
-const COPIA_LOCAIS = ['imgImaculada', 'ultimaCopia'];   /* só deste aparelho: não saem no arquivo nem são tocadas ao restaurar */
+const COPIA_LOCAIS = ['imgImaculada', 'ultimaCopia', 'persistPedido'];   /* só deste aparelho: não saem no arquivo nem são tocadas ao restaurar */
 const cpBool = v => typeof v === 'boolean' ? v : undefined;
 const cpTexto = max => v => typeof v === 'string' && v.length <= max ? v : undefined;
 const cpUm = lista => v => lista().includes(v) ? v : undefined;
@@ -556,7 +556,7 @@ const COPIA_CHAVES = {
   'fmParte': cpUm(() => FM_PARTES.map(p => p[0])),
   'catIni': cpData, 'catRoteiro': cpBool, 'catLang': cpUm(() => ['pt', 'it']),
   'tema': cpUm(() => Object.keys(TEMAS_UI)), 'veu': cpBool, 'vibrar': cpBool,
-  'lang': cpUm(() => ['la', 'pt', 'ambos']), 'clausulas': cpBool, 'rosDica': cpBool, 'medDur': cpUm(() => [10, 15, 20]),
+  'lang': cpUm(() => ['la', 'pt', 'ambos']), 'letra': cpUm(() => [0, 1, 2, 3]), 'clausulas': cpBool, 'rosDica': cpBool, 'medDur': cpUm(() => [10, 15, 20]),
   'missaLang': cpUm(() => ['la', 'pt', 'ambos']), 'missaModo': cpUm(() => ['completa', 'proprio']), 'missaRub': cpBool, 'tlm': cpTexto(20000),
   'consParte': cpUm(() => CONS_PARTES.map(p => p[0])), 'exPart': cpTexto(200),
   'montfortInicio': cpData, 'novJose': cpData, 'ultimaConfissao': cpData,

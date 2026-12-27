@@ -11,9 +11,126 @@
   "background_color": "#F6F2E9",
   "theme_color": "#F6F2E9",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Missa de hoje",
+      "short_name": "Missa",
+      "description": "O Missal de 1962 para o dia",
+      "url": "./#missa",
+      "icons": [
+        {
+          "src": "icons/atalho-missa.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Rezar o terço",
+      "short_name": "Terço",
+      "description": "Abrir o modo Rezar do Santo Rosário",
+      "url": "./#rosario/rezar",
+      "icons": [
+        {
+          "src": "icons/atalho-rosario.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Orações",
+      "short_name": "Orações",
+      "description": "Manhã, Angelus, noite e Completas",
+      "url": "./#oracoes",
+      "icons": [
+        {
+          "src": "icons/atalho-oracoes.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Calendário",
+      "short_name": "Calendário",
+      "description": "Calendário litúrgico de 1962",
+      "url": "./#calendario",
+      "icons": [
+        {
+          "src": "icons/atalho-calendario.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "img/instalar/hoje-estreito.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Hoje: o dia litúrgico com a gravura do dia"
+    },
+    {
+      "src": "img/instalar/missa-estreito.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Missa: o Missal de 1962 em latim e português"
+    },
+    {
+      "src": "img/instalar/rezar-estreito.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Terço: modo Rezar, com a gravura de cada mistério"
+    },
+    {
+      "src": "img/instalar/calendario-estreito.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Calendário de 1962 com a cor litúrgica de cada dia"
+    },
+    {
+      "src": "img/instalar/hoje-largo.jpg",
+      "sizes": "1180x820",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Hoje, em tela de tablet"
+    },
+    {
+      "src": "img/instalar/missa-largo.jpg",
+      "sizes": "1180x820",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Missa, em tela de tablet"
+    }
   ]
 }

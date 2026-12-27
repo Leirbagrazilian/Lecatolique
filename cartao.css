@@ -1,0 +1,53 @@
+/* Sub Tuum Praesidium — estilos do cartão do dia e do tamanho do texto (carregado depois do <style> do index.html).
+   Só tokens; nada de cor solta. */
+
+/* ---- Cartão do dia ---- */
+.cartao-linha{display:flex}
+.cartao-linha .btn{display:flex;align-items:center;gap:var(--s3);width:100%;min-height:var(--tap);justify-content:flex-start;text-align:left;padding:var(--s2) var(--s4)}
+.cartao-linha .btn svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter}
+.cartao-linha .btn span{display:flex;flex-direction:column;line-height:1.2}
+.cartao-linha .btn small{font-size:var(--t-xs);color:var(--text-muted);font-weight:400}
+.stack-lg>.atalhos+.cartao-linha{margin-top:calc(-1 * var(--s5) + var(--s3))}
+.cartao-dlg{max-width:520px}
+.cartao-previa{display:flex;justify-content:center;padding:var(--s2) 0 var(--s3)}
+.cartao-previa img{display:block;width:auto;height:auto;max-width:100%;max-height:62vh;max-height:62dvh;aspect-ratio:1080/1350;object-fit:contain;border-radius:2px;box-shadow:var(--sombra)}
+.cartao-previa .esqueleto{width:100%}
+.cartao-dlg .row{justify-content:center}
+
+/* ---- Tamanho do texto de leitura ----
+   Quatro passos em html[data-letra] (0 = padrão, sem atributo). Só o texto de leitura (Missa, Orações, Novenas, Rosário, Formação e o modo Rezar)
+   escala; barras, menus e controles voltam aos valores de :root (os literais abaixo repetem os de :root: tools/testes/letra.js confere).
+   Nenhum passo reduz o texto: o menor token (14px) só cresce. */
+:root{--ls:1}
+:root[data-letra="1"]{--ls:1.12}
+:root[data-letra="2"]{--ls:1.26}
+:root[data-letra="3"]{--ls:1.42}
+:root[data-letra] :is(#v-missa,#v-oracoes,#v-novena,#v-rosario,#v-formacao,.rezar,.letra-amostra){
+  --t-xs:calc(14px * var(--ls)); --t-sm:calc(16px * var(--ls)); --t-md:calc(18.5px * var(--ls)); --t-lg:calc(23px * var(--ls)); --t-xl:calc(29px * var(--ls));
+  font-size:var(--t-md); overflow-wrap:break-word;
+}
+:root[data-letra] :is(#v-missa,#v-oracoes,#v-novena,#v-rosario,#v-formacao,.rezar) :is(.seg,.btn,.linkbtn,.thumbbar,dialog.sheet,.rz-x,.saltos,.pill,.cal,.legend,input,textarea,select,.hero,.cred,.temabtn,.letra){
+  --t-xs:14px; --t-sm:16px; --t-md:18.5px; --t-lg:23px; --t-xl:29px;
+  font-size:var(--t-md);
+}
+:root[data-letra] .rz-txt{font-size:calc(21px * var(--ls))}
+:root[data-letra] .rz-cab h2{font-size:calc(27px * var(--ls))}
+:root[data-letra] .mlin.par .mp,:root[data-letra] .pcols.two>*+*,:root[data-letra] .par.dois>*+*{font-size:calc(16px * var(--ls))}
+:root[data-letra] #v-missa .mcab h2{font-size:calc(31px * var(--ls))}
+:root[data-letra] .myst h3{font-size:calc(25px * var(--ls))}
+@media (max-height:700px) and (orientation:portrait){
+  :root[data-letra] .rz-txt{font-size:calc(17px * var(--ls))}
+  :root[data-letra] .rz-cab h2{font-size:calc(18.5px * var(--ls))}
+}
+
+/* Controle A− / A+ (Preferências e Opções da Missa) */
+.letra{display:flex;align-items:center;gap:var(--s3)}
+.letra .btn{flex:none;min-width:var(--tap);min-height:var(--tap);padding:0 var(--s4);font-family:var(--f-display);font-weight:600;font-size:22px}
+.letra .btn:disabled{opacity:.45;cursor:default}
+.letra-nome{flex:1 1 auto;min-width:0;margin:0;display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.2}
+.letra-nome b{font-weight:500}
+.letra-amostra{margin:0;font-size:var(--t-md);line-height:var(--lh-text);color:var(--text)}
+
+/* Cartão de cada mistério, na lista do Rosário */
+.cartao-m{display:inline-flex;align-items:center;gap:var(--s2);padding-inline:0;color:var(--text-link);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.cartao-m svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter}
