@@ -555,10 +555,40 @@ dialog.sheet .mais-lista .linha a span{grid-column:2}
 dialog.sheet .opt-row{display:flex;flex-direction:column;gap:var(--s3);padding-block:var(--s3)}
 /* Missal */
 .mlatim{color:var(--text-muted);font-style:italic}
-.hero .mnav{max-width:440px}
-.mnav{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
-.mnav input{text-align:center}
+/* Abertura da Missa: o nome do dia primeiro, a data escrita por extenso e uma só linha de dados */
+.hero.faixa .dia:has(.mcabeca){padding-top:var(--s2);padding-bottom:var(--s5)}
+.mcabeca{display:flex;flex-direction:column;gap:2px;max-width:560px}
+.hero.faixa .mcabeca h1{font-size:clamp(27px,8vw,40px);line-height:1.04}
+.mcabeca .mlatim{font-size:var(--t-md);line-height:1.25;margin-top:2px}
+.mcabeca .mmeta{font-size:var(--t-sm);line-height:1.3;font-weight:500;margin-top:4px;letter-spacing:.01em}
+.mcabeca .msanto{font-weight:400}
+.mnav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:var(--s3)}
 .mnav .btn{padding:0}
+.mdata-txt{min-width:0;flex:0 1 auto;overflow:hidden;white-space:nowrap}
+.mdata{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:var(--tap);padding:0 8px;border:var(--bw) solid currentColor;border-radius:var(--radius-control);font-size:clamp(16px,4.4vw,18.5px);font-weight:500;line-height:1.2;text-align:center;cursor:pointer}
+.mdata svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:square;stroke-linejoin:miter}
+.mdata:has(input:focus-visible){outline:2px solid var(--dia-tinta);outline-offset:2px}
+.mdata:active{text-decoration:underline}
+.mdata input[type=date]{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;border:0;padding:0;margin:0;cursor:pointer;background:transparent;outline:none}
+.mdata input[type=date]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.mir{display:flex;flex-wrap:wrap;gap:0 var(--s4);margin-top:2px}
+.mir button{background:none;border:0;color:inherit;font:inherit;font-size:var(--t-sm);font-weight:500;min-height:var(--tap);padding:0 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.mir button:active{text-decoration-thickness:2px}
+/* Linha fina: o nome do dia fica à vista enquanto se lê */
+.mslim{position:fixed;z-index:18;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:calc(env(safe-area-inset-top,0px) + 5px) max(var(--gutter),env(safe-area-inset-right,0px)) 6px max(var(--gutter),env(safe-area-inset-left,0px));background:var(--dia-fundo);color:var(--dia-tinta);font-family:var(--f-display);font-weight:600;font-size:var(--t-md);line-height:1.2;border-bottom:var(--bw) solid color-mix(in srgb,var(--dia-tinta) 22%,transparent);transform:translateY(-100%);opacity:0;pointer-events:none;transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease)}
+.mslim.on{transform:none;opacity:1}
+.mslim span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + var(--s3))}
+@media (prefers-reduced-motion:reduce){.mslim{transition:none}}
+@media (min-width:600px){.mcabeca{max-width:none}.hero.faixa .mcabeca h1{font-size:42px}.mnav{max-width:440px}.mir{max-width:440px}}
+@media (max-height:500px) and (min-width:600px){
+  .hero.faixa .dia:has(.mcabeca){padding-bottom:var(--s3)}
+  .mcabeca{display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:var(--s5);align-items:center;max-width:none}
+  .mcabeca>*{grid-column:1}
+  .hero.faixa .mcabeca h1{font-size:30px}
+  .mcabeca .mnav{grid-column:2;grid-row:1 / span 3;margin-top:0;max-width:none}
+  .mcabeca .mir{grid-column:2;grid-row:4;max-width:none}
+}
 .btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:square;stroke-linejoin:miter}
 .mbloco{display:flex;flex-direction:column;gap:10px;scroll-margin-top:12px}
 .mcab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:2px}
@@ -596,7 +626,6 @@ dialog.sheet .opt-row{display:flex;flex-direction:column;gap:var(--s3);padding-b
 .thumb-in .btn{flex:none;padding:.4em .75em;font-size:15px}
 @media (max-width:359px){.thumb-in{gap:5px}.thumb-in .seg button{font-size:14px}.thumb-in .btn{font-size:14px;padding:.4em .5em}}
 #v-missa{padding-bottom:calc(var(--bar) + 8px)}
-#mHoje:disabled{display:none}
 /* Paisagem baixa: barra do polegar compacta (alvos continuam de 44px) */
 @media (max-height:500px){
   .thumbbar{padding-top:2px;padding-bottom:2px}
@@ -3036,6 +3065,7 @@ function rota() {
   const corDia = diaLiturgico(HOJE()).cor;   /* a cor litúrgica de hoje tinge o app inteiro */
   if (document.documentElement.dataset.cor !== corDia) { document.documentElement.dataset.cor = corDia; aplicarTema(store.get('tema', 'auto'), false); }
   fecharRezar(true);
+  { const tp = document.querySelector('.top'); if (tp) tp.removeAttribute('data-cor'); }   /* a Missa de outro dia tinge a faixa só dentro dela */
   let h = (location.hash || '#hoje').slice(1);
   [h, ...novArg] = h.split('/');
   if (h === 'mestres') { history.replaceState(null, '', '#formacao'); h = 'formacao'; novArg = ['mestres']; }   /* rota antiga */

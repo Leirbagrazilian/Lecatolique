@@ -345,6 +345,7 @@ function renderMissa() {
   const c = contexto(dt, m);
   const temPT = !!MISSAL.pt[m.f][m.kp];
   const hoje = HOJE(), proxDom = add(hoje, (7 - hoje.getDay()) % 7);
+  const dataLonga = DIAS[dt.getDay()].toLowerCase() + ', ' + (dt.getDate() === 1 ? '1º' : dt.getDate()) + ' de ' + MESES[dt.getMonth()] + (dt.getFullYear() !== hoje.getFullYear() ? ' de ' + dt.getFullYear() : '');
   const tituloRito = m.k === 'Quad6-5' ? 'Ação litúrgica da Paixão' : 'Vigília Pascal';
   const corpo = c.triduo ? '' : mModo === 'proprio' ? soProprioHTML(m, c) : MISSAL.ordo.blocos.map(b => blocoHTML(b, m, c)).join('');
   const indice = c.triduo ? [['m-rito', tituloRito]]
@@ -357,19 +358,18 @@ function renderMissa() {
   el.innerHTML = `
   <div class="stack-lg">
     ${heroHTML(L.cor, '', `
-      <div class="data">Missal Romano de 1962</div>
-      ${h1HTML(L.titulo)}
-      <p class="mlatim"><i>${esc(m.t)}</i></p>
-      <div class="meta"><span>${CORES[L.cor]}</span><span>${CLASSES[L.classe] || CLASSES[m.c]}</span><span>${dataCurta(dt)}${dt.getFullYear() !== hoje.getFullYear() ? ' de ' + dt.getFullYear() : ''}</span></div>
-      ${L.santo ? `<p class="small">${esc(L.santo)}</p>` : ''}
-      <div class="mnav" style="margin-top:8px">
-        <button class="btn" type="button" id="mPrev" aria-label="Dia anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <input type="date" id="mData" value="${iso(dt)}" aria-label="Escolher o dia">
-        <button class="btn" type="button" id="mNext" aria-label="Dia seguinte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-      </div>
-      <div class="row">
-        <button class="btn" type="button" id="mHoje" ${same(dt, hoje) ? 'disabled' : ''}>Hoje</button>
-        <button class="btn" type="button" id="mDom" ${same(dt, proxDom) ? 'disabled' : ''}>${hoje.getDay() === 0 ? 'Domingo' : 'Próximo domingo'}</button>
+      <div class="mcabeca">
+        ${h1HTML(L.titulo)}
+        <p class="mlatim"><i lang="la">${esc(m.t)}</i></p>
+        <p class="mmeta">${CORES[L.cor]} · ${CLASSES[L.classe] || CLASSES[m.c]}${L.santo ? ` · <span class="msanto">${esc(L.santo)}</span>` : ''}</p>
+        <div class="mnav">
+          <button class="btn" type="button" id="mPrev" aria-label="Dia anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <label class="mdata"><span class="mdata-txt" aria-hidden="true" data-d="${iso(dt)}">${esc(dataLonga)}</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>
+            <input type="date" id="mData" value="${iso(dt)}" aria-label="Escolher o dia. Dia atual: ${esc(dataLonga)}"></label>
+          <button class="btn" type="button" id="mNext" aria-label="Dia seguinte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        ${same(dt, hoje) && same(dt, proxDom) ? '' : `<div class="mir">${same(dt, hoje) ? '' : '<button type="button" id="mHoje">Voltar a hoje</button>'}${same(dt, proxDom) ? '' : `<button type="button" id="mDom">${hoje.getDay() === 0 ? 'Ir ao domingo' : 'Ir ao próximo domingo'}</button>`}</div>`}
       </div>
     `)}
     ${temPT ? '' : '<div class="aviso"><p>O Próprio desta Missa ainda está só em latim; a tradução de apoio está em andamento.</p></div>'}
@@ -387,6 +387,8 @@ function renderMissa() {
     ${preparacaoHTML()}
     ${emCasaHTML(dt)}
   </div>
+
+  <div class="mslim" id="mSlim" aria-hidden="true" data-cor="${L.cor}"><span>${esc(L.titulo)}</span></div>
 
   <div class="thumbbar" id="mThumb"><div class="thumb-in">
     <div class="seg" role="group" aria-label="Idioma" id="mLang">${[['la', 'Latim'], ['pt', 'Português'], ['ambos', 'Ambos']].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${MLANG === v}">${l}</button>`).join('')}</div>
@@ -409,12 +411,23 @@ function renderMissa() {
   </dialog>`;
 
   pregConvite($('#mPreg'), dt, 60);
-  const ir = d => { missaDia = d; renderMissa(); window.scrollTo(0, 0); };
-  $('#mPrev').addEventListener('click', () => ir(add(dt, -1)));
-  $('#mNext').addEventListener('click', () => ir(add(dt, 1)));
-  $('#mHoje').addEventListener('click', () => ir(hoje));
-  $('#mDom').addEventListener('click', () => ir(proxDom));
-  $('#mData').addEventListener('change', e => { if (e.target.value) ir(fromIso(e.target.value)); });
+  const ir = (d, foco) => {
+    missaDia = d; renderMissa(); window.scrollTo(0, 0);
+    const alvo = document.getElementById(foco) || document.querySelector('#v-missa h1');
+    if (alvo) { if (!alvo.matches('button, input')) alvo.setAttribute('tabindex', '-1'); alvo.focus({ preventScroll: true }); }
+    anunciarDia(diaLiturgico(d).titulo, d);
+  };
+  $('#mPrev').addEventListener('click', () => ir(add(dt, -1), 'mPrev'));
+  $('#mNext').addEventListener('click', () => ir(add(dt, 1), 'mNext'));
+  const bH = $('#mHoje'), bD = $('#mDom');
+  if (bH) bH.addEventListener('click', () => ir(hoje));
+  if (bD) bD.addEventListener('click', () => ir(proxDom));
+  const campo = $('#mData');
+  campo.addEventListener('click', () => { try { campo.showPicker(); } catch (e) { /* sem showPicker: o toque nativo abre */ } });
+  campo.addEventListener('change', e => { if (e.target.value) ir(fromIso(e.target.value), 'mData'); });
+  ligarLinhaFina();
+  ajustarData(dt, hoje);
+  const topo = document.querySelector('.top'); if (topo) topo.dataset.cor = L.cor;   /* a faixa do app toma a cor da Missa mostrada */
   const seg = (id, fn) => { const s = document.getElementById(id); if (s) s.addEventListener('click', e => { const b = e.target.closest('button'); if (b) fn(b); }); };
   seg('mOp', b => { mOpcao[chaveDia] = +b.dataset.i; renderMissa(); });
   seg('mLang', b => { MLANG = b.dataset.v; store.set('missaLang', MLANG); renderMissa(); });
@@ -446,6 +459,33 @@ function renderMissa() {
   });
   ligarEmCasa(dt);
   ligarPreparacao();
+}
+
+/* Anúncio do dia novo para leitores de tela (a região fica fora da tela, que é redesenhada) */
+function anunciarDia(titulo, d) {
+  let r = document.getElementById('mAnuncio');
+  if (!r) { r = document.createElement('p'); r.id = 'mAnuncio'; r.className = 'sr'; r.setAttribute('role', 'status'); document.body.appendChild(r); }
+  r.textContent = '';
+  setTimeout(() => { r.textContent = 'Missa de ' + DIAS[d.getDay()].toLowerCase() + ', ' + d.getDate() + ' de ' + MESES[d.getMonth()] + ': ' + titulo; }, 60);
+}
+/* A data cabe no botão: se não couber por extenso, abrevia o dia da semana e, no limite, o mês */
+const DIA_ABREV = ['dom.', 'seg.', 'ter.', 'qua.', 'qui.', 'sex.', 'sáb.'];
+function ajustarData(dt, hoje) {
+  const t = document.querySelector('.mdata-txt'); if (!t) return;
+  const ano = dt.getFullYear() !== hoje.getFullYear() ? ' de ' + dt.getFullYear() : '', d = dt.getDate() === 1 ? '1º' : dt.getDate();
+  const formas = [DIAS[dt.getDay()].toLowerCase() + ', ' + d + ' de ' + MESES[dt.getMonth()] + ano, DIA_ABREV[dt.getDay()] + ', ' + d + ' de ' + MESES[dt.getMonth()] + ano, DIA_ABREV[dt.getDay()] + ', ' + d + ' ' + MESES[dt.getMonth()].slice(0, 3) + '.' + (ano ? ' ' + dt.getFullYear() : '')];
+  const fit = () => { for (const f of formas) { t.textContent = f; if (t.scrollWidth <= t.clientWidth + 1) return; } };
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (t.isConnected) fit(); });
+}
+/* Linha fina com o nome do dia: aparece quando o topo da Missa sai da tela */
+let mObs = null;
+function ligarLinhaFina() {
+  if (mObs) mObs.disconnect();
+  const hero = document.querySelector('#v-missa .hero'), fina = document.getElementById('mSlim');
+  if (!hero || !fina || !('IntersectionObserver' in window)) return;
+  mObs = new IntersectionObserver(([e]) => fina.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0), { threshold: 0 });
+  mObs.observe(hero);
 }
 
 /* ---------- Barra do polegar: some ao rolar para baixo, volta ao rolar para cima ---------- */
