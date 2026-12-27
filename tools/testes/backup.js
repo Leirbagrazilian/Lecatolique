@@ -3,7 +3,7 @@
    Uso: node tools/testes/backup.js   (sai com código 1 se algo falhar) */
 const fs = require('fs'), path = require('path');
 const ler = f => fs.readFileSync(path.join(__dirname, '..', '..', f), 'utf8');
-const idx = ler('index.html'), form = ler('formacao.js'), mis = ler('missal.js'), prg = ler('pregacoes.js'), cart = ler('cartao.js');
+const idx = ler('index.html'), form = ler('formacao.js'), mis = ler('missal.js'), big = ler('biblia.js'), prg = ler('pregacoes.js'), cart = ler('cartao.js');
 /* usa as definições reais do index.html, não cópias */
 const linha = n => { const m = new RegExp('^const ' + n + ' = .*$', 'm').exec(idx); if (!m) throw new Error('não achei ' + n); return m[0]; };
 const m = new Function(['pad', 'chave', 'iso', 'fromIso', 'isoOk', 'ehObj', 'MESES', 'TEMAS_UI', 'CONS_PARTES'].map(linha).join('\n') + '\n' + form +
@@ -23,10 +23,10 @@ const livro = 'filoteia';
 /* um valor real para cada chave */
 const V = {
   'notas': [{ tipo: 'Dúvida', texto: '<b>jejum</b> & "ceia"\nlinha 2', data: '22 de dezembro de 2026' }], 'estante': [{ id: livro }, { id: 'pabc123', titulo: 'Meu livro', autor: '', proprio: true }],
-  'estado': 'solteiro', 'minhaBiblia': 'b-matos', 'fmPlano': 'ano', 'fmParte': 'leituras', 'catIni': '2026-12-01', 'catRoteiro': true, 'catLang': 'it', 'tema': 'vigilia', 'veu': false,
+  'estado': 'solteiro', 'minhaBiblia': 'b-matos', 'fmPlano': 'historia', 'bibEd': 'jerusalem', 'bibPag': 2208, 'bibFim': '2027-12-31', 'fmParte': 'leituras', 'catIni': '2026-12-01', 'catRoteiro': true, 'catLang': 'it', 'tema': 'vigilia', 'veu': false,
   'vibrar': true, 'letra': 2, 'lang': 'la', 'clausulas': true, 'rosDica': true, 'medDur': 20, 'missaLang': 'pt', 'missaModo': 'proprio', 'missaRub': false, 'tlm': 'Capela, 10h', 'consParte': 'pureza',
   'exPart': 'paciência', 'montfortInicio': '', 'novJose': '2026-12-02', 'ultimaConfissao': '2026-12-20', 'primeirasSextas': ['4 de dezembro de 2026', null, '6 de março de 2026'], 'primeirosSabados': [null],
-  'trilha:interior': { ini: '2026-12-01', e: 1, c: 3, livre: 'cap. 4', fim: false }, 'biblia:ano': { ini: '2026-12-01', lido: 12 },
+  'trilha:interior': { ini: '2026-12-01', e: 1, c: 3, livre: 'cap. 4', fim: false }, 'biblia:ano': { ini: '2026-12-01', lido: 12 }, 'biblia:historia': { ini: '2026-12-01', lido: 12, ult: '2026-12-22' },
   'roteiro:2026-12-22': { 'nov-imaculada': true, terco: false }, 'pureza:2026-12-22': { a: true }, 'domingo:2026-12-27': { a: true }, 'medRes:2026-12-22': 'calar', 'exPartDia:2026-12-22': 'duas vezes'
 };
 const cheio = () => { const o = {}; Object.keys(V).forEach(k => { o['stp:' + k] = J(V[k]); }); o['stp:notas:corrompido'] = '[{"texto":'; return o; };
@@ -75,7 +75,7 @@ ok('estado anterior intacto', cheia.foto() === antes);
 /* varredura: toda chave do código está na tabela (ou é local) */
 const usadas = new Map(), dinamicas = [];
 const VARS = ['k', 'key', 'chaveDia'];   /* repasses conhecidos: a chave literal aparece em toggle(…), gravar(…) ou chaveDia = … */
-for (const [arq, src] of [['index.html', idx], ['missal.js', mis], ['formacao.js', form], ['pregacoes.js', prg], ['cartao.js', cart]]) {
+for (const [arq, src] of [['index.html', idx], ['missal.js', mis], ['formacao.js', form], ['biblia.js', big], ['pregacoes.js', prg], ['cartao.js', cart]]) {
   const re = /(?:\bstore\.(?:get|set|arr|obj|iso)|\bgravar|(?<!\.)\btoggle)\(\s*(?:(['"`])([^'"`$]*)|([^,)]+))|\bchaveDia = '([^']+)'|localStorage\.(?:get|set)Item\(\s*(?:'stp:([^']*)'|([^,)]+))/g;
   for (const a of src.matchAll(re)) {
     const lit = a[2] !== undefined ? a[2] : a[4] !== undefined ? a[4] : a[5];

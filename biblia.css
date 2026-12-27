@@ -1,0 +1,28 @@
+/* Sub Tuum Praesidium — Bíblia em um ano (#biblia). Carregado depois do <style> do index.html. Só tokens; nada de cor solta. */
+#v-biblia>.stack-lg>.stack>h1{font-size:clamp(26px,7.4vw,36px);line-height:1.08}
+#v-biblia #bibCartao:focus{outline:none}
+/* Leitura do dia: numeral em Cormorant vermelha, como a capitular de uma página de livro */
+.bib-cab{display:flex;align-items:baseline;gap:var(--s3)}
+.bib-num{font-family:var(--f-display);font-weight:600;font-size:56px;line-height:.9;color:var(--text-accent);font-variant-numeric:lining-nums}
+.bib-linha{display:flex;flex-direction:column;gap:2px;padding:var(--s3) 0;border-top:var(--bw) solid var(--border)}
+.bib-cab+.bib-linha{margin-top:var(--s2)}
+.bib-linha p{margin:0}
+.bib-faixa{font-size:var(--t-sm);font-style:italic;line-height:1.3;color:var(--text-accent)}
+.bib-ref{font-family:var(--f-display);font-weight:600;font-size:var(--t-xl);line-height:var(--lh-tight);text-wrap:balance;overflow-wrap:anywhere}
+.bib-meta{margin:0}
+.bib-pe{justify-content:space-between}
+.bib-pe p{margin:0}
+@media (max-width:359px){.bib-ref{font-size:var(--t-lg)}.bib-num{font-size:48px}}
+/* listas de dias: número à esquerda, referências empilhadas */
+.bib-lista{list-style:none;margin:0;padding:0}
+.bib-lista li{display:grid;grid-template-columns:3.2ch 1fr auto;gap:var(--s3);align-items:baseline;padding:var(--s3) 0;border-bottom:var(--bw) solid var(--border)}
+.bib-lista li:last-child{border-bottom:0}
+.bib-d{font-family:var(--f-display);font-weight:600;font-size:var(--t-lg);line-height:1.1;color:var(--text-accent);font-variant-numeric:lining-nums tabular-nums;text-align:right}
+.bib-rs{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:var(--t-sm);line-height:1.35;overflow-wrap:anywhere}
+.bib-est-l{font-size:var(--t-xs);color:var(--text-muted)}
+.bib-lista li.lido .bib-rs{color:var(--text-muted)}
+.bib-lista li.agora-dia{box-shadow:inset 3px 0 0 var(--gold);padding-left:var(--s3)}
+.bib-est{color:var(--text-muted)}
+/* atalho do Hoje, na largura toda */
+.atalho.larga{grid-column:1/-1;flex-direction:row;align-items:center;gap:10px}
+.atalho.larga .bib-ref{display:inline}

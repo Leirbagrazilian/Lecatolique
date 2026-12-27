@@ -734,6 +734,7 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 }
 </style>
 <link rel="stylesheet" href="cartao.css">
+<link rel="stylesheet" href="biblia.css">
 </head>
 <body>
 
@@ -794,6 +795,7 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
     <section class="view" id="v-consciencia" hidden></section>
     <section class="view" id="v-caderno" hidden></section>
     <section class="view" id="v-formacao" hidden></section>
+    <section class="view" id="v-biblia" hidden></section>
     <section class="view" id="v-preferencias" hidden></section>
   </main>
 
@@ -822,6 +824,7 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
       <li><a href="#consciencia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 10.500h5v10h-5zM7 20.500h10M12 10.500V8.500M12 8c-1.800-1.500-1.500-3.200 0-5 1.500 1.800 1.800 3.500 0 5z"/></svg>Consciência <span>exame e pureza</span></a></li>
       <li><a href="#caderno"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 3.500h13v17h-13zM8.500 3.500v17M11.500 8.500h4.500M11.500 12h4.500"/></svg>Caderno <span>notas para o confessor</span></a></li>
       <li><a href="#formacao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 4h4v16.500h-4zM8.500 6.500h4v14h-4zM13.200 6.800l3.700-1.200 4 14-3.700 1.200zM4.500 8h4M8.500 10h4"/></svg>Formação <span>mestres, leituras e catecismo</span></a></li>
+      <li><a href="#biblia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.500h12.500A1.500 1.500 0 0 1 19 5v15H6.500A1.500 1.500 0 0 1 5 18.500zM5 18.500A1.500 1.500 0 0 1 6.500 17H19M12 6.500v6M9.500 9h5"/></svg>Bíblia em um ano <span>leitura diária, sem pressa</span></a></li>
       <li class="linha"><a href="#preferencias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 7h9M16.500 7h4M3.500 17h4M11.500 17h9M12.500 5h4v4h-4zM7.500 15h4v4h-4z"/></svg>Preferências <span>estado de vida, tema e discrição</span></a></li>
     </ul>
   </div>
@@ -829,6 +832,7 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 
 <script src="missal.js"></script>
 <script src="formacao.js"></script>
+<script src="biblia.js"></script>
 <script src="pregacoes.js"></script>
 <script>
 /* =====================================================================
@@ -2070,6 +2074,7 @@ function renderHoje() {
   });
   Promise.all([carregarCreditos(), carregarCredTempos()]).then(() => pintarFronte(dt));
   pregConvite($('#hojePreg'), dt, 1);
+  bibHoje($('#v-hoje'));
 }
 /* Topo do Hoje: a gravura do dia; sem gravura (ou se falhar), o emblema. */
 function pintarFronte(dt) {
@@ -3292,8 +3297,8 @@ function renderCaderno() {
 let cadernoLigado = false;
 
 /* === 8. ROTEADOR ===================================================== */
-const VIEWS = { hoje: renderHoje, missa: renderMissa, rosario: renderRosario, calendario: renderCalendario, novena: renderNovena, jejum: renderJejum, oracoes: renderOracoes, devocoes: renderDevocoes, consciencia: renderConsciencia, caderno: renderCaderno, formacao: renderFormacao, preferencias: renderPreferencias };
-const MAIS = ['calendario', 'jejum', 'devocoes', 'consciencia', 'caderno', 'formacao', 'preferencias'];
+const VIEWS = { hoje: renderHoje, missa: renderMissa, rosario: renderRosario, calendario: renderCalendario, novena: renderNovena, jejum: renderJejum, oracoes: renderOracoes, devocoes: renderDevocoes, consciencia: renderConsciencia, caderno: renderCaderno, formacao: renderFormacao, biblia: renderBiblia, preferencias: renderPreferencias };
+const MAIS = ['calendario', 'jejum', 'devocoes', 'consciencia', 'caderno', 'formacao', 'biblia', 'preferencias'];
 let vistaAtual = null, diaDaTela = null;
 function rota() {
   diaDaTela = iso(HOJE());
