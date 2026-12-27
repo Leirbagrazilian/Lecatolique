@@ -66,15 +66,15 @@ function vsDuplo(la, pt, cls) {
   return `<div class="pcols two">${bl(la, 'la ' + cls)}${bl(pt, cls)}</div>`;
 }
 const vsOrigem = e => e.origem === 'tradicao'
-  ? `<p class="vs-orig tr">${esc(e.nota)}</p>`
-  : `<p class="vs-orig">${e.ref ? esc(e.ref) : ''}${e.nota ? (e.ref ? ' · ' : '') + esc(e.nota) : ''}</p>`;
+  ? `<p class="est-orig tr">${esc(e.nota)}</p>`
+  : `<p class="est-orig">${e.ref ? esc(e.ref) : ''}${e.nota ? (e.ref ? ' · ' : '') + esc(e.nota) : ''}</p>`;
 const vsOracoesBasicas = () => ['pai', 'ave', 'gloria'].map(id => oracaoHTML(id)).join('');
 /* Gravura da estação: arco de missal com a cruz traçada e o numeral romano (serve até chegar a gravura) */
 function vsPlacaSVG(n) {
-  return `<svg class="vs-placa" viewBox="0 0 120 150" role="img" aria-label="${n ? 'Estação ' + ROMANO[n] : 'Cruz'}">
-    <path class="vs-arco" d="M12 146V58a48 48 0 0 1 96 0v88z"/><path class="vs-arco f" d="M19 140V58a41 41 0 0 1 82 0v82z"/>
-    <path class="vs-cruz" d="M60 24v70M43 44h34"/>
-    ${n ? `<path class="vs-chao" d="M40 100h40"/><text class="vs-num" x="60" y="128" text-anchor="middle">${ROMANO[n]}</text>` : '<path class="vs-chao" d="M44 102h32"/><text class="vs-num" x="60" y="127" text-anchor="middle">✠</text>'}
+  return `<svg class="est-placa" viewBox="0 0 120 150" role="img" aria-label="${n ? 'Estação ' + ROMANO[n] : 'Cruz'}">
+    <path class="est-arco" d="M12 146V58a48 48 0 0 1 96 0v88z"/><path class="est-arco f" d="M19 140V58a41 41 0 0 1 82 0v82z"/>
+    <path class="est-cruz" d="M60 24v70M43 44h34"/>
+    ${n ? `<path class="est-chao" d="M40 100h40"/><text class="est-num" x="60" y="128" text-anchor="middle">${ROMANO[n]}</text>` : '<path class="est-chao" d="M44 102h32"/><text class="est-num" x="60" y="127" text-anchor="middle">✠</text>'}
   </svg>`;
 }
 /* Passos do modo Rezar da Via Sacra: abertura, 14 estações, fecho */
@@ -84,24 +84,24 @@ let VS = null, vsWake = null, vsDica = false;
 function vsCorpo(p, d) {
   const sinal = ORACOES.sinal, L = vsLang();
   if (p.t === 'abertura') {
-    return `<div class="vs-cab"><h2>Oração inicial</h2></div>
-      <div class="vs-txt">${vsDuplo([sinal.la], [sinal.pt], 'vs-orac')}</div>
-      <div class="vs-med">${d.abertura.map(t => `<p>${esc(t)}</p>`).join('')}</div>
-      <p class="vs-dica">Cada estação tem uma meditação curta, o Pai-Nosso, a Ave-Maria, o Glória e uma estrofe do <i>Stabat Mater</i>.</p>`;
+    return `<div class="est-cab"><h2>Oração inicial</h2></div>
+      <div class="est-txt">${vsDuplo([sinal.la], [sinal.pt], 'est-orac')}</div>
+      <div class="est-med">${d.abertura.map(t => `<p>${esc(t)}</p>`).join('')}</div>
+      <p class="est-dica">Cada estação tem uma meditação curta, o Pai-Nosso, a Ave-Maria, o Glória e uma estrofe do <i>Stabat Mater</i>.</p>`;
   }
   if (p.t === 'fecho') {
     const c = d.fecho.colecta;
-    return `<div class="vs-cab"><h2>Oração final</h2></div>
-      <div class="vs-med">${d.fecho.pt.map(t => `<p>${esc(t)}</p>`).join('')}</div>
-      <div class="vs-txt">${vsDuplo(c.la, c.pt, 'vs-orac')}</div>
-      <div class="vs-txt">${vsDuplo([sinal.la], [sinal.pt], 'vs-orac')}</div>`;
+    return `<div class="est-cab"><h2>Oração final</h2></div>
+      <div class="est-med">${d.fecho.pt.map(t => `<p>${esc(t)}</p>`).join('')}</div>
+      <div class="est-txt">${vsDuplo(c.la, c.pt, 'est-orac')}</div>
+      <div class="est-txt">${vsDuplo([sinal.la], [sinal.pt], 'est-orac')}</div>`;
   }
   const e = p.e, v = d.versiculo, s = e.estrofe;
-  return `<div class="vs-cab"><h2>${esc(e.titulo)}</h2>${vsOrigem(e)}</div>
-    <div class="vs-ver"><span class="vr">℣.</span> ${vsDuplo([v.la], [v.pt], 'vs-vers')}</div>
-    <div class="vs-med"><p>${esc(e.med)}</p><p class="vs-fruto"><b>Fruto:</b> ${esc(e.fruto)}</p></div>
-    <details class="vs-orac" id="vsOrac"${VS.orac ? ' open' : ''}><summary>Pai-Nosso, Ave-Maria e Glória</summary><div class="vs-orac-corpo">${vsOracoesBasicas()}</div></details>
-    <div class="vs-estrofe"><span class="vs-rot">Stabat Mater</span>${vsDuplo(s.la, s.pt, 'vs-est')}</div>`;
+  return `<div class="est-cab"><h2>${esc(e.titulo)}</h2>${vsOrigem(e)}</div>
+    <div class="est-ver"><span class="vr">℣.</span> ${vsDuplo([v.la], [v.pt], 'est-vers')}</div>
+    <div class="est-med"><p>${esc(e.med)}</p><p class="est-fruto"><b>Fruto:</b> ${esc(e.fruto)}</p></div>
+    <details class="est-orac" id="vsOrac"${VS.orac ? ' open' : ''}><summary>Pai-Nosso, Ave-Maria e Glória</summary><div class="est-orac-corpo">${vsOracoesBasicas()}</div></details>
+    <div class="est-estrofe"><span class="est-rot">Stabat Mater</span>${vsDuplo(s.la, s.pt, 'est-est')}</div>`;
 }
 function vsPintar() {
   const box = $('#vsBox'); if (!box || !VS) return;
@@ -114,9 +114,9 @@ function vsPintar() {
   if (fig.dataset.k !== chaveFig) {
     fig.dataset.k = chaveFig;
     if (cred) {
-      fig.innerHTML = `<div class="vs-img"><img src="img/viasacra/${n}.jpg" alt="${esc(p.e.titulo)}, gravura"></div><figcaption>${creditoMin(cred)}</figcaption>`;
-      fig.querySelector('img').addEventListener('error', () => { fig.dataset.k = ''; fig.innerHTML = `<div class="vs-img">${vsPlacaSVG(n)}</div>`; });
-    } else fig.innerHTML = `<div class="vs-img">${vsPlacaSVG(n)}</div>`;
+      fig.innerHTML = `<div class="est-img"><img src="img/viasacra/${n}.jpg" alt="${esc(p.e.titulo)}, gravura"></div><figcaption>${creditoMin(cred)}</figcaption>`;
+      fig.querySelector('img').addEventListener('error', () => { fig.dataset.k = ''; fig.innerHTML = `<div class="est-img">${vsPlacaSVG(n)}</div>`; });
+    } else fig.innerHTML = `<div class="est-img">${vsPlacaSVG(n)}</div>`;
   }
   const z = box.querySelector('#vsZona');
   z.innerHTML = vsCorpo(p, d);
@@ -159,16 +159,16 @@ function abrirViaSacra(i) {
   vsDica = store.get('vsDica', false);
   VS = { d: VS_DADOS, passos: vsPassos(VS_DADOS), i: Math.max(0, Math.min(15, i | 0)), orac: false };
   const box = document.createElement('div');
-  box.id = 'vsBox'; box.className = 'vs'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Rezar a Via Sacra'); box.tabIndex = -1;
-  box.innerHTML = `<div class="vs-top"><div class="vs-bar"><span class="vs-rot" id="vsRot"></span><button class="vs-lang" id="vsLangBtn" type="button"></button><button class="vs-x" id="vsX" type="button" aria-label="Sair da Via Sacra">✕</button></div>
-    <figure class="vs-fig" id="vsFig"></figure></div>
-    <div class="vs-meio"><div class="vs-zona" id="vsZona" tabindex="0" aria-label="Texto da estação"></div><p class="vs-dica" id="vsDica"></p>
-    <div class="vs-nav"><button class="vs-seta" id="vsAnt" type="button" aria-label="Anterior">‹</button><div class="vs-pts" id="vsPts" aria-hidden="true"></div><button class="vs-seta" id="vsProx" type="button">›</button></div></div>
-    <div class="vs-sr" id="vsLive" aria-live="polite"></div>`;
+  box.id = 'vsBox'; box.className = 'viasacra'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Rezar a Via Sacra'); box.tabIndex = -1;
+  box.innerHTML = `<div class="est-top"><div class="est-bar"><span class="est-rot" id="vsRot"></span><button class="est-lang" id="vsLangBtn" type="button"></button><button class="est-x" id="vsX" type="button" aria-label="Sair da Via Sacra">✕</button></div>
+    <figure class="est-fig" id="vsFig"></figure></div>
+    <div class="est-meio"><div class="est-zona" id="vsZona" tabindex="0" aria-label="Texto da estação"></div><p class="est-dica" id="vsDica"></p>
+    <div class="est-nav"><button class="est-seta" id="vsAnt" type="button" aria-label="Anterior">‹</button><div class="est-pts" id="vsPts" aria-hidden="true"></div><button class="est-seta" id="vsProx" type="button">›</button></div></div>
+    <div class="est-sr" id="vsLive" aria-live="polite"></div>`;
   document.body.appendChild(box);
   const wrap = document.querySelector('.wrap'); if (wrap) wrap.inert = true;
   const bb = document.querySelector('.bottombar'); if (bb) bb.inert = true;
-  document.documentElement.classList.add('vs-aberto');
+  document.documentElement.classList.add('est-aberto');
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   box.querySelector('#vsX').addEventListener('click', () => fecharViaSacra());
   box.querySelector('#vsAnt').addEventListener('click', vsVoltar);
@@ -179,7 +179,7 @@ function abrirViaSacra(i) {
   z.addEventListener('pointercancel', () => { p0 = null; });
   z.addEventListener('pointerup', e => {
     if (!p0) return; const dx = e.clientX - p0.x, dy = e.clientY - p0.y; p0 = null;
-    if (e.target.closest && e.target.closest('summary, details[open] .vs-orac-corpo, a, button')) return;   /* abrir a lista das orações não avança */
+    if (e.target.closest && e.target.closest('summary, details[open] .est-orac-corpo, a, button')) return;   /* abrir a lista das orações não avança */
     if (dx > 60 && Math.abs(dx) > Math.abs(dy)) vsVoltar();
     else if (Math.abs(dx) < 12 && Math.abs(dy) < 12) vsAvancar();
   });
@@ -197,7 +197,7 @@ function fecharViaSacra(semVoltar) {
   const box = $('#vsBox'); if (box) box.remove();
   const wrap = document.querySelector('.wrap'); if (wrap) wrap.inert = false;
   const bb = document.querySelector('.bottombar'); if (bb) bb.inert = false;
-  document.documentElement.classList.remove('vs-aberto');
+  document.documentElement.classList.remove('est-aberto');
   const b = $('#vsIni'); if (b) b.focus({ preventScroll: true });
   if (voltar) history.back();
 }
@@ -227,12 +227,12 @@ function renderViaSacra(rezarJa) {
       <p class="small muted">Uma estação por tela. Toque para avançar; deslize para a direita para voltar.</p>
       ${segLang('vsLang')}</div>
     <div class="folio stack"><span class="rubrica">Oração inicial</span>
-      ${vsDuplo([sinal.la], [sinal.pt], 'vs-orac')}${d.abertura.map(t => `<p>${esc(t)}</p>`).join('')}</div>
+      ${vsDuplo([sinal.la], [sinal.pt], 'est-orac')}${d.abertura.map(t => `<p>${esc(t)}</p>`).join('')}</div>
     <div class="folio stack"><span class="rubrica">As quatorze estações</span>
-      <ol class="vs-lista">${d.estacoes.map(e => `<li><button type="button" class="vs-item" data-i="${e.n}"><span class="vs-n" aria-hidden="true">${ROMANO[e.n]}</span><span class="vs-t"><span class="vs-tt">${esc(e.titulo)}</span>${e.origem === 'tradicao' ? '<span class="small muted">Da tradição piedosa</span>' : ''}<span class="sr">Estação ${ROMANO[e.n]}</span></span></button></li>`).join('')}</ol>
+      <ol class="est-lista">${d.estacoes.map(e => `<li><button type="button" class="est-item" data-i="${e.n}"><span class="est-n" aria-hidden="true">${ROMANO[e.n]}</span><span class="est-t"><span class="est-tt">${esc(e.titulo)}</span>${e.origem === 'tradicao' ? '<span class="small muted">Da tradição piedosa</span>' : ''}<span class="sr">Estação ${ROMANO[e.n]}</span></span></button></li>`).join('')}</ol>
       <p class="small muted">As estações assinaladas “da tradição piedosa” não vêm do Evangelho; a Igreja as conserva como meditação.</p></div>
     <div class="folio stack"><span class="rubrica">Oração final</span>
-      ${d.fecho.pt.map(t => `<p>${esc(t)}</p>`).join('')}${vsDuplo(d.fecho.colecta.la, d.fecho.colecta.pt, 'vs-orac')}</div>
+      ${d.fecho.pt.map(t => `<p>${esc(t)}</p>`).join('')}${vsDuplo(d.fecho.colecta.la, d.fecho.colecta.pt, 'est-orac')}</div>
     <details class="det"><summary>Fontes e créditos</summary><div class="det-corpo stack small muted">
       <p>Latim copiado, sem alterações, do Missal de 1962 que o app já traz (dados do Divinum Officium, licença MIT): o versículo <i>Adorámus te, Christe</i> (ação litúrgica da Sexta-feira da Paixão), as estrofes do <i>Stabat Mater</i> (Missa de Nossa Senhora das Dores) e a oração <i>Réspice, quǽsumus</i> (Quarta-feira Santa). Sinal da Cruz, Pai-Nosso, Ave-Maria e Glória são os do app.</p>
       <p>Meditações, frutos e orações em português escritos para o app. A tradução do latim é de apoio, sem valor oficial.</p>
@@ -240,7 +240,7 @@ function renderViaSacra(rezarJa) {
     <p class="cred"></p></div>`;
   ligarLang('vsLang', () => renderViaSacra(false));
   $('#vsIni').addEventListener('click', () => abrirViaSacra(0));
-  el.querySelector('.vs-lista').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) abrirViaSacra(+b.dataset.i); });
+  el.querySelector('.est-lista').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) abrirViaSacra(+b.dataset.i); });
   if (rezarJa) { history.replaceState(null, '', '#devocoes/viasacra'); abrirViaSacra(0); }
 }
 

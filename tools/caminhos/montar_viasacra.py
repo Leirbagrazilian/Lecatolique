@@ -75,7 +75,7 @@ E = [
  'Uma antiga tradição fala de uma mulher que, abrindo caminho entre a multidão, enxugou o rosto ferido de Jesus. O Evangelho não a nomeia, e a Igreja guarda o gesto como sinal: um ato pequeno de compaixão, feito sem medo do que dirão. O Senhor se deixa tocar pela nossa ternura. Cada gesto de caridade a quem sofre chega até Ele. Peçamos olhos atentos para quem precisa de consolo ao nosso lado.',
  'Consolar com gestos simples.', 10),
 (7, 'Jesus cai pela segunda vez', 'tradicao', '', 'A segunda queda vem da tradição piedosa; o Evangelho não a narra.',
- 'Segundo a tradição, Jesus cai outra vez. O caminho é longo, a Cruz pesa, e Ele já está sem forças. Nada disso o faz largar a obra que o Pai lhe deu. Há quedas que parecem se repetir, e a vontade fraqueja. Lembremo-nos de que o Senhor sabe o que é cair e nos espera de pé. Perseverar não é nunca falhar, mas nunca deixar de recomeçar, com confiança e com a ajuda dos sacramentos.',
+ 'Segundo a tradição, Jesus cai outra vez. O caminho é longo, a Cruz pesa, e Ele já está sem forças. Nada disso o faz largar a obra que o Pai lhe deu. Há quedas que parecem se repetir, e a vontade fraqueja. Lembremo-nos de que o Senhor, que caiu sob o peso da Cruz e nunca em culpa, conhece a nossa fraqueza e nos ajuda a levantar. Perseverar não é nunca falhar, mas nunca deixar de recomeçar, com confiança e com a ajuda dos sacramentos.',
  'Perseverar apesar das quedas.', 7),
 (8, 'Jesus consola as mulheres de Jerusalém', 'evangelho', 'Lc 23,27-31', '',
  'Uma grande multidão seguia Jesus, e mulheres choravam por Ele. O Senhor se volta e as exorta a chorar por si mesmas e por seus filhos. Mesmo a caminho da morte, pensa nelas e na salvação delas. A compaixão é boa, mas Ele a conduz mais fundo, até a conversão. Peçamos lágrimas sinceras pelas nossas faltas e pelas almas que se afastam de Deus, mais do que emoções passageiras.',
@@ -113,7 +113,7 @@ dados = {
   'formato': 1,
   'fontes': FONTES,
   'sinal': 'oracoes-app',
-  'versiculo': {'la': adoramus[0], 'pt': 'Adoramos-vos, Cristo, e vos bendizemos, porque pela vossa Cruz remistes o mundo.', 'fonte': 'adoramus'},
+  'versiculo': {'la': adoramus[0], 'pt': 'Nós vos adoramos, ó Cristo, e vos bendizemos, porque pela vossa Cruz remistes o mundo.', 'fonte': 'adoramus'},
   'abertura': [
     'Senhor Jesus Cristo, vamos percorrer convosco o caminho que fizestes por amor de nós. Dai-nos olhos para ver o que sofrestes e um coração que responda a tanto amor.',
     'Pela intercessão da vossa Mãe, que esteve junto à Cruz, concedei-nos o fruto desta devoção: arrependimento sincero, amor a vós e vontade de recomeçar.'

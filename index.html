@@ -12,6 +12,10 @@
 /* Tema antes da primeira pintura: lê stp:tema (mesmo formato do store: JSON). "dia" | "vigilia" | "auto". */
 try { var t = JSON.parse(localStorage.getItem('stp:tema')); if (t === 'dia') document.documentElement.setAttribute('data-theme', 'light'); else if (t === 'vigilia') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
 </script>
+<script>
+/* Tamanho do texto de leitura antes da primeira pintura (stp:letra, 0 a 3; ver cartao.js / cartao.css). */
+try { (function () { var l = JSON.parse(localStorage.getItem('stp:letra')); if (l === 1 || l === 2 || l === 3) document.documentElement.setAttribute('data-letra', String(l)); })(); } catch (e) {}
+</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Sub Tuum">
@@ -244,6 +248,7 @@ body:has(#v-hoje:not([hidden]),#v-missa:not([hidden]) .hero,#v-rosario:not([hidd
 .atalho span span{display:block;font-size:var(--t-xs);line-height:1.25;color:var(--text-muted);margin-top:2px}
 @media (max-width:359px){.atalho{flex-direction:column;align-items:flex-start;gap:6px}}
 .hero+.mbloco,.hero+.folio{border-top:0!important;padding-top:0!important}
+@media (max-width:599px){#v-rosario .hero-fig{height:min(25svh,240px)}}
 /* Paisagem e tablet: texto à esquerda, gravura à direita */
 @media (min-width:600px){
   .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch;min-height:min(62svh,420px)}
@@ -326,7 +331,14 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 @media (max-width:560px){.list.datas li{flex-direction:column;gap:2px;align-items:flex-start}.list.datas .when{text-align:left}.list.datas .when .rel{display:inline;margin-left:.7em}}
 .links a::before{content:"✠";color:var(--rubric-orn);font-size:.8em}
 /* Capitular: Cormorant vermelha, só quando o primeiro caractere é letra */
-.capitular::first-letter{font-family:var(--f-display);font-weight:600;color:var(--rubric-orn);float:left;font-size:3.4em;line-height:.82;padding:.04em .1em 0 0}
+/* Capitular de missal: Cormorant em vermelho de rubrica, afundada em duas linhas (três nas partes maiores).
+   Só enfeite sobre o texto: o DOM não muda, então a leitura em voz alta e o latim acentuado ficam intactos.
+   initial-letter alinha a letra pelas linhas; sem suporte, cai no float de sempre. */
+.capitular::first-letter{font-family:var(--f-display);font-weight:600;font-style:normal;font-variant-caps:normal;letter-spacing:0;color:var(--text-accent);float:left;font-size:3.5em;line-height:.8;padding:.06em .09em 0 0}
+@supports (initial-letter:2) or (-webkit-initial-letter:2){
+  .capitular::first-letter{initial-letter:2;-webkit-initial-letter:2;float:none;font-size:inherit;line-height:inherit;padding:0;margin:0 .1em 0 0}
+  .capitular.grande::first-letter{initial-letter:3;-webkit-initial-letter:3}
+}
 /* Botões e segmentos */
 .btn{font-family:var(--f-text);font-size:17px;line-height:1.2;font-weight:500;border:var(--bw) solid var(--border-strong);border-radius:var(--radius-control);color:var(--text);background:transparent;padding:.4em 1.1em;min-height:var(--tap);min-width:var(--tap);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;transition:background var(--dur)}
 .btn.primario{background:var(--acao);border-color:var(--acao);color:var(--sobre-acao)}
@@ -357,6 +369,7 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 /* Orações */
 .prayer{display:flex;flex-direction:column;gap:6px}
 .prayer h3{font-size:var(--t-lg)}
+.ptext,.prayer p{text-wrap:pretty}
 .pcols{display:grid;gap:var(--s4)}
 .pcols.two{grid-template-columns:1fr 1fr;gap:var(--s5)}
 .pcols>*{min-width:0}
@@ -389,9 +402,70 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 .myst .ref{font-size:var(--t-sm);color:var(--text-muted)}
 .fruto{font-style:italic;color:var(--text-link)}
 .myst h3{font-size:25px}
-.myst-th{flex:none;width:92px;height:124px;overflow:hidden;background:var(--mat);border-radius:var(--radius-control);display:block}
-.myst-th:empty{display:none}
-.myst-th img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.08);filter:var(--img-filter)}
+/* Galeria dos mistérios: gravuras sobre passe-partout, em fila que se desliza (em tablet, as cinco lado a lado) */
+.galeria{list-style:none;margin:var(--s2) calc(-1 * var(--gutter)) 0;padding:0 var(--gutter) var(--s3);display:flex;gap:var(--s3);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--gutter);scrollbar-width:none}
+.galeria::-webkit-scrollbar{display:none}
+.galeria li{flex:none;width:132px;scroll-snap-align:start}
+.gal-i{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;background:none;border:0;border-radius:var(--radius-control);padding:0;color:var(--text);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gal-i:focus-visible{outline-offset:3px}
+.gal-fig{display:block;aspect-ratio:3/4;background:var(--mat);border-radius:var(--radius-control);padding:8px;overflow:hidden;margin-bottom:var(--s2);transition:opacity var(--dur) var(--ease)}
+.gal-fig:empty::after{content:"";display:block;height:100%}
+.gal-fig img{display:block;width:100%;height:100%;object-fit:contain;filter:var(--img-filter)}
+.gal-i:active .gal-fig{opacity:.8}
+.gal-i .n{font-family:var(--f-display);font-weight:600;color:var(--text-accent);font-size:var(--t-md);line-height:1}
+.gal-i .gt{font-family:var(--f-display);font-weight:600;font-size:19px;line-height:1.08;text-wrap:balance}
+@media (min-width:700px){.galeria{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-inline:0;padding-inline:0;overflow:visible}.galeria li{width:auto}}
+/* Transição entre abas (document.startViewTransition): opacidade e um pequeno deslocamento; sem nada em movimento reduzido */
+@media (prefers-reduced-motion:no-preference){
+  ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+  ::view-transition-group(vista){animation-duration:240ms;animation-timing-function:var(--ease)}
+  ::view-transition-old(vista){animation:vt-sai 140ms var(--ease) both}
+  ::view-transition-new(vista){animation:vt-entra 240ms var(--ease) both}
+  .bottombar{view-transition-name:barra}   /* a barra fica por cima do conteúdo enquanto a tela troca */
+  ::view-transition-old(barra){display:none}
+  ::view-transition-new(barra){animation:none}
+  html.vt-abrir::view-transition-new(vista){animation-name:vt-abrir}
+  html.vt-abrir::view-transition-old(vista){animation-name:vt-sai-lado}
+}
+@keyframes vt-sai{to{opacity:0;transform:translateY(-4px)}}
+@keyframes vt-entra{from{opacity:0;transform:translateY(10px)}}
+@keyframes vt-abrir{from{opacity:0;transform:translateX(16px)}}
+@keyframes vt-sai-lado{to{opacity:0;transform:translateX(-10px)}}
+/* Formação: título numa linha e idioma do Catecismo junto da pergunta do dia, para o conteúdo vir mais cedo */
+#v-formacao>.stack-lg>.stack>h1{font-size:clamp(26px,7.4vw,36px);line-height:1.08}
+.cab-idioma{display:flex;align-items:center;justify-content:space-between;gap:var(--s2) var(--s3);flex-wrap:wrap}
+.cab-idioma .rubrica{font-family:var(--f-display);font-weight:600;font-size:22px;line-height:1.12}
+.cab-idioma .seg button{padding:.4em .55em;font-size:15px}
+/* Página final do Rezar */
+.rz-fim{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:var(--s4);padding:calc(var(--s6) + env(safe-area-inset-top,0px)) var(--gutter) calc(var(--s5) + env(safe-area-inset-bottom,0px));background:var(--surface-page);text-align:center;overflow:auto;animation:rz-fim-entra .6s var(--ease) both}
+.rz-fim>:first-child{margin-top:auto}.rz-fim>:last-child{margin-bottom:auto}
+.rz-fim .orn{color:var(--gold);font-size:56px;line-height:1}
+.rz-fim h2{font-size:clamp(28px,8vw,36px)}
+.rz-fim-txt{display:flex;flex-direction:column;gap:var(--s3);max-width:26em}
+.rz-fim-txt p{font-size:var(--t-md);line-height:1.5;text-wrap:balance;max-width:none}
+.rz-fim-txt .la{font-style:italic;color:var(--text-muted)}
+.rz-fim .btn{width:min(100%,320px);margin-top:var(--s3)}
+@keyframes rz-fim-entra{from{opacity:0}}
+@media (max-height:520px){.rz-fim{gap:var(--s2);padding-top:calc(var(--s3) + env(safe-area-inset-top,0px));padding-bottom:var(--s3)}.rz-fim .orn{font-size:30px}.rz-fim h2{font-size:26px}.rz-fim-txt{gap:var(--s1);max-width:36em}.rz-fim-txt p{font-size:var(--t-sm);line-height:1.4}.rz-fim .btn{min-height:var(--tap);margin-top:var(--s1)}}
+@media (prefers-reduced-motion:reduce){.rz-fim{animation:none}}
+/* Visor de gravuras */
+.ver-cobre{position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;margin:0;padding:0;border:0;background:transparent;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.ver-cobre:focus-visible{outline:2px solid var(--focus);outline-offset:-4px}
+.hero-fig .ver-cobre svg{position:absolute;inset:10px max(var(--gutter),10px) auto auto;width:36px;height:36px;padding:8px;box-sizing:border-box;border-radius:var(--radius-control);background:color-mix(in srgb,var(--dia-fundo) 78%,transparent);color:var(--dia-tinta);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter}
+.hero-fig.emblema .ver-cobre{display:none}
+.rz-img{position:relative}
+.visor{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;background:var(--surface-page);color:var(--text);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);transition:opacity .22s var(--ease)}
+.visor.entrando{opacity:0}
+.vs-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:calc(var(--tap) + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) var(--gutter) 0}
+.vs-tit{font-family:var(--f-display);font-weight:600;font-size:var(--t-lg);line-height:1.1;min-width:0;text-wrap:balance}
+.vs-palco{flex:1 1 auto;min-height:0;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--mat);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.vs-palco:focus-visible{outline:2px solid var(--focus);outline-offset:-4px}
+.vs-img{display:block;max-width:calc(100% - 2 * var(--s4));max-height:calc(100% - 2 * var(--s4));width:auto;height:auto;object-fit:contain;filter:var(--img-filter);transform-origin:50% 50%;will-change:transform;-webkit-user-drag:none}
+.vs-pe{flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s2) var(--gutter) calc(var(--s2) + env(safe-area-inset-bottom,0px))}
+.vs-cred{margin:0;font-size:var(--t-xs);line-height:1.35;color:var(--text-muted);max-width:none!important}
+.vs-zoom{flex:none;display:flex;gap:var(--s2)}
+@media (orientation:landscape) and (max-height:520px){.vs-bar{min-height:var(--tap)}.vs-tit{font-size:var(--t-md)}}
+@media (prefers-reduced-motion:reduce){.visor{transition:none}}
 /* Terço guiado */
 .guided{border-radius:var(--radius-panel);padding:var(--s5);background:var(--surface-panel);box-shadow:var(--sombra)}
 .beads{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0}
@@ -556,10 +630,40 @@ dialog.sheet .mais-lista .linha a span{grid-column:2}
 dialog.sheet .opt-row{display:flex;flex-direction:column;gap:var(--s3);padding-block:var(--s3)}
 /* Missal */
 .mlatim{color:var(--text-muted);font-style:italic}
-.hero .mnav{max-width:440px}
-.mnav{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
-.mnav input{text-align:center}
+/* Abertura da Missa: o nome do dia primeiro, a data escrita por extenso e uma só linha de dados */
+.hero.faixa .dia:has(.mcabeca){padding-top:var(--s2);padding-bottom:var(--s5)}
+.mcabeca{display:flex;flex-direction:column;gap:2px;max-width:560px}
+.hero.faixa .mcabeca h1{font-size:clamp(27px,8vw,40px);line-height:1.04}
+.mcabeca .mlatim{font-size:var(--t-md);line-height:1.25;margin-top:2px}
+.mcabeca .mmeta{font-size:var(--t-sm);line-height:1.3;font-weight:500;margin-top:4px;letter-spacing:.01em}
+.mcabeca .msanto{font-weight:400}
+.mnav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:var(--s3)}
 .mnav .btn{padding:0}
+.mdata-txt{min-width:0;flex:0 1 auto;overflow:hidden;white-space:nowrap;line-height:1.5}
+.mdata{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:var(--tap);padding:0 8px;border:var(--bw) solid currentColor;border-radius:var(--radius-control);font-size:clamp(16px,4.4vw,18.5px);font-weight:500;line-height:1.2;text-align:center;cursor:pointer}
+.mdata svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:square;stroke-linejoin:miter}
+.mdata:has(input:focus-visible){outline:2px solid var(--dia-tinta);outline-offset:2px}
+.mdata:active{text-decoration:underline}
+.mdata input[type=date]{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;border:0;padding:0;margin:0;cursor:pointer;background:transparent;outline:none}
+.mdata input[type=date]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.mir{display:flex;flex-wrap:wrap;gap:0 var(--s4);margin-top:2px}
+.mir button{background:none;border:0;color:inherit;font:inherit;font-size:var(--t-sm);font-weight:500;min-height:var(--tap);padding:0 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.mir button:active{text-decoration-thickness:2px}
+/* Linha fina: o nome do dia fica à vista enquanto se lê */
+.mslim{position:fixed;z-index:18;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:calc(env(safe-area-inset-top,0px) + 5px) max(var(--gutter),env(safe-area-inset-right,0px)) 6px max(var(--gutter),env(safe-area-inset-left,0px));background:var(--dia-fundo);color:var(--dia-tinta);font-family:var(--f-display);font-weight:600;font-size:var(--t-md);line-height:1.2;border-bottom:var(--bw) solid color-mix(in srgb,var(--dia-tinta) 22%,transparent);transform:translateY(-100%);opacity:0;pointer-events:none;transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease)}
+.mslim.on{transform:none;opacity:1}
+.mslim span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + var(--s3))}
+@media (prefers-reduced-motion:reduce){.mslim{transition:none}}
+@media (min-width:600px){.mcabeca{max-width:none}.hero.faixa .mcabeca h1{font-size:42px}.mnav{max-width:440px}.mir{max-width:440px}}
+@media (max-height:500px) and (min-width:600px){
+  .hero.faixa .dia:has(.mcabeca){padding-bottom:var(--s3)}
+  .mcabeca{display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:var(--s5);align-items:center;max-width:none}
+  .mcabeca>*{grid-column:1}
+  .hero.faixa .mcabeca h1{font-size:30px}
+  .mcabeca .mnav{grid-column:2;grid-row:1 / span 3;margin-top:0;max-width:none}
+  .mcabeca .mir{grid-column:2;grid-row:4;max-width:none}
+}
 .btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:square;stroke-linejoin:miter}
 .mbloco{display:flex;flex-direction:column;gap:10px;scroll-margin-top:12px}
 .mcab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:2px}
@@ -570,21 +674,23 @@ dialog.sheet .opt-row{display:flex;flex-direction:column;gap:var(--s3);padding-b
 .mlin{line-height:var(--lh-text)}
 .mlin.par{display:grid;grid-template-columns:1fr;gap:3px;margin-block:6px}
 .mlin.par>*{min-width:0}
-.ml,.mp{color:var(--text)}
+.ml,.mp{color:var(--text);text-wrap:pretty;hanging-punctuation:first}
+/* lang="la" ativa o locl da EB Garamond, que troca u por v ("Dvm"): o latim fica como está escrito */
+.ml{font-feature-settings:"locl" 0}
 .mlin.par .mp{font-size:16px;color:var(--text-muted);border-left:var(--bw) solid var(--gold);padding-left:12px;margin-left:0}
 .mlin.sem .ml{color:var(--text-muted)}
-.ml-h{font-size:var(--t-sm)!important;font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--text-link)!important;font-weight:500}
+.ml-h{font-size:var(--t-md)!important;font-variant-caps:all-small-caps;letter-spacing:.07em;color:var(--text-link)!important;font-weight:500}
 .ml-c{font-weight:500;font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--text-link)!important;text-align:center;padding:8px 0}
 .quem{color:var(--text-accent);font-style:normal;font-weight:500}
 .cruz{color:var(--text-accent);font-style:normal}
 .rub-i{color:var(--text-accent);font-style:italic;font-size:.88em}
 .mrub{line-height:1.45}
-.mrub.costume::before{content:"Costume · ";font-style:normal;font-variant-caps:all-small-caps;letter-spacing:.1em}
-.mcit{font-size:var(--t-sm);font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--text-muted);margin-top:4px}
+.mrub.costume::before{content:"Costume · ";font-style:normal}
+.mcit{font-size:var(--t-md);font-variant-caps:all-small-caps;letter-spacing:.07em;color:var(--text-muted);margin-top:4px}
 .msep{height:6px}
 .mesp{border-left:2px solid var(--gold);padding:6px 0 6px 14px;margin:6px 0}
 @media (min-width:700px){
-  .mlin.par{grid-template-columns:1fr 1fr;gap:var(--s5);align-items:start}
+  .mlin.par{grid-template-columns:1fr 1fr;gap:var(--s5);align-items:start;margin-block:10px}
   .mlin.par .mp{font-size:var(--t-md);color:var(--text);border-left:var(--bw) solid var(--border);padding-left:var(--s4)}
 }
 /* Barra do polegar do Missal */
@@ -597,7 +703,6 @@ dialog.sheet .opt-row{display:flex;flex-direction:column;gap:var(--s3);padding-b
 .thumb-in .btn{flex:none;padding:.4em .75em;font-size:15px}
 @media (max-width:359px){.thumb-in{gap:5px}.thumb-in .seg button{font-size:14px}.thumb-in .btn{font-size:14px;padding:.4em .5em}}
 #v-missa{padding-bottom:calc(var(--bar) + 8px)}
-#mHoje:disabled{display:none}
 /* Paisagem baixa: barra do polegar compacta (alvos continuam de 44px) */
 @media (max-height:500px){
   .thumbbar{padding-top:2px;padding-bottom:2px}
@@ -629,6 +734,7 @@ dialog.sheet .opt-row{display:flex;flex-direction:column;gap:var(--s3);padding-b
   #v-oracoes>.stack-lg>.folio:not(.larga) .pcols.two>*+*{border-left:var(--bw) solid var(--gold);padding-left:12px;color:var(--text-muted);font-size:16px;margin-bottom:6px}
 }
 </style>
+<link rel="stylesheet" href="cartao.css">
 </head>
 <body>
 
@@ -727,6 +833,7 @@ dialog.sheet .opt-row{display:flex;flex-direction:column;gap:var(--s3);padding-b
 <script src="formacao.js"></script>
 <script src="pregacoes.js"></script>
 <script src="caminhos.js"></script>
+<script src="canto.js"></script>
 <script>
 /* =====================================================================
    SUB TUUM PRAESIDIUM — app pessoal de vida católica tradicional
@@ -1838,6 +1945,11 @@ function pintarHero(fig, id, src, alt, cred) {
   fig.innerHTML = `<img src="${src}" alt="${esc(alt)}, gravura" style="${focoCSS(id)}">`;
   if (cr) cr.innerHTML = 'Gravura: ' + creditoMin(cred);
   fig.querySelector('img').addEventListener('error', emblema);
+  const ver = document.createElement('button');
+  ver.type = 'button'; ver.className = 'ver-cobre'; ver.setAttribute('aria-label', 'Ver a gravura em tela cheia: ' + alt);
+  ver.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  ver.addEventListener('click', () => abrirVisor({ src, titulo: alt, cred, abridor: ver }));
+  fig.appendChild(ver);
 }
 /* Oração do momento, pela hora do aparelho: [quando, título, linha de apoio, destino, botão] */
 function oracaoDoMomento(now, mist, pascal) {
@@ -2008,7 +2120,7 @@ function carregarCredTempos() {
 }
 /* Miniaturas ao lado de cada mistério, só das gravuras listadas em creditos.json */
 function pintarMiniaturas() {
-  document.querySelectorAll('.myst-th[data-id]').forEach(el => {
+  document.querySelectorAll('.gal-fig[data-id]').forEach(el => {
     const id = el.dataset.id, c = CRED && CRED[id]; if (!c || el.firstChild) return;
     const im = new Image(); im.loading = 'lazy'; im.style.objectPosition = '50% ' + (FOCO[id] != null ? FOCO[id] : 30) + '%'; im.alt = el.dataset.t + ', gravura'; im.src = 'img/misterios/' + id + '.jpg';
     im.addEventListener('error', () => im.remove());
@@ -2062,7 +2174,8 @@ function pintarRezar() {
     const id = idGravura(setId, m);
     if (fig.dataset.id !== id) {
       fig.dataset.id = id;
-      fig.innerHTML = `<div class="rz-img"><img src="img/misterios/${id}.jpg" alt="${esc(ref[0])}, gravura"></div><figcaption>${creditoMin(cred)}</figcaption>`;
+      fig.innerHTML = `<div class="rz-img"><img src="img/misterios/${id}.jpg" alt="${esc(ref[0])}, gravura"><button type="button" class="ver-cobre" aria-label="Ver a gravura em tela cheia: ${esc(ref[0])}"></button></div><figcaption>${creditoMin(cred)}</figcaption>`;
+      fig.querySelector('.ver-cobre').addEventListener('click', e => abrirVisor({ src: 'img/misterios/' + id + '.jpg', titulo: ref[0], cred, abridor: e.currentTarget }));
       fig.querySelector('img').addEventListener('error', () => { fig.dataset.id = ''; fig.innerHTML = `<div class="rz-img">${EMBLEMA_SVG}</div>`; });
     }
   } else if (fig.dataset.id !== 'emblema') { fig.dataset.id = 'emblema'; fig.innerHTML = `<div class="rz-img">${EMBLEMA_SVG}</div>`; }
@@ -2080,15 +2193,48 @@ function avancarRezar() {
   if (!rez) return;
   if (!store.get('rosDica', false)) { store.set('rosDica', true); }
   const [tipo, , i, tot] = rez.passos[rez.i];
-  if (rez.i >= rez.passos.length - 1) { fecharRezar(); return; }
+  if (rez.i >= rez.passos.length - 1) { pintarFimRezar(); return; }
   if (tipo === 'ave') vibrar(i === tot && tot === 10 ? 30 : 10);
   rez.i++; pintarRezar();
 }
-function voltarRezar() { if (rez && rez.i > 0) { rez.i--; pintarRezar(); } }
-function teclaRezar(e) {
+function voltarRezar() {
   if (!rez) return;
+  if (rez.fim) { desfazerFimRezar(); return; }
+  if (rez.i > 0) { rez.i--; pintarRezar(); }
+}
+/* Página final: um fecho quieto depois da última oração. Sem contagem, sem elogio; o texto é o do próprio app (Sub tuum praesidium). */
+function pintarFimRezar() {
+  const box = $('#rezar'); if (!box || !rez || rez.fim) return;
+  rez.fim = true;
+  const o = ORACOES.subtuum, la = LANG !== 'pt' && o.la, pt = LANG !== 'la' || !o.la;
+  const f = document.createElement('div');
+  f.className = 'rz-fim'; f.id = 'rzFim';
+  f.innerHTML = `<span class="orn" aria-hidden="true">❦</span>
+    <h2 id="rzFimTit">${esc(o.t)}</h2>
+    <div class="rz-fim-txt">${la ? `<p class="la" lang="la">${esc(o.la)}</p>` : ''}${pt ? `<p>${esc(o.pt)}</p>` : ''}</div>
+    <button class="btn primario grande" type="button" id="rzHoje">Voltar ao Hoje</button>`;
+  box.appendChild(f);
+  box.querySelector('.rz-top').inert = true; box.querySelector('#rzZona').inert = true;
+  box.setAttribute('aria-label', 'Fim do terço');
+  let p0 = null;
+  f.addEventListener('pointerdown', e => { p0 = { x: e.clientX, y: e.clientY }; });
+  f.addEventListener('pointerup', e => { if (!p0) return; const dx = e.clientX - p0.x, dy = e.clientY - p0.y; p0 = null; if (dx > 60 && Math.abs(dx) > Math.abs(dy)) voltarRezar(); });
+  f.querySelector('#rzHoje').addEventListener('click', () => fecharRezar(false, () => { location.hash = '#hoje'; }));
+  f.querySelector('#rzHoje').focus({ preventScroll: true });
+}
+function desfazerFimRezar() {
+  const box = $('#rezar'); if (!box || !rez || !rez.fim) return;
+  rez.fim = false;
+  const f = box.querySelector('#rzFim'); if (f) f.remove();
+  box.querySelector('.rz-top').inert = false; box.querySelector('#rzZona').inert = false;
+  box.setAttribute('aria-label', 'Rezar o terço');
+  const z = box.querySelector('#rzZona'); if (z) z.focus({ preventScroll: true });
+}
+function teclaRezar(e) {
+  if (!rez || vis) return;
   if (e.key === 'Escape') { e.preventDefault(); fecharRezar(); return; }
   if (e.target.closest && e.target.closest('button')) return;   /* o ✕ trata a própria tecla */
+  if (rez.fim && !/^(ArrowLeft|ArrowUp|Backspace|PageUp)$/.test(e.key)) return;
   if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); avancarRezar(); }
   else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'Backspace' || e.key === 'PageUp') { e.preventDefault(); voltarRezar(); }
 }
@@ -2119,18 +2265,130 @@ function abrirRezar(setId) {
   pintarRezar(); carregarCreditos(); pedirWakeLock();
 }
 /* Voltar do Android: abrir o Rezar empurra uma entrada no histórico (mesmo hash); voltar a fecha. */
-function fecharRezar(semVoltar) {
+function fecharRezar(semVoltar, depois) {
   if (!rez) return;
   const voltar = !semVoltar && history.state && history.state.rezar;
   rez = null; soltarWakeLock();
   document.removeEventListener('keydown', teclaRezar);
   const box = $('#rezar'); if (box) box.remove();
   const wrap = document.querySelector('.wrap'); if (wrap) wrap.inert = false;
-  const b = $('#rzIni'); if (b) b.focus({ preventScroll: true });
-  if (voltar) history.back();   /* tira a entrada empurrada: nenhuma entrada morta no histórico */
+  const b = $('#rzIni'); if (b && !depois) b.focus({ preventScroll: true });
+  if (voltar) {   /* tira a entrada empurrada: nenhuma entrada morta no histórico */
+    if (depois) window.addEventListener('popstate', depois, { once: true });
+    history.back();
+  } else if (depois) depois();
 }
-window.addEventListener('popstate', () => { if (rez) fecharRezar(true); });
+window.addEventListener('popstate', () => {
+  if (popIgnorar > 0) { popIgnorar--; return; }   /* o history.back() que o próprio visor pediu */
+  if (vis) { fecharVisor(true); return; }          /* o Voltar fecha só a gravura; o Rezar continua por baixo */
+  if (rez) fecharRezar(true);
+});
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pedirWakeLock(); });
+
+/* Visor de gravuras: tela cheia sobre o passe-partout, com pinça, toque duplo e arrastar.
+   Segue o padrão do modo Rezar: abrir empurra uma entrada no histórico (mesmo hash) e o Voltar do Android a fecha. */
+let vis = null, popIgnorar = 0;
+const ZOOM_MAX = 5;
+function abrirVisor(o) {
+  if (vis || !o.src) return;
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const el = document.createElement('div');
+  el.className = 'visor'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Gravura: ' + o.titulo);
+  const mais = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>', menos = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>';
+  el.innerHTML = `<div class="vs-bar"><span class="vs-tit">${esc(o.titulo)}</span><button class="rz-x" type="button" data-vs="x" aria-label="Fechar a gravura">✕</button></div>
+    <div class="vs-palco" role="group" tabindex="0" aria-label="Gravura ampliável. Com o teclado, + e − ampliam, as setas movem e 0 volta ao tamanho inicial."><img class="vs-img" src="${esc(o.src)}" alt="${esc(o.titulo)}, gravura" draggable="false"></div>
+    <div class="vs-pe"><p class="vs-cred">${o.cred ? 'Gravura: ' + creditoCurto(o.cred) : ''}</p>
+      <div class="vs-zoom"><button class="btn" type="button" data-vs="menos" aria-label="Reduzir" disabled>${menos}</button><button class="btn" type="button" data-vs="mais" aria-label="Ampliar">${mais}</button></div></div>
+    <p class="sr" role="status" id="vsLive"></p>`;
+  document.body.appendChild(el);
+  const palco = el.querySelector('.vs-palco'), img = el.querySelector('.vs-img');
+  const bMenos = el.querySelector('[data-vs=menos]'), bMais = el.querySelector('[data-vs=mais]');
+  const wrap = document.querySelector('.wrap'), rezBox = document.getElementById('rezar');
+  const antes = { wrap: wrap && wrap.inert, rez: rezBox && rezBox.inert };
+  if (wrap) wrap.inert = true; if (rezBox) rezBox.inert = true;
+  vis = { el, antes, abridor: o.abridor || document.activeElement, voltarFoco: o.voltarFoco };
+  let sc = 1, x = 0, y = 0;
+  const limitar = () => {
+    const W = palco.clientWidth, H = palco.clientHeight, w = img.offsetWidth * sc, h = img.offsetHeight * sc;
+    const mx = Math.max(0, (w - W) / 2), my = Math.max(0, (h - H) / 2);
+    x = Math.min(mx, Math.max(-mx, x)); y = Math.min(my, Math.max(-my, y));
+  };
+  const aplicar = anim => {
+    limitar();
+    img.style.transition = anim && !reduz ? 'transform .2s var(--ease)' : 'none';
+    img.style.transform = `translate3d(${x}px,${y}px,0) scale(${sc})`;
+    bMenos.disabled = sc <= 1.001; bMais.disabled = sc >= ZOOM_MAX - 0.001;
+  };
+  /* fx, fy: ponto fixo do zoom, em relação ao centro do palco */
+  const zoomEm = (ns, fx, fy, anim) => {
+    ns = Math.min(ZOOM_MAX, Math.max(1, ns));
+    const r = ns / sc; x = fx - (fx - x) * r; y = fy - (fy - y) * r; sc = ns;
+    if (sc === 1) { x = 0; y = 0; }
+    aplicar(anim);
+    el.querySelector('#vsLive').textContent = sc === 1 ? 'Tamanho inicial' : 'Ampliada ' + sc.toFixed(1).replace('.', ',') + ' vezes';
+  };
+  const centro = () => { const r = palco.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  const pts = new Map(); let ult = null, ultToque = null, mov = 0, t0 = 0;
+  const dist = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+  const meio = () => { const [a, b] = [...pts.values()]; return [(a.x + b.x) / 2, (a.y + b.y) / 2]; };
+  palco.addEventListener('pointerdown', e => {
+    palco.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 1) { mov = 0; t0 = Date.now(); }
+    if (pts.size === 2) { ult = { d: dist(), m: meio() }; mov = 99; }
+  });
+  palco.addEventListener('pointermove', e => {
+    const p = pts.get(e.pointerId); if (!p) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; mov += Math.abs(dx) + Math.abs(dy);
+    if (pts.size === 2 && ult) {
+      const d = dist(), m = meio(), [cx, cy] = centro();
+      x += m[0] - ult.m[0]; y += m[1] - ult.m[1];
+      zoomEm(sc * d / ult.d, m[0] - cx, m[1] - cy, false); ult = { d, m };
+    } else if (pts.size === 1 && sc > 1) { x += dx; y += dy; aplicar(false); }
+  });
+  const soltar = e => {
+    if (!pts.has(e.pointerId)) return;
+    const eraUm = pts.size === 1; pts.delete(e.pointerId); ult = null;
+    if (!eraUm || e.type === 'pointercancel' || mov > 10 || Date.now() - t0 > 350) { ultToque = null; return; }
+    const agora = Date.now();
+    if (ultToque && agora - ultToque.t < 320 && Math.hypot(e.clientX - ultToque.x, e.clientY - ultToque.y) < 32) {
+      const [cx, cy] = centro(); ultToque = null;
+      if (sc > 1) zoomEm(1, 0, 0, true); else zoomEm(2.5, e.clientX - cx, e.clientY - cy, true);
+    } else ultToque = { t: agora, x: e.clientX, y: e.clientY };
+  };
+  palco.addEventListener('pointerup', soltar); palco.addEventListener('pointercancel', soltar);
+  palco.addEventListener('wheel', e => { e.preventDefault(); const [cx, cy] = centro(); zoomEm(sc * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX - cx, e.clientY - cy, false); }, { passive: false });
+  bMais.addEventListener('click', () => zoomEm(sc * 1.6, 0, 0, true));
+  bMenos.addEventListener('click', () => zoomEm(sc / 1.6, 0, 0, true));
+  el.querySelector('[data-vs=x]').addEventListener('click', () => fecharVisor());
+  vis.tecla = e => {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); fecharVisor(); return; }
+    if (e.target.closest && e.target.closest('button')) return;
+    if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomEm(sc * 1.4, 0, 0, true); }
+    else if (e.key === '-' || e.key === '_') { e.preventDefault(); zoomEm(sc / 1.4, 0, 0, true); }
+    else if (e.key === '0') { e.preventDefault(); zoomEm(1, 0, 0, true); }
+    else if (sc > 1 && /^Arrow/.test(e.key)) { e.preventDefault(); const k = 60; if (e.key === 'ArrowLeft') x += k; if (e.key === 'ArrowRight') x -= k; if (e.key === 'ArrowUp') y += k; if (e.key === 'ArrowDown') y -= k; aplicar(true); }
+  };
+  document.addEventListener('keydown', vis.tecla, true);
+  window.addEventListener('resize', aplicar.bind(null, false));
+  vis.aplicar = aplicar;
+  try { history.pushState({ visor: 1 }, ''); } catch (e) {}
+  if (!reduz) { el.classList.add('entrando'); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('entrando'))); }
+  el.querySelector('[data-vs=x]').focus({ preventScroll: true });
+}
+function fecharVisor(semVoltar) {
+  if (!vis) return;
+  const { el, antes, abridor, voltarFoco, tecla, aplicar } = vis;
+  const voltar = !semVoltar && history.state && history.state.visor;
+  vis = null;
+  document.removeEventListener('keydown', tecla, true);
+  window.removeEventListener('resize', aplicar);
+  el.remove();
+  const wrap = document.querySelector('.wrap'), rezBox = document.getElementById('rezar');
+  if (wrap) wrap.inert = !!antes.wrap; if (rezBox) rezBox.inert = !!antes.rez;
+  const alvo = abridor && abridor.isConnected ? abridor : voltarFoco && document.querySelector(voltarFoco);
+  if (alvo) alvo.focus({ preventScroll: true });
+  if (voltar) { popIgnorar++; history.back(); }
+}
 
 /* Meditação: temporizador silencioso (o estado fica aqui, então sobrevive a novo desenho da tela) */
 const MED = { dur: [10, 15, 20].includes(store.get('medDur', 15)) ? store.get('medDur', 15) : 15, fim: null, id: null, fim_ok: false };
@@ -2209,12 +2467,13 @@ function renderRosario() {
     <div class="agora col">
       <button class="btn primario" type="button" id="rzIni">Rezar o terço</button>
       <div class="seg dias" role="group" aria-label="Dia da semana" id="rosDias">${DIAS.map((d, i) => `<button type="button" data-d="${i}" class="${i === hoje ? 'hoje-d' : ''}" aria-pressed="${i === rosDia}"${i === hoje ? ` aria-label="${d} (hoje)"` : ''}>${d.slice(0, 3)}</button>`).join('')}</div>
-      <p class="small muted">Segunda e quinta: gozosos. Terça e sexta: dolorosos. Quarta, sábado e domingo: gloriosos.</p>
     </div>
     ${guiaHTML}
     <div class="aberto">
       <span class="rubrica">Os cinco mistérios</span>
-      ${set.itens.map(([t, ref, med, fruto], i) => `<div class="myst"><span class="myst-th" data-id="${idGravura(setId, i)}" data-t="${esc(t)}"></span><div class="stack" style="gap:6px"><span class="n">${['I','II','III','IV','V'][i]}</span><h3>${esc(t)}</h3><span class="ref">${esc(ref)}</span><p>${esc(med)}</p><p class="fruto">Fruto: ${esc(fruto)}</p></div></div>`).join('')}
+      <ol class="galeria" id="rosGaleria" aria-label="Gravuras dos cinco mistérios">${set.itens.map(([t], i) => `<li><button type="button" class="gal-i" data-m="${i}"><span class="gal-fig" data-id="${idGravura(setId, i)}" data-t="${esc(t)}"></span><span class="n">${['I','II','III','IV','V'][i]}</span><span class="gt">${esc(t)}</span></button></li>`).join('')}</ol>
+      <p class="small muted" id="rosNota">Segunda e quinta: gozosos. Terça e sexta: dolorosos. Quarta, sábado e domingo: gloriosos.</p>
+      ${set.itens.map(([t, ref, med, fruto], i) => `<div class="myst" id="myst-${i}"><div class="stack" style="gap:6px"><span class="n">${['I','II','III','IV','V'][i]}</span><h3>${esc(t)}</h3><span class="ref">${esc(ref)}</span><p>${esc(med)}</p><p class="fruto">Fruto: ${esc(fruto)}</p></div></div>`).join('')}
     </div>
     <div class="folio stack">
       <span class="rubrica">Do seu jeito</span>
@@ -2259,6 +2518,12 @@ function renderRosario() {
   $('#rzIni').addEventListener('click', () => abrirRezar(setId));
   $('#prefVibrar').addEventListener('change', e => store.set('vibrar', e.target.checked));
   $('#prefClausulas').addEventListener('change', e => store.set('clausulas', e.target.checked));
+  $('#rosGaleria').addEventListener('click', e => {
+    const b = e.target.closest('.gal-i'); if (!b) return;
+    const f = b.querySelector('.gal-fig'), id = f.dataset.id, c = CRED && CRED[id];
+    if (c && f.querySelector('img')) abrirVisor({ src: 'img/misterios/' + id + '.jpg', titulo: f.dataset.t, cred: c, abridor: b, voltarFoco: '.gal-i[data-m="' + b.dataset.m + '"]' });
+    else { const d = document.getElementById('myst-' + b.dataset.m); if (d) { d.setAttribute('tabindex', '-1'); d.focus({ preventScroll: true }); d.scrollIntoView({ block: 'start' }); } }
+  });
   ligarMed(); ligarDetalhes($('#rosMais'));
   document.querySelector('#v-rosario .pref').addEventListener('toggle', e => { rosPref = e.target.open; });
   carregarCreditos().then(() => {
@@ -2461,7 +2726,8 @@ function completasHTML(d, lang) {
   const fim = a
     ? `<h3 class="par-h">Antífona mariana: ${esc(a.t)}</h3><p class="par-r">Hoje (${esc(tp.nome)}). ${esc(a.quando)}.</p>${parHTML(a.rows, lang)}`
     : '<h3 class="par-h">Antífona mariana</h3><p class="par-r">Da Quinta-feira Santa ao Sábado Santo não se reza antífona mariana.</p>';
-  return parHTML(d.completas.rows, lang, { laus }) + fim +
+  const canto = typeof cantoDet === 'function' ? cantoDet : () => '';   /* canto.js: partitura recolhível */
+  return parHTML(d.completas.rows, lang, { laus }) + canto('te-lucis') + fim + (mk ? canto(mk.replace(/-.*/, '')) : '') +
     '<p class="par-r">A antífona final troca conforme o tempo: Alma Redemptoris (do Advento às Vésperas de 2 de fevereiro), Ave, Regina caelorum (das Completas de 2 de fevereiro até a Quarta-feira Santa), Regina caeli (Tempo Pascal) e Salve, Regina (o resto do ano).</p>';
 }
 const JACULATORIAS = ['Jesus, Maria, José.', 'Ó Maria concebida sem pecado, rogai por nós que recorremos a vós.', 'Sagrado Coração de Jesus, eu confio em vós.', 'Meu Jesus, misericórdia.',
@@ -2480,13 +2746,14 @@ function ligarDetalhes(el) {
 }
 
 function renderOracoes() {
+  if (novArg[0] === 'canto' && typeof cantoPagina === 'function') return cantoPagina($('#v-oracoes'));   /* #oracoes/canto: partituras (canto.js) */
   const L = diaLiturgico(HOJE()), pascal = L.tempo.id === 'pascoa' || L.tempo.id === 'pentecostes';
   const sep = '<div class="fio" aria-hidden="true"><span>✠</span></div>';
   $('#v-oracoes').innerHTML = `
   <div class="stack-lg">
     <div class="stack"><span class="rubrica">Orações</span><h1>O ritmo do dia</h1>
       <nav class="saltos" id="orSaltos" aria-label="Ir para">${[['manha', 'Manhã'], ['angelus', pascal ? 'Regina Caeli' : 'Angelus'], ['noite', 'Noite'], ['completas', 'Completas'], ['ladainhas', 'Ladainhas'], ['mesa', 'Bênção da mesa'], ['jaculatorias', 'Jaculatórias']].map(([v, l]) => `<button type="button" data-ir="${v}">${l}</button>`).join('')}</nav>
-      ${segLang('langOr')}</div>
+      ${segLang('langOr')}<a class="alvo" href="#oracoes/canto">Partituras do canto gregoriano ›</a></div>
     <div class="folio stack-lg" id="or-manha"><span class="rubrica">Manhã</span>${oracaoHTML('sinal')}${sep}${oracaoHTML('oferecimento')}${sep}${oracaoHTML('subtuum')}</div>
     <div class="folio stack-lg" id="or-angelus"><span class="rubrica">6h, 12h e 18h</span>${oracaoHTML(pascal ? 'reginacaeli' : 'angelus')}
       <p class="small muted">${pascal ? 'No Tempo Pascal reza-se o Regina Caeli em lugar do Angelus.' : 'Do domingo da Páscoa até o sábado depois de Pentecostes, reza-se o Regina Caeli.'}</p></div>
@@ -3044,7 +3311,8 @@ function rota() {
   diaDaTela = iso(HOJE());
   const corDia = diaLiturgico(HOJE()).cor;   /* a cor litúrgica de hoje tinge o app inteiro */
   if (document.documentElement.dataset.cor !== corDia) { document.documentElement.dataset.cor = corDia; aplicarTema(store.get('tema', 'auto'), false); }
-  fecharRezar(true);
+  fecharVisor(true); fecharRezar(true);
+  { const tp = document.querySelector('.top'); if (tp) tp.removeAttribute('data-cor'); }   /* a Missa de outro dia tinge a faixa só dentro dela */
   if (typeof fecharViaSacra === 'function') fecharViaSacra(true);   /* caminhos.js */
   let h = (location.hash || '#hoje').slice(1);
   [h, ...novArg] = h.split('/');
@@ -3052,14 +3320,35 @@ function rota() {
   if (h === 'pureza') { store.set('consParte', 'pureza'); history.replaceState(null, '', '#consciencia'); h = 'consciencia'; }   /* rota antiga */
   const v = Object.prototype.hasOwnProperty.call(VIEWS, h) ? h : 'hoje';   /* #constructor, #__proto__ etc. caem em Hoje */
   if (v !== 'consciencia') { veuAberto = false; exMarcas.clear(); }
-  document.querySelectorAll('.view').forEach(s => { s.hidden = s.id !== 'v-' + v; });
-  document.querySelectorAll('.bottombar a, #maisSheet a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
-  $('#maisBtn').setAttribute('aria-current', MAIS.includes(v) ? 'page' : 'false');
-  const sheet = $('#maisSheet'); if (sheet.open) sheet.close();
-  VIEWS[v]();
-  if (vistaAtual !== null && vistaAtual !== v) window.scrollTo(0, 0);
+  const mudou = vistaAtual !== null && vistaAtual !== v, args = novArg, antes = vistaAtual;
+  const trocar = () => {
+    novArg = args;
+    document.querySelectorAll('.view').forEach(s => { s.hidden = s.id !== 'v-' + v; });
+    document.querySelectorAll('.bottombar a, #maisSheet a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
+    $('#maisBtn').setAttribute('aria-current', MAIS.includes(v) ? 'page' : 'false');
+    const sheet = $('#maisSheet'); if (sheet.open) sheet.close();
+    VIEWS[v]();
+    if (mudou) window.scrollTo(0, 0);
+  };
   vistaAtual = v;
+  if (vtAtual) { try { vtAtual.skipTransition(); } catch (e) {} vtAtual = null; }
+  if (!mudou || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { trocar(); return; }
+  /* Transição entre abas: só o conteúdo da aba (primeiro filho da vista) ganha nome, para as barras fixas ficarem quietas. */
+  const raiz = document.documentElement, miolo = el => el && el.querySelector(':scope > :first-child');
+  const velho = miolo(document.querySelector('.view:not([hidden])'));
+  if (velho) velho.style.viewTransitionName = 'vista';
+  raiz.classList.toggle('vt-abrir', antes === 'hoje' && v === 'missa');
+  let novo = null;
+  const t = vtAtual = document.startViewTransition(() => {
+    trocar();
+    if (velho) velho.style.viewTransitionName = '';
+    novo = miolo(document.getElementById('v-' + v));
+    if (novo) novo.style.viewTransitionName = 'vista';
+  });
+  const limpar = () => { if (velho) velho.style.viewTransitionName = ''; if (novo) novo.style.viewTransitionName = ''; raiz.classList.remove('vt-abrir'); if (vtAtual === t) vtAtual = null; };
+  t.finished.then(limpar, limpar);
 }
+let vtAtual = null;
 
 /* Botão de tema: Automático -> Dia -> Vigília */
 (function () {
@@ -3098,7 +3387,7 @@ function rota() {
 
 /* Imagem opcional: se existir img/imaculada.jpg (uma pintura em domínio público), ela substitui o emblema no frontispício. */
 const IMG_IMACULADA = 'img/imaculada.jpg';
-const APP_VERSAO = 'stp-v27';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
+const APP_VERSAO = 'stp-v31';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
 let imgImaculadaOk = null;
 /* A sonda gerava um 404 a cada carregamento: o resultado negativo fica em store ('imgImaculada') junto com a versão do app e só é refeito depois de uma atualização. */
 (function () {
@@ -3152,5 +3441,6 @@ document.addEventListener('visibilitychange', () => {
 });
 rota();
 </script>
+<script src="cartao.js"></script>
 </body>
 </html>

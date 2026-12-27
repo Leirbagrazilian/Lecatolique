@@ -1,0 +1,218 @@
+/* Canto gregoriano (notação quadrada) — partituras de data/canto.json desenhadas pelo exsurge (vendor/exsurge.min.js, MIT).
+   Carregado antes do script principal; só declarações. O desenhador (≈310 KB) só é baixado quando a primeira partitura aparece na tela.
+   Uso por outras telas (ganchos mínimos):
+     cantoDet(id)          → HTML de um bloco recolhível "Partitura" (usa detHTML) para a peça `id` de canto.json
+     cantoPagina(el)       → desenha a página #oracoes/canto (todas as partituras) dentro de `el`
+   Tudo o resto é automático: um MutationObserver acha os `.canto-box` que entram na página e um IntersectionObserver só
+   desenha os que estão visíveis (um bloco recolhível fechado não tem caixa, então não é desenhado até abrir).
+   Regras (ver CLAUDE.md, "Canto"): GABC copiado sem alterações da fonte e nunca escrito de memória; sem áudio. */
+(function () {
+  'use strict';
+  const NS_JS = 'vendor/exsurge.min.js', NS_DADOS = 'data/canto.json';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* ---- Texto latino da partitura: tira cabeçalho, notas, marcas de GABC, números de estrofe e sinais de edição ---- */
+  function cantoTexto(gabc) {
+    const corpo = String(gabc).split('%%').slice(1).join('%%');
+    return corpo
+      .replace(/<i>[^<]*<\/i>/gi, '')              /* rubricas em itálico (Ps. 50, iij., Repetitur Ant.): não são texto cantado */
+      .replace(/\([^)]*\)/g, '')                   /* notas */
+      .replace(/<\/?[a-z][a-z0-9-]*>/gi, '')       /* <sc>, <sp>, <i>, <nlba>… */
+      .replace(/\{([^}]*)\}/g, '$1')               /* {ia}: sílabas sob outra marca, o texto conta */
+      .replace(/[*^_~`]/g, '')
+      .replace(/\s*\n\s*/g, '\n')
+      .split('\n').map(l => l.replace(/^\s*\d+\.\s*/, '').replace(/\s+/g, ' ').trim()).filter(Boolean)
+      .join('\n');
+  }
+  /* Texto dividido em sílabas → palavras: o GABC separa as sílabas com ")" "(" e espaços; ao tirar as notas, as sílabas de uma
+     palavra ficam coladas ("Sal" + "ve," → "Salve,"), e as palavras ficam separadas por espaço. */
+
+  /* ---- Dados ---- */
+  let DADOS = null, dadosPromessa = null;
+  function cantoDados() {
+    if (DADOS) return Promise.resolve(DADOS);
+    if (!dadosPromessa) dadosPromessa = fetch(NS_DADOS).then(r => { if (!r.ok) throw new Error('canto: ' + r.status); return r.json(); })
+      .then(d => (DADOS = d)).catch(e => { dadosPromessa = null; throw e; });
+    return dadosPromessa;
+  }
+
+  /* ---- Desenhador (carregado sob demanda) ---- */
+  let libPromessa = null;
+  function carregarLib() {
+    if (typeof exsurge !== 'undefined') return Promise.resolve();
+    if (!libPromessa) libPromessa = new Promise((ok, erro) => {
+      const s = document.createElement('script');
+      s.src = NS_JS; s.async = true;
+      s.onload = () => (typeof exsurge !== 'undefined' ? ok() : erro(new Error('exsurge ausente')));
+      s.onerror = () => { libPromessa = null; s.remove(); erro(new Error('exsurge: falha ao carregar')); };
+      document.head.appendChild(s);
+    });
+    return libPromessa;
+  }
+  const fontes = () => (document.fonts && document.fonts.load
+    ? Promise.race([Promise.all([document.fonts.load("17px 'EB Garamond'"), document.fonts.load("italic 17px 'EB Garamond'"), document.fonts.load("600 40px 'Cormorant Garamond'")]).catch(() => {}), new Promise(r => setTimeout(r, 2500))])
+    : Promise.resolve());
+
+  /* ---- Estilo (injetado uma vez; só tokens do app, nenhuma cor solta) ---- */
+  function estilo() {
+    if (document.getElementById('canto-css')) return;
+    const s = document.createElement('style'); s.id = 'canto-css';
+    s.textContent = `
+.canto-box{position:relative;min-height:56px;max-width:100%}
+.canto-fig{display:block;width:100%;color:var(--text,inherit)}
+.canto-fig svg use{fill:var(--text,currentColor)}
+.canto-fig .DoClef use,.canto-fig .FaClef use{fill:var(--text-accent,#8B1E24)}
+.canto-fig svg{display:block;margin-left:6px;width:calc(100% - 6px);height:auto;overflow:visible}   /* 6px = RECUO: a clave sai um pouco à esquerda do quadro */
+.canto-fig svg text{font-family:'EB Garamond',Georgia,serif}
+.canto-txt{white-space:pre-line;font-size:var(--t-base,17px);line-height:1.5;margin:0;color:var(--text,inherit)}
+.canto-nota{font-size:var(--t-sm,14px);color:var(--text-muted,inherit);margin:var(--s2,8px) 0 0}
+.canto-cred{font-size:var(--t-sm,14px);color:var(--text-muted,inherit);margin:var(--s3,12px) 0 0;line-height:1.45}
+.canto-cred a{overflow-wrap:anywhere}
+.canto-pagina .canto-lista{display:grid;align-items:start;gap:var(--s4,16px);margin:0;padding:0;list-style:none}
+.canto-pag-t{display:flex;flex-direction:column;gap:2px;margin:0 0 var(--s3,12px)}
+.canto-pag-t .canto-q{font-size:var(--t-sm,14px);color:var(--text-muted,inherit)}
+@media (min-width:768px){.canto-pagina .canto-lista{grid-template-columns:1fr 1fr}.canto-pagina .canto-lista>.larga{grid-column:1/-1}}
+`;
+    document.head.appendChild(s);
+  }
+
+  /* ---- Cores do tema atual (lidas dos tokens; o desenhador só aceita valores literais) ---- */
+  function cores(el) {
+    const cs = getComputedStyle(el), rs = getComputedStyle(document.documentElement);
+    const v = (...nomes) => { for (const n of nomes) { const x = rs.getPropertyValue(n).trim(); if (x) return x; } return ''; };
+    return { tinta: cs.color || '#000', rubrica: v('--text-accent', '--rubric') || '#8B1E24' };
+  }
+
+  /* ---- Desenho de uma partitura numa caixa ---- */
+  /* tamanho-base do desenhador: a letra sai com 0,9 desse valor (18 px em telas largas, 16,5 px em 320; nunca abaixo de 13) */
+const TAMANHO = w => (w < 360 ? 18.4 : 20), ESCALA_NOTAS = 1.2, MARGEM = 18, RECUO = 6;   /* MARGEM: folga à direita para o custos no fim da linha */
+  function desenhar(box) {
+    const peca = box._peca; if (!peca) return Promise.resolve();
+    const fig = box.querySelector('.canto-fig'), largura = Math.floor(fig.clientWidth);
+    if (largura < 120) return Promise.resolve();   /* fechado ou ainda sem caixa */
+    const cor = cores(fig), chave = largura + '|' + cor.tinta + '|' + cor.rubrica;
+    if (box._chave === chave) return Promise.resolve();
+    const ficha = ++box._ficha;
+    return carregarLib().then(fontes).then(() => new Promise((ok, erro) => {
+      if (ficha !== box._ficha) return ok();
+      const fs = TAMANHO(largura), ctxt = new exsurge.ChantContext();
+      ctxt.textColor = cor.tinta;
+      ctxt.setFont("'EB Garamond', Georgia, serif", fs);
+      ctxt.setRubricColor(cor.rubrica);
+      /* <sc>l</sc> (Alma Redemptoris): o desenhador encolhe a versalete; aqui ela fica do tamanho da letra, em maiúscula, como nas sílabas capitais de TE lucis */
+      ctxt.fontStyleDictionary.sc = { 'font-variant': 'normal', 'text-transform': 'uppercase' };
+      ctxt.neumeLineColor = cor.tinta;
+      ctxt.dividerLineColor = cor.tinta;
+      ctxt.staffLineColor = cor.rubrica;
+      ctxt.negativeFillColor = 'transparent';
+      ctxt.textStyles.dropCap.color = cor.rubrica;
+      ctxt.textStyles.dropCap.size = Math.round(fs * 2.6);
+      ctxt.noteIdPrefix = 'cn' + (box._id || 0) + '-';
+      ctxt.glyphIdPrefix = 'cg' + (box._id || 0) + '-';
+      ctxt.setGlyphScaling(ctxt.glyphScaling * ESCALA_NOTAS);
+      const mapas = exsurge.Gabc.createMappingsFromSource(ctxt, peca.gabc);
+      const score = new exsurge.ChantScore(ctxt, mapas, true);
+      score.performLayout(ctxt);
+      score.layoutChantLines(ctxt, largura - MARGEM - RECUO, () => {
+        try {
+          if (ficha !== box._ficha) return ok();
+          const svg = score.createSvg(ctxt);
+          fig.innerHTML = typeof svg === 'string' ? svg : '';
+          const el = fig.querySelector('svg');
+          if (!el) throw new Error('svg vazio');
+          el.removeAttribute('width'); el.removeAttribute('height');
+          /* o custos do fim da linha cai logo depois da largura de layout: alarga o quadro e a pauta pela folga reservada */
+          const vb = (el.getAttribute('viewBox') || '').split(/\s+/).map(Number);
+          if (vb.length === 4 && vb[2] > 0) { vb[2] += MARGEM; el.setAttribute('viewBox', vb.join(' ')); el.querySelectorAll('line.staffLine').forEach(l => l.setAttribute('x2', vb[2])); }
+          /* depois da capitular o desenhador põe um hífen ("A-ve"); nos livros a capitular se junta à sílaba sem hífen */
+          const l1 = el.querySelector('.chantLine .lyric'), ts = l1 && l1.querySelectorAll('tspan');
+          if (ts && ts.length > 1 && ts[0].textContent === '' && ts[1].textContent === '-' && el.querySelector('.chantLine .dropCap')) ts[1].textContent = '';
+          el.setAttribute('aria-hidden', 'true'); el.setAttribute('focusable', 'false');
+          fig.setAttribute('role', 'img');
+          fig.setAttribute('aria-label', 'Partitura em notação quadrada: ' + peca.titulo + '. Texto latino: ' + cantoTexto(peca.gabc).replace(/\n+/g, ' '));
+          const t = box.querySelector('.canto-txt'); if (t) t.remove();
+          const n = box.querySelector('.canto-nota'); if (n) n.remove();
+          box.removeAttribute('aria-busy'); box._chave = chave;
+          ok();
+        } catch (e) { erro(e); }
+      });
+    })).catch(() => falha(box));
+  }
+  function falha(box) {
+    if (box._ficha === undefined || box._morta) return;
+    box.removeAttribute('aria-busy');
+    if (!box.querySelector('.canto-nota') && !box.querySelector('svg')) box.insertAdjacentHTML('beforeend', '<p class="canto-nota">Não foi possível desenhar a partitura agora (o texto vai acima). Abra o app uma vez com internet para guardar o desenhador no aparelho.</p>');
+  }
+
+  /* ---- Observadores: acham as caixas, desenham as visíveis, redesenham quando a largura ou o tema mudam ---- */
+  let contador = 0, io = null, ro = null, mo = null, temaMo = null;
+  function ligar(box) {
+    if (box._ficha !== undefined) return;
+    box._ficha = 0; box._id = ++contador;
+    cantoDados().then(d => {
+      const p = d.pecas.find(x => x.id === box.dataset.canto);
+      if (!p) { falha(box); return; }
+      box._peca = p;
+      const fig = box.querySelector('.canto-fig');
+      if (!box.querySelector('.canto-txt')) fig.insertAdjacentHTML('beforebegin', `<p class="canto-txt">${esc(cantoTexto(p.gabc))}</p>`);
+      io.observe(box); ro.observe(box.querySelector('.canto-fig'));
+    }).catch(() => falha(box));
+  }
+  function varrer(raiz) {
+    if (!raiz || raiz.nodeType !== 1) return;
+    if (raiz.matches && raiz.matches('.canto-box')) ligar(raiz);
+    if (raiz.querySelectorAll) raiz.querySelectorAll('.canto-box').forEach(ligar);
+  }
+  function iniciar() {
+    if (io || typeof IntersectionObserver === 'undefined') return;
+    estilo();
+    io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) desenhar(e.target); }), { rootMargin: '200px 0px' });
+    ro = new ResizeObserver(es => es.forEach(e => {
+      const box = e.target.closest('.canto-box'); if (!box || !box._peca) return;
+      clearTimeout(box._t); box._t = setTimeout(() => desenhar(box), 120);
+    }));
+    mo = new MutationObserver(ms => ms.forEach(m => { m.addedNodes.forEach(varrer); m.removedNodes.forEach(n => { if (n.querySelectorAll) n.querySelectorAll('.canto-box').forEach(b => { b._morta = true; io.unobserve(b); const f = b.querySelector('.canto-fig'); if (f) ro.unobserve(f); }); }); }));
+    mo.observe(document.body, { childList: true, subtree: true });
+    const retema = () => document.querySelectorAll('.canto-box').forEach(b => { if (b._peca && !b._morta) { b._chave = null; clearTimeout(b._t); b._t = setTimeout(() => desenhar(b), 60); } });
+    temaMo = new MutationObserver(retema); temaMo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-cor'] });
+    if (window.matchMedia) { const q = matchMedia('(prefers-color-scheme: dark)'); (q.addEventListener ? q.addEventListener.bind(q, 'change') : q.addListener.bind(q))(retema); }
+    varrer(document.body);
+  }
+
+  /* ---- HTML dos ganchos ---- */
+  function caixaHTML(id) { return `<div class="canto-box" data-canto="${esc(id)}" aria-busy="true"><div class="canto-fig"></div></div>`; }
+  function credito(p) {
+    return `<p class="canto-cred">${esc(p.livro ? 'Fonte da melodia: ' + p.livro.replace(/\s*&\s*/g, '; ') + '.' : '')} Partitura (GABC) de <a href="${esc(p.url)}" rel="noopener" target="_blank">${esc(p.fonte)}</a>, transcrição de ${esc(p.transcritor || 'autor não informado')}. Licença: ${esc(p.licenca)}. Desenhada pelo exsurge (MIT).</p>`;
+  }
+  /* Bloco recolhível "Partitura". Os créditos entram quando a peça é carregada (credito()), com o conteúdo do bloco. */
+  function cantoDet(id, rotulo) {
+    iniciar();
+    const corpo = caixaHTML(id) + `<div class="canto-creditos" data-canto-cred="${esc(id)}"></div>`;
+    const html = typeof detHTML === 'function' ? detHTML('canto-' + id, rotulo || 'Partitura', corpo)
+      : `<details class="det"><summary>${esc(rotulo || 'Partitura')}</summary><div class="det-corpo">${corpo}</div></details>`;
+    cantoDados().then(d => { const p = d.pecas.find(x => x.id === id); if (p) preencherCred(id, p); }).catch(() => {});
+    return html;
+  }
+  function preencherCred(id, p) {
+    const poe = () => document.querySelectorAll('[data-canto-cred="' + id + '"]').forEach(el => { if (!el.firstChild) el.innerHTML = credito(p); });
+    poe(); setTimeout(poe, 0); requestAnimationFrame(poe);
+  }
+
+  /* ---- Página #oracoes/canto ---- */
+  function cantoPagina(el) {
+    iniciar();
+    el.innerHTML = `<div class="stack-lg canto-pagina">
+      <div class="stack"><a class="alvo" href="#oracoes">‹ Orações</a><span class="rubrica">Canto gregoriano</span><h1>Partituras</h1>
+        <p class="small muted">Melodias em notação quadrada, para acompanhar com os olhos o texto que o app já traz. Sem áudio. Os textos latinos seguem as fontes citadas; a tradução fica nas Orações.</p></div>
+      <div id="cantoLista" class="canto-lista" role="list"><div class="folio">${typeof esqueletoHTML === 'function' ? esqueletoHTML(4) : ''}</div></div></div>`;
+    cantoDados().then(d => {
+      const alvo = el.querySelector('#cantoLista'); if (!alvo || !alvo.isConnected) return;
+      alvo.innerHTML = d.pecas.map(p => `<div class="folio stack${p.gabc.length > 2500 ? ' larga' : ''}" role="listitem" id="canto-${esc(p.id)}">
+        <div class="canto-pag-t"><span class="rubrica">${esc(p.titulo)}</span><span class="canto-q">${esc(p.quando)}${p.modo ? ' · modo ' + esc(p.modo) : ''}</span></div>
+        ${caixaHTML(p.id)}${credito(p)}</div>`).join('');
+    }).catch(() => { const a = el.querySelector('#cantoLista'); if (a) a.innerHTML = '<p class="small muted">Não foi possível carregar as partituras. Abra o app uma vez com internet para guardá-las no aparelho.</p>'; });
+  }
+
+  if (typeof window !== 'undefined') { window.cantoDet = cantoDet; window.cantoPagina = cantoPagina; window.cantoTexto = cantoTexto; }
+  if (typeof module !== 'undefined' && module.exports) module.exports = { cantoTexto };
+})();
