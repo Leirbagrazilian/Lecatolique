@@ -302,7 +302,11 @@ Partituras em notação quadrada, só para os olhos (**sem áudio**). Fica em ar
    - A chave da API **nunca** vai no front-end: usar um pequeno servidor ou função serverless.
 9. **Missa nova (Novus Ordo, rito romano)** — pedido do Gabriel para o futuro, ainda não começado: uma aba **dentro do Missal**, ao lado da de 1962, em latim.
    Separar bem os dois (calendário, leituras e textos próprios; nada de misturar com os dados de 1962) e manter o tom do princípio 3.
-   Antes de escrever, verificar os direitos dos textos: o repositório é público, e a edição latina e a tradução da CNBB podem ter direitos reservados.
+   O Gabriel quer latim com português ao lado e prefere a edição da **Paulus**. Pesquisa de 27/12/2026 (só resultados de busca; as páginas do Vaticano e da Paulus não abriram daqui, conferir antes de usar):
+   - *Missal Dominical* e *Missal Cotidiano — Missal da Assembleia Cristã* (Paulus) são em português. A *Liturgia Dominical* (Paulus, 2025, `deg.paulus.com.br/7609.pdf`) substitui o Dominical **sem os textos do Missal Romano**, que ficaram exclusivos das Edições CNBB, e com leituras da Nova Bíblia Pastoral.
+   - Direitos: a Santa Sé detém os da edição típica latina, com licença também para publicar na internet (decreto de 22/10/2021 sobre o cân. 838); a tradução oficial é da CNBB (3ª edição, obrigatória desde o Advento de 2023). **Não copiar nenhum dos dois para o repositório público.**
+   - Dá para fazer sem licença: calendário (biblioteca `romcal`, MIT, com pacote `@romcal/calendar.brazil`, ainda em versão alfa), referências das leituras, estrutura da Missa e as partes anteriores a 1969 que o app já tem em latim e português (Kyrie, Glória, Credo, Sanctus, Pater, Agnus e o Cânon Romano, atento ao que mudou em 1969).
+   - Precisa de autorização: Orações Eucarísticas II a IV, orações próprias novas e a tradução oficial. Pedir às Edições CNBB e à Libreria Editrice Vaticana.
 
 ---
 
