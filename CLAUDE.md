@@ -300,6 +300,9 @@ Partituras em notação quadrada, só para os olhos (**sem áudio**). Fica em ar
      disciplina tradicional (1917) e manda questões de consciência ao confessor;
    - conferir parâmetros e preços atuais em https://docs.claude.com antes de implementar.
    - A chave da API **nunca** vai no front-end: usar um pequeno servidor ou função serverless.
+9. **Missa nova (Novus Ordo, rito romano)** — pedido do Gabriel para o futuro, ainda não começado: uma aba **dentro do Missal**, ao lado da de 1962, em latim.
+   Separar bem os dois (calendário, leituras e textos próprios; nada de misturar com os dados de 1962) e manter o tom do princípio 3.
+   Antes de escrever, verificar os direitos dos textos: o repositório é público, e a edição latina e a tradução da CNBB podem ter direitos reservados.
 
 ---
 
