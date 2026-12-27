@@ -54,7 +54,8 @@ qui_pt = ORD['fixos']['or:Qui tecum'][0]
 resp_pt = PT_TEMP = ler('data/missal/pt-tempora.json')['Quad6-3']['Super populum'][2]
 
 # ---- Estações ----
-# (n, título, origem, referência, nota, meditação, fruto, nº do terceto do Stabat Mater)
+# (n, título, origem, referência, nota, meditação, fruto, nº do terceto do Stabat Mater: estação N = estrofe N,
+# como na Via crucis de San Polo, Veneza, séc. XVIII, archive.org/details/viacrucisnovella00leon)
 E = [
 (1, 'Jesus é condenado à morte', 'evangelho', 'Mt 27,22-26; Jo 19,13-16', '',
  'Pilatos reconhece que não encontra culpa em Jesus e, por medo da multidão, entrega o inocente para ser crucificado. O Senhor não se defende com palavras de poder: cala-se e aceita. Diante do tribunal dos homens, quem é justo parece vencido; diante de Deus, é o contrário. Quantas vezes cedemos ao que dizem os outros, quando a consciência pede firmeza? Peçamos a graça de preferir a verdade ao aplauso, ainda que custe.',
@@ -67,37 +68,37 @@ E = [
  'Recomeçar sem desanimar.', 3),
 (4, 'Jesus encontra sua Mãe', 'tradicao', '', 'O encontro no caminho vem da tradição piedosa; o Evangelho mostra Maria junto à Cruz (Jo 19,25).',
  'A tradição recorda o encontro de Jesus com a sua Mãe no caminho. O Evangelho a mostra junto à Cruz, e ali se cumpre o que Simeão anunciara: uma espada atravessaria a sua alma (Lc 2,35). Maria não impede nada nem se afasta: caminha com o Filho em silêncio. Aprendamos dela a fidelidade que permanece quando já não há o que dizer, e a oferecer a Deus as dores de quem amamos.',
- 'Permanecer fiel junto a quem sofre.', 5),
+ 'Permanecer fiel junto a quem sofre.', 4),
 (5, 'Simão de Cirene ajuda Jesus a levar a Cruz', 'evangelho', 'Mt 27,32; Mc 15,21; Lc 23,26', '',
  'Os soldados obrigam um homem que voltava do campo, Simão de Cirene, a levar a Cruz atrás de Jesus. Ele não se ofereceu: foi requisitado. Muitas vezes a cruz chega assim, sem ser escolhida, pela mão dos outros. Ao carregá-la atrás do Senhor, fez o que Ele pede a quem quer segui-lo. Aceitemos com boa vontade os encargos que não pedimos e ajudemos quem anda curvado pelo peso.',
- 'Ajudar sem esperar agradecimento.', 6),
+ 'Ajudar sem esperar agradecimento.', 5),
 (6, 'Verônica enxuga o rosto de Jesus', 'tradicao', '', 'O gesto de Verônica vem da tradição piedosa; o Evangelho não o narra.',
  'Uma antiga tradição fala de uma mulher que, abrindo caminho entre a multidão, enxugou o rosto ferido de Jesus. O Evangelho não a nomeia, e a Igreja guarda o gesto como sinal: um ato pequeno de compaixão, feito sem medo do que dirão. O Senhor se deixa tocar pela nossa ternura. Cada gesto de caridade a quem sofre chega até Ele. Peçamos olhos atentos para quem precisa de consolo ao nosso lado.',
- 'Consolar com gestos simples.', 10),
+ 'Consolar com gestos simples.', 6),
 (7, 'Jesus cai pela segunda vez', 'tradicao', '', 'A segunda queda vem da tradição piedosa; o Evangelho não a narra.',
  'Segundo a tradição, Jesus cai outra vez. O caminho é longo, a Cruz pesa, e Ele já está sem forças. Nada disso o faz largar a obra que o Pai lhe deu. Há quedas que parecem se repetir, e a vontade fraqueja. Lembremo-nos de que o Senhor, que caiu sob o peso da Cruz e nunca em culpa, conhece a nossa fraqueza e nos ajuda a levantar. Perseverar não é nunca falhar, mas nunca deixar de recomeçar, com confiança e com a ajuda dos sacramentos.',
  'Perseverar apesar das quedas.', 7),
 (8, 'Jesus consola as mulheres de Jerusalém', 'evangelho', 'Lc 23,27-31', '',
  'Uma grande multidão seguia Jesus, e mulheres choravam por Ele. O Senhor se volta e as exorta a chorar por si mesmas e por seus filhos. Mesmo a caminho da morte, pensa nelas e na salvação delas. A compaixão é boa, mas Ele a conduz mais fundo, até a conversão. Peçamos lágrimas sinceras pelas nossas faltas e pelas almas que se afastam de Deus, mais do que emoções passageiras.',
- 'Converter-se de coração.', 13),
+ 'Converter-se de coração.', 8),
 (9, 'Jesus cai pela terceira vez', 'tradicao', '', 'A terceira queda vem da tradição piedosa; o Evangelho não a narra.',
  'A tradição recorda uma terceira queda, já perto do Calvário. É a mais dura: o corpo quase não obedece. E, no entanto, Jesus se levanta e chega ao fim. Há momentos em que o cansaço é tanto que parece impossível continuar. Ele conhece esse ponto e sustenta quem o chama. Quando faltarem as forças, pedir ajuda já é um passo: uma Ave-Maria, o nome de Jesus, e recomeçar.',
- 'Pedir ajuda a Deus quando faltam as forças.', 12),
+ 'Pedir ajuda a Deus quando faltam as forças.', 9),
 (10, 'Jesus é despojado das vestes', 'evangelho', 'Mt 27,33-35; Jo 19,23-24', '',
  'Chegados ao Calvário, os soldados despojam Jesus das vestes e as repartem, lançando sortes sobre a túnica sem costura. O Senhor é privado de tudo, até da honra aos olhos dos homens. Aceita a humilhação para nos revestir de graça. Peçamos o desapego dos bens, da fama e do juízo alheio, e o pudor que guarda o corpo e a alma como coisas sagradas, templo de Deus.',
- 'Desapegar-se do que passa.', 11),
+ 'Desapegar-se do que passa.', 10),
 (11, 'Jesus é pregado na Cruz', 'evangelho', 'Lc 23,33-34; Jo 19,18', '',
  'Jesus é estendido sobre a Cruz e pregado, entre dois malfeitores. Do alto, em vez de maldição, pede ao Pai que perdoe os que o crucificam, porque não sabem o que fazem. É o ápice da obediência e do amor. Ao pé da Cruz aprende-se o que é perdoar de verdade. Peçamos a graça de perdoar a quem nos ofendeu, sem esperar que nos peça perdão, e de rezar por essa pessoa.',
- 'Perdoar de coração.', 16),
+ 'Perdoar de coração.', 11),
 (12, 'Jesus morre na Cruz', 'evangelho', 'Lc 23,44-46; Jo 19,28-30', 'Neste ponto costuma-se ajoelhar e fazer um momento de silêncio.',
  'Do meio-dia às três da tarde, as trevas cobrem a terra. Jesus entrega o espírito ao Pai e morre; o centurião, ao ver como Ele expirou, reconhece nele um justo. Naquele madeiro foi paga a nossa dívida. De joelhos, agradeçamos. Peçamos a graça de uma boa morte e de viver cada dia como quem pertence a Cristo, que nos amou e se entregou por nós.',
- 'Agradecer e viver para Cristo.', 14),
+ 'Agradecer e viver para Cristo.', 12),
 (13, 'Jesus é descido da Cruz e entregue à sua Mãe', 'evangelho', 'Mt 27,57-59; Jo 19,38-40', 'Que Maria tenha recebido o corpo do Filho nos braços é imagem da tradição piedosa.',
  'José de Arimateia pede o corpo a Pilatos e, com Nicodemos, o desce da Cruz. A tradição piedosa imagina Maria a receber nos braços o Filho morto. A espada anunciada por Simeão chegou ao fim. Ela não se revolta: guarda em silêncio a esperança. Peçamos a Nossa Senhora que nos ensine a acolher Jesus com reverência, na Comunhão e nos que sofrem, e a confiar nele até na hora mais escura.',
- 'Acolher Jesus com reverência.', 4),
+ 'Acolher Jesus com reverência.', 13),
 (14, 'Jesus é sepultado', 'evangelho', 'Mt 27,59-60; Jo 19,41-42', '',
  'O corpo de Jesus é envolto em panos, com aromas, e posto num sepulcro novo, onde ninguém ainda fora sepultado; uma grande pedra o fecha. Parece o fim, mas a semente lançada à terra dará fruto. O Sábado Santo é a vigília da esperança. Ao terminar, peçamos a graça de morrer para o pecado a fim de ressuscitar com Cristo, e guardemos o coração em silêncio, à espera.',
- 'Esperar em silêncio a Ressurreição.', 19),
+ 'Esperar em silêncio a Ressurreição.', 14),
 ]
 
 estacoes = []
@@ -107,7 +108,7 @@ for n, titulo, origem, ref, nota, med, fruto, ter in E:
         'estrofe': {'n': ter, 'la': tercetos[ter-1], 'pt': pt_t[ter-1], 'fonte': 'seq-09-15'}
     })
 usadas = [e['estrofe']['n'] for e in estacoes]
-assert len(set(usadas)) == 14
+assert usadas == list(range(1, 15))
 
 dados = {
   'formato': 1,

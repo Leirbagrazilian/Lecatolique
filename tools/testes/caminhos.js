@@ -29,6 +29,7 @@ via.estacoes.forEach((e, i) => {
   sim(`estação ${i + 1}: meditação de 50 a 90 palavras (${n})`, n >= 50 && n <= 90);
   sim(`estação ${i + 1}: título, fruto, origem`, e.titulo && e.fruto && ['evangelho', 'tradicao'].includes(e.origem));
   sim(`estação ${i + 1}: estrofe com 3 linhas em latim e em português`, e.estrofe.la.length === 3 && e.estrofe.pt.length === 3);
+  eq(`estação ${i + 1}: estrofe do mesmo número (Via crucis de San Polo)`, e.estrofe.n, i + 1);
   sim(`estação ${i + 1}: estrofe tem fonte registrada`, via.fontes[e.estrofe.fonte]);
 });
 sim('estações da tradição marcadas (III, IV, VI, VII, IX)', [3, 4, 6, 7, 9].every(n => via.estacoes[n - 1].origem === 'tradicao' && via.estacoes[n - 1].nota));

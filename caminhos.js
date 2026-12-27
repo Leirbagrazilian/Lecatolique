@@ -234,9 +234,9 @@ function renderViaSacra(rezarJa) {
     <div class="folio stack"><span class="rubrica">Oração final</span>
       ${d.fecho.pt.map(t => `<p>${esc(t)}</p>`).join('')}${vsDuplo(d.fecho.colecta.la, d.fecho.colecta.pt, 'est-orac')}</div>
     <details class="det"><summary>Fontes e créditos</summary><div class="det-corpo stack small muted">
-      <p>Latim copiado, sem alterações, do Missal de 1962 que o app já traz (dados do Divinum Officium, licença MIT): o versículo <i>Adorámus te, Christe</i> (ação litúrgica da Sexta-feira da Paixão), as estrofes do <i>Stabat Mater</i> (Missa de Nossa Senhora das Dores) e a oração <i>Réspice, quǽsumus</i> (Quarta-feira Santa). Sinal da Cruz, Pai-Nosso, Ave-Maria e Glória são os do app.</p>
+      <p>Latim copiado, sem alterações, do Missal de 1962 que o app já traz (dados do Divinum Officium, licença MIT): o versículo <i>Adorámus te, Christe</i> (ação litúrgica da Sexta-feira da Paixão), as estrofes do <i>Stabat Mater</i> (Missa de Nossa Senhora das Dores), uma por estação na ordem do hino, como na <i>Via crucis</i> da igreja de San Polo, em Veneza (século XVIII), e a oração <i>Réspice, quǽsumus</i> (Quarta-feira Santa). Sinal da Cruz, Pai-Nosso, Ave-Maria e Glória são os do app.</p>
       <p>Meditações, frutos e orações em português escritos para o app. A tradução do latim é de apoio, sem valor oficial.</p>
-      <p>Gravuras: só as que estão listadas com crédito aparecem; as demais mostram o arco com o numeral.</p></div></details>
+      <p>Gravuras: Jacopo Leonardis, segundo Giovanni Domenico Tiepolo, do mesmo livro; domínio público, exemplar do Getty Research Institute (archive.org).</p></div></details>
     <p class="cred"></p></div>`;
   ligarLang('vsLang', () => renderViaSacra(false));
   $('#vsIni').addEventListener('click', () => abrirViaSacra(0));

@@ -163,7 +163,9 @@ FERIA_2A_CLASSE = re.compile(r'^(Adv3-[356]|Quad1-[356]|093-[356]|Adv4-[1-6])$')
 # Erros de digitação do Divinum Officium corrigidos com a grafia do próprio Divinum Officium para o mesmo texto.
 # Quad5-0, Intróito: "ipsa me de duxérunt" (Tempora/Quad5-0.txt, linha 17); o mesmo versículo (Sl 42,3) está
 # escrito "me deduxérunt" em Tempora/Quad5-2.txt (linha 36) e no Ordinário (Ordo/Ordo.txt, linha 18).
-CORRECOES = {('Quad5-0', 'Introitus'): [('ipsa me de duxérunt', 'ipsa me deduxérunt')]}
+CORRECOES = {('Quad5-0', 'Introitus'): [('ipsa me de duxérunt', 'ipsa me deduxérunt')],
+             # quebra de verso do DO; divisão conferida na Via crucis de San Polo (archive.org, viacrucisnovella00leon), estação VIII
+             ('09-15', 'Sequentia'): [('Vidit suum dulcem', 'Vidit suum dulcem Natum'), ('Natum Moriéndo', 'Moriéndo')]}
 
 
 def corrigir(base, missa):
