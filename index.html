@@ -243,6 +243,7 @@ body:has(#v-hoje:not([hidden]),#v-missa:not([hidden]) .hero,#v-rosario:not([hidd
 .atalho span span{display:block;font-size:var(--t-xs);line-height:1.25;color:var(--text-muted);margin-top:2px}
 @media (max-width:359px){.atalho{flex-direction:column;align-items:flex-start;gap:6px}}
 .hero+.mbloco,.hero+.folio{border-top:0!important;padding-top:0!important}
+@media (max-width:599px){#v-rosario .hero-fig{height:min(25svh,240px)}}
 /* Paisagem e tablet: texto à esquerda, gravura à direita */
 @media (min-width:600px){
   .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch;min-height:min(62svh,420px)}
@@ -396,9 +397,19 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 .myst .ref{font-size:var(--t-sm);color:var(--text-muted)}
 .fruto{font-style:italic;color:var(--text-link)}
 .myst h3{font-size:25px}
-.myst-th{flex:none;width:92px;height:124px;overflow:hidden;background:var(--mat);border-radius:var(--radius-control);display:block}
-.myst-th:empty{display:none}
-.myst-th img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.08);filter:var(--img-filter)}
+/* Galeria dos mistérios: gravuras sobre passe-partout, em fila que se desliza (em tablet, as cinco lado a lado) */
+.galeria{list-style:none;margin:var(--s2) calc(-1 * var(--gutter)) 0;padding:0 var(--gutter) var(--s3);display:flex;gap:var(--s3);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--gutter);scrollbar-width:none}
+.galeria::-webkit-scrollbar{display:none}
+.galeria li{flex:none;width:132px;scroll-snap-align:start}
+.gal-i{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;background:none;border:0;border-radius:var(--radius-control);padding:0;color:var(--text);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gal-i:focus-visible{outline-offset:3px}
+.gal-fig{display:block;aspect-ratio:3/4;background:var(--mat);border-radius:var(--radius-control);padding:8px;overflow:hidden;margin-bottom:var(--s2);transition:opacity var(--dur) var(--ease)}
+.gal-fig:empty::after{content:"";display:block;height:100%}
+.gal-fig img{display:block;width:100%;height:100%;object-fit:contain;filter:var(--img-filter)}
+.gal-i:active .gal-fig{opacity:.8}
+.gal-i .n{font-family:var(--f-display);font-weight:600;color:var(--text-accent);font-size:var(--t-md);line-height:1}
+.gal-i .gt{font-family:var(--f-display);font-weight:600;font-size:19px;line-height:1.08;text-wrap:balance}
+@media (min-width:700px){.galeria{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-inline:0;padding-inline:0;overflow:visible}.galeria li{width:auto}}
 /* Terço guiado */
 .guided{border-radius:var(--radius-panel);padding:var(--s5);background:var(--surface-panel);box-shadow:var(--sombra)}
 .beads{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0}
@@ -2042,7 +2053,7 @@ function carregarCredTempos() {
 }
 /* Miniaturas ao lado de cada mistério, só das gravuras listadas em creditos.json */
 function pintarMiniaturas() {
-  document.querySelectorAll('.myst-th[data-id]').forEach(el => {
+  document.querySelectorAll('.gal-fig[data-id]').forEach(el => {
     const id = el.dataset.id, c = CRED && CRED[id]; if (!c || el.firstChild) return;
     const im = new Image(); im.loading = 'lazy'; im.style.objectPosition = '50% ' + (FOCO[id] != null ? FOCO[id] : 30) + '%'; im.alt = el.dataset.t + ', gravura'; im.src = 'img/misterios/' + id + '.jpg';
     im.addEventListener('error', () => im.remove());
@@ -2243,12 +2254,13 @@ function renderRosario() {
     <div class="agora col">
       <button class="btn primario" type="button" id="rzIni">Rezar o terço</button>
       <div class="seg dias" role="group" aria-label="Dia da semana" id="rosDias">${DIAS.map((d, i) => `<button type="button" data-d="${i}" class="${i === hoje ? 'hoje-d' : ''}" aria-pressed="${i === rosDia}"${i === hoje ? ` aria-label="${d} (hoje)"` : ''}>${d.slice(0, 3)}</button>`).join('')}</div>
-      <p class="small muted">Segunda e quinta: gozosos. Terça e sexta: dolorosos. Quarta, sábado e domingo: gloriosos.</p>
     </div>
     ${guiaHTML}
     <div class="aberto">
       <span class="rubrica">Os cinco mistérios</span>
-      ${set.itens.map(([t, ref, med, fruto], i) => `<div class="myst"><span class="myst-th" data-id="${idGravura(setId, i)}" data-t="${esc(t)}"></span><div class="stack" style="gap:6px"><span class="n">${['I','II','III','IV','V'][i]}</span><h3>${esc(t)}</h3><span class="ref">${esc(ref)}</span><p>${esc(med)}</p><p class="fruto">Fruto: ${esc(fruto)}</p></div></div>`).join('')}
+      <ol class="galeria" id="rosGaleria" aria-label="Gravuras dos cinco mistérios">${set.itens.map(([t], i) => `<li><button type="button" class="gal-i" data-m="${i}"><span class="gal-fig" data-id="${idGravura(setId, i)}" data-t="${esc(t)}"></span><span class="n">${['I','II','III','IV','V'][i]}</span><span class="gt">${esc(t)}</span></button></li>`).join('')}</ol>
+      <p class="small muted" id="rosNota">Segunda e quinta: gozosos. Terça e sexta: dolorosos. Quarta, sábado e domingo: gloriosos.</p>
+      ${set.itens.map(([t, ref, med, fruto], i) => `<div class="myst" id="myst-${i}"><div class="stack" style="gap:6px"><span class="n">${['I','II','III','IV','V'][i]}</span><h3>${esc(t)}</h3><span class="ref">${esc(ref)}</span><p>${esc(med)}</p><p class="fruto">Fruto: ${esc(fruto)}</p></div></div>`).join('')}
     </div>
     <div class="folio stack">
       <span class="rubrica">Do seu jeito</span>
@@ -2293,6 +2305,7 @@ function renderRosario() {
   $('#rzIni').addEventListener('click', () => abrirRezar(setId));
   $('#prefVibrar').addEventListener('change', e => store.set('vibrar', e.target.checked));
   $('#prefClausulas').addEventListener('change', e => store.set('clausulas', e.target.checked));
+  $('#rosGaleria').addEventListener('click', e => { const b = e.target.closest('.gal-i'); if (!b) return; const d = document.getElementById('myst-' + b.dataset.m); if (d) { d.setAttribute('tabindex', '-1'); d.focus({ preventScroll: true }); d.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } });
   ligarMed(); ligarDetalhes($('#rosMais'));
   document.querySelector('#v-rosario .pref').addEventListener('toggle', e => { rosPref = e.target.open; });
   carregarCreditos().then(() => {
