@@ -325,7 +325,14 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 @media (max-width:560px){.list.datas li{flex-direction:column;gap:2px;align-items:flex-start}.list.datas .when{text-align:left}.list.datas .when .rel{display:inline;margin-left:.7em}}
 .links a::before{content:"✠";color:var(--rubric-orn);font-size:.8em}
 /* Capitular: Cormorant vermelha, só quando o primeiro caractere é letra */
-.capitular::first-letter{font-family:var(--f-display);font-weight:600;color:var(--rubric-orn);float:left;font-size:3.4em;line-height:.82;padding:.04em .1em 0 0}
+/* Capitular de missal: Cormorant em vermelho de rubrica, afundada em duas linhas (três nas partes maiores).
+   Só enfeite sobre o texto: o DOM não muda, então a leitura em voz alta e o latim acentuado ficam intactos.
+   initial-letter alinha a letra pelas linhas; sem suporte, cai no float de sempre. */
+.capitular::first-letter{font-family:var(--f-display);font-weight:600;font-style:normal;font-variant-caps:normal;letter-spacing:0;color:var(--text-accent);float:left;font-size:3.5em;line-height:.8;padding:.06em .09em 0 0}
+@supports (initial-letter:2) or (-webkit-initial-letter:2){
+  .capitular::first-letter{initial-letter:2;-webkit-initial-letter:2;float:none;font-size:inherit;line-height:inherit;padding:0;margin:0 .1em 0 0}
+  .capitular.grande::first-letter{initial-letter:3;-webkit-initial-letter:3}
+}
 /* Botões e segmentos */
 .btn{font-family:var(--f-text);font-size:17px;line-height:1.2;font-weight:500;border:var(--bw) solid var(--border-strong);border-radius:var(--radius-control);color:var(--text);background:transparent;padding:.4em 1.1em;min-height:var(--tap);min-width:var(--tap);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;transition:background var(--dur)}
 .btn.primario{background:var(--acao);border-color:var(--acao);color:var(--sobre-acao)}
@@ -356,6 +363,7 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 /* Orações */
 .prayer{display:flex;flex-direction:column;gap:6px}
 .prayer h3{font-size:var(--t-lg)}
+.ptext,.prayer p{text-wrap:pretty}
 .pcols{display:grid;gap:var(--s4)}
 .pcols.two{grid-template-columns:1fr 1fr;gap:var(--s5)}
 .pcols>*{min-width:0}
@@ -599,21 +607,23 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 .mlin{line-height:var(--lh-text)}
 .mlin.par{display:grid;grid-template-columns:1fr;gap:3px;margin-block:6px}
 .mlin.par>*{min-width:0}
-.ml,.mp{color:var(--text)}
+.ml,.mp{color:var(--text);text-wrap:pretty;hanging-punctuation:first}
+/* lang="la" ativa o locl da EB Garamond, que troca u por v ("Dvm"): o latim fica como está escrito */
+.ml{font-feature-settings:"locl" 0}
 .mlin.par .mp{font-size:16px;color:var(--text-muted);border-left:var(--bw) solid var(--gold);padding-left:12px;margin-left:0}
 .mlin.sem .ml{color:var(--text-muted)}
-.ml-h{font-size:var(--t-sm)!important;font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--text-link)!important;font-weight:500}
+.ml-h{font-size:var(--t-md)!important;font-variant-caps:all-small-caps;letter-spacing:.07em;color:var(--text-link)!important;font-weight:500}
 .ml-c{font-weight:500;font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--text-link)!important;text-align:center;padding:8px 0}
 .quem{color:var(--text-accent);font-style:normal;font-weight:500}
 .cruz{color:var(--text-accent);font-style:normal}
 .rub-i{color:var(--text-accent);font-style:italic;font-size:.88em}
 .mrub{line-height:1.45}
-.mrub.costume::before{content:"Costume · ";font-style:normal;font-variant-caps:all-small-caps;letter-spacing:.1em}
-.mcit{font-size:var(--t-sm);font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--text-muted);margin-top:4px}
+.mrub.costume::before{content:"Costume · ";font-style:normal}
+.mcit{font-size:var(--t-md);font-variant-caps:all-small-caps;letter-spacing:.07em;color:var(--text-muted);margin-top:4px}
 .msep{height:6px}
 .mesp{border-left:2px solid var(--gold);padding:6px 0 6px 14px;margin:6px 0}
 @media (min-width:700px){
-  .mlin.par{grid-template-columns:1fr 1fr;gap:var(--s5);align-items:start}
+  .mlin.par{grid-template-columns:1fr 1fr;gap:var(--s5);align-items:start;margin-block:10px}
   .mlin.par .mp{font-size:var(--t-md);color:var(--text);border-left:var(--bw) solid var(--border);padding-left:var(--s4)}
 }
 /* Barra do polegar do Missal */

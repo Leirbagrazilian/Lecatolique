@@ -176,7 +176,7 @@ const MARCA = { V: '℣.', R: '℟.', S: 'S.', M: 'M.' };
 function linha(tipo, la, pt, sufixo = '') {
   const marca = MARCA[tipo] ? `<span class="vr">${MARCA[tipo]}</span> ` : '';
   const cls = tipo === 'h' ? ' ml-h' : tipo === 'C' ? ' ml-c' : '';
-  const L = `<div class="ml${cls}">${marca}${fmt(la)}${sufixo}</div>`;
+  const L = `<div class="ml${cls}" lang="la">${marca}${fmt(la)}${sufixo}</div>`;
   const P = pt ? `<div class="mp${cls}">${marca}${fmt(pt)}${sufixo}</div>` : '';
   if (MLANG === 'la' || !pt) return `<div class="mlin${!pt && MLANG === 'pt' ? ' sem' : ''}">${L}</div>`;
   if (MLANG === 'pt') return `<div class="mlin">${P}</div>`;
@@ -448,14 +448,25 @@ function renderMissa() {
     const alvo = document.getElementById(a.dataset.alvo);
     if (alvo) alvo.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   });
-  /* Capitular só no Intróito e no Evangelho, e só se o texto começar por letra */
-  ['m-introito', 'm-p-Introitus', 'm-evangelho', 'm-p-Evangelium'].forEach(id => {
-    const sec = document.getElementById(id); if (!sec) return;
-    const linhas = [...sec.querySelectorAll('.mlin .ml, .mlin .mp')];
-    /* no Evangelho o capitular vai no texto, depois do título "Sequéntia ✠ sancti Evangélii" */
-    const ini = /evangelho|Evangelium/.test(id) ? linhas.findIndex(x => x.classList.contains('ml-h')) + 1 : 0;
-    const alvo = linhas.slice(ini).find(x => !x.classList.contains('ml-h') && !x.classList.contains('ml-c'));
-    if (alvo && (ini > 0 || !/evangelho|Evangelium/.test(id)) && /^\p{L}/u.test(alvo.textContent.trim())) alvo.classList.add('capitular');
+  /* Capitulares: no começo das partes maiores, em latim e em português, e só se o texto começar por letra.
+     Linha que abre com marca (℣, ℟, S., M.) ou com rubrica entre parênteses fica de fora, e texto curto também. */
+  const GRANDES = ['introito', 'evangelho', 'Introitus', 'Evangelium'];
+  ['introito', 'coleta', 'epistola', 'evangelho', 'ofertorio', 'prefacio', 'comunhao', 'poscomunhao',
+   'p-Introitus', 'p-Oratio', 'p-Lectio', 'p-Evangelium', 'p-Offertorium', 'p-Secreta', 'p-_prefacio', 'p-Communio', 'p-Postcommunio'].forEach(sid => {
+    const sec = document.getElementById('m-' + sid); if (!sec) return;
+    const ev = /evangelho|Evangelium/.test(sid);
+    const linhas = [...sec.querySelectorAll('.mlin')];
+    const ini = ev ? linhas.findIndex(l => l.querySelector('.ml-h')) + 1 : 0;
+    for (const l of linhas.slice(ini)) {
+      const la = l.querySelector('.ml'), pt = l.querySelector('.mp');
+      const col = [la, pt].filter(Boolean);
+      if (!col.length || col.some(x => x.classList.contains('ml-h') || x.classList.contains('ml-c'))) continue;
+      if (col.some(x => x.firstElementChild && x.firstElementChild.classList.contains('vr'))) continue;
+      if (col.some(x => !/^\p{L}/u.test(x.textContent.trim()) || x.textContent.trim().length < 40)) continue;
+      const grande = GRANDES.some(g => sid.endsWith(g)) && col.every(x => x.textContent.trim().length > 90);
+      col.forEach(x => x.classList.add('capitular', ...(grande ? ['grande'] : [])));
+      break;
+    }
   });
   ligarEmCasa(dt);
   ligarPreparacao();
