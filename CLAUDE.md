@@ -307,6 +307,7 @@ Partituras em notação quadrada, só para os olhos (**sem áudio**). Fica em ar
    - Direitos: a Santa Sé detém os da edição típica latina, com licença também para publicar na internet (decreto de 22/10/2021 sobre o cân. 838); a tradução oficial é da CNBB (3ª edição, obrigatória desde o Advento de 2023). **Não copiar nenhum dos dois para o repositório público.**
    - Dá para fazer sem licença: calendário (biblioteca `romcal`, MIT, com pacote `@romcal/calendar.brazil`, ainda em versão alfa), referências das leituras, estrutura da Missa e as partes anteriores a 1969 que o app já tem em latim e português (Kyrie, Glória, Credo, Sanctus, Pater, Agnus e o Cânon Romano, atento ao que mudou em 1969).
    - Precisa de autorização: Orações Eucarísticas II a IV, orações próprias novas e a tradução oficial. Pedir às Edições CNBB e à Libreria Editrice Vaticana.
+   - **Decisão do Gabriel (27/12/2026): só para uso pessoal.** O app publicado traz a estrutura, o calendário, as referências e as partes livres; os textos com direitos reservados entram por um **arquivo importado no próprio aparelho** (guardado só ali, em IndexedDB). Nunca no repositório, no site, no precache nem no cartão para compartilhar. Sem o arquivo, a aba funciona só com as referências.
 
 ---
 
