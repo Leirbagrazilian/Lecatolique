@@ -1,0 +1,89 @@
+{
+ "v": 1,
+ "pecas": [
+  {
+   "id": "alma",
+   "titulo": "Alma Redemptoris Mater",
+   "latim": "Alma Redemptóris Mater",
+   "quando": "Antífona mariana das Completas: do Advento às Vésperas de 2 de fevereiro",
+   "modo": "5",
+   "livro": "The Liber Usualis, 1961, p. 277 & Chants of the Church, 1956, p. 83 & Liber antiphonarius, 1960, p. 69",
+   "transcritor": "Andrew Hinkley",
+   "fonte": "Divinum Officium, web/www/horas/Latin-gabc/chants/Psalterium/Mariaant/an--alma_redemptoris_simple_tone--solesmes_1961.1.gabc",
+   "url": "https://github.com/DivinumOfficium/divinum-officium/blob/63057fd9a6b5a43f9303c4631a25d82d6a597329/web/www/horas/Latin-gabc/chants/Psalterium/Mariaant/an--alma_redemptoris_simple_tone--solesmes_1961.1.gabc",
+   "licenca": "MIT (repositório Divinum Officium, © 2026 Divinum Officium; partituras transcritas por Andrew Hinkley a partir do Liber Usualis / Liber Antiphonarius, 1960–1961; o projeto as dá como domínio público)",
+   "texto": "mariana:alma-adv",
+   "gabc": "name:Alma Redemptoris simple tone;\noffice-part:Antiphona;\nmode:5;\nbook:The Liber Usualis, 1961, p. 277 & Chants of the Church, 1956, p. 83 & Liber antiphonarius, 1960, p. 69;\ntranscriber:Andrew Hinkley;\n%%\n(c4) A<sc>l</sc>(c_0!ef/gh)ma(g.) *() Red(g)em(g')ptó(h)ris(i') Ma(j)ter,(g.) (;) quæ(e) pér(e')vi(e)a(f') cæ(e)li(d') por(e)ta(f') ma(h)nes,(g.) (;) Et(h) stel(j)la(i') ma(h)ris,(g.) (;) suc(e)cúr(f')re(e) ca(d')dén(e)ti(g.) (;) súr(e)ge(f)re(g') qui(h) cu(j')rat(i) pó(k')pu(j)lo :(j.) (:) Tu(j) quæ(i') ge(j)nu(j')í(k)sti,(g'_[oh:h]) (;) na(j)tú(i')ra(h) mi(g')rán(f)te,(e.) (;) tu(e)um(e) san(h')ctum(g) Ge(f')ni(e)tó(de)rem :(fe..) (:) Vir(j)go(i') pri(h)us(g'_[oh:h]) ac(h) po(g)sté(e')ri(f)us,(g.) (;) Ga(h)bri(h)é(j')lis(h) ab(g') o(f)re(e'_[oh:h]) (;) su(f)mens(e') il(g)lud(g') A(h)ve,(g.) (;) pec(j)ca(i')tó(j)rum(hg) mi(h)se(f)ré(e[ll:1]d)re.(c.) (::)\n"
+  },
+  {
+   "id": "ave",
+   "titulo": "Ave, Regina caelorum",
+   "latim": "Ave, Regína cælórum",
+   "quando": "Antífona mariana das Completas: de 2 de fevereiro até a Quarta-feira Santa",
+   "modo": "6",
+   "livro": "The Liber Usualis, 1961, p. 278 & Liber antiphonarius, 1960, p. 69.1",
+   "transcritor": "Andrew Hinkley",
+   "fonte": "Divinum Officium, web/www/horas/Latin-gabc/chants/Psalterium/Mariaant/an--ave_regina_caelorum_simple_tone--solesmes.1.gabc",
+   "url": "https://github.com/DivinumOfficium/divinum-officium/blob/63057fd9a6b5a43f9303c4631a25d82d6a597329/web/www/horas/Latin-gabc/chants/Psalterium/Mariaant/an--ave_regina_caelorum_simple_tone--solesmes.1.gabc",
+   "licenca": "MIT (repositório Divinum Officium, © 2026 Divinum Officium; partituras transcritas por Andrew Hinkley a partir do Liber Usualis / Liber Antiphonarius, 1960–1961; o projeto as dá como domínio público)",
+   "texto": "mariana:ave",
+   "gabc": "name:Ave Regina caelorum simple tone;\noffice-part:Antiphona;\nmode:6;\nbook:The Liber Usualis, 1961, p. 278 & Liber antiphonarius, 1960, p. 69.1;\ntranscriber:Andrew Hinkley;\n%%\n(c4) A(f)ve(e') Re(d)gí(c')na(d) cæ(f')ló(g)rum,(f.) *(;) A(h')ve(j) Dó(ixi')mi(g)na(h') An(g)ge(f')ló(h)rum :(g.) (;) Sal(f)ve(e') ra(d)dix,(c') sal(d)ve(f') por(g)ta,(f'_) (;) Ex(h) qua(g') mun(ixi)do(h') lux(g) est(d') or(g)ta :(f.) (:) Gau(f)de(g') Vir(h)go(h') glo(g)ri(h')ó(ixi)sa,(h'_) (;) Su(j)per(ixi') o(h)mnes(g') spe(f)ci(d')ó(g)sa :(f.) (:) Va(ixi)le,(h') o(g) val(ixi)de(h') de(g)có(f!gwh)ra,(h.) (;) Et(j) pro(ixi) no(ixijk)bis(h'_) Chri(h)stum(g') ex(f)ó(gg)ra.(f.) (::)"
+  },
+  {
+   "id": "regina",
+   "titulo": "Regina caeli",
+   "latim": "Regína cæli",
+   "quando": "Antífona mariana das Completas: Tempo Pascal",
+   "modo": "6",
+   "livro": "The Liber Usualis, 1961, p. 278 & Chants of the Church, 1956, p. 132 & Antiphonale Monasticum, 1934, p. 179 & Liber antiphonarius, 1960, p. 69.1",
+   "transcritor": "Andrew Hinkley",
+   "fonte": "Divinum Officium, web/www/horas/Latin-gabc/chants/Psalterium/Mariaant/an--regina_caeli_simple_tone--solesmes.1.gabc",
+   "url": "https://github.com/DivinumOfficium/divinum-officium/blob/63057fd9a6b5a43f9303c4631a25d82d6a597329/web/www/horas/Latin-gabc/chants/Psalterium/Mariaant/an--regina_caeli_simple_tone--solesmes.1.gabc",
+   "licenca": "MIT (repositório Divinum Officium, © 2026 Divinum Officium; partituras transcritas por Andrew Hinkley a partir do Liber Usualis / Liber Antiphonarius, 1960–1961; o projeto as dá como domínio público)",
+   "texto": "mariana:regina",
+   "gabc": "name:Regina caeli simple tone;\noffice-part:Antiphona;\nmode:6;\nbook:The Liber Usualis, 1961, p. 278 & Chants of the Church, 1956, p. 132 & Antiphonale Monasticum, 1934, p. 179 & Liber antiphonarius, 1960, p. 69.1;\ntranscriber:Andrew Hinkley;\n%%\n(c4) RE(f)gí(g)na(f') cæ(g)li(h.) *() læ(ixi)tá(h)re,(g'_[oh:h]) al(ixi)le(h')lú(g){ia} :(f.) (;) Qui(f)a(j'_) quem(j) me(k')ru(j)í(ixi')sti(h) por(f')tá(g)re,(h'_) al(ixi)le(h')lú(g){ia} :(f.) (:) Re(j)sur(j')ré(k)xit,(j'_) sic(j)ut(f') di(g)xit,(f'_) <nlba>al(g)le(h')lú(ixi){ia} :</nlba>(j.) (;) O(j)ra(f) pro(g') no(ixi)bis(h') De(g)um,(f.) al(e)le(g)lú(gg){ia}.(f.) (::)"
+  },
+  {
+   "id": "salve",
+   "titulo": "Salve, Regina",
+   "latim": "Salve, Regína",
+   "quando": "Antífona mariana das Completas: da Santíssima Trindade ao Advento",
+   "modo": "5",
+   "livro": "The Liber Usualis, 1961, p. 279",
+   "transcritor": "Andrew Hinkley",
+   "fonte": "Divinum Officium, web/www/horas/Latin-gabc/chants/Psalterium/Mariaant/an--salve_regina_simple_tone--solesmes.1.gabc",
+   "url": "https://github.com/DivinumOfficium/divinum-officium/blob/63057fd9a6b5a43f9303c4631a25d82d6a597329/web/www/horas/Latin-gabc/chants/Psalterium/Mariaant/an--salve_regina_simple_tone--solesmes.1.gabc",
+   "licenca": "MIT (repositório Divinum Officium, © 2026 Divinum Officium; partituras transcritas por Andrew Hinkley a partir do Liber Usualis / Liber Antiphonarius, 1960–1961; o projeto as dá como domínio público)",
+   "texto": "mariana:salve",
+   "gabc": "name:Salve Regina simple tone;\noffice-part:Antiphona;\nmode:5;\nbook:The Liber Usualis, 1961, p. 279;\ntranscriber:Andrew Hinkley;\n%%\n(c4) SAl(c)ve,(e) Re(g')gí(h)na,(g.) *() ma(h)ter(j') mi(i)se(h)ri(g)cór(h')di(g)æ :(g.) (;) Vi(j)ta,(g') dul(h)cé(ff)do,(d.) (;) et(e) spes(f) no(g')stra,(e) sal(e[ll:1]d)ve.(c.) (::) Ad(g) te(h) cla(i')má(j)mus,(g.) (;) éx(h)su(i)les,(j) fí(i')li(h)i(g') He(h)væ.(g.) (::) Ad(j) te(g') sus(h)pi(f')rá(d)mus,(e'_[oh:h]) (;) ge(e)mén(g')tes(h) et(j') flen(h)tes(g'_[oh:h]) (;) in(h) hac(g') la(f)cri(e')má(d)rum(e') val(d)le.(c.) (::) E(g){ja}(h') er(i)go,(j'_) Ad(g)vo(h')cá(j)ta(i') no(h)stra,(g.) (;) il(j)los(g') tu(h)os(f'_) mi(d)se(e')ri(f)cór(g')des(f) ó(h')cu(g)los(g'_[oh:h]) (`) ad(f) nos(e') con(d)vér(e[ll:1]d)te.(c.) (::) Et(g) Je(hi)sum,(jj) be(i)ne(g')dí(h)ctum(g') fru(g)ctum(h') ven(j)tris(i') tu(h)i,(g.) (;) no(c)bis(g'_[oh:h]) post(h) hoc(j') ex(i)sí(h')li(g)um(e'_[oh:h]) os(f)tén(e[ll:1]d)de.(c.) (::) O(e!fwg) cle(ee)mens :(c.) (::) O(g!hwi/ji) pi(hg)a :(g.) (::) O(jjj//ghf'fd) dul(ef)cis(g'_[oh:h]) *(;) Vir(c)go(f') Ma(e)rí(dc)a.(c.) (::)"
+  },
+  {
+   "id": "te-lucis",
+   "titulo": "Te lucis ante terminum",
+   "latim": "Te lucis ante términum",
+   "quando": "Hino das Completas dos domingos do tempo comum",
+   "modo": "8",
+   "livro": "The Liber Usualis, 1961, p. 266 & Liber antiphonarius, 1960, p. 59",
+   "transcritor": "Andrew Hinkley",
+   "fonte": "Divinum Officium, web/www/horas/Latin-gabc/chants/Psalterium/Dominica/hy--te_lucis_ante_terminum_in_dominicis_per_annum--solesmes_1961.1.gabc",
+   "url": "https://github.com/DivinumOfficium/divinum-officium/blob/63057fd9a6b5a43f9303c4631a25d82d6a597329/web/www/horas/Latin-gabc/chants/Psalterium/Dominica/hy--te_lucis_ante_terminum_in_dominicis_per_annum--solesmes_1961.1.gabc",
+   "licenca": "MIT (repositório Divinum Officium, © 2026 Divinum Officium; partituras transcritas por Andrew Hinkley a partir do Liber Usualis / Liber Antiphonarius, 1960–1961; o projeto as dá como domínio público)",
+   "texto": "completas:te-lucis",
+   "gabc": "name:Te lucis ante terminum in dominicis per annum;\noffice-part:Hymnus;\nmode:8;\nbook:The Liber Usualis, 1961, p. 266 & Liber antiphonarius, 1960, p. 59;\ntranscriber:Andrew Hinkley;\n%%\n(c4) TE(g) lu(i')cis(h) an(j)te(j) tér(j')mi(i)num,(h) (,) Re(h)rum(j') Cre(j)á(j)tor,(g) pó(h')sci(g)mus,(f.) (;) Ut(h) pro(h') tu(g)a(j) cle(i)mén(h')ti(g)a,(hih') (,) Sis(h) præ(h')sul(g) et(f) cu(g)stó(h')di(g)a.(g.) (::) \n2. Pro(g)cul(i') re(h)cé(j)dant(j) só(j')mni(i)a,(h) (,) Et(h) nó(j')cti(j)um(j) phan(g)tás(h')ma(g)ta :(f.) (;) Ho(h)stém(h')que(g) no(j)strum(i) cóm(h')pri(g)me,(hih') (,) Ne(h) pol(h')lu(g)án(f)tur(g) cór(h')po(g)ra.(g.) (::) \n3. Præ(g)sta,(i') Pa(h)ter(j) pi(j)ís(j')si(i)me,(h) (,) Pa(h)trí(j')que(j) com(j)par(g) U(h')ni(g)ce,(f.) (;) Cum(h) Spí(h')ri(g)tu(j) Pa(i)rá(h')cli(g)to,(hih') (,) Re(h)gnans(h') per(g) o(f)mne(g) saé(h')cu(g)lum.(g.) (::) \nA(ghg)men.(fg..) (::)"
+  },
+  {
+   "id": "veni-creator",
+   "titulo": "Veni, Creator Spiritus",
+   "latim": "Veni, Creátor Spíritus",
+   "quando": "Hino de Pentecostes e das invocações do Espírito Santo",
+   "modo": "8",
+   "livro": "Graduale Romanum, 1961, p. 150* & The Liber Usualis, 1961, p. 885 & Chants of the Church, 1956, p. 157 & Liber antiphonarius, 1960, p. 500",
+   "transcritor": "Andrew Hinkley",
+   "fonte": "Divinum Officium, web/www/horas/Latin-gabc/chants/Tempora/Pascha/hy--veni_creator_spiritus--solesmes.1.gabc",
+   "url": "https://github.com/DivinumOfficium/divinum-officium/blob/63057fd9a6b5a43f9303c4631a25d82d6a597329/web/www/horas/Latin-gabc/chants/Tempora/Pascha/hy--veni_creator_spiritus--solesmes.1.gabc",
+   "licenca": "MIT (repositório Divinum Officium, © 2026 Divinum Officium; partituras transcritas por Andrew Hinkley a partir do Liber Usualis / Liber Antiphonarius, 1960–1961; o projeto as dá como domínio público)",
+   "texto": null,
+   "gabc": "name:Veni Creator Spiritus;\noffice-part:Hymnus;\nmode:8;\nbook:Graduale Romanum, 1961, p. 150* & The Liber Usualis, 1961, p. 885 & Chants of the Church, 1956, p. 157 & Liber antiphonarius, 1960, p. 500;\ntranscriber:Andrew Hinkley;\n%%\n(c3) VE(e)ni(f) Cre(e[ll:1]d)á(e)tor(fe) Spí(h')ri(i)tus,(h.) (;) Men(h)tes(e') tu(f)ó(h)rum(ih) ví(i')si(j)ta :(i.) (:) Im(h)ple(ij) su(hg)pér(fe)na(hi) grá(e')ti(f)a(h.) (;) Quæ(gh) tu(f) cre(e[ll:1]d)á(f)sti(fgf) pé(e')cto(d)ra.(e.) (::) \n2. Qui(e) dí(f)ce(e[ll:1]d)ris(e) Pa(fe)rá(h')cli(i)tus,(h.) (;) Al(h)tís(e')si(f)mi(h) do(ih)num(i') De(j)i,(i.) (:) Fons(h) vi(ij)vus,(hg) i(fe)gnis,(hi) cá(e')ri(f)tas,(h.) (;) Et(gh) spi(f)ri(e[ll:1]d)tá(f)lis(fgf) ún(e')cti(d)o.(e.) (::) \n3. Tu(e) se(f)pti(e[ll:1]d)fór(e)mis(fe) mú(h')ne(i)re,(h.) (;) Dí(h)g{<e>i</e>}(h)tus(e') pa(f)tér(h)næ(ih) déx(i')te(j)ræ,(i.) (:) Tu(h) ri(ij)te(hg) pro(fe)mís(hi)sum(e') Pa(f)tris,(h.) (;) Ser(gh)mó(f)ne(e[ll:1]d) di(f)tans(fgf) gút(e')tu(d)ra.(e.) (::) \n4. Ac(e)cén(f)de(e[ll:1]d) lu(e)men(fe) sén(h')si(i)bus,(h.) (;) In(h)fún(e')d{<e>e</e>}(f) a(f')mó(h)rem(ih) cór(i')di(j)bus,(i.) (:) In(h)fír(ij)ma(hg) no(fe)stri(hi) cór(e')po(f)ris(h.) (;) Vir(gh)tú(f)te(e[ll:1]d) fir(f)mans(fgf) pér(e')pe(d)ti.(e.) (::) \n5. Ho(e)stem(f) re(e[ll:1]d)pél(e)las(fe) lón(h')gi(i)us,(h.) (;) Pa(h)cém(e')que(f) do(h)nes(ih) pró(i')ti(j)nus :(i.) (:) Du(h)ctó(ij)re(hg) sic(fe) te(hi) pr<sp>'ae</sp>(e')vi(f)o,(h.) (;) Vi(gh)té(f)mus(e[ll:1]d) o(f)mne(fgf) nó(e')xi(d)um.(e.) (::) \n6. Per(e) te(f) sci(e[ll:1]d)á(e)mus(fe) da(h') Pa(i)trem,(h.) (;) No(h)scá(e')mus(f) at(h)que(ih) Fí(i')li(j)um,(i.) (:) Te(h)qu{<e>e</e>}(i') u(j)tri(hg)ús(fe)que(hi) Spí(e')ri(f)tum(h.) (;) Cre(gh)dá(f)mus(e[ll:1]d) o(f)mni(fgf) tém(e')po(d)re.(e.) (::) \n7. De(e)o(f) Pa(e[ll:1]d)tri(e) sit(fe) gló(h')ri(i)a,(h.) (;) Et(h) Fí(e')li(f)o,(h) qu{<e>i</e>}(i) a(h) mór(i')tu(j)is(i.) (:) Sur(h)ré(ij)xit,(hg) ac(fe) Pa(hi)rá(e')cli(f)to,(h.) (;) In(gh) sæ(f)cu(e[ll:1]d)ló(f)rum(fgf) s<sp>'ae</sp>(e')cu(d)la.(e.) (::) \nA(efe)men.(de..) (::)"
+  }
+ ]
+}

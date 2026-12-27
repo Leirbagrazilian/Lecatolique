@@ -233,6 +233,16 @@ estão em `traducao/*.txt`; as demais vêm da **memória de tradução** (`tradu
 latina se traduz uma só vez e o compilador completa todas as Missas que a repetem. `compilar_traducao.py --faltam` lista o que não tem
 tradução. Se o latim for regenerado, rode-o de novo: linha latina alterada deixa a Missa sem tradução até ser traduzida.
 
+### 3.2 Canto gregoriano (`canto.js` + `data/canto.json` + `vendor/`)
+
+Partituras em notação quadrada, só para os olhos (**sem áudio**). Fica em arquivos novos; ganchos em `index.html`: `<script src="canto.js">`, em `completasHTML` (`canto('te-lucis')` e a antífona mariana do dia, blocos "Partitura" recolhíveis) e em `renderOracoes` (rota `#oracoes/canto` + link "Partituras do canto gregoriano").
+
+- `vendor/exsurge.min.js` — **exsurge-ts 2.8.7** (npm, integridade sha512 conferida; MIT; licença em `vendor/exsurge-LICENSE-MIT.txt`). Só o bundle principal: as fontes NABC (OFL) **não** entram. Auditado: sem `fetch`, XHR, `eval`, `Function`, cookie nem storage; as únicas URLs são os namespaces do SVG. Carregado por `<script>` **só quando a primeira partitura aparece na tela**. API de 2.8.7: `ChantContext`, `Gabc.createMappingsFromSource`, `new ChantScore(ctxt, mapas, true)`, `performLayout(ctxt)` (síncrono), `layoutChantLines(ctxt, largura, cb)`, `createSvg(ctxt)` (o README fala em `createDrawable`, que não existe mais). Para trocar de versão, baixe o tarball, confira a integridade e refaça a auditoria.
+- `data/canto.json` — `{v, pecas:[{id, titulo, latim, quando, modo, livro, transcritor, fonte, url, licenca, texto, gabc}]}`. O **GABC é o arquivo de origem inteiro, sem alterações**, do Divinum Officium (`web/www/horas/Latin-gabc/chants/`, licença MIT; transcrições de Andrew Hinkley do Liber Usualis e do Liber Antiphonarius; o projeto as dá como domínio público), com `url` para o commit fixo. Gerado por `python3 -I tools/canto/montar_canto.py <pasta do DO> <commit>`. **Nunca escrever GABC ou latim de memória, nem "corrigir" o GABC**; peça com fonte ou licença incertas fica de fora. Peças: as 4 antífonas marianas (tom simples), *Te lucis* (domingos), *Veni Creator*. Não há fonte lida para Asperges, Vidi aquam, Kyrie VIII (o GregoBase não é acessível daqui); *Pange lingua/Tantum ergo* do DO foi deixado de fora (rubrica longa sem notas que não quebra em telas estreitas).
+- `canto.js` — só declarações. `cantoDet(id)`, `cantoPagina(el)`, `cantoTexto(gabc)`. Um `MutationObserver` acha os `.canto-box`, um `IntersectionObserver` só desenha os visíveis (bloco fechado não é desenhado), um `ResizeObserver` refaz na mudança de largura e o tema (`data-theme`) refaz as cores. Cores lidas dos tokens (`--text`, `--text-accent`): pauta e clave em vermelho de rubrica, notas e letra em tinta (as notas pelo CSS `svg use{fill}`), capitular vermelha; letra em EB Garamond (≥ 16px). Rótulo acessível = título + texto latino (`role="img"`). Se o desenhador falhar, fica o texto latino extraído do GABC e uma nota gentil.
+- **Service worker:** `canto.js`, `data/canto.json` e `vendor/exsurge.min.js` (310 KB, 95 KB comprimido) estão no **precache**: as Completas se rezam à noite, muitas vezes sem sinal, e um cache "no primeiro uso" falharia justamente quando o desenhador ainda não foi guardado. O resto do precache já passa de vários MB.
+- `node tools/testes/canto.js` — fonte, licença e estrutura do GABC; com `DO_REPO=<pasta do DO>` confere que o GABC é idêntico ao arquivo de origem; compara as palavras latinas da partitura com o texto do app (imprime toda diferença; só falha a não listada em `DIFERENCAS_CONHECIDAS`) e, só como informação, as diferenças de grafia.
+
 ---
 
 ## 4. Limitações conhecidas (corrigir no app real)
@@ -284,6 +294,8 @@ Exceções deliberadas ficam numa lista dentro do script (hoje: Aparecida, 10-12
 `node tools/testes/backup.js` confere a cópia de segurança: ida e volta, recusas, HTML e `__proto__`, desfazer em falha de cota, e falha se o código gravar uma chave que não esteja na tabela.
 
 `node tools/testes/pregacoes.js` confere os dados das pregações, a sugestão do dia (todo dia de 2026 a 2028 tem uma; as parábolas caem no domingo certo) e o arquivo de lembretes.
+
+`node tools/testes/canto.js` confere as partituras (ver 3.2).
 
 `node tools/testes/biblia.js` confere a tabela de capítulos do cânon católico (73 livros, 1334 capítulos, Salmos = 150, Evangelhos 28+16+24+21 = 89) e os planos de leitura. `node tools/testes/novenas.js` confere novenas, dias de guarda e avisos.
 

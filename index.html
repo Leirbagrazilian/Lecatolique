@@ -724,6 +724,7 @@ dialog.sheet .opt-row{display:flex;flex-direction:column;gap:var(--s3);padding-b
 <script src="missal.js"></script>
 <script src="formacao.js"></script>
 <script src="pregacoes.js"></script>
+<script src="canto.js"></script>
 <script>
 /* =====================================================================
    SUB TUUM PRAESIDIUM — app pessoal de vida católica tradicional
@@ -2456,7 +2457,8 @@ function completasHTML(d, lang) {
   const fim = a
     ? `<h3 class="par-h">Antífona mariana: ${esc(a.t)}</h3><p class="par-r">Hoje (${esc(tp.nome)}). ${esc(a.quando)}.</p>${parHTML(a.rows, lang)}`
     : '<h3 class="par-h">Antífona mariana</h3><p class="par-r">Da Quinta-feira Santa ao Sábado Santo não se reza antífona mariana.</p>';
-  return parHTML(d.completas.rows, lang, { laus }) + fim +
+  const canto = typeof cantoDet === 'function' ? cantoDet : () => '';   /* canto.js: partitura recolhível */
+  return parHTML(d.completas.rows, lang, { laus }) + canto('te-lucis') + fim + (mk ? canto(mk.replace(/-.*/, '')) : '') +
     '<p class="par-r">A antífona final troca conforme o tempo: Alma Redemptoris (do Advento às Vésperas de 2 de fevereiro), Ave, Regina caelorum (das Completas de 2 de fevereiro até a Quarta-feira Santa), Regina caeli (Tempo Pascal) e Salve, Regina (o resto do ano).</p>';
 }
 const JACULATORIAS = ['Jesus, Maria, José.', 'Ó Maria concebida sem pecado, rogai por nós que recorremos a vós.', 'Sagrado Coração de Jesus, eu confio em vós.', 'Meu Jesus, misericórdia.',
@@ -2475,13 +2477,14 @@ function ligarDetalhes(el) {
 }
 
 function renderOracoes() {
+  if (novArg[0] === 'canto' && typeof cantoPagina === 'function') return cantoPagina($('#v-oracoes'));   /* #oracoes/canto: partituras (canto.js) */
   const L = diaLiturgico(HOJE()), pascal = L.tempo.id === 'pascoa' || L.tempo.id === 'pentecostes';
   const sep = '<div class="fio" aria-hidden="true"><span>✠</span></div>';
   $('#v-oracoes').innerHTML = `
   <div class="stack-lg">
     <div class="stack"><span class="rubrica">Orações</span><h1>O ritmo do dia</h1>
       <nav class="saltos" id="orSaltos" aria-label="Ir para">${[['manha', 'Manhã'], ['angelus', pascal ? 'Regina Caeli' : 'Angelus'], ['noite', 'Noite'], ['completas', 'Completas'], ['ladainhas', 'Ladainhas'], ['mesa', 'Bênção da mesa'], ['jaculatorias', 'Jaculatórias']].map(([v, l]) => `<button type="button" data-ir="${v}">${l}</button>`).join('')}</nav>
-      ${segLang('langOr')}</div>
+      ${segLang('langOr')}<a class="alvo" href="#oracoes/canto">Partituras do canto gregoriano ›</a></div>
     <div class="folio stack-lg" id="or-manha"><span class="rubrica">Manhã</span>${oracaoHTML('sinal')}${sep}${oracaoHTML('oferecimento')}${sep}${oracaoHTML('subtuum')}</div>
     <div class="folio stack-lg" id="or-angelus"><span class="rubrica">6h, 12h e 18h</span>${oracaoHTML(pascal ? 'reginacaeli' : 'angelus')}
       <p class="small muted">${pascal ? 'No Tempo Pascal reza-se o Regina Caeli em lugar do Angelus.' : 'Do domingo da Páscoa até o sábado depois de Pentecostes, reza-se o Regina Caeli.'}</p></div>
