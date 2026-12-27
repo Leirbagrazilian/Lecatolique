@@ -263,11 +263,11 @@ function fmRedesenhar(foco) { renderFormacao(); fmFoco(foco); }
 function fmCatecismoHTML() {
   const lang = store.get('catLang', 'pt') === 'it' ? 'it' : 'pt';
   const topo = `<div class="stack"><h2>Catecismo Maior de São Pio X (1905)</h2>
-    <p class="muted">A doutrina cristã em perguntas e respostas.</p>
-    <details class="det" data-det="cat-ed"${DET_ABERTOS.has('cat-ed') ? ' open' : ''}><summary>Sobre esta edição</summary><div class="det-corpo"><p class="muted">O texto original é italiano, em domínio público; a tradução para o português é de apoio, feita para este app. O nº é a numeração do app, na ordem do livro, e não a numeração oficial. As normas disciplinares são as de 1905 (jejum de Advento, abstinência também aos sábados, idades do jejum, tempos de núpcias, jejum eucarístico desde a meia-noite). O app segue a disciplina tradicional do Código de 1917, com o jejum eucarístico de Pio XII (1957), explicada na aba Jejum; onde as duas diferem, as perguntas trazem um aviso.</p></div></details>
-    <div class="seg" role="group" aria-label="Idioma do Catecismo" id="catLangSeg"><button type="button" data-act="catlang" data-v="pt" aria-pressed="${lang === 'pt'}">Português</button><button type="button" data-act="catlang" data-v="it" aria-pressed="${lang === 'it'}">Italiano</button></div></div>`;
+    <p class="muted">A doutrina cristã em perguntas e respostas.</p></div>`;
+  const sobre = `<div class="folio"><details class="det" data-det="cat-ed"${DET_ABERTOS.has('cat-ed') ? ' open' : ''}><summary>Sobre esta edição</summary><div class="det-corpo"><p class="muted">O texto original é italiano, em domínio público; a tradução para o português é de apoio, feita para este app. O nº é a numeração do app, na ordem do livro, e não a numeração oficial. As normas disciplinares são as de 1905 (jejum de Advento, abstinência também aos sábados, idades do jejum, tempos de núpcias, jejum eucarístico desde a meia-noite). O app segue a disciplina tradicional do Código de 1917, com o jejum eucarístico de Pio XII (1957), explicada na aba Jejum; onde as duas diferem, as perguntas trazem um aviso.</p></div></details></div>`;
+  const idioma = `<div class="seg" role="group" aria-label="Idioma do Catecismo" id="catLangSeg"><button type="button" data-act="catlang" data-v="pt" aria-pressed="${lang === 'pt'}">Português</button><button type="button" data-act="catlang" data-v="it" aria-pressed="${lang === 'it'}">Italiano</button></div>`;
   if (!CAT) {
-    return topo + `<div class="folio stack" id="catCarga">${FM.catErro ? '<p class="muted" role="status">Não foi possível carregar o Catecismo agora (talvez sem conexão).</p>' : esqueletoHTML(5)}${FM.catErro ? '<div><button type="button" class="btn" data-act="catretry">Tentar de novo</button></div>' : ''}</div>`;
+    return topo + `<div class="folio stack" id="catCarga">${FM.catErro ? '<p class="muted" role="status">Não foi possível carregar o Catecismo agora (talvez sem conexão).</p>' : esqueletoHTML(5)}${FM.catErro ? '<div><button type="button" class="btn" data-act="catretry">Tentar de novo</button></div>' : ''}</div>` + sobre;
   }
   /* pergunta do dia */
   const idx = catDoDia(), ini = store.iso('catIni');
@@ -297,10 +297,10 @@ function fmCatecismoHTML() {
     <p class="small muted">${cap.itens.length} pergunta${cap.itens.length === 1 ? '' : 's'} neste ${cap.chave ? 'capítulo' : 'trecho'}.</p>
     <div class="stack" id="catLista">${lista}</div>
     ${cap.itens.length > FM.catPag ? `<div><button type="button" class="btn" data-act="catmais">Mostrar mais</button></div>` : ''}</div>`;
-  return topo + `<div class="folio stack"><span class="rubrica">Pergunta do dia</span>${dia}</div>
+  return topo + `<div class="folio stack"><div class="cab-idioma"><span class="rubrica">Pergunta do dia</span>${idioma}</div>${dia}</div>
     <div class="folio stack"><span class="rubrica">Buscar</span>
       <label class="field" for="catBusca"><span>Palavra (em português ou italiano)</span><input type="search" id="catBusca" maxlength="60" autocomplete="off" value="${esc(FM.catBusca)}"></label>
-      <div class="stack" id="catResultados" role="status" aria-live="polite">${fmCatBuscaHTML()}</div></div>` + nav;
+      <div class="stack" id="catResultados" role="status" aria-live="polite">${fmCatBuscaHTML()}</div></div>` + nav + sobre;
 }
 function fmCatBuscaHTML() {
   const q = FM.catBusca.trim();
