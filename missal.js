@@ -344,6 +344,7 @@ function soProprioHTML(m, c) {
 const M_LUGAR_HORAS = 3 * 36e5;
 let mAntes = '';   /* modo a repor depois de "Ler o Próprio", que vale uma só visita */
 let mVoltar = false, mDestino = '', mRelogio = 0;
+let mSo1962 = false;   /* atalhos do Hoje para o Próprio ou o Domingo em casa: esta visita é do Missal de 1962 (novus.js) */
 const mBlocos = () => [...document.querySelectorAll('#v-missa .mbloco, #m-casa')];
 function lembrarMissa() {
   clearTimeout(mRelogio); mRelogio = 0;
@@ -369,6 +370,8 @@ const mLugar = () => { const l = store.get('missaLugar', null, ehObj); return l 
 /* Chamada pelo roteador. destino: 'proprio' ou 'casa' (botões do Hoje de domingo), senão volta ao lugar guardado. */
 function entrarMissa(chegando, destino) {
   if (chegando && mAntes) { mModo = mAntes; mAntes = ''; }
+  if (chegando) mSo1962 = false;
+  if (destino === 'proprio' || destino === 'casa') mSo1962 = true;
   if (destino === 'proprio' || destino === 'casa') {
     lerPreferenciasMissa();
     mDestino = destino; mVoltar = false; missaDia = null;
@@ -388,12 +391,14 @@ function irNaMissa(topo) {
 function renderMissa() {
   lerPreferenciasMissa();
   const el = $('#v-missa');
+  if (typeof renderNovus === 'function' && novusEscolhido() && !mSo1962) { renderNovus(); return; }
   if (!MISSAL.la) {
     const falhou = !!MISSAL.erro;
-    el.innerHTML = `<div class="stack-lg"><div class="stack"><span class="rubrica">Missal Romano de 1962</span><h1>Abrindo o missal…</h1>
+    el.innerHTML = `<div class="stack-lg"><div class="stack">${typeof ritoHTML === 'function' ? ritoHTML() : ''}<span class="rubrica">Missal Romano de 1962</span><h1>Abrindo o missal…</h1>
       <p class="muted">${falhou ? 'Não foi possível carregar o missal. Abra o app uma vez com internet para guardá-lo no aparelho.' : 'Na primeira vez, o missal é baixado e guardado para funcionar sem internet.'}</p>
       ${falhou ? '' : esqueletoHTML(5)}
       ${falhou ? '<div><button class="btn" type="button" id="mRetry">Tentar de novo</button></div>' : ''}</div></div>`;
+    if (typeof ligarRito === 'function') ligarRito();
     if (falhou) $('#mRetry').addEventListener('click', () => { MISSAL.erro = null; renderMissa(); });
     else carregarMissal().then(() => { if (!$('#v-missa').hidden) renderMissa(); }).catch(() => { if (!$('#v-missa').hidden) renderMissa(); });
     return;
@@ -439,6 +444,7 @@ function renderMissa() {
           <button class="btn" type="button" id="mNext" aria-label="Dia seguinte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
         ${same(dt, hoje) && same(dt, proxDom) ? '' : `<div class="mir">${same(dt, hoje) ? '' : '<button type="button" id="mHoje">Voltar a hoje</button>'}${same(dt, proxDom) ? '' : `<button type="button" id="mDom">${hoje.getDay() === 0 ? 'Ir ao domingo' : 'Ir ao próximo domingo'}</button>`}</div>`}
+        ${typeof ritoHTML === 'function' ? ritoHTML() : ''}
       </div>
     `)}
     ${temPT ? '' : '<div class="aviso"><p>O Próprio desta Missa ainda está só em latim; a tradução de apoio está em andamento.</p></div>'}
@@ -537,6 +543,7 @@ function renderMissa() {
       break;
     }
   });
+  if (typeof ligarRito === 'function') ligarRito();
   ligarPrancha();
   ligarEmCasa(dt);
   ligarPreparacao();
