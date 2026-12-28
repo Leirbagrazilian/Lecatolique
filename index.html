@@ -43,7 +43,7 @@ try { (function () { var l = JSON.parse(localStorage.getItem('stp:letra')); if (
   --rubric:#8B1E24; --rubric-orn:#8B1E24; --on-rubric:#F6F2E9;
   --gold:#A67C37; --gold-text:#7A5A24;
   --acao:#8B1E24; --sobre-acao:#FFF8F0; --acao-toque:#6F171C; --seg-ativo:#FFFCF5;
-  --mat:#FBF8F0; --img-filter:none;
+  --mat:#FBF8F0; --img-filter:none; --gold-mat:#7A5A24;
   --line:#D9CFBC; --line-strong:#857860; --press:#DDD3BE; --focus:#8B1E24;
   --lit-v:#5B3A7A; --lit-w:#F2EEE3; --lit-g:#3F5E3A; --lit-r:#8B1E24; --lit-p:#E8B4C4; --lit-n:#1A1715;
   --f-text:'EB Garamond', Garamond, 'Times New Roman', serif;
@@ -253,6 +253,40 @@ body:has(#v-hoje:not([hidden]),#v-missa:not([hidden]) .hero,#v-rosario:not([hidd
 @media (max-width:359px){.atalho{flex-direction:column;align-items:flex-start;gap:6px}}
 .hero+.mbloco,.hero+.folio{border-top:0!important;padding-top:0!important}
 @media (max-width:599px){#v-rosario .hero-fig{height:min(25svh,240px)}}
+/* Hoje: o traço fica preto no papel. Nada de tinta da cor, nada de degradê, nenhum texto sobre o desenho. */
+#v-hoje .hero[data-topo] .hero-fig:not(.emblema)::after{display:none}
+#v-hoje .hero[data-topo] .hero-fig:not(.emblema) img{transform:none!important;mix-blend-mode:normal}
+#v-hoje .hero[data-topo] .hero-fig:not(.emblema)+.dia{margin-top:0;padding-top:var(--s3)}
+/* sangrada: de borda a borda, com filete duplo de ouro no pé */
+#v-hoje .hero[data-topo="sangrada"] .hero-fig:not(.emblema){height:min(36svh,320px);background:var(--mat);border-bottom:3px double var(--gold)}
+#v-hoje .hero[data-topo="sangrada"] .hero-fig:not(.emblema) img{object-fit:cover;filter:var(--img-filter)}
+/* moldura: a folha inteira, em passe-partout, pendurada no pano da cor, e o nome do dia como legenda */
+#v-hoje .hero[data-topo="moldura"] .hero-fig:not(.emblema){height:min(38svh,326px);box-sizing:border-box;padding:var(--s3) var(--gutter) var(--s1);background:transparent;display:flex;align-items:center;justify-content:center}
+#v-hoje .hero[data-topo="moldura"] .hero-fig:not(.emblema) img{width:auto;height:auto;max-width:calc(100% - 10px);max-height:calc(100% - 10px);box-sizing:border-box;padding:8px;object-fit:contain;background:var(--mat);border:var(--bw) solid var(--gold);outline:var(--bw) solid var(--gold);outline-offset:4px;filter:var(--img-filter)}
+#v-hoje .hero[data-topo="moldura"] .hero-fig:not(.emblema)+.dia{text-align:center;align-items:center}
+#v-hoje .hero[data-topo="moldura"] .dia .meta{justify-content:center}
+/* telas baixas (320x640): a gravura encolhe um pouco e a folha da oração se aperta */
+@media (max-height:700px) and (max-width:599px){#v-hoje .hero[data-topo] .hero-fig:not(.emblema){height:26svh}#v-hoje .hero[data-topo]+.agora{padding:var(--s3);gap:var(--s2)}#v-hoje .agora h2{font-size:26px}#v-hoje .dia h1{font-size:32px}}
+/* Devoções: a estampa da Via Sacra */
+.dev-estampa{display:block;background:var(--mat);border:var(--bw) solid var(--gold);border-radius:var(--radius-control);padding:var(--s2)}
+.dev-estampa[hidden]{display:none}
+.dev-estampa img{display:block;width:100%;height:min(26svh,240px);object-fit:contain;filter:var(--img-filter)}
+/* Prancha do Cânon */
+.prancha{margin:0 auto;width:100%;max-width:420px;display:flex;flex-direction:column;gap:var(--s2)}
+.prancha-ver{display:block;width:100%;margin:0;padding:var(--s3);background:var(--mat);border:var(--bw) solid var(--gold);border-radius:var(--radius-control);outline:var(--bw) solid var(--gold);outline-offset:4px;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.prancha-ver:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+.prancha-ver img{display:block;width:100%;height:auto;filter:var(--img-filter)}
+.prancha .cred{margin-top:var(--s1)}
+/* Abertura de capítulo: vinheta de traço, rubrica e título ao centro */
+.abertura{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s1);padding-top:var(--s1)}
+.abertura svg{display:block;width:min(100%,264px);height:auto;margin-bottom:var(--s2);fill:none;stroke-width:1.3;stroke-linecap:square;stroke-linejoin:miter}
+.abertura .v-t{stroke:var(--text)}
+.abertura .v-r{stroke:var(--text-accent)}
+.abertura .v-o{stroke:var(--gold);stroke-width:1}
+.abertura h1{text-wrap:balance}
+/* Emblema sobre o passe-partout: o disco central toma a cor do papel, e o ouro escurece para aparecer nele */
+.rz-img{--surface-page:var(--mat);--gold:var(--gold-mat)}
+
 /* Paisagem e tablet: texto à esquerda, gravura à direita */
 @media (min-width:600px){
   .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch;min-height:min(62svh,420px)}
@@ -263,6 +297,11 @@ body:has(#v-hoje:not([hidden]),#v-missa:not([hidden]) .hero,#v-rosario:not([hidd
   .hero-fig::after{inset:0 45% 0 -1px;background:linear-gradient(to left,transparent,var(--dia-fundo) 92%)}
   .hero-fig+.dia{grid-column:1;grid-row:1;margin-top:0;padding-top:var(--s5);padding-right:0;justify-content:center}
   .hero.faixa{display:block;min-height:0}
+  #v-hoje .hero[data-topo] .hero-fig:not(.emblema)+.dia{padding-top:var(--s5);padding-bottom:var(--s5)}
+  #v-hoje .hero[data-topo]:has(.hero-fig:not(.emblema))+.agora{margin-top:calc(-1 * var(--s5))}
+  #v-hoje .hero[data-topo="sangrada"] .hero-fig:not(.emblema){height:auto;border-bottom:0;border-left:3px double var(--gold)}
+  #v-hoje .hero[data-topo="moldura"] .hero-fig:not(.emblema){height:min(50svh,440px);padding:var(--s5) var(--gutter)}
+  #v-hoje .hero[data-topo="moldura"] .hero-fig:not(.emblema) img{position:static;inset:auto}
   .agora{flex-direction:row;align-items:center;justify-content:space-between;margin-top:-64px}
   .agora.col{flex-direction:column;align-items:stretch}
   .agora:not(.col) .btn.primario{width:auto;min-width:220px}
@@ -318,8 +357,8 @@ body:has(#v-hoje:not([hidden]),#v-missa:not([hidden]) .hero,#v-rosario:not([hidd
 .grupo>summary .cont{margin-left:auto;font-family:var(--f-text);font-weight:400;font-size:var(--t-sm);color:var(--text-muted);font-variant-numeric:lining-nums tabular-nums}
 .grupo>summary .cont.ok{color:var(--text-link)}
 .grupo .check{padding-bottom:var(--s2)}
-.check input:checked+.t{color:var(--text-muted);text-decoration:line-through;text-decoration-color:var(--gold)}
-#v-preferencias .check input:checked+.t{color:inherit;text-decoration:none}   /* opção ligada, não tarefa feita */
+/* Só tarefa concluída risca (roteiro, domingo em casa, propósitos). Opção ligada não é tarefa feita. */
+#roteiro input:checked+.t,#domCheck input:checked+.t,#puProps input:checked+.t{color:var(--text-muted);text-decoration:line-through;text-decoration-color:var(--gold)}
 /* Listas */
 .list{list-style:none;margin:0;padding:0}
 ol.passos{margin:0;padding-left:28px;display:flex;flex-direction:column;gap:12px}
@@ -437,7 +476,7 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 @keyframes vt-abrir{from{opacity:0;transform:translateX(16px)}}
 @keyframes vt-sai-lado{to{opacity:0;transform:translateX(-10px)}}
 /* Formação: título numa linha e idioma do Catecismo junto da pergunta do dia, para o conteúdo vir mais cedo */
-#v-formacao>.stack-lg>.stack>h1{font-size:clamp(26px,7.4vw,36px);line-height:1.08}
+#v-formacao .abertura h1,#v-biblia .abertura h1{font-size:clamp(26px,7.4vw,36px);line-height:1.08}
 .cab-idioma{display:flex;align-items:center;justify-content:space-between;gap:var(--s2) var(--s3);flex-wrap:wrap}
 .cab-idioma .rubrica{font-family:var(--f-display);font-weight:600;font-size:22px;line-height:1.12}
 .cab-idioma .seg button{padding:.4em .55em;font-size:15px}
@@ -737,6 +776,10 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
   .duas>.col{display:flex;flex-direction:column;gap:var(--s5);min-width:0}
   #v-oracoes>.stack-lg,#v-formacao>.stack-lg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5);align-items:start}
   #v-oracoes>.stack-lg>:not(.folio),#v-formacao>.stack-lg>:not(.folio),#v-oracoes>.stack-lg>.folio.larga,#v-formacao>.stack-lg>.folio.larga{grid-column:1/-1}
+  /* listas longas ocupam a largura toda, em duas colunas; nada de meia tela vazia */
+  #v-formacao .estante,#v-formacao #pregLista .novlista,#v-formacao #catLista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s5);align-items:start}
+  #v-formacao #catLista>.cat-sec{grid-column:1/-1}
+  #v-formacao>.stack-lg>.folio:not(.larga):last-of-type:nth-of-type(odd){grid-column:1/-1}
   #v-novena{max-width:70ch;margin-inline:auto}
   /* nas colunas estreitas das Orações, latim e português se empilham como no celular */
   #v-oracoes>.stack-lg>.folio:not(.larga) .pcols.two{grid-template-columns:1fr;gap:6px}
@@ -1957,6 +2000,24 @@ const PERIODO_ITEM = { oferecimento: 'manha', meditacao: 'manha', sacerdotes: 'm
 const periodoDe = id => id.startsWith('nov-') ? 'manha' : PERIODO_ITEM[id] || 'dia';
 const ANGELUS = [['ang6', '6h'], ['ang12', '12h'], ['ang18', '18h']];   /* cada marcação guarda a sua chave */
 
+/* Topo do Hoje, duas versões: 'moldura' (gravura inteira, emoldurada no pano da cor) ou 'sangrada' (gravura limpa de borda a borda).
+   Nas duas o traço fica preto no papel e nenhum texto passa sobre o desenho. */
+const TOPO_HOJE = 'moldura';
+/* Só na versão sangrada: altura (em %) do que importa em cada gravura, já sem texto por cima */
+const FOCO_LIMPO = { 'gozoso-1': 80, 'gozoso-2': 68, 'gozoso-3': 82, 'gozoso-4': 90, 'gozoso-5': 84, 'doloroso-1': 30, 'doloroso-2': 40, 'doloroso-3': 60, 'doloroso-4': 60, 'doloroso-5': 12, 'glorioso-1': 22, 'glorioso-2': 55, 'glorioso-3': 30, 'glorioso-4': 14, 'glorioso-5': 22, 'cristo-rei': 18, defuntos: 30, epifania: 78, 'sermao-montanha': 55, tentacao: 25, 'todos-santos': 45 };
+/* Vinhetas de abertura de capítulo: desenhadas para o app, só traço (cores pelos tokens) */
+const VINHETA = {
+  /* lâmpada do santíssimo, suspensa por três correntes */
+  oracoes: '<path class="v-t" d="M120 4a3 3 0 1 0 .1 0M118 10c-3 14-9 24-17 32M122 10c3 14 9 24 17 32M98 42h44M102 42c0 12 8 19 18 19s18-7 18-19M112 61l-4 7h24l-4-7"/><path class="v-r" d="M120 21c4 6 7 9 7 14a7 7 0 0 1-14 0c0-5 3-8 7-14z"/><path class="v-o" d="M108 27l-7-4M132 27l7-4M106 35h-8M134 35h8"/>',
+  /* pena no tinteiro */
+  formacao: '<path class="v-t" d="M101 47h26v18h-26zM106 47v-5h16v5M96 65h36"/><path class="v-r" d="M115 42c3-13 12-27 30-36-2 17-11 28-25 32M115 42c6-11 14-21 24-29"/>',
+  /* livro aberto com cruz e fita */
+  biblia: '<path class="v-t" d="M120 33c-9-6-21-7-33-3v30c12-4 24-3 33 3 9-6 21-7 33-3V30c-12-4-24-3-33 3zM120 33v30M94 38c6-1 13 0 19 2M94 46c6-1 13 0 19 2M127 40c6-2 13-3 19-2M127 48c6-2 13-3 19-2"/><path class="v-r" d="M120 5v20M113 12h14M126 60v10l-3-3-3 3v-6"/>',
+  /* monograma mariano sob arco de estrelas */
+  devocoes: '<path class="v-r" d="M103 63V35l17 20 17-20v28M109 46h22M120 46V22M114 28h12"/><path class="v-t" d="M98 66h44"/><path class="v-o" d="M86 40l3 3-3 3-3-3zM93 20l3 3-3 3-3-3zM108 7l3 3-3 3-3-3zM132 7l3 3-3 3-3-3zM147 20l3 3-3 3-3-3zM154 40l3 3-3 3-3-3z"/>'
+};
+const aberturaHTML = (v, rubrica, titulo) => `<header class="abertura"><svg viewBox="0 0 240 72" aria-hidden="true" focusable="false"><path class="v-o" d="M6 52l5-5 5 5-5 5zM234 52l-5-5-5 5 5 5zM20 50h54M20 54h54M220 50h-54M220 54h-54"/>${VINHETA[v]}</svg><span class="rubrica">${rubrica}</span><h1>${titulo}</h1></header>`;
+
 /* Topo das telas: gravura sangrada (ou o emblema) e o título no pano da cor. id = figura a pintar depois; sem id, só a faixa. */
 const heroHTML = (cor, id, corpo) => `<div class="hero${id ? '' : ' faixa'}" data-cor="${cor}">${id ? `<figure class="hero-fig" id="${id}"></figure>` : ''}<div class="dia">${corpo}</div></div>`;
 const h1HTML = t => `<h1${t.length > 26 ? ' class="longo"' : ''}>${esc(t)}</h1>`;
@@ -2101,7 +2162,6 @@ function renderHoje() {
     </div>
     <dl class="dados"><dt>Intenção do dia</dt><dd>${esc(intencao)}</dd><dt>Devoção do dia</dt><dd>${DEVOCAO_SEMANA[dt.getDay()]}</dd><dt>Devoção do mês</dt><dd>${DEVOCAO_MES[dt.getMonth()]}</dd></dl>
 
-    </div><div class="col">
     <section class="${diaDeJejum ? 'folio principal stack' : 'secao stack'}" aria-labelledby="hPen">
       <span class="rubrica" id="hPen">${diaDeJejum ? 'Jejum e abstinência hoje' : 'Penitência de hoje'}</span>
       ${diaDeJejum ? `<div class="fast"><div class="lbl">Disciplina tradicional (Código de 1917)</div><div class="st on">${statusTxt(jt)}</div><p class="small muted">${esc(jt.nota)}</p></div>` : ''}
@@ -2122,6 +2182,7 @@ function renderHoje() {
       </div>`)}
     </section>
 
+    </div><div class="col">
     <section class="secao stack" id="hojePreg" aria-label="Para ler hoje" hidden></section>
     <section class="secao stack" id="hojeCaminho" aria-label="Via Sacra e caminho do tempo litúrgico" hidden></section>
 
@@ -2148,6 +2209,7 @@ function renderHoje() {
       cont.textContent = f + ' de ' + itens.length; cont.classList.toggle('ok', f === itens.length);
     }
   });
+  $('#v-hoje .hero').dataset.topo = TOPO_HOJE;
   Promise.all([carregarCreditos(), carregarCredTempos()]).then(() => pintarFronte(dt));
   pregConvite($('#hojePreg'), dt, 1);
   caminhoConvite($('#hojeCaminho'), dt);   /* caminhos.js */
@@ -2158,6 +2220,17 @@ function pintarFronte(dt) {
   const fig = $('#fronte'); if (!fig) return;
   const g = gravuraDoDia(dt);
   pintarHero(fig, g && g.id, g && g.src, g && (g.cred.titulo || 'Gravura do dia'), g && g.cred);
+  const img = g && fig.querySelector('img');
+  if (img) img.style.cssText = 'object-position:50% ' + (FOCO_LIMPO[g.id] != null ? FOCO_LIMPO[g.id] : 35) + '%';
+  ajustarTopo(); if (document.fonts) document.fonts.ready.then(ajustarTopo);
+}
+/* Em dia de nome comprido, jejum ou preceito, a gravura encolhe o que for preciso para o botão da oração caber na primeira tela (telefone em pé) */
+function ajustarTopo() {
+  const fig = $('#fronte'), btn = $('#agoraBtn'); if (!fig || !btn || $('#v-hoje').hidden) return;
+  fig.style.height = '';
+  if (fig.classList.contains('emblema') || innerWidth >= 600 || innerHeight < 700) return;
+  const sobra = btn.getBoundingClientRect().bottom + scrollY - (innerHeight - $('.bottombar').offsetHeight - 8);
+  if (sobra > 0) fig.style.height = Math.max(200, fig.offsetHeight - sobra) + 'px';
 }
 
 /* renderMissa(): está em missal.js (Missal Romano de 1962) */
@@ -2244,17 +2317,18 @@ function pintarRezar() {
   box.querySelector('#rzMist').textContent = m != null ? ROM[m + 1] + ' mistério ' + nome : set.nome;
   box.querySelector('#rzTit').textContent = ref ? ref[0] : (tipo === 'salve' ? 'Oração final' : 'Orações iniciais');
   box.querySelector('#rzRef').textContent = ref ? ref[1] + ' · Fruto: ' + ref[3] : '';
-  const cred = ref && CRED ? CRED[idGravura(setId, m)] : null;
+  /* Fora dos mistérios (orações iniciais e finais) a prancha é a Coroação de Nossa Senhora, não o emblema miúdo */
+  const id = ref ? idGravura(setId, m) : 'glorioso-5', cred = CRED ? CRED[id] : null;
   const fig = box.querySelector('#rzFig');
   if (cred) {
-    const id = idGravura(setId, m);
     if (fig.dataset.id !== id) {
       fig.dataset.id = id;
-      fig.innerHTML = `<div class="rz-img"><img src="img/misterios/${id}.jpg" alt="${esc(ref[0])}, gravura"><button type="button" class="ver-cobre" aria-label="Ver a gravura em tela cheia: ${esc(ref[0])}"></button></div><figcaption>${creditoMin(cred)}</figcaption>`;
-      fig.querySelector('.ver-cobre').addEventListener('click', e => abrirVisor({ src: 'img/misterios/' + id + '.jpg', titulo: ref[0], cred, abridor: e.currentTarget }));
-      fig.querySelector('img').addEventListener('error', () => { fig.dataset.id = ''; fig.innerHTML = `<div class="rz-img">${EMBLEMA_SVG}</div>`; });
+      const alt = ref ? ref[0] : cred.titulo;
+      fig.innerHTML = `<div class="rz-img"><img src="img/misterios/${id}.jpg" alt="${esc(alt)}, gravura"><button type="button" class="ver-cobre" aria-label="Ver a gravura em tela cheia: ${esc(alt)}"></button></div><figcaption>${creditoMin(cred)}</figcaption>`;
+      fig.querySelector('.ver-cobre').addEventListener('click', e => abrirVisor({ src: 'img/misterios/' + id + '.jpg', titulo: alt, cred, abridor: e.currentTarget }));
+      fig.querySelector('img').addEventListener('error', () => { fig.dataset.id = ''; fig.innerHTML = `<div class="rz-img emb">${EMBLEMA_SVG}</div>`; });
     }
-  } else if (fig.dataset.id !== 'emblema') { fig.dataset.id = 'emblema'; fig.innerHTML = `<div class="rz-img">${EMBLEMA_SVG}</div>`; }
+  } else if (fig.dataset.id !== 'emblema') { fig.dataset.id = 'emblema'; fig.innerHTML = `<div class="rz-img emb">${EMBLEMA_SVG}</div>`; }
   const n = tipo === 'ave' ? i : (tipo === 'gloria' || tipo === 'fatima' ? 10 : 0);
   const cont = tipo === 'ave' && m == null ? 3 : (m != null ? 10 : 0);
   box.querySelector('#rzContas').innerHTML = Array.from({ length: cont }, (_, k) => `<span class="bead ${tipo === 'ave' ? (k + 1 < n ? 'done' : k + 1 === n ? 'cur' : '') : (k < n ? 'done' : '')}"></span>`).join('');
@@ -2934,7 +3008,7 @@ function renderOracoes() {
   const comuns = v => detHTML('cat-' + v, 'Pai-Nosso, Ave-Maria e Credo', '<div class="stack-lg">' + ['pai', 'ave', 'credo'].map(k => oracaoHTML(k)).join(sep) + '</div>') + detHTML('atos-' + v, 'Atos de fé, esperança e caridade', '<div class="stack-lg">' + ['fe', 'esperanca', 'caridade'].map(k => oracaoHTML(k)).join(sep) + '</div>');
   $('#v-oracoes').innerHTML = `
   <div class="stack-lg">
-    <div class="stack"><span class="rubrica">Orações</span><h1>O ritmo do dia</h1>
+    <div class="stack">${aberturaHTML('oracoes', 'Orações', 'O ritmo do dia')}
       <nav class="saltos" id="orSaltos" aria-label="Ir para">${[['manha', 'Manhã'], ['angelus', pascal ? 'Regina Caeli' : 'Angelus'], ['noite', 'Noite'], ['completas', 'Completas'], ['ladainhas', 'Ladainhas'], ['mesa', 'Bênção da mesa'], ['jaculatorias', 'Jaculatórias']].map(([v, l]) => `<button type="button" data-ir="${v}">${l}</button>`).join('')}</nav>
       ${segLang('langOr')}<a class="alvo" href="#oracoes/canto">Partituras do canto gregoriano ›</a></div>
     <div class="folio stack-lg" id="or-manha"><span class="rubrica">Manhã</span>${oracaoHTML('sinal')}${sep}${oracaoHTML('adoracao')}${sep}${oracaoHTML('anjo')}${sep}${oracaoHTML('oferecimento')}${sep}${oracaoHTML('subtuum')}
@@ -2988,16 +3062,23 @@ function renderDevocoes() {
       if (ini >= add(hoje, -2)) ops.push([ini, festa, nome]);
     }
     ops.sort((a, b) => a[0] - b[0]);
+    const lista = a => `<ul class="list">${a.map(([ini, festa, nome]) => `<li><span><b>${esc(nome)}</b> · ${dataCurta(festa)}${festa.getFullYear() !== hoje.getFullYear() ? ' de ' + festa.getFullYear() : ''}<br><span class="small muted">Começar em ${dataCurta(ini)} (${emDias(diff(hoje, ini))})</span></span><button class="btn" type="button" data-ini="${iso(ini)}">Escolher</button></li>`).join('')}</ul>`;
+    /* só a próxima à vista; as outras datas ficam recolhidas */
     montHTML = `<p class="small muted">Escolha a festa em que quer fazer a consagração. A preparação começa 33 dias antes.</p>
-      <ul class="list" id="mOps">${ops.slice(0, 5).map(([ini, festa, nome]) => `<li><span><b>${esc(nome)}</b> · ${dataCurta(festa)}${festa.getFullYear() !== hoje.getFullYear() ? ' de ' + festa.getFullYear() : ''}<br><span class="small muted">Começar em ${dataCurta(ini)} (${emDias(diff(hoje, ini))})</span></span><button class="btn" type="button" data-ini="${iso(ini)}">Escolher</button></li>`).join('')}</ul>`;
+      <div class="stack" id="mOps">${lista(ops.slice(0, 1))}${detHTML('montfort-datas', 'Outras datas', lista(ops.slice(1, 5)))}</div>`;
   }
   const sextas = store.arr('primeirasSextas'), sabados = store.arr('primeirosSabados');
   const pf = proximoPrimeiro(5, hoje), ps = proximoPrimeiro(6, hoje);
   const slots = (arr, n, id) => `<div class="slots" id="${id}">${Array.from({ length: n }, (_, i) => `<button type="button" class="slot ${arr[i] ? 'on' : ''}" data-i="${i}" aria-pressed="${!!arr[i]}" aria-label="${i + 1}º ${arr[i] ? 'feito em ' + esc(arr[i]) : 'pendente'}">${i + 1}</button>`).join('')}</div>`;
   $('#v-devocoes').innerHTML = `
   <div class="stack-lg">
-    <div class="stack"><span class="rubrica">Devoções</span><h1>Totus tuus</h1></div>
-    <div class="folio principal stack"><span class="rubrica">Consagração a Nossa Senhora (São Luís de Montfort)</span>${montHTML}<div id="montOr"></div></div>
+    ${aberturaHTML('devocoes', 'Devoções', 'Totus tuus')}
+    <div class="folio principal stack"><a class="dev-estampa" href="#devocoes/viasacra" hidden><img alt="Jesus morre na Cruz, gravura: abrir a Via Sacra"></a>
+      <p class="cred" id="devCred"></p>
+      <span class="rubrica">Via Sacra e caminhos do ano litúrgico</span>
+      <p class="small">As quatorze estações do caminho do Senhor até o sepulcro, e um passo por dia no Advento, na Septuagésima e na Quaresma.</p>
+      <div class="row"><a class="btn" href="#devocoes/viasacra">Via Sacra</a><a class="btn" href="#caminho">Caminhos do ano litúrgico</a></div></div>
+    <div class="folio stack"><span class="rubrica">Consagração a Nossa Senhora (São Luís de Montfort)</span>${montHTML}<div id="montOr"></div></div>
     <div class="grid2">
       <div class="folio stack"><span class="rubrica">Nove primeiras sextas-feiras</span>
         <p class="small">Comungar em reparação ao Sagrado Coração na primeira sexta de nove meses seguidos.</p>
@@ -3008,9 +3089,6 @@ function renderDevocoes() {
         ${slots(sabados, 5, 'sSabados')}
         <p class="small muted">Próximo: ${dataCurta(ps)} (${emDias(diff(hoje, ps))}).</p></div>
     </div>
-    <div class="folio stack"><span class="rubrica">Via Sacra e caminhos do ano litúrgico</span>
-      <p class="small">As quatorze estações do caminho do Senhor até o sepulcro, e um passo por dia no Advento, na Septuagésima e na Quaresma.</p>
-      <div class="row"><a class="btn" href="#devocoes/viasacra">Via Sacra</a><a class="btn" href="#caminho">Caminhos do ano litúrgico</a></div></div>
     <div class="secao stack"><span class="rubrica">Reinado Social de Nosso Senhor Jesus Cristo</span>
       <p class="capitular">Pio XI instituiu a festa de Cristo Rei em 1925, na encíclica <i>Quas Primas</i>, para lembrar que Cristo deve reinar não só nas almas, mas também nas famílias e na sociedade. A fé não é assunto apenas privado.</p>
       <ul class="list">
@@ -3023,9 +3101,15 @@ function renderDevocoes() {
   </div>`;
   /* Orações da preparação e o ato de consagração (data/oracoes.json); no dia da consagração o ato já vem aberto */
   const mo = $('#montOr'), nMont = inicio ? diff(fromIso(inicio), hoje) + 1 : 0;
-  ligarDetalhes(mo);
   if (nMont === 34) DET_ABERTOS.add('mont-ato'); else DET_ABERTOS.delete('mont-ato');
   carregarOracoes().then(d => { if (mo.isConnected) mo.innerHTML = (nMont >= 1 && nMont <= 33 ? marianasHTML(d, LANG) + '<p class="small muted">O Veni Creator está em <a href="#oracoes/canto">Partituras</a>. As ladainhas do Espírito Santo e do Nome de Jesus não estão no app: use o seu livro de orações.</p>' : '') + detHTML('mont-ato', d.montfort.t, parHTML(d.montfort.rows, LANG)); }).catch(() => {});
+  /* a XII estação no alto, só se estiver listada em creditos.json */
+  lerCreditos('img/viasacra/creditos.json').then(o => {
+    const a = $('#v-devocoes .dev-estampa'); if (!a || !o || !o['12']) return;
+    const img = a.firstElementChild; img.addEventListener('error', () => { a.hidden = true; $('#devCred').textContent = ''; });
+    img.src = 'img/viasacra/12.jpg'; a.hidden = false; $('#devCred').innerHTML = 'Gravura: ' + creditoMin(o['12']);
+  });
+  ligarDetalhes($('#v-devocoes').firstElementChild);
   const ops = $('#mOps'); if (ops) ops.addEventListener('click', e => { const b = e.target.closest('button[data-ini]'); if (!b) return; store.set('montfortInicio', b.dataset.ini); renderDevocoes(); });
   const rs = $('#mReset'); if (rs) rs.addEventListener('click', () => { store.set('montfortInicio', ''); renderDevocoes(); });
   const toggle = (key, id) => $('#' + id).addEventListener('click', e => {

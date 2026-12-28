@@ -79,7 +79,7 @@ function pregAvisoHTML() {
     <div class="links small"><a href="https://www.doctrinafidei.va/en/attivita/news/2026/dichiarazione-su-fsspx.html" target="_blank" rel="noopener">Declaração da Santa Sé</a><a href="https://fsspx.news/en/news/note-general-house-gravis-vulneris-62435" target="_blank" rel="noopener">Nota da FSSPX, em inglês</a></div></div>`;
 }
 function pregacoesHTML() {
-  const videos = `<div class="folio"><span class="rubrica">Mais fontes</span>
+  const videos = `<div class="folio larga"><span class="rubrica">Mais fontes</span>
     ${detHTML('preg-inst', 'Vídeos por instituição', `<div class="links">${FM_PREG_INST.map(pregVideo).join('')}</div>`)}
     ${detHTML('preg-tema', 'Vídeos por tema', `<div class="links">${FM_PREG_TEMAS.map(pregVideo).join('')}</div><p class="small muted">Os links abrem uma busca no YouTube.</p>`)}
     ${detHTML('preg-fsspx', 'Sobre os textos da FSSPX', pregAvisoHTML())}</div>`;
@@ -88,11 +88,11 @@ function pregacoesHTML() {
   if (aberta) return pregLeituraHTML(aberta);
   const dt = HOJE(), dia = pregDoDia(dt), op = (v, t) => `<option value="${v}"${PG.filtro === v ? ' selected' : ''}>${esc(t)}</option>`;
   const n = f => pregFiltrar(f, '').length;
-  return `${dia.length ? `<section class="folio principal stack" aria-labelledby="pregDia"><span class="rubrica">${pregQuando(dia[0].p, dt)}</span>
+  return `${dia.length ? `<section class="folio principal stack larga" aria-labelledby="pregDia"><span class="rubrica">${pregQuando(dia[0].p, dt)}</span>
       <h2 id="pregDia">${esc(dia[0].e.t)}</h2><p class="muted">${esc(dia[0].e.a)}</p>
       <div><a class="btn primario" href="${pregRota(dia[0].e)}">Ler o resumo</a></div>
       ${dia.length > 1 ? `<div class="novlista">${dia.slice(1, 4).map(x => pregLinha(x.e)).join('')}</div>` : ''}</section>` : ''}
-    <div class="folio stack"><span class="rubrica">Sermões e textos espirituais</span>
+    <div class="folio stack larga"><span class="rubrica">Sermões e textos espirituais</span>
       <p class="muted">${PREG.length} resumos redigidos para o app, com o link do original.</p>
       <label class="field" for="pregFiltro"><span>Mostrar</span><select id="pregFiltro" data-ch="pregfiltro">${op('', 'Todos os textos')}
         <optgroup label="Trilhas, em ordem">${PREG_TRILHAS.map(([id, t]) => op('tr:' + id, t)).join('')}</optgroup>

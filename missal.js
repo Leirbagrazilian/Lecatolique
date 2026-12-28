@@ -302,12 +302,29 @@ function itemHTML(it, m, c) {
 }
 function blocoHTML(b, m, c) {
   if (!condOK(b.cond, m, c)) return '';
-  const itens = b.itens.map(it => itemHTML(it, m, c)).join('');
+  /* No Cânon a primeira linha sai sem o "S.": o T do Te igitur é a capitular */
+  const itens = b.itens.map((it, i) => itemHTML(b.id === 'canon' && i === 0 ? { ...it, w: 't' } : it, m, c)).join('');
   if (!itens.trim()) return '';
-  return `<section class="folio mbloco" id="m-${b.id}">
+  /* A prancha fica antes da seção: quem vem do Prefácio a encontra; o Índice vai direto ao texto */
+  return `${b.id === 'canon' ? pranchaCanonHTML() : ''}<section class="folio mbloco" id="m-${b.id}">
     <div class="mcab"><h2>${esc(b.titulo)}</h2><span class="mla">${esc(b.la)}</span></div>
     ${(b.pos && mRub) ? `<p class="mpos">${esc(b.pos)}</p>` : ''}${(b.nota && mRub) ? `<p class="small muted">${esc(b.nota)}</p>` : ''}
     ${itens}${typeof cantoDet === 'function' && (b.id === 'asperges' || b.id === 'kyrie') ? (b.id === 'kyrie' ? cantoDet('kyrie-viii', 'Partitura: Kyrie VIII') : cantoDet(c.pascal ? 'vidi-aquam' : 'asperges')) : ''}</section>`;   /* canto.js: partitura recolhível */
+}
+
+/* Prancha da Crucifixão diante do Cânon, como nos missais de altar */
+function pranchaCanonHTML() {
+  return `<figure class="prancha" id="mPrancha"><button type="button" class="prancha-ver" aria-label="Ver a Crucifixão em tela cheia"><img src="img/misterios/doloroso-5.jpg" width="800" height="1048" loading="lazy" alt="A Crucifixão, gravura"></button><figcaption class="cred"></figcaption></figure>`;
+}
+function ligarPrancha() {
+  carregarCreditos().then(() => {
+    const f = $('#mPrancha'), cred = CRED && CRED['doloroso-5']; if (!f) return;
+    if (!cred) { f.remove(); return; }   /* sem crédito listado, sem gravura */
+    f.querySelector('figcaption').innerHTML = 'Gravura: ' + creditoMin(cred);
+    f.querySelector('img').addEventListener('error', () => f.remove());
+    const b = f.querySelector('button');
+    b.addEventListener('click', () => abrirVisor({ src: 'img/misterios/doloroso-5.jpg', titulo: 'A Crucifixão', cred, abridor: b }));
+  });
 }
 
 const PARTES_PROPRIO = [['Introitus', 'Intróito'], ['Oratio', 'Coleta'], ['Lectio', 'Epístola'], ['Graduale', 'Gradual'], ['Evangelium', 'Evangelho'], ['Offertorium', 'Ofertório'], ['Secreta', 'Secreta'], ['_prefacio', 'Prefácio'], ['Communio', 'Comunhão'], ['Postcommunio', 'Pós-Comunhão']];
@@ -502,8 +519,8 @@ function renderMissa() {
   });
   /* Capitulares: no começo das partes maiores, em latim e em português, e só se o texto começar por letra.
      Linha que abre com marca (℣, ℟, S., M.) ou com rubrica entre parênteses fica de fora, e texto curto também. */
-  const GRANDES = ['introito', 'evangelho', 'Introitus', 'Evangelium'];
-  ['introito', 'coleta', 'epistola', 'evangelho', 'ofertorio', 'prefacio', 'comunhao', 'poscomunhao',
+  const GRANDES = ['introito', 'evangelho', 'canon', 'Introitus', 'Evangelium'];
+  ['introito', 'coleta', 'epistola', 'evangelho', 'ofertorio', 'prefacio', 'canon', 'comunhao', 'poscomunhao',
    'p-Introitus', 'p-Oratio', 'p-Lectio', 'p-Evangelium', 'p-Offertorium', 'p-Secreta', 'p-_prefacio', 'p-Communio', 'p-Postcommunio'].forEach(sid => {
     const sec = document.getElementById('m-' + sid); if (!sec) return;
     const ev = /evangelho|Evangelium/.test(sid);
@@ -513,13 +530,14 @@ function renderMissa() {
       const la = l.querySelector('.ml'), pt = l.querySelector('.mp');
       const col = [la, pt].filter(Boolean);
       if (!col.length || col.some(x => x.classList.contains('ml-h') || x.classList.contains('ml-c'))) continue;
-      if (col.some(x => x.firstElementChild && x.firstElementChild.classList.contains('vr'))) continue;
+      if (col.some(x => x.firstChild && x.firstChild.nodeType === 1 && x.firstChild.classList.contains('vr'))) continue;
       if (col.some(x => !/^\p{L}/u.test(x.textContent.trim()) || x.textContent.trim().length < 40)) continue;
       const grande = GRANDES.some(g => sid.endsWith(g)) && col.every(x => x.textContent.trim().length > 90);
       col.forEach(x => x.classList.add('capitular', ...(grande ? ['grande'] : [])));
       break;
     }
   });
+  ligarPrancha();
   ligarEmCasa(dt);
   ligarPreparacao();
   if (mDestino) {
