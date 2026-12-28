@@ -551,9 +551,11 @@ const COPIA_CHAVES = {
   'rol': (v, ig) => { const l = cpLista(v, ig, cpNome); if (l && l.length > ROL_MAX) { ig(l.length - ROL_MAX); return l.slice(0, ROL_MAX); } return l; }, 'rolHoje': cpBool,
   'roteiroOculto': (v, ig) => cpLista(v, ig, x => ROTEIRO_IDS.includes(x) ? x : undefined),
   'caminhos': (v, ig) => cpLista(v, ig, x => ['advento', 'quaresma'].includes(x) ? x : undefined), 'vsDica': cpBool,   /* caminhos.js */
+  'rosInt': v => Array.isArray(v) && v.length <= 5 && v.every(x => typeof x === 'string' && x.length <= 80) ? v : undefined,   /* intenção de cada dezena */
   /* onde a pessoa parou (vale por horas) */
   'tercoLugar': v => ehObj(v) && isoOk(v.d) && ['gozosos', 'dolorosos', 'gloriosos'].includes(v.set) && cpInt(v.i, 99) && cpInt(v.t, 1e14) ? { d: v.d, set: v.set, i: v.i, t: v.t } : undefined,
   'vsLugar': v => ehObj(v) && isoOk(v.d) && cpInt(v.i, 15) && cpInt(v.t, 1e14) ? { d: v.d, i: v.i, t: v.t } : undefined,
+  'ladLugar': v => ehObj(v) && isoOk(v.d) && cpInt(v.i, 99) && cpInt(v.t, 1e14) ? { d: v.d, i: v.i, t: v.t } : undefined,
   'missaLugar': v => ehObj(v) && isoOk(v.h) && isoOk(v.d) && typeof v.id === 'string' && /^m-[\w-]{1,30}$/.test(v.id) && Number.isFinite(v.r) && Math.abs(v.r) < 10 && ['completa', 'proprio'].includes(v.modo) && cpInt(v.t, 1e14)
     ? { h: v.h, d: v.d, id: v.id, r: v.r, modo: v.modo, t: v.t } : undefined
 };

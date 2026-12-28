@@ -323,7 +323,7 @@
   }
 
   /* ============ 3. ARMAZENAMENTO PERSISTENTE ============ */
-  const GRAVA_ALGO = /^(notas|estante|exPart|ultimaConfissao|montfortInicio|novJose|primeirasSextas|primeirosSabados|medRes:|trilha:|biblia:|tlm)/;
+  const GRAVA_ALGO = /^(notas|estante|exPart|ultimaConfissao|montfortInicio|novJose|rosInt|primeirasSextas|primeirosSabados|medRes:|trilha:|biblia:|tlm)/;
   async function pedirPersistencia() {
     try {
       if (!navigator.storage || !navigator.storage.persist || store.get('persistPedido', false)) return;

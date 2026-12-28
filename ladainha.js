@@ -36,11 +36,33 @@ function ladPintar() {
   box.querySelector('#ladDica').textContent = LAD.i === 0 ? 'Toque para avançar · deslize para a direita para voltar' : '';
   box.querySelector('#ladLive').textContent = p.fim ? 'Oração final' : p.r[1] + ' ' + p.r[2];
 }
-function ladAvancar() { if (!LAD) return; if (LAD.i >= LAD.passos.length - 1) { fecharLadainha(); return; } LAD.i++; ladPintar(); }
-function ladVoltar() { if (LAD && LAD.i > 0) { LAD.i--; ladPintar(); } }
+/* Onde a pessoa parou: como o terço (lugarVale, index.html) */
+function ladLembrar() {
+  if (LAD.i > 0) store.set('ladLugar', { d: LAD.dia, i: LAD.i, t: Date.now() });
+  else try { localStorage.removeItem('stp:ladLugar'); } catch (e) {}
+}
+function ladOferecer() {
+  const l = store.get('ladLugar', null, ehObj);
+  if (!lugarVale(l) || !(Number.isInteger(l.i) && l.i > 0 && l.i < LAD.passos.length)) return;
+  const p = LAD.passos[l.i], box = $('#ladBox');
+  const onde = p.fim ? 'Oração final' : 'Invocação ' + (l.i + 1) + ' de ' + (LAD.passos.length - 1) + ' · ' + p.r[2].replace(/[,.;]$/, '');
+  const pronto = () => { LAD.oferta = false; box.focus({ preventScroll: true }); };
+  LAD.oferta = true;
+  folhaContinuar(box, onde, 'Continuar', 'Do começo',
+    () => { LAD.i = l.i; LAD.dia = l.d; ladPintar(); pronto(); },
+    () => { ladLembrar(); pronto(); },
+    () => fecharLadainha());
+}
+function ladAvancar() {
+  if (!LAD) return;
+  if (LAD.i >= LAD.passos.length - 1) { try { localStorage.removeItem('stp:ladLugar'); } catch (e) {} fecharLadainha(); return; }
+  LAD.i++; ladLembrar(); ladPintar();
+}
+function ladVoltar() { if (LAD && LAD.i > 0) { LAD.i--; ladLembrar(); ladPintar(); } }
 function ladTecla(e) {
   if (!LAD) return;
   if (e.key === 'Escape') { e.preventDefault(); fecharLadainha(); return; }
+  if (LAD.oferta) return;
   if (e.target.closest && e.target.closest('button, a')) return;
   if ([' ', 'Enter', 'ArrowRight', 'ArrowDown', 'PageDown'].includes(e.key)) { e.preventDefault(); ladAvancar(); }
   else if (['ArrowLeft', 'ArrowUp', 'Backspace', 'PageUp'].includes(e.key)) { e.preventDefault(); ladVoltar(); }
@@ -54,7 +76,7 @@ function abrirLadainha() {
   if (LAD) return;
   carregarOracoes().then(d => {
     if (LAD) return;
-    LAD = { passos: ladPassos(d), i: 0, volta: document.activeElement, lang: LANG };
+    LAD = { passos: ladPassos(d), i: 0, dia: iso(HOJE()), volta: document.activeElement, lang: LANG };
     const box = document.createElement('div');
     box.id = 'ladBox'; box.className = 'viasacra ladainha'; box.tabIndex = -1;
     box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Rezar a ladainha');
@@ -83,7 +105,7 @@ function abrirLadainha() {
     });
     document.addEventListener('keydown', ladTecla);
     try { history.pushState({ lad: 1 }, ''); } catch (e) {}
-    ladPintar(); box.focus({ preventScroll: true }); ladPedirWake();
+    ladPintar(); box.focus({ preventScroll: true }); ladOferecer(); ladPedirWake();
     if (!LAD_CRED) lerCreditos('img/ladainha/creditos.json').then(o => { LAD_CRED = o; if (LAD) { $('#ladFig').dataset.n = ''; ladPintar(); } });
   });
 }

@@ -614,6 +614,9 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 .pref label{display:flex;gap:12px;align-items:flex-start;min-height:var(--tap);padding:8px 0;cursor:pointer}
 .pref input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--text-link)}
 .pref .small{display:block;color:var(--text-muted)}
+.pref label.field{flex-direction:column;align-items:stretch;gap:4px;padding:0;cursor:auto}
+.pref input[type=text]{width:100%;height:auto;min-height:var(--tap);margin:0}
+.rz-int{display:block;margin-top:var(--s3);font-style:italic;color:var(--text-muted)}
 .metodo ul,.metodo ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:var(--s2)}
 .metodo ol.clausulas{gap:2px;margin-top:var(--s1)}
 .med-tempo{font-size:var(--t-xl);font-family:var(--f-display);font-variant-numeric:lining-nums tabular-nums;color:var(--text-muted)}
@@ -2131,6 +2134,21 @@ function irPara(id) {
   el.scrollIntoView({ block: 'start' });
 }
 
+/* Aba nova: o foco (teclado e leitor de tela) vai para o título, sem rolar. Se a própria tela já o levou a outro lugar,
+   ou há algo aberto por cima, fica onde está. tabindex -1: não entra na ordem do Tab. Telas que ainda carregam (Missa,
+   Bíblia) trocam o título depois: enquanto o foco não sai dali, ele acompanha o novo. */
+let vigiaTitulo = null;
+function focarTitulo(sec) {
+  if (vigiaTitulo) vigiaTitulo.disconnect();
+  if (sec.contains(document.activeElement) || document.querySelector('dialog[open], .rezar, .viasacra')) return;
+  let t = null;
+  const pega = () => { t = sec.querySelector('h1, h2'); if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); } };
+  pega();
+  const vigia = vigiaTitulo = new MutationObserver(() => { if ((!t || !t.isConnected) && document.activeElement === document.body) pega(); });
+  vigia.observe(sec, { childList: true, subtree: true });
+  setTimeout(() => vigia.disconnect(), 8000);
+}
+
 /* Domingos, festas de 1ª classe e as oitavas do Natal e da Páscoa: o Hoje não sugere penitência. Férias, vigílias e
    Finados de 1ª classe (Cinzas, Semana Santa, 24/12, vigília de Pentecostes) não são festas. */
 function semPenitencia(dt, L) {
@@ -2421,9 +2439,10 @@ function pintarRezar() {
   const rot = tipo === 'ave' ? ROM[i] + ' de ' + ROM[tot] + (intencao ? ' · ' + intencao : '') : tipo === 'misterio' ? 'Meditação' : ORACOES[tipo].t;
   box.querySelector('#rzPasso').textContent = rot;
   box.querySelector('#rzPasso').className = 'gstep';
-  box.querySelector('#rzTxt').innerHTML = textoPasso(tipo, m, setId, set);
+  const int = tipo === 'misterio' ? rosIntLer()[m].trim() : '';   /* a intenção da dezena aparece só no anúncio do mistério */
+  box.querySelector('#rzTxt').innerHTML = textoPasso(tipo, m, setId, set) + (int ? `<span class="rz-int">Intenção: ${esc(int)}</span>` : '');
   box.querySelector('#rzDica').textContent = store.get('rosDica', false) ? '' : 'Toque para avançar · deslize para a direita para voltar';
-  box.querySelector('#rzLive').textContent = (tipo === 'ave' ? 'Ave-Maria ' + i + ' de ' + tot : rot) + (m != null ? ', ' + ROM[m + 1] + ' mistério' : '') + ' (passo ' + (rez.i + 1) + ' de ' + passos.length + ')';
+  box.querySelector('#rzLive').textContent = (tipo === 'ave' ? 'Ave-Maria ' + i + ' de ' + tot : rot) + (m != null ? ', ' + ROM[m + 1] + ' mistério' : '') + (int ? '. Intenção: ' + int : '') + ' (passo ' + (rez.i + 1) + ' de ' + passos.length + ')';
   ajustarRezar();
 }
 /* A oração inteira na tela, sem encolher a letra: quando não cabe (Pai-Nosso, Credo, Salve; letra grande), a gravura cede
@@ -2803,6 +2822,40 @@ function pintarEstampas(el, depois) {
   });
 }
 
+/* Intenção por dezena (opcional): cinco textos curtos, só neste aparelho (e na cópia de segurança). */
+const rosIntLer = () => { const l = store.arr('rosInt'); return [0, 1, 2, 3, 4].map(i => typeof l[i] === 'string' ? l[i].slice(0, 80) : ''); };
+let rosIntAberto = false;
+function rosIntHTML() {
+  const v = rosIntLer(), rol = rolLer();
+  return `<details class="pref" id="rosInt"${rosIntAberto ? ' open' : ''}><summary>Intenção de cada dezena</summary>
+    <div class="stack">
+      <p class="small muted">Se quiser. No modo Rezar, aparece só quando o mistério é anunciado.</p>
+      ${v.map((t, i) => `<label class="field" for="rosInt${i}"><span>${i + 1}ª dezena</span><input type="text" id="rosInt${i}" data-i="${i}" maxlength="80" autocomplete="off" value="${esc(t)}"></label>`).join('')}
+      ${rol.length ? `<div><button type="button" class="linkbtn" id="rosIntRol" aria-expanded="false" aria-controls="rosIntNomes">Trazer um nome de “Por quem rezo”</button></div>
+      <div id="rosIntNomes" hidden></div>
+      <p class="small muted" id="rosIntMsg" role="status"></p>` : ''}
+    </div>
+  </details>`;
+}
+function ligarRosInt() {
+  const d = $('#rosInt'), campos = [...d.querySelectorAll('input[data-i]')];
+  const gravar = () => { const v = campos.map(c => c.value); if (v.some(t => t.trim())) store.set('rosInt', v); else try { localStorage.removeItem('stp:rosInt'); } catch (e) {} };
+  d.addEventListener('toggle', () => { rosIntAberto = d.open; });
+  campos.forEach(c => c.addEventListener('input', gravar));
+  const b = d.querySelector('#rosIntRol'); if (!b) return;
+  const caixa = d.querySelector('#rosIntNomes'), msg = d.querySelector('#rosIntMsg');
+  b.addEventListener('click', () => {   /* os nomes só aparecem depois deste toque */
+    caixa.hidden = !caixa.hidden; b.setAttribute('aria-expanded', !caixa.hidden); msg.textContent = '';
+    caixa.innerHTML = caixa.hidden ? '' : '<ul class="list">' + rolLer().map(x => `<li><button type="button" class="linkbtn">${esc((x.f ? 'Pela alma de ' : 'Por ') + x.n)}</button></li>`).join('') + '</ul>';
+  });
+  caixa.addEventListener('click', e => {
+    const n = e.target.closest('button'); if (!n) return;
+    const c = campos.find(x => !x.value.trim());
+    if (!c) { msg.textContent = 'As cinco dezenas já têm intenção. Apague uma para trocar.'; return; }
+    c.value = n.textContent; gravar(); msg.textContent = 'Na ' + (+c.dataset.i + 1) + 'ª dezena.';
+  });
+}
+
 function renderRosario() {
   const hoje = HOJE().getDay();
   const rezarJa = novArg[0] === 'rezar';   /* #rosario/rezar: vem do botão do Hoje e abre direto o modo Rezar */
@@ -2838,6 +2891,7 @@ function renderRosario() {
         <label><input type="checkbox" id="prefVibrar" ${store.get('vibrar', false) ? 'checked' : ''}><span>Vibração leve<span class="small">10 ms a cada conta e 30 ms no fim da dezena; também uma vibração ao fim da meditação. No iPhone o navegador não permite vibração.</span></span></label>
         <label><input type="checkbox" id="prefClausulas" ${store.get('clausulas', false) ? 'checked' : ''}><span>Cláusulas de Montfort na Ave-Maria<span class="small">Mostra, depois de “Jesus”, uma breve lembrança do mistério. Só em português.</span></span></label>
       </details>
+      ${rosIntHTML()}
     </div>
 
     <div class="folio" id="rosMais">
@@ -2881,7 +2935,7 @@ function renderRosario() {
     if (c && f.querySelector('img')) abrirVisor({ src: 'img/misterios/' + id + '.jpg', titulo: f.dataset.t, cred: c, abridor: b, voltarFoco: '.gal-i[data-m="' + b.dataset.m + '"]' });
     else { const d = document.getElementById('myst-' + b.dataset.m); if (d) { d.setAttribute('tabindex', '-1'); d.focus({ preventScroll: true }); d.scrollIntoView({ block: 'start' }); } }
   });
-  ligarMed(); ligarDetalhes($('#rosMais'));
+  ligarMed(); ligarDetalhes($('#rosMais')); ligarRosInt();
   document.querySelector('#v-rosario .pref').addEventListener('toggle', e => { rosPref = e.target.open; });
   carregarCreditos().then(() => {
     pintarMiniaturas();
@@ -3887,6 +3941,7 @@ function rota() {
     const sheet = $('#maisSheet'); if (sheet.open) sheet.close();
     VIEWS[v]();
     if (mudou) window.scrollTo(0, 0);
+    if (mudou) focarTitulo($('#v-' + v));
     ajustarTela();
   };
   vistaAtual = v;
@@ -4000,7 +4055,7 @@ function podarChavesDiarias() {
       if (!fica) localStorage.removeItem(k);
     });
     /* lugares guardados (terço, Via Sacra, Missa): passada a validade, saem */
-    [['tercoLugar', 'd'], ['vsLugar', 'd'], ['missaLugar', 'h']].forEach(([k, campo]) => {
+    [['tercoLugar', 'd'], ['vsLugar', 'd'], ['ladLugar', 'd'], ['missaLugar', 'h']].forEach(([k, campo]) => {
       const l = store.get(k, null, ehObj);
       if (l && l[campo] !== hoje && !(Date.now() - l.t < LUGAR_HORAS)) localStorage.removeItem('stp:' + k);
     });
