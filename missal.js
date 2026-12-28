@@ -639,8 +639,8 @@ function emCasaHTML(dt) {
       </div>
       <div class="folio stack">
         <span class="rubrica">Confissão</span>
-        <label class="field" for="conf"><span>Última confissão</span><input type="date" id="conf" value="${esc(ultConf)}"></label>
-        ${dias == null ? '' : `<p class="${dias > 30 ? 'rub' : 'muted'}">${dias === 0 ? 'Hoje. Deo gratias!' : 'Há ' + dias + ' dias.' + (dias > 30 ? ' Que tal marcar uma confissão?' : '')}</p>`}
+        <label class="field" for="conf"><span>Última confissão</span><input type="date" id="conf" max="${iso(HOJE())}" value="${esc(ultConf)}"></label>
+        ${dias == null ? '' : `<p class="${dias > 30 ? 'rub' : 'muted'}">${dias < 0 ? 'Essa data ainda não chegou: confira o dia e o ano.' : dias === 0 ? 'Hoje. Deo gratias!' : (dias === 1 ? 'Há 1 dia.' : 'Há ' + dias + ' dias.') + (dias > 30 ? ' Que tal marcar uma confissão?' : '')}</p>`}
       </div>
     </div>`;
 }

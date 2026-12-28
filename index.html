@@ -1970,7 +1970,8 @@ function avisos(dt) {
   const dS = diff(dt, sept), dC = diff(dt, cinz), dA = diff(dt, adv);
   if (L.tempo.id === 'quaresma' || L.tempo.id === 'paixao' || L.tempo.id === 'semanasanta') {
     const k = datas(y);
-    out.push(['Quaresma', `Faltam ${diff(dt, k.pascoa)} dias para a Páscoa. Guarde o jejum e a abstinência dos dias marcados.`]);
+    const f = diff(dt, k.pascoa);
+    out.push(['Quaresma', `${f === 1 ? 'Falta 1 dia' : 'Faltam ' + f + ' dias'} para a Páscoa. Guarde o jejum e a abstinência dos dias marcados.`]);
   } else if (L.tempo.id === 'septuagesima') {
     out.push(['A Quaresma está chegando', `A Quarta-feira de Cinzas é ${emDias(dC)} (${dataCurta(cinz)}). Escolha suas penitências e, se puder, combine-as com o confessor.`]);
   } else if (dS >= 0 && dS <= 35) {
@@ -2511,7 +2512,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
    (quem adormece não fica com a tela ligada a noite toda); o próximo toque pede de novo. */
 let telaLock = null, telaPedindo = false, telaRelogio = 0, telaParada = false;
 const querTela = () => !telaParada && document.visibilityState === 'visible' &&
-  (vistaAtual === 'missa' || (vistaAtual === 'oracoes' && !!document.querySelector('#v-oracoes:not([hidden]) details[data-det="completas"][open]')));
+  (vistaAtual === 'missa' || (vistaAtual === 'rosario' && MED.fim != null) || (vistaAtual === 'oracoes' && !!document.querySelector('#v-oracoes:not([hidden]) details[data-det="completas"][open]')));
 const soltarTela = () => { try { if (telaLock) telaLock.release(); } catch (e) {} telaLock = null; };
 async function ajustarTela() {
   if (!querTela()) { soltarTela(); clearTimeout(telaRelogio); telaRelogio = 0; return; }
@@ -2650,7 +2651,7 @@ function medTimerHTML() {
 function pintarMedTimer() { const b = $('#medTimer'); if (b) b.innerHTML = medTimerHTML(); }
 function medTick() {
   if (MED.fim == null) return;
-  if (medRestante() <= 0) { clearInterval(MED.id); MED.id = null; MED.fim = null; MED.fim_ok = true; vibrar(200); pintarMedTimer(); return; }
+  if (medRestante() <= 0) { clearInterval(MED.id); MED.id = null; MED.fim = null; MED.fim_ok = true; vibrar(200); pintarMedTimer(); ajustarTela(); return; }
   const el = $('#medTempo'); if (el) el.textContent = mmss(medRestante());
 }
 function ligarMed() {
@@ -2661,7 +2662,7 @@ function ligarMed() {
     if (a) {
       if (a.dataset.med === 'ini') { MED.fim = Date.now() + MED.dur * 60000; MED.fim_ok = false; clearInterval(MED.id); MED.id = setInterval(medTick, 1000); }
       else { clearInterval(MED.id); MED.id = null; MED.fim = null; }
-      pintarMedTimer();
+      pintarMedTimer(); telaParada = false; ajustarTela();
     }
   });
   const r = $('#medRes');
@@ -3494,14 +3495,14 @@ const CONF_PASSOS = [
 ];
 function confissaoHTML() {
   const ult = store.iso('ultimaConfissao'), dias = ult ? diff(fromIso(ult), HOJE()) : null;
-  const quando = dias == null ? '' : dataCurta(fromIso(ult)) + ' de ' + fromIso(ult).getFullYear() + ' · ' + emDias(-dias);
+  const quando = dias == null ? '' : dataCurta(fromIso(ult)) + ' de ' + fromIso(ult).getFullYear() + ' · ' + (dias < 0 ? 'essa data ainda não chegou: confira o dia e o ano' : emDias(-dias));
   return `<div class="stack-lg">
     <div class="stack"><span class="rubrica">Confissão</span><h1>Como se confessar</h1></div>
     <div class="folio stack"><ol class="passos">${CONF_PASSOS.map(t => `<li>${t.startsWith('Diga') ? t : esc(t)}</li>`).join('')}</ol></div>
     <div class="folio stack"><div class="prayer"><h3>Ato de contrição</h3>
       <div class="ptext">${esc(ORACOES.contricao.pt)}</div></div></div>
     <div class="folio stack"><span class="rubrica">Última confissão</span>
-      <label class="field" for="conf"><span>Data</span><input type="date" id="conf" value="${esc(ult)}"></label>
+      <label class="field" for="conf"><span>Data</span><input type="date" id="conf" max="${iso(HOJE())}" value="${esc(ult)}"></label>
       ${dias == null ? '' : `<p class="muted">${esc(quando)}</p>`}
       ${dias != null && dias > 30 ? '<p class="muted">Já faz um tempo desde a última confissão. Quando puder, procure um confessor.</p>' : ''}</div>
     <div class="folio stack"><span class="rubrica">Preferências</span>
