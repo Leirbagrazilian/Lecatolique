@@ -362,6 +362,7 @@ button.estampa{cursor:zoom-in;-webkit-tap-highlight-color:transparent}
 /* Avisos */
 .aviso{border-left:3px solid var(--rubric);padding:2px 0 2px 16px}
 .linha-aviso{border-left:3px solid var(--rubric);padding:2px 0 2px 16px;margin:0}
+#rolDataCampo[hidden]{display:none}
 #hojeProp{margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:0 var(--s3)}
 #hojeProp a{color:var(--text);text-decoration:underline;min-width:var(--tap)}
 .novlista a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:var(--bw) solid var(--border);color:var(--text);text-decoration:none;min-height:48px;align-items:center}
@@ -3141,12 +3142,12 @@ let rolApagar = null;
 function rolHTML() {
   const rol = rolLer();
   return `<div class="stack">
-    ${rol.length ? `<ul class="list">${rol.map((x, i) => `<li><span>${esc(x.n)} <span class="small muted">${x.f ? '†' + (x.d ? ' ' + dataCurta(fromIso(x.d)) + ' de ' + fromIso(x.d).getFullYear() : '') : 'vivo'}</span></span><span>${rolApagar === i
+    ${rol.length ? `<ul class="list">${rol.map((x, i) => `<li><span>${esc(x.n)}${x.f ? ` <span class="small muted">†${x.d ? ' ' + dataCurta(fromIso(x.d)) + ' de ' + fromIso(x.d).getFullYear() : ''}</span>` : ''}</span><span>${rolApagar === i
       ? `<button type="button" class="linkbtn" data-rsim="${i}">Sim, apagar</button> · <button type="button" class="linkbtn" data-rnao>Cancelar</button>`
       : `<button type="button" class="linkbtn" data-rdel="${i}" aria-label="Apagar ${esc(x.n)}">apagar</button>`}</span></li>`).join('')}</ul>` : ''}
     ${rol.length < ROL_MAX ? `<form class="stack" id="rolForm">
       <label class="field" for="rolNome"><span>Nome</span><input type="text" id="rolNome" maxlength="60" required autocomplete="off"></label>
-      <label class="field" for="rolSit"><span>Vivo ou Falecido</span><select id="rolSit"><option value="">Vivo</option><option value="f">Falecido</option></select></label>
+      <label class="field" for="rolSit"><span>Rezar entre</span><select id="rolSit"><option value="">os vivos</option><option value="f">os falecidos</option></select></label>
       <label class="field" for="rolData" id="rolDataCampo" hidden><span>Data da morte (opcional)</span><input type="date" id="rolData" max="${iso(HOJE())}"></label>
       <div><button type="submit" class="btn">Acrescentar</button></div></form>` : '<p class="small muted">A lista está cheia (60 nomes).</p>'}
     <div class="check"><label for="rolHoje"><input type="checkbox" id="rolHoje" ${store.get('rolHoje', true) !== false ? 'checked' : ''}><span class="t">Mostrar no Hoje<span class="sub">O nome fica à vista de quem olhar a tela.</span></span></label></div></div>`;
