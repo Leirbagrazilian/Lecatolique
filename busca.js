@@ -64,6 +64,7 @@
     ['fe', 'esperanca', 'caridade'].forEach(id => onde[id] = 'atos-manha');
     ['gloria', 'fatima'].forEach(id => onde[id] = 'ros-ora');
     Object.keys(ORACOES).forEach(id => {
+      if (id === 'saojose') return;   /* só aparece na Consciência: fica fora, por discrição */
       const o = ORACOES[id], w = onde[id];
       const abrir = !w ? ler(id) : w === '#v-oracoes' ? naTela('#oracoes', w, o.t) : w === 'ros-ora' ? naTela('#rosario', '#v-rosario [data-det="ros-ora"]', o.t)
         : naTela('#oracoes', '#v-oracoes [data-det="' + w + '"]', o.t);
@@ -194,7 +195,7 @@
     const volta = '<div><a class="alvo" href="#busca" data-voltar>‹ Voltar à busca</a></div>';
     const pintar = corpo => { el.innerHTML = `<div class="stack-lg"><div class="stack">${volta}<span class="rubrica">Oração</span>${segLang('bLang')}</div><div class="folio stack">${corpo}</div></div>`; ligarLang('bLang', () => leitura(el, id)); };
     const vai = el.dataset.ler = id;
-    if (ORACOES.hasOwnProperty(id)) return pintar(oracaoHTML(id));
+    if (id !== 'saojose' && ORACOES.hasOwnProperty(id)) return pintar(oracaoHTML(id));
     carregarOracoes().then(d => {
       if (el.dataset.ler !== vai || !location.hash.startsWith('#busca/ler/')) return;
       const a = id === 'montfort' ? d.montfort : d.completas.mariana[id.slice(4)];

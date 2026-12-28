@@ -9,3 +9,4 @@
 .bres:active{background:var(--surface-pressed)}
 .bres:focus-visible{outline-offset:-2px}
 .bres mark{background:none;color:var(--text-accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+#bCampo::-webkit-search-cancel-button{filter:grayscale(1)}
