@@ -655,6 +655,7 @@ textarea{min-height:110px;resize:vertical}
 .field>span{font-size:var(--t-sm);color:var(--text-muted)}
 .note{border-top:var(--bw) solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:6px}
 .note .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .note .ptext,#resHoje{overflow-wrap:anywhere}   /* endereço colado ou palavra sem espaço não alarga a página */
 .linkbtn{background:none;border:0;color:var(--text-accent);font:inherit;font-size:var(--t-sm);cursor:pointer;padding:12px 6px;min-height:var(--tap);min-width:var(--tap);display:inline-flex;align-items:center;justify-content:center;text-decoration:underline;text-underline-offset:3px}
 .slots{display:flex;flex-wrap:wrap;gap:8px}
 .slot{width:var(--tap);height:var(--tap);border:var(--bw) solid var(--border-strong);border-radius:var(--radius-control);background:transparent;color:var(--text);font-family:var(--f-text);font-size:var(--t-sm);cursor:pointer;font-variant-numeric:lining-nums tabular-nums}
@@ -821,8 +822,8 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 .saltos{display:flex;flex-wrap:wrap;gap:var(--s2)}
 .saltos button{min-height:var(--tap);padding:0 14px;border:0;border-radius:999px;background:var(--surface-raised);color:var(--text);font:inherit;font-size:var(--t-sm);font-weight:500;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .saltos button:active{background:var(--surface-pressed)}
-.dados{display:grid;grid-template-columns:auto 1fr;gap:6px var(--s4);margin:0;font-size:var(--t-sm)}
-.dados dt{color:var(--text-muted)}.dados dd{margin:0;font-weight:500}
+.dados{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px var(--s4);margin:0;font-size:var(--t-sm)}
+.dados dt{color:var(--text-muted)}.dados dd{margin:0;font-weight:500;overflow-wrap:anywhere}
 .hoje-jejum .st{font-family:var(--f-display);font-weight:600;font-size:34px;line-height:1.08}
 /* Preferências e escolhas: linha escolhida com fundo */
 .check.marca label{border-bottom:0;border-radius:12px;padding-inline:12px;margin-inline:-12px}
@@ -3952,6 +3953,7 @@ function rota() {
   const v = Object.prototype.hasOwnProperty.call(VIEWS, h) ? h : 'hoje';   /* #constructor, #__proto__ etc. caem em Hoje */
   if (v !== 'rosario') medTema = false;
   if (v !== 'consciencia') { veuAberto = false; exMarcas.clear(); confOferta = ''; }
+  if (v !== 'caderno') apagar = null;   /* a pergunta "Apagar mesmo?" guarda o número da nota, que muda quando entra outra */
   const mudou = vistaAtual !== null && vistaAtual !== v, args = novArg, antes = vistaAtual;
   if (antes === 'missa' && v !== 'missa') lembrarMissa();
   if (v === 'missa') {   /* missal.js: volta ao lugar da leitura, ou abre onde o Hoje pediu */

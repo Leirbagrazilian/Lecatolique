@@ -719,7 +719,7 @@ function emCasaHTML(dt) {
       </div>
       <div class="folio stack">
         <span class="rubrica">Confissão</span>
-        <label class="field" for="conf"><span>Última confissão</span><input type="date" id="conf" max="${iso(HOJE())}" value="${esc(ultConf)}"></label>
+        <label class="field" for="confMissa"><span>Última confissão</span><input type="date" id="confMissa" max="${iso(HOJE())}" value="${esc(ultConf)}"></label>
         ${dias == null ? '' : `<p class="${dias > 30 ? 'rub' : 'muted'}">${dias < 0 ? 'Essa data ainda não chegou: confira o dia e o ano.' : dias === 0 ? 'Hoje. Deo gratias!' : (dias === 1 ? 'Há 1 dia.' : 'Há ' + dias + ' dias.') + (dias > 30 ? ' Que tal marcar uma confissão?' : '')}</p>`}
       </div>
     </div>`;
@@ -731,5 +731,5 @@ function ligarEmCasa(dt) {
     const m = store.obj('domingo:' + iso(dom)); m[id] = e.target.checked; store.set('domingo:' + iso(dom), m);
   });
   $('#tlm').addEventListener('input', e => store.set('tlm', e.target.value));
-  $('#conf').addEventListener('change', e => { store.set('ultimaConfissao', e.target.value); renderMissa(); });
+  $('#confMissa').addEventListener('change', e => { store.set('ultimaConfissao', e.target.value); renderMissa(); });
 }

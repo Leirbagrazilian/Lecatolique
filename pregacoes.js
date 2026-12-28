@@ -119,7 +119,7 @@ function pregLeituraHTML(e) {
     <div class="stack"><p class="small muted">Resumo redigido para o app, com palavras próprias; o original é mais completo.</p>
       <div><a class="btn" href="${esc(e.u)}" target="_blank" rel="noopener">Ler o original${x ? '' : ', em inglês'}</a></div>
       ${x ? `<div class="folio"><p class="small">Publicado na página da FSSPX no Brasil, que não está em plena comunhão com Roma.</p>${detHTML('preg-aviso', 'Entenda a situação', pregAvisoHTML())}</div>` : '<p class="small muted">Publicado na página da Fraternidade Sacerdotal São Pedro (FSSP).</p>'}</div>
-    ${prox ? `<nav class="novlista" aria-label="Próximo texto"><a href="${pregRota(prox)}"><span><span class="small muted">Próximo</span><br><b>${esc(prox.t)}</b></span><span aria-hidden="true">›</span></a></nav>` : ''}
+    ${prox ? `<nav class="novlista" aria-label="Próximo texto"><a href="${pregRota(prox)}" data-act="pregprox" data-id="${esc(prox.id)}"><span><span class="small muted">Próximo</span><br><b>${esc(prox.t)}</b></span><span aria-hidden="true">›</span></a></nav>` : ''}
   </article>`;
 }
 
@@ -144,6 +144,7 @@ function pregClique(act, id) {   /* devolve true se tratou */
   else if (act === 'pregmais') { const n = PG.pag; PG.pag += PREG_PAG; pregPintarLista(); const a = document.querySelectorAll('#pregLista .novlista a')[n]; if (a) a.focus({ preventScroll: true }); }
   else if (act === 'pregvolta') { if (PG.daLista && history.length > 1) history.back(); else location.hash = '#formacao'; }
   else if (act === 'pregres') { const e = PREG.find(x => x.id === id); if (e) { store.set('medRes:' + iso(HOJE()), e.l); fmRedesenhar('#pregRes'); } }
+  else if (act === 'pregprox') location.replace('#formacao/pregacoes/' + id);   /* sem empilhar: o Voltar e o "Todos os textos" levam à lista */
   else return false;
   return true;
 }

@@ -418,7 +418,7 @@ function fmMestresHTML() {
 function renderFormacao() {
   const el = document.getElementById('v-formacao');
   pregAntes(novArg);
-  if (novArg && novArg[0] && FM_PARTES.some(p => p[0] === novArg[0])) { store.set('fmParte', novArg[0]); if (!PG.id) history.replaceState(null, '', '#formacao'); novArg = []; }   /* um texto aberto conserva o endereço, para o Voltar do telefone */
+  if (novArg && novArg[0] && FM_PARTES.some(p => p[0] === novArg[0])) { store.set('fmParte', novArg[0]); if (!PG.id) { history.replaceState(null, '', '#formacao'); window.scrollTo(0, 0); } novArg = []; }   /* um texto aberto conserva o endereço, para o Voltar do telefone */
   let parte = store.get('fmParte', 'catecismo'); if (!FM_PARTES.some(p => p[0] === parte)) parte = 'catecismo';
   const corpo = parte === 'catecismo' ? fmCatecismoHTML() : parte === 'leituras' ? fmLeiturasHTML() : parte === 'mestres' ? fmMestresHTML() : pregacoesHTML();
   el.innerHTML = `<div class="stack-lg"><div class="stack">${aberturaHTML('formacao', 'Formação', 'Mestres, leituras e catecismo')}
@@ -437,7 +437,7 @@ function fmLigar(el) {
   el.addEventListener('click', e => {
     const b = e.target.closest('[data-act]'); if (!b) return;
     const act = b.dataset.act, id = b.dataset.id, v = b.dataset.v;
-    if (act.startsWith('preg') && pregClique(act, id)) return;
+    if (act.startsWith('preg') && pregClique(act, id)) return e.preventDefault();
     if (act === 'parte') { store.set('fmParte', v); FM.conf = null; if (PG.id) { PG.id = PG.antes = null; PG.y = 0; history.replaceState(null, '', '#formacao'); } return fmRedesenhar(); }
     if (act === 'catlang') { store.set('catLang', v); return fmRedesenhar(); }
     if (act === 'catretry') { FM.catErro = false; return renderFormacao(); }
