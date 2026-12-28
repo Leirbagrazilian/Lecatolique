@@ -837,6 +837,7 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 <script src="biblia.js"></script>
 <script src="pregacoes.js"></script>
 <script src="caminhos.js"></script>
+<script src="completas.js"></script>
 <script src="canto.js"></script>
 <script>
 /* =====================================================================
@@ -2703,8 +2704,10 @@ function renderJejum() {
 let ORAC = null, oracPromessa = null;
 function carregarOracoes() {
   if (ORAC) return Promise.resolve(ORAC);
+  /* As Completas de cada dia vêm à parte; se faltarem, ficam as do domingo (oracoes.json). */
+  const dias = fetch('data/completas.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
   if (!oracPromessa) oracPromessa = fetch('data/oracoes.json').then(r => { if (!r.ok) throw new Error('oracoes: ' + r.status); return r.json(); })
-    .then(d => (ORAC = d)).catch(e => { oracPromessa = null; throw e; });
+    .then(d => dias.then(j => { d.completasDia = j; return (ORAC = d); })).catch(e => { oracPromessa = null; throw e; });
   return oracPromessa;
 }
 const MARC = { V: '℣.', R: '℟.', B: '℟. br.', A: 'Ant.' };
@@ -2740,15 +2743,18 @@ function marianaDe(dt) {
 }
 const DET_ABERTOS = new Set();
 const detHTML = (id, titulo, corpo) => `<details class="det" data-det="${id}"${DET_ABERTOS.has(id) ? ' open' : ''}><summary>${esc(titulo)}</summary><div class="det-corpo">${corpo}</div></details>`;
-function completasHTML(d, lang) {
-  const hoje = HOJE(), tp = tempo(hoje), laus = ['septuagesima', 'quaresma', 'paixao', 'semanasanta'].includes(tp.id);
-  const mk = marianaDe(hoje), a = mk && d.completas.mariana[mk];
+/* Completas do dia (completas.js, rubricas de 1960). Até as 3h da manhã ainda valem as da noite anterior. */
+const noiteDe = () => (new Date().getHours() < 3 ? add(HOJE(), -1) : HOJE());
+const completasDe = dt => completasDoDia(dt, { diaLiturgico, datas, marianaDe, diff, add });
+function completasHTML(d, lang, dt = noiteDe()) {
+  const c = completasDe(dt), mk = c.mariana, a = mk && d.completas.mariana[mk];
   const fim = a
-    ? `<h3 class="par-h">Antífona mariana: ${esc(a.t)}</h3><p class="par-r">Hoje (${esc(tp.nome)}). ${esc(a.quando)}.</p>${parHTML(a.rows, lang)}`
-    : '<h3 class="par-h">Antífona mariana</h3><p class="par-r">Da Quinta-feira Santa ao Sábado Santo não se reza antífona mariana.</p>';
+    ? `<h3 class="par-h">Antífona mariana: ${esc(a.t)}</h3><p class="par-r">${esc(a.quando)}.</p>${parHTML(a.rows, lang)}`
+    : `<p class="par-r">${c.tipo === 'defuntos' ? 'No Ofício dos Defuntos' : 'Da Quinta-feira Santa ao Sábado Santo'} não se reza antífona mariana.</p>`;
   const canto = typeof cantoDet === 'function' ? cantoDet : () => '';   /* canto.js: partitura recolhível */
-  return parHTML(d.completas.rows, lang, { laus }) + canto('te-lucis') + fim + (mk ? canto(mk.replace(/-.*/, '')) : '') +
-    '<p class="par-r">A antífona final troca conforme o tempo: Alma Redemptoris (do Advento às Vésperas de 2 de fevereiro), Ave, Regina caelorum (das Completas de 2 de fevereiro até a Quarta-feira Santa), Regina caeli (Tempo Pascal) e Salve, Regina (o resto do ano).</p>';
+  const nota = `<p class="par-r">${esc(c.titulo)}. ${esc(c.motivo.replace(/ \([^)]*\)$/, ''))}. Breviário Romano de 1962.</p>`;
+  return nota + parHTML(d.completasDia ? montarCompletas(c, d.completasDia) : d.completas.rows, lang, { laus: c.laus }) +
+    (c.tipo === 'normal' ? canto('te-lucis') : '') + fim + (mk ? canto(mk.replace(/-.*/, '')) : '');
 }
 const JACULATORIAS = ['Jesus, Maria, José.', 'Ó Maria concebida sem pecado, rogai por nós que recorremos a vós.', 'Sagrado Coração de Jesus, eu confio em vós.', 'Meu Jesus, misericórdia.',
   'Doce Coração de Maria, sede a minha salvação.', 'Jesus, manso e humilde de coração, fazei o meu coração semelhante ao vosso.', 'Meu Deus e meu tudo.', 'São José, rogai por nós.',
@@ -2759,7 +2765,7 @@ function oracoesExtraHTML(d, lang) {
   const mesa = d.mesa.map(m => `<h3 class="par-h">${esc(m.t)}</h3>${parHTML(m.rows, lang)}`).join('');
   return `
     <div class="folio stack" id="or-ladainhas"><span class="rubrica">Ladainhas</span>${lits}</div>
-    <div class="folio stack" id="or-completas"><span class="rubrica">Completas</span>${detHTML('completas', 'Completas do domingo', completasHTML(d, lang))}</div>
+    <div class="folio stack" id="or-completas"><span class="rubrica">Completas</span>${detHTML('completas', 'Completas de hoje', completasHTML(d, lang))}</div>
     <div class="folio stack" id="or-mesa"><span class="rubrica">Bênção da mesa</span>${detHTML('mesa', 'Antes e depois das refeições', mesa)}</div>`;
 }
 function ligarDetalhes(el) {
