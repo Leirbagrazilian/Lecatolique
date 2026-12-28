@@ -12,7 +12,7 @@ MISSAL.la = { T: dados.T, S: dados.S }; MISSAL.laOrdo = dados.lo; MISSAL.kal = d
 MLANG = 'la'; mRub = true; mModo = 'completa';
 return { D, add, diaLiturgico, avisoDoDia, ver(dt) {
   const op = missasDoDia(dt), sel = op.opcoes[op.i], m = obterMissa(sel.f, sel.k), c = contexto(dt, m);
-  return { k: sel.f + ':' + sel.k, L: diaLiturgico(dt), cs: comemoracoes(dt, m, c), html: p => proprioHTML(m, c, p), so: p => comemoracoesHTML(m, c, p) };
+  return { k: sel.f + ':' + sel.k, L: diaLiturgico(dt), cs: comemoracoes(dt, m, c), html: p => proprioHTML(m, c, p), so: p => comemoracoesHTML(m, c, p), pref: nomePrefacio(m, c), bloco: id => dados.o.blocos.find(b => b.id === id).itens.map(it => itemHTML(it, m, c)).join(''), it: x => itemHTML(x, m, c) };
 } };`;
 const m = new Function('dados', js)(dados), D = m.D;
 let falhas = 0;
@@ -99,6 +99,22 @@ if (process.env.DO_REPO) {
   eq('8/1/2029 (domingo a 7/1): já depois da Sagrada Família', k(2029, 1, 8), 'T:Epi1-1');
   eq('Intróito de 11/1/2027', /In excélso throno/.test(m.ver(D(2027, 1, 11)).html('Introitus')), true);
   eq('Evangelho da Conversão de São Paulo: Mt 19, 27-29', /relíquimus ómnia/.test(m.ver(D(2027, 1, 25)).html('Evangelium')), true);
+}
+
+/* Missas de março a maio (rodada do Juiz) */
+{
+  const v = (me, d) => m.ver(D(2027, me, d));
+  eq('Prefácios: Filipe e Tiago (497) e Corpus Christi (482, 484, 498)', [v(5, 11).pref, v(5, 27).pref], ['Apostolis', 'Communis']);
+  const dv = h => (h.match(/Dóminus vobíscum/g) || []).length;
+  eq('Dóminus vobíscum da Coleta: uma vez, com uma ou várias leituras', [[3, 9], [3, 10], [3, 24], [5, 19], [5, 22]].map(x => dv(v(...x).bloco('coleta'))), [1, 1, 1, 1, 1]);
+  const ev = v(3, 23).bloco('evangelho');
+  eq('Terça-feira Santa: a Paixão sem Dóminus vobíscum, Glória tibi e Laus tibi, e um só Munda cor (472)', [dv(ev), /Glória tibi/.test(ev), /Laus tibi/.test(ev), (ev.match(/Munda cor/g) || []).length], [0, false, false, 1]);
+  eq('Segunda-feira Santa: Evangelho com o cerimonial comum', [dv(v(3, 22).bloco('evangelho')), /Laus tibi/.test(v(3, 22).bloco('evangelho'))], [1, true]);
+  const asp = d => /Glória Patri/.test(v(3, d).bloco('asperges'));
+  eq('Aspérges: Glória Patri em 7/3, omitido na Paixão, 14/3', [asp(7), asp(14)], [true, false]);
+  eq('Hanc ígitur próprio: Vigília de Pentecostes sim, véspera não', [v(5, 15), v(5, 14)].map(x => !!x.it({ x: 'hancigitur' })), [true, false]);
+  eq('24/5: Missa do 1º domingo depois de Pentecostes, não a da Trindade', /in tua misericórdia sperávi/.test(v(5, 24).html('Introitus')), true);
+  eq('Círio pascal: só na Ascensão', [v(5, 6), v(5, 14)].map(x => /Cereus|círio/i.test(x.html('Evangelium'))), [true, false]);
 }
 
 console.log(falhas ? falhas + ' falha(s)' : 'Tudo certo.');

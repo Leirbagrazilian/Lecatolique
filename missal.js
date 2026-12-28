@@ -257,9 +257,10 @@ function linhasHTML(latinas, ptArr) {
 }
 const aliasFixo = s => ({ 'DominusVobiscum': 'Dominus vobiscum', 'Glória': 'Gloria', 'Per Dominum.': 'Per Dominum' }[s] || s);
 
-function fixoHTML(chaveFixo, trocar) {
+function fixoHTML(chaveFixo, trocar, semGloria) {
   let la = MISSAL.laOrdo[chaveFixo], pt = MISSAL.ordo.fixos[chaveFixo];
   if (!la) return '';
+  if (semGloria) la = la.filter(l => l !== 'k|Gloria');
   if (trocar) { la = la.map(l => trocar(l, 'la')); pt = pt && pt.map(l => trocar(l, 'pt')); }
   const ptRes = pt ? pt.map((x, i, arr) => /^=\d+$/.test(x) ? arr[+x.slice(1) - 1] : x) : null;
   return linhasHTML(la, ptRes);
@@ -325,6 +326,11 @@ function condOK(cond, m, c) {
     case 'gloria': return !!m.g && !(m.f === 'T' && /^Epi1-[1-6]/.test(m.k) && c.dt.getDate() > 13);   /* o Tempo do Natal acaba em 13/1 (RG 72) */
     case 'credo': return !!m.cr;
     case 'judica': return !c.defuntos && !c.paixao;
+    /* Paixão (Ramos, terça e quarta-feira Santa): sem Dóminus vobíscum, Glória tibi nem Laus tibi; o Munda cor vem no próprio (Missal, n. 472) */
+    case 'naoPassio': return !/^Quad6-[023]$/.test(c.tk);
+    case 'jube': return !c.defuntos && !/^Quad6-[023]$/.test(c.tk);
+    /* com várias leituras, o Dóminus vobíscum só vem antes da última oração (oratioHTML) */
+    case 'umaLeitura': return !(m.ord || []).includes('LectioL1');
     case 'defuntos': return c.defuntos;
     case 'naoDefuntos': return !c.defuntos;
     case 'pascal': return c.pascal;
@@ -349,8 +355,9 @@ function itemHTML(it, m, c) {
   if (it.x === 'proprio') return proprioHTML(m, c, it.p);
   if (it.x === 'prefacio') return prefacioHTML(m, c);
   if (it.x === 'communicantes') return fixoHTML(nomeCommunicantes(c));
-  if (it.x === 'hancigitur') return /^Pasc[07]/.test(c.tk) ? fixoHTML('H-Pent') : '';
-  if (it.x === 'fixo') return fixoHTML(it.k);
+  if (it.x === 'hancigitur') return /^(Pasc[07]|Pasc6-6)/.test(c.tk) ? fixoHTML('H-Pent') : '';
+  /* no Tempo da Paixão o Aspérges não tem Glória Patri (só a linha "k", que não conta na tradução) */
+  if (it.x === 'fixo') return fixoHTML(it.k, null, it.k === 'or:Asperges me' && c.paixao);
   if (it.x === 'comunhaoEspiritual') {
     const o = ORACOES.comunhao;
     return `<div class="mesp">${rub('Se não puder comungar, faça a comunhão espiritual:')}<p class="mp">${esc(o.pt)}</p></div>`;

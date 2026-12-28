@@ -84,9 +84,9 @@
     {
       "id": "coleta", "titulo": "Coleta", "la": "Oratio", "pos": "De joelhos",
       "itens": [
-        { "r": "O sacerdote beija o altar e volta-se para o povo." },
-        { "w": "V", "la": "Dóminus vobíscum.", "pt": "O Senhor esteja convosco." },
-        { "w": "R", "la": "Et cum spíritu tuo.", "pt": "E com o vosso espírito." },
+        { "cond": "umaLeitura", "r": "O sacerdote beija o altar e volta-se para o povo." },
+        { "cond": "umaLeitura", "w": "V", "la": "Dóminus vobíscum.", "pt": "O Senhor esteja convosco." },
+        { "cond": "umaLeitura", "w": "R", "la": "Et cum spíritu tuo.", "pt": "E com o vosso espírito." },
         { "w": "S", "la": "Orémus.", "pt": "Oremos." },
         { "x": "proprio", "p": "Oratio" }
       ]
@@ -106,15 +106,15 @@
     {
       "id": "evangelho", "titulo": "Evangelho", "la": "Evangelium", "pos": "De pé",
       "itens": [
-        { "r": "O missal passa para o lado do Evangelho. Inclinado no meio do altar, o sacerdote reza:" },
-        { "w": "S", "la": "Munda cor meum ac lábia mea, omnípotens Deus, qui lábia Isaíæ Prophétæ cálculo mundásti igníto: ita me tua grata miseratióne dignáre mundáre, ut sanctum Evangélium tuum digne váleam nuntiáre. Per Christum, Dóminum nostrum. Amen.", "pt": "Purificai o meu coração e os meus lábios, Deus todo-poderoso, que purificastes com um carvão ardente os lábios do profeta Isaías; dignai-vos, pela vossa bondosa misericórdia, purificar-me também, para que eu possa anunciar dignamente o vosso santo Evangelho. Por Cristo, Nosso Senhor. Amém." },
-        { "w": "S", "cond": "naoDefuntos", "la": "Jube, Dómine, benedícere. Dóminus sit in corde meo et in lábiis meis: ut digne et competénter annúntiem Evangélium suum. Amen.", "pt": "Dignai-vos, Senhor, abençoar-me. O Senhor esteja no meu coração e nos meus lábios, para que eu anuncie digna e convenientemente o seu Evangelho. Amém." },
-        { "w": "V", "la": "Dóminus vobíscum.", "pt": "O Senhor esteja convosco." },
-        { "w": "R", "la": "Et cum spíritu tuo.", "pt": "E com o vosso espírito." },
-        { "r": "O sacerdote anuncia o Evangelho e faz o sinal da cruz no livro, na fronte, na boca e no peito. Os fiéis fazem o mesmo." },
-        { "w": "R", "la": "Glória tibi, Dómine.", "pt": "Glória a vós, Senhor." },
+        { "cond": "naoPassio", "r": "O missal passa para o lado do Evangelho. Inclinado no meio do altar, o sacerdote reza:" },
+        { "cond": "naoPassio", "w": "S", "la": "Munda cor meum ac lábia mea, omnípotens Deus, qui lábia Isaíæ Prophétæ cálculo mundásti igníto: ita me tua grata miseratióne dignáre mundáre, ut sanctum Evangélium tuum digne váleam nuntiáre. Per Christum, Dóminum nostrum. Amen.", "pt": "Purificai o meu coração e os meus lábios, Deus todo-poderoso, que purificastes com um carvão ardente os lábios do profeta Isaías; dignai-vos, pela vossa bondosa misericórdia, purificar-me também, para que eu possa anunciar dignamente o vosso santo Evangelho. Por Cristo, Nosso Senhor. Amém." },
+        { "w": "S", "cond": "jube", "la": "Jube, Dómine, benedícere. Dóminus sit in corde meo et in lábiis meis: ut digne et competénter annúntiem Evangélium suum. Amen.", "pt": "Dignai-vos, Senhor, abençoar-me. O Senhor esteja no meu coração e nos meus lábios, para que eu anuncie digna e convenientemente o seu Evangelho. Amém." },
+        { "cond": "naoPassio", "w": "V", "la": "Dóminus vobíscum.", "pt": "O Senhor esteja convosco." },
+        { "cond": "naoPassio", "w": "R", "la": "Et cum spíritu tuo.", "pt": "E com o vosso espírito." },
+        { "cond": "naoPassio", "r": "O sacerdote anuncia o Evangelho e faz o sinal da cruz no livro, na fronte, na boca e no peito. Os fiéis fazem o mesmo." },
+        { "cond": "naoPassio", "w": "R", "la": "Glória tibi, Dómine.", "pt": "Glória a vós, Senhor." },
         { "x": "proprio", "p": "Evangelium" },
-        { "w": "R", "la": "Laus tibi, Christe.", "pt": "Louvor a vós, ó Cristo." },
+        { "cond": "naoPassio", "w": "R", "la": "Laus tibi, Christe.", "pt": "Louvor a vós, ó Cristo." },
         { "r": "O sacerdote beija o Evangelho:", "cond": "naoDefuntos" },
         { "w": "S", "cond": "naoDefuntos", "la": "Per evangélica dicta deleántur nostra delícta.", "pt": "Pelas palavras do Evangelho sejam apagados os nossos pecados." },
         { "r": "Segue-se, aos domingos e festas, o sermão." }

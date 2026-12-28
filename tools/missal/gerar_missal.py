@@ -49,7 +49,7 @@ PREFACIOS_1962 = ['Nat', 'Epi', 'Quad', 'Quad5', 'Pasch', 'Asc', 'Cord', 'Regis'
 
 # Prefácios posteriores (ou "pro aliquibus locis") que o Divinum Officium usa nas rubricas de 1960,
 # trocados pelo que manda o Missal típico de 1962. None = regra do tempo (domingo: Trindade; féria: Comum).
-PREFACIO_TROCA = {'Sacramento': 'Nat', 'Baptista': 'Communis', 'Dedicatio': 'Communis',
+PREFACIO_TROCA = {'Sacramento': 'Communis', 'Baptista': 'Communis', 'Dedicatio': 'Communis',
                   'Sanctis': 'Communis', 'Adv': None, 'Chrismatis': None}
 
 TEMPORA_RE = re.compile(r'^(Adv[1-4]-[0-6]|Epi[1-6]-[0-6]|Quadp[1-3]-[0-6]|Quad[1-6]-[0-6]|Pasc[0-7]-[0-6]'
@@ -171,6 +171,9 @@ CORRECOES = {('Quad5-0', 'Introitus'): [('ipsa me de duxérunt', 'ipsa me dedux�
              # São Agapito: o DO remete à Secreta de uma virgem mártir. Texto de Sancti/12-27.txt; o começo confere com as folhas da Missa de 18/8 (extraordinaryform.org)
              ('08-18r', 'Secreta'): [('in beátæ N. Vírginis et Mártyris tuæ sollemnitáte deférimus:', 'in ejus tibi sollemnitáte deférimus,')],
              # quebra de verso do DO; divisão conferida na Via crucis de San Polo (archive.org, viacrucisnovella00leon), estação VIII
+             # o DO escreve "fácies vestræ non" em Tempora/Quad4-3 e Pent07-0, e "cujus précibus" em horas/Latin/Sancti/09-08
+             ('05-26', 'Graduale'): [('fácies vestra? non', 'fácies vestræ non')],
+             ('05-31', 'Offertorium'): [('præscibus', 'précibus')],
              ('09-15', 'Sequentia'): [('Vidit suum dulcem', 'Vidit suum dulcem Natum'), ('Natum Moriéndo', 'Moriéndo')]}
 
 
@@ -178,6 +181,9 @@ CORRECOES = {('Quad5-0', 'Introitus'): [('ipsa me de duxérunt', 'ipsa me dedux�
 # é o que o próprio DO lê nas Matinas (horas/Latin/Sancti/01-25.txt) e o que trazem os próprios publicados (newliturgicalmovement.org,
 # "Liturgical notes on the Conversion of St Paul"; churchmusicassociation.org). O texto vem de outra Missa que já o tem.
 EVANGELHO_DE = {'01-25r': '02-07'}
+
+# Prefácio dos Apóstolos nas festas de Apóstolos (Rubricas do Missal, n. 497): o DO não o declara em 11/5 e cairia no da Ascensão
+PREFACIO_APOSTOLOS = {'05-11r'}
 
 # Santa Maria no sábado (Rubricas gerais de 1960, n. 78): uma Missa por tempo do ano; o Advento só tem férias de 3ª classe ou mais.
 SABADO_MARIA = ('Commune/C10', 'Commune/C10b', 'Commune/C10c', 'Commune/C10Pasc')
@@ -377,12 +383,19 @@ def gerar(raiz_do):
         # Sexta-feira e Sábado Santo: o rito inteiro está no [Prelude]; nada se herda do domingo.
         if m and m.group(2) != '0' and base not in ('Quad6-5', 'Quad6-6'):
             dom = d.arquivo_versao('Tempora/' + m.group(1) + '-0')
+        # Férias depois da Trindade: a Missa é a do 1º domingo depois de Pentecostes, que cede à Trindade (propers.pl: Pent01 -> Pent01-0a)
+        if m and m.group(1) == 'Pent01' and m.group(2) != '0':
+            dom = 'Tempora/Pent01-0a'
         ctx = Contexto(tempus=tempus_de(chave), feria=feria)
         missa = montar(d, arq, ctx, dom)
         if base == 'Quad6-5' and missa:
             oracao_judeus_1962(missa)
         if missa:
             corrigir(base, missa)
+            if re.match(r'Pasc6-[45]$', base):  # o círio pascal só se apaga na Ascensão (o DO tira a rubrica em Pasc5-5)
+                missa['p']['Evangelium'] = [ln for ln in missa['p']['Evangelium'] if not ln.startswith('r|Dicto Evangelio')]
+            if re.match(r'Pent01-[1-6]$', base):  # erros de digitação do DO em Pent01-0a
+                missa['p']['Lectio'] = [ln.replace('Joánni Apóstoli', 'Joánnis Apóstoli').replace('1 Joannnes', '1 Joann') for ln in missa['p']['Lectio']]
             if FERIA_2A_CLASSE.match(base):
                 missa['c'] = 2
         if missa and missa['p']:
@@ -428,6 +441,8 @@ def gerar(raiz_do):
         normal['arq'] = arq
         if re.match(r'Sancti/11-02m\d', arq):
             normal['c'] = 1  # as três Missas de Finados são de 1ª classe
+        if chave in PREFACIO_APOSTOLOS:
+            normal['pf'] = 'Apostolis'
         if arq in SABADO_MARIA:
             # C10b junta dois Tractos com "_" e "!" que a substituição do DO deixa colados na linha
             if chave == 'C10b':

@@ -68,6 +68,8 @@ Conclusão), mostradas por `ritoQuintaHTML` nos dois modos e no Índice; rubrica
 - **Santa Maria no sábado** (RG 78): `diaLiturgico` marca `mariaSabado` em todo sábado de 4ª classe; `missaMariaSabado` escolhe a Missa (`S:C10b` até 1º/2, `C10c` até a Quaresma, `C10Pasc` no Tempo Pascal, `C10` no resto). Latim do Divinum Officium (`SABADO_MARIA` no gerador).
 - **7 a 12/1**: antes da Sagrada Família, Missa da Epifania (`S:01-07` a `S:01-12`); depois dela, *In excélso throno* (`T:Epi1-1` a `Epi1-6`).
 - **25/1**: o DO remete a Lc 12, 32-34; o app usa Mt 19, 27-29 (`EVANGELHO_DE` no gerador), que é o que o próprio DO lê nas Matinas e o que trazem folhas de Próprios publicadas. Falta conferir num Missal impresso.
+- **Condições do Ordinário** (`condOK`): `naoPassio` e `jube` (Paixão em Ramos, terça e quarta-feira Santa, RM 472), `umaLeitura` (com várias leituras, o *Dóminus vobíscum* só antes da última oração); o Aspérges perde o Glória Patri na Paixão.
+- **Prefácios que o DO não dá para 1962**: Apóstolos em 11/5 (RM 497), Comum em Corpus Christi (RM 482, 484, 498). Férias depois da Trindade: Missa `Pent01-0a`.
 - Não feito: RM 438b (trocar a oração quando as duas são quase iguais).
 - Testes: `velas.js`, `comemoracoes.js`, `quinta-santa.js`, `nomes.js` (o latim, com `DO_REPO=<pasta do DO>`).
 
