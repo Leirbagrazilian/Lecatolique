@@ -3971,6 +3971,7 @@ function rota() {
     if (novo) novo.style.viewTransitionName = 'vista';
   });
   const limpar = () => { if (velho) velho.style.viewTransitionName = ''; if (novo) novo.style.viewTransitionName = ''; raiz.classList.remove('vt-abrir'); if (vtAtual === t) vtAtual = null; };
+  t.ready.catch(() => {});   /* troca rápida de aba: a transição é pulada, sem erro no console */
   t.finished.then(limpar, limpar);
 }
 let vtAtual = null;
