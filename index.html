@@ -24,6 +24,7 @@ try { (function () { var l = JSON.parse(localStorage.getItem('stp:letra')); if (
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="preload" href="fonts/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="caminhos.css">
+<link rel="stylesheet" href="ladainha.css">
 <style>
 /* Fontes hospedadas (SIL OFL, ver fonts/OFL-*.txt): fontes variáveis, só latim e latim estendido (æ, ǽ, macrons do latim litúrgico). */
 @font-face{font-family:'EB Garamond';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/eb-garamond-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -848,6 +849,7 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 <script src="caminhos.js"></script>
 <script src="completas.js"></script>
 <script src="canto.js"></script>
+<script src="ladainha.js"></script>
 <script>
 /* =====================================================================
    SUB TUUM PRAESIDIUM — app pessoal de vida católica tradicional
@@ -2912,7 +2914,7 @@ const JACULATORIAS = ['Jesus, Maria, José.', 'Ó Maria concebida sem pecado, ro
   'São Miguel Arcanjo, defendei-nos no combate.', 'Anjo da minha guarda, rogai por mim.'];
 const marianasHTML = (d, lang) => d.marianas.map(m => detHTML('mar-' + m.id, m.t, parHTML(m.rows, lang))).join('');
 function oracoesExtraHTML(d, lang) {
-  const lits = d.ladainhas.map(l => detHTML('lit-' + l.id, l.t, parHTML(l.rows, lang))).join('');
+  const lits = d.ladainhas.map(l => detHTML('lit-' + l.id, l.t, (l.id === 'lauretana' ? '<div><button class="btn primario" type="button" data-rezar-ladainha>Rezar a ladainha</button></div>' : '') + parHTML(l.rows, lang))).join('');
   const mesa = d.mesa.map(m => `<h3 class="par-h">${esc(m.t)}</h3>${parHTML(m.rows, lang)}`).join('');
   return `
     <div class="folio stack" id="or-ladainhas"><span class="rubrica">Ladainhas</span>${lits}</div>
@@ -3518,6 +3520,7 @@ function rota() {
   document.querySelectorAll('dialog[open]').forEach(f => f.close());   /* o Voltar não deixa folha aberta sobre outra tela */
   { const tp = document.querySelector('.top'); if (tp) tp.removeAttribute('data-cor'); }   /* a Missa de outro dia tinge a faixa só dentro dela */
   if (typeof fecharViaSacra === 'function') fecharViaSacra(true);   /* caminhos.js */
+  if (typeof fecharLadainha === 'function') fecharLadainha(true);   /* ladainha.js */
   let h = (location.hash || '#hoje').slice(1);
   [h, ...novArg] = h.split('/');
   if (h === 'mestres') { history.replaceState(null, '', '#formacao'); h = 'formacao'; novArg = ['mestres']; }   /* rota antiga */
@@ -3668,7 +3671,7 @@ document.addEventListener('visibilitychange', () => {
    meia-noite continua os mesmos mistérios, e o Voltar não fica com entrada morta. */
 function conferirDia() {
   const noite = vistaAtual === 'oracoes' && noiteDaTela !== iso(noiteDe());   /* as Completas trocam às 3h, não à meia-noite */
-  if (diaDaTela === null || (iso(HOJE()) === diaDaTela && !noite) || rez || vis || (typeof VS !== 'undefined' && VS)) return;
+  if (diaDaTela === null || (iso(HOJE()) === diaDaTela && !noite) || rez || vis || (typeof VS !== 'undefined' && VS) || (typeof LAD !== 'undefined' && LAD)) return;
   calMes = null; calSel = null; rosDia = null; guia = null;
   rota();
 }
