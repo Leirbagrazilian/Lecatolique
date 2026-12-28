@@ -2263,7 +2263,7 @@ function renderHoje() {
       </div>
       <a class="alvo small" href="#preferencias/roteiro" aria-label="Ajustar a lista do que fazer hoje">Ajustar</a>
     </div>
-    <dl class="dados"><dt>Intenção do dia</dt><dd>${esc(intencao)}${porQuem ? `<span id="hojeRol">. ${esc(porQuem)}</span>` : ''}</dd><dt>Devoção do dia</dt><dd>${DEVOCAO_SEMANA[dt.getDay()]}${diaDaCoroa(dt) ? ' <a class="alvo" href="#devocoes/coroa">Coroa das Sete Dores</a>' : ''}</dd><dt>Devoção do mês</dt><dd>${DEVOCAO_MES[dt.getMonth()]}</dd></dl>
+    <dl class="dados"><dt>Intenção do dia</dt><dd>${esc(intencao)}${porQuem ? `<span id="hojeRol">. ${esc(porQuem)}</span>` : ''}</dd><dt>Devoção do dia</dt><dd>${DEVOCAO_SEMANA[dt.getDay()]}${diaDaCoroa(dt) ? '. <a class="alvo" href="#devocoes/coroa">Coroa das Sete Dores</a>' : ''}</dd><dt>Devoção do mês</dt><dd>${DEVOCAO_MES[dt.getMonth()]}</dd></dl>
 
     <section class="${diaDeJejum ? 'folio principal stack' : 'secao stack'}" aria-labelledby="hPen">
       <span class="rubrica" id="hPen">${diaDeJejum ? 'Jejum e abstinência hoje' : 'Penitência de hoje'}</span>

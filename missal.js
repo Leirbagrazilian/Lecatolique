@@ -643,9 +643,13 @@ function ajustarData(dt, hoje) {
   const formas = [DIAS[dt.getDay()].toLowerCase() + ', ' + d + ' de ' + MESES[dt.getMonth()] + ano, DIA_ABREV[dt.getDay()] + ', ' + d + ' de ' + MESES[dt.getMonth()] + ano, DIA_ABREV[dt.getDay()] + ', ' + d + ' ' + MESES[dt.getMonth()].slice(0, 3) + '.' + (ano ? ' ' + dt.getFullYear() : '')];
   /* medir só no quadro seguinte: medir já aqui obrigava o telefone a dispor a Missa inteira uma vez a mais */
   const fit = () => requestAnimationFrame(() => { if (!t.isConnected) return; for (const f of formas) { t.textContent = f; if (t.scrollWidth <= t.clientWidth + 1) return; } });
+  refazData = fit;
   fit();
   if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if (t.isConnected) fit(); });
 }
+/* girar o aparelho muda a largura: a data volta a ser escolhida */
+let refazData = null;
+window.addEventListener('resize', () => { if (refazData) refazData(); });
 /* Linha fina com o nome do dia: aparece quando o topo da Missa sai da tela */
 let mObs = null;
 function ligarLinhaFina() {

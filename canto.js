@@ -94,9 +94,12 @@ const TAMANHO = w => (w < 360 ? 18.4 : 20), ESCALA_NOTAS = 1.2, MARGEM = 18, REC
   const respiro = () => new Promise(r => { let feito = false; const ir = () => { if (!feito) { feito = true; r(); } };
     requestAnimationFrame(() => setTimeout(ir, 0)); setTimeout(ir, 100); });   /* deixa a tela pintar e responder ao toque */
   let fila = Promise.resolve();
-  function regrasNaPagina(regras) {
-    let folha = document.getElementById('canto-svg-css');
-    if (!folha) { folha = document.createElement('style'); folha.id = 'canto-svg-css'; document.head.appendChild(folha); }
+  /* uma folha por tamanho de letra: no tablet, a peça de largura inteira e as de meia largura têm letras diferentes; uma regra só
+     para todas mostrava a letra maior numa pauta disposta para a menor, com as sílabas umas sobre as outras */
+  function regrasNaPagina(regras, classe) {
+    const id = 'canto-svg-css-' + classe;
+    let folha = document.getElementById(id);
+    if (!folha) { folha = document.createElement('style'); folha.id = id; document.head.appendChild(folha); }
     if (folha.textContent !== regras) folha.textContent = regras;
   }
   function desenhar(box) {
@@ -108,7 +111,7 @@ const TAMANHO = w => (w < 360 ? 18.4 : 20), ESCALA_NOTAS = 1.2, MARGEM = 18, REC
     const peca = box._peca, fig = box.querySelector('.canto-fig'), largura = Math.floor(fig.clientWidth);
     if (largura < 120) return;   /* fechado ou ainda sem caixa */
     const cor = cores(fig), chave = largura + '|' + cor.tinta + '|' + cor.rubrica;
-    if (box._chave === chave) { regrasNaPagina(box._regras); return; }   /* outra partitura, de outra largura, pode ter trocado a folha */
+    if (box._chave === chave) { regrasNaPagina(box._regras, box._classe); return; }   /* outra partitura, de outra largura, pode ter trocado a folha */
     const velho = () => !box.isConnected;
     try {
       let feito = prontos.get(peca.id + '|' + chave);
@@ -129,6 +132,7 @@ const TAMANHO = w => (w < 360 ? 18.4 : 20), ESCALA_NOTAS = 1.2, MARGEM = 18, REC
         ctxt.noteIdPrefix = 'cn' + (box._id || 0) + '-';
         ctxt.glyphIdPrefix = 'cg' + (box._id || 0) + '-';
         ctxt.setGlyphScaling(ctxt.glyphScaling * ESCALA_NOTAS);
+        ctxt.defIdPrefix = 'f' + Math.round(fs * 10) + '-';   /* o desenhador prende as regras a esta classe */
         const mapas = exsurge.Gabc.createMappingsFromSource(ctxt, peca.gabc);
         const score = new exsurge.ChantScore(ctxt, mapas, true);
         score.performLayout(ctxt);
@@ -156,7 +160,8 @@ const TAMANHO = w => (w < 360 ? 18.4 : 20), ESCALA_NOTAS = 1.2, MARGEM = 18, REC
       el.setAttribute('aria-hidden', 'true'); el.setAttribute('focusable', 'false');
       /* cada desenho traz um <style> que vale para a página inteira: ao entrar, obrigava o telefone a recalcular todas as partituras. Fica um só, no <head>, trocado apenas se mudar */
       const regras = Array.from(el.querySelectorAll('style'), x => { x.remove(); return x.textContent; }).join('\n');
-      box._regras = regras; regrasNaPagina(regras);
+      const classe = 'f' + Math.round(TAMANHO(largura) * 10);
+      box._regras = regras; box._classe = classe; regrasNaPagina(regras, classe);
       /* as linhas entram escondidas e aparecem uma por quadro; o quadro (viewBox) já tem a altura final, a página não pula */
       const linhas = Array.from(el.querySelectorAll('.chantLine'), l => { const antes = l.getAttribute('style'); l.style.display = 'none'; return [l, antes]; });
       box._chave = null;
