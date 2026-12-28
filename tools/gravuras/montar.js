@@ -5,7 +5,7 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const raiz = path.join(__dirname, '..', '..');
 function lista() {
   const arqs = [];
-  for (const pasta of ['img/misterios', 'img/tempos', 'img/viasacra', 'img/ladainha'])
+  for (const pasta of ['img/misterios', 'img/tempos', 'img/santos', 'img/viasacra', 'img/ladainha'])
     for (const c of JSON.parse(fs.readFileSync(path.join(raiz, pasta, 'creditos.json'), 'utf8'))) arqs.push(`${pasta}/${String(c.id || c.arquivo).replace(/\.jpe?g$/i, '')}.jpg`);
   if (fs.existsSync(path.join(raiz, 'img/imaculada.jpg'))) arqs.push('img/imaculada.jpg');
   return arqs.map(c => {
