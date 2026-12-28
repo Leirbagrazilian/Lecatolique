@@ -216,6 +216,7 @@ CORRECOES = {('Quad5-0', 'Introitus'): [('ipsa me de duxérunt', 'ipsa me dedux�
              # Santa Marta: o arquivo do DO vem sem acentos; acentos e pontuação da Vulgata do próprio DO (horas/Help/vulgate.txt, Lc 10, 38-42)
              ('07-29', 'Evangelium'): [('In illo témpore: Intravit Jesus in quoddam castellum: et mulier quaedam, Martha nomine, excepit illum in domum suam et huic erat soror nomine Maria quae etiam sedens secus pedes Domini audiebat verbum illius. ¶ Martha autem satagebat circa frequens ministerium quae stetit, et ait: Domine non est tibi curae quod soror mea reliquit me solam ministrare dic ergo illi ut me adiuvet et respondens dixit illi Dominus: “Martha, Martha, sollicita es, et turbaris erga plurima: porro unum est necessarium. Maria optimam partem elegit, quae non auferetur ab ea.”',
               'In illo témpore: Intrávit Jesus in quoddam castéllum: et múlier quædam, Martha nómine, excépit illum in domum suam, et huic erat soror nómine María, quæ étiam sedens secus pedes Dómini, audiébat verbum illíus. ¶ Martha autem satagébat circa frequens ministérium: quæ stetit, et ait: Dómine, non est tibi curæ quod soror mea relíquit me solam ministráre? dic ergo illi ut me ádjuvet. Et respóndens dixit illi Dóminus: Martha, Martha, sollícita es, et turbáris erga plúrima, porro unum est necessárium. María óptimam partem elégit, quæ non auferétur ab ea.')],
+             ('02-24', 'Oratio'): [('Déus', 'Deus'), ('sémper', 'semper')],
              ('09-15', 'Sequentia'): [('Vidit suum dulcem', 'Vidit suum dulcem Natum'), ('Natum Moriéndo', 'Moriéndo')]}
 
 
@@ -402,6 +403,42 @@ def oracao_judeus_1962(missa):
     if trocas != len(JUDEUS_1962):
         raise SystemExit('Sexta-feira Santa: oração pelos judeus não encontrada (%d trocas)' % trocas)
 
+def sem_acento(palavra):
+    """Expressão que casa a palavra com ou sem acento (a vizinha pode já ter sido corrigida)."""
+    grupos = ['aá', 'eé', 'ií', 'oó', 'uú', 'yý', 'æǽ']
+    return ''.join(next(('[%s]' % (g + g.upper()) for g in grupos if c.lower() in g), re.escape(c)) for c in palavra)
+
+
+def corrigir_tabela(arquivo, missas):
+    """Aplica tools/missal/correcoes.tsv. Linha que não acha o seu texto para tudo: a fonte mudou e a tabela precisa ser revista."""
+    nao = []
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'correcoes.tsv'), encoding='utf-8') as f:
+        for ln in f:
+            if ln.startswith('#'):
+                continue
+            arq, chave, parte, contexto, esta, deve = ln.rstrip('\n').split('\t')[:6]
+            if arq != arquivo:
+                continue
+            if contexto:  # palavras em volta, separadas por qualquer pontuação
+                pal = contexto.split(' ')
+                alvo = min((i for i, w in enumerate(pal) if w == esta), key=lambda i: abs(i - len(pal) // 2))
+                rx = re.compile(r'\b(%s)%s(%s)(?!\w)' % (''.join(sem_acento(w) + r'\W+' for w in pal[:alvo]), re.escape(esta),
+                                                       ''.join(r'\W+' + sem_acento(w) for w in pal[alvo + 1:])))
+            else:
+                rx = re.compile(r'(?<!\w)()%s()(?!\w)' % re.escape(esta))
+            n = 0
+            for grupo in ('p', 'pP'):
+                partes = missas[chave].get(grupo) or {}
+                if parte in partes:
+                    novas = [rx.subn(lambda m: m.group(1) + deve + m.group(2), x) for x in partes[parte]]
+                    n += sum(q for _, q in novas)
+                    partes[parte] = [x for x, _ in novas]  # lista nova: a Missa do lado pode dividir a antiga
+            if not n:
+                nao.append(ln.strip())
+    if nao:
+        raise SystemExit('correcoes.tsv: sem efeito em %s:\n%s' % (arquivo, '\n'.join(nao)))
+
+
 def gerar(raiz_do):
     d = Divinum(raiz_do)
     os.makedirs(SAIDA, exist_ok=True)
@@ -540,6 +577,13 @@ def gerar(raiz_do):
         ordo['or:' + nome] = converter(oracoes[nome])
     gravar('la-ordo.json', ordo)
 
+    corrigir_tabela('la-tempora', tempora)
+    # 20º domingo depois de Pentecostes: o DO deixa o versículo do Gradual na mesma linha da antífona
+    grad = tempora['Pent20-0']['p']['Graduale']
+    i = next(i for i, ln in enumerate(grad) if ' V. Aperis' in ln)
+    antes, depois = grad[i].split(' V. ')
+    grad[i:i + 1] = [antes, 'V|' + depois]
+    corrigir_tabela('la-sancti', sancti)
     gravar('la-tempora.json', tempora)
     gravar('la-sancti.json', sancti)
     gravar('kalendarium.json', kal_saida)

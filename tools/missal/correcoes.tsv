@@ -1,0 +1,1188 @@
+# Correções do latim do Divinum Officium, aplicadas por gerar_missal.py: arquivo, Missa, parte, contexto (palavras em volta), está, deve ser, fonte.
+# Palavras: grafia certa no próprio DO ou na Vulgata dele (horas/Help/vulgate.txt). Acentos das leituras: a mesma Vulgata, palavra por palavra.
+la-tempora	093-3	Evangelium	et non potúerunt Qui respóndens	potúerunt	potuérunt	Mc 9,17
+la-tempora	093-3	Evangelium	me Et attúlerunt eum Et	attúlerunt	attulérunt	Mc 9,19
+la-tempora	093-3	Evangelium	Si potes credere ómnia possibília	credere	crédere	Mc 9,22
+la-tempora	093-3	Evangelium	exclámans pater pueri cum lácrimis	pueri	púeri	Mc 9,23
+la-tempora	093-3	Evangelium	est spirítui immundo dicens illi	immundo	immúndo	Mc 9,24
+la-tempora	093-3	Lectio	librum legis Moysi quam præcéperat	Moysi	Móysi	Neh 8,1
+la-tempora	093-3	Lectio	fécerat ad loquendum Et apéruit	loquendum	loquéndum	Neh 8,4
+la-tempora	093-6	Evangelium	hanc similitúdinem Arbórem fici habébat	Arbórem	Arborem	Lc 13,6
+la-tempora	093-6	Lectio	adhuc prióre tabernaculo habénte statum	tabernaculo	tabernáculo	He 9,8
+la-tempora	093-6	Lectio	fácere serviéntem solummodo in cibis	solummodo	solúmmodo	He 9,9
+la-tempora	093-6	LectioL1	ánima quæ afflicta non fúerit	afflicta	afflícta	Lev 23,29
+la-tempora	093-6	LectioL2	vestræ celebrábitis ferias Dómini septem	ferias	férias	Lev 23,39
+la-tempora	093-6	LectioL2	primo fructus arbóris pulchérrimæ spatulásque	arbóris	árboris	Lev 23,40
+la-tempora	093-6	LectioL3	juxta dies antiquos Vidébunt gentes	antiquos	antíquos	Mi 7,14
+la-tempora	093-6	LectioL3	a diébus antiquis Dómine Deus	antiquis	antíquis	Mi 7,20
+la-tempora	093-6	LectioL4	ut benefáciam domui Juda et	domui	dómui	Za 8,15
+la-tempora	Adv2-0	Evangelium	es an alium exspectámus Et	alium	álium	Mt 11,3
+la-tempora	Adv2-0	Evangelium	hóminem móllibus vestitum Ecce qui	vestitum	vestítum	Mt 11,8
+la-tempora	Adv2-0	Lectio	ejus Et iterum Laudáte omnes	iterum	íterum	Rm 15,11
+la-tempora	Adv2-1	Evangelium	es an alium exspectámus Et	alium	álium	Mt 11,3
+la-tempora	Adv2-1	Evangelium	hóminem móllibus vestitum Ecce qui	vestitum	vestítum	Mt 11,8
+la-tempora	Adv2-1	Lectio	ejus Et iterum Laudáte omnes	iterum	íterum	Rm 15,11
+la-tempora	Adv2-2	Evangelium	es an alium exspectámus Et	alium	álium	Mt 11,3
+la-tempora	Adv2-2	Evangelium	hóminem móllibus vestitum Ecce qui	vestitum	vestítum	Mt 11,8
+la-tempora	Adv2-2	Lectio	ejus Et iterum Laudáte omnes	iterum	íterum	Rm 15,11
+la-tempora	Adv2-3	Evangelium	es an alium exspectámus Et	alium	álium	Mt 11,3
+la-tempora	Adv2-3	Evangelium	hóminem móllibus vestitum Ecce qui	vestitum	vestítum	Mt 11,8
+la-tempora	Adv2-3	Lectio	ejus Et iterum Laudáte omnes	iterum	íterum	Rm 15,11
+la-tempora	Adv2-4	Evangelium	es an alium exspectámus Et	alium	álium	Mt 11,3
+la-tempora	Adv2-4	Evangelium	hóminem móllibus vestitum Ecce qui	vestitum	vestítum	Mt 11,8
+la-tempora	Adv2-4	Lectio	ejus Et iterum Laudáte omnes	iterum	íterum	Rm 15,11
+la-tempora	Adv2-5	Evangelium	es an alium exspectámus Et	alium	álium	Mt 11,3
+la-tempora	Adv2-5	Evangelium	hóminem móllibus vestitum Ecce qui	vestitum	vestítum	Mt 11,8
+la-tempora	Adv2-5	Lectio	ejus Et iterum Laudáte omnes	iterum	íterum	Rm 15,11
+la-tempora	Adv2-6	Evangelium	es an alium exspectámus Et	alium	álium	Mt 11,3
+la-tempora	Adv2-6	Evangelium	hóminem móllibus vestitum Ecce qui	vestitum	vestítum	Mt 11,8
+la-tempora	Adv2-6	Lectio	ejus Et iterum Laudáte omnes	iterum	íterum	Rm 15,11
+la-tempora	Adv3-0	Evangelium	tu Et respondit Non Dixérunt	respondit	respóndit	Jo 1,21
+la-tempora	Adv3-1	Evangelium	tu Et respondit Non Dixérunt	respondit	respóndit	Jo 1,21
+la-tempora	Adv3-2	Evangelium	tu Et respondit Non Dixérunt	respondit	respóndit	Jo 1,21
+la-tempora	Adv3-3	Evangelium	In illo tempore Missus est	tempore	témpore	Lc 1,20
+la-tempora	Adv3-3	Evangelium	Deo in civitatem Galilǽæ cui	civitatem	civitátem	Lc 1,26
+la-tempora	Adv3-3	Lectio	homínibus quia molesti estis et	molesti	molésti	Is 7,13
+la-tempora	Adv3-3	Lectio	ut sciat reprobare malum et	reprobare	reprobáre	Is 7,15
+la-tempora	Adv3-3	LectioL1	illis Dixit Isaias Prophéta Erit	Isaias	Isaías	Is 2,1
+la-tempora	Adv3-4	Evangelium	tu Et respondit Non Dixérunt	respondit	respóndit	Jo 1,21
+la-tempora	Adv3-5	Evangelium	est ut audivit salutatiónem Maríæ	audivit	audívit	Lc 1,41
+la-tempora	Adv3-5	Lectio	Dómini Non secundum visiónem oculórum	secundum	secúndum	Is 11,3
+la-tempora	Adv3-6	Evangelium	et Trachonítidis regionis et Lysánia	regionis	regiónis	Lc 3,1
+la-tempora	Adv3-6	Evangelium	sub princípibus sacerdotum Anna et	sacerdotum	sacerdótum	Lc 3,2
+la-tempora	Adv3-6	Evangelium	est verbum Domini super Joannem	Domini	Dómini	Lc 3,2
+la-tempora	Adv3-6	Evangelium	Domini super Joannem Zacharíæ filium	Joannem	Joánnem	Lc 3,2
+la-tempora	Adv3-6	Evangelium	Joannem Zacharíæ filium in deserto	filium	fílium	Lc 3,2
+la-tempora	Adv3-6	Evangelium	filium in deserto Et venit	deserto	desérto	Lc 3,2
+la-tempora	Adv3-6	Lectio	et revelátus fuerit homo peccáti	fuerit	fúerit	2 Th 2,3
+la-tempora	Adv3-6	LectioL1	Dóminum a facie tribulántis et	facie	fácie	Is 19,20
+la-tempora	Adv3-6	LectioL4	et Israël electum meum et	electum	eléctum	Is 45,4
+la-tempora	Adv3-6	LectioL4	ego Dóminus faciens omnia hæc	faciens	fáciens	Is 45,7
+la-tempora	Adv3-6	LectioL4	Dóminus faciens omnia hæc	omnia	ómnia	Is 45,7
+la-tempora	Adv4-0	Evangelium	et Trachonítidis regionis et Lysánia	regionis	regiónis	Lc 3,1
+la-tempora	Adv4-0	Evangelium	sub princípibus sacerdotum Anna et	sacerdotum	sacerdótum	Lc 3,2
+la-tempora	Adv4-0	Evangelium	est verbum Domini super Joannem	Domini	Dómini	Lc 3,2
+la-tempora	Adv4-0	Evangelium	Domini super Joannem Zacharíæ filium	Joannem	Joánnem	Lc 3,2
+la-tempora	Adv4-0	Evangelium	Joannem Zacharíæ filium in deserto	filium	fílium	Lc 3,2
+la-tempora	Adv4-0	Evangelium	filium in deserto Et venit	deserto	desérto	Lc 3,2
+la-tempora	Adv4-1	Evangelium	et Trachonítidis regionis et Lysánia	regionis	regiónis	Lc 3,1
+la-tempora	Adv4-1	Evangelium	sub princípibus sacerdotum Anna et	sacerdotum	sacerdótum	Lc 3,2
+la-tempora	Adv4-1	Evangelium	est verbum Domini super Joannem	Domini	Dómini	Lc 3,2
+la-tempora	Adv4-1	Evangelium	Domini super Joannem Zacharíæ filium	Joannem	Joánnem	Lc 3,2
+la-tempora	Adv4-1	Evangelium	Joannem Zacharíæ filium in deserto	filium	fílium	Lc 3,2
+la-tempora	Adv4-1	Evangelium	filium in deserto Et venit	deserto	desérto	Lc 3,2
+la-tempora	Adv4-2	Evangelium	et Trachonítidis regionis et Lysánia	regionis	regiónis	Lc 3,1
+la-tempora	Adv4-2	Evangelium	sub princípibus sacerdotum Anna et	sacerdotum	sacerdótum	Lc 3,2
+la-tempora	Adv4-2	Evangelium	est verbum Domini super Joannem	Domini	Dómini	Lc 3,2
+la-tempora	Adv4-2	Evangelium	Domini super Joannem Zacharíæ filium	Joannem	Joánnem	Lc 3,2
+la-tempora	Adv4-2	Evangelium	Joannem Zacharíæ filium in deserto	filium	fílium	Lc 3,2
+la-tempora	Adv4-2	Evangelium	filium in deserto Et venit	deserto	desérto	Lc 3,2
+la-tempora	Adv4-3	Evangelium	et Trachonítidis regionis et Lysánia	regionis	regiónis	Lc 3,1
+la-tempora	Adv4-3	Evangelium	sub princípibus sacerdotum Anna et	sacerdotum	sacerdótum	Lc 3,2
+la-tempora	Adv4-3	Evangelium	est verbum Domini super Joannem	Domini	Dómini	Lc 3,2
+la-tempora	Adv4-3	Evangelium	Domini super Joannem Zacharíæ filium	Joannem	Joánnem	Lc 3,2
+la-tempora	Adv4-3	Evangelium	Joannem Zacharíæ filium in deserto	filium	fílium	Lc 3,2
+la-tempora	Adv4-3	Evangelium	filium in deserto Et venit	deserto	desérto	Lc 3,2
+la-tempora	Adv4-4	Evangelium	et Trachonítidis regionis et Lysánia	regionis	regiónis	Lc 3,1
+la-tempora	Adv4-4	Evangelium	sub princípibus sacerdotum Anna et	sacerdotum	sacerdótum	Lc 3,2
+la-tempora	Adv4-4	Evangelium	est verbum Domini super Joannem	Domini	Dómini	Lc 3,2
+la-tempora	Adv4-4	Evangelium	Domini super Joannem Zacharíæ filium	Joannem	Joánnem	Lc 3,2
+la-tempora	Adv4-4	Evangelium	Joannem Zacharíæ filium in deserto	filium	fílium	Lc 3,2
+la-tempora	Adv4-4	Evangelium	filium in deserto Et venit	deserto	desérto	Lc 3,2
+la-tempora	Adv4-5	Evangelium	et Trachonítidis regionis et Lysánia	regionis	regiónis	Lc 3,1
+la-tempora	Adv4-5	Evangelium	sub princípibus sacerdotum Anna et	sacerdotum	sacerdótum	Lc 3,2
+la-tempora	Adv4-5	Evangelium	est verbum Domini super Joannem	Domini	Dómini	Lc 3,2
+la-tempora	Adv4-5	Evangelium	Domini super Joannem Zacharíæ filium	Joannem	Joánnem	Lc 3,2
+la-tempora	Adv4-5	Evangelium	Joannem Zacharíæ filium in deserto	filium	fílium	Lc 3,2
+la-tempora	Adv4-5	Evangelium	filium in deserto Et venit	deserto	desérto	Lc 3,2
+la-tempora	Epi1-1	Lectio	sobrietátem et unicuique sicut Deus	unicuique	unicuíque	Rm 12,3
+la-tempora	Epi1-2	Lectio	sobrietátem et unicuique sicut Deus	unicuique	unicuíque	Rm 12,3
+la-tempora	Epi1-3	Lectio	sobrietátem et unicuique sicut Deus	unicuique	unicuíque	Rm 12,3
+la-tempora	Epi1-4	Lectio	sobrietátem et unicuique sicut Deus	unicuique	unicuíque	Rm 12,3
+la-tempora	Epi1-5	Lectio	sobrietátem et unicuique sicut Deus	unicuique	unicuíque	Rm 12,3
+la-tempora	Epi1-6	Lectio	sobrietátem et unicuique sicut Deus	unicuique	unicuíque	Rm 12,3
+la-tempora	Epi2-0	Evangelium	tibi est mulier nondum venit	mulier	múlier	Jo 2,4
+la-tempora	Epi2-0	Evangelium	eis Jesus Implete hýdrias aqua	Implete	Impléte	Jo 2,7
+la-tempora	Epi2-0	Evangelium	aquam vinum fáctam et non	fáctam	factam	Jo 2,9
+la-tempora	Epi3-0	Evangelium	et male torquetur Et ait	torquetur	torquétur	Mt 8,6
+la-tempora	Epi3-0	Evangelium	vadit et alii Veni et	alii	álii	Mt 8,9
+la-tempora	Epi3-0	Evangelium	vobis non inveni tantam fidem	inveni	invéni	Mt 8,10
+la-tempora	Epi5-0	Evangelium	tríticum Sínite utráque créscere usque	utráque	útraque	Mt 13,30
+la-tempora	Nat2-0	Lectio	est in alio áliquo salus	alio	álio	Ac 4,12
+la-tempora	Nat2-0	Lectio	Nec enim aliud nomen est	aliud	áliud	Ac 4,12
+la-tempora	Nat29	Evangelium	revérsi sunt pastores glorificántes et	pastores	pastóres	Lc 2,20
+la-tempora	Nat30	Evangelium	revérsi sunt pastores glorificántes et	pastores	pastóres	Lc 2,20
+la-tempora	Nat31	Evangelium	revérsi sunt pastores glorificántes et	pastores	pastóres	Lc 2,20
+la-tempora	Pasc0-1	Evangelium	dicéntes Mane nobiscum quóniam advesperáscit	nobiscum	nobíscum	Lc 24,29
+la-tempora	Pasc0-2	Evangelium	Habétis hic aliquid quod manducétur	aliquid	áliquid	Lc 24,41
+la-tempora	Pasc0-2	Lectio	manu siléntium índicens ait Viri	índicens	indícens	Ac 13,16
+la-tempora	Pasc0-5	Lectio	est in dextera Dei	dextera	déxtera	1 Pe 3,22
+la-tempora	Pasc4-0	Evangelium	dico vobis expédit vobis ut	expédit	éxpedit	Jo 16,7
+la-tempora	Pasc5-0	Evangelium	nunc palam loquéris et provérbium	loquéris	lóqueris	Jo 16,29
+la-tempora	Pasc5-0	Lectio	in legem perfectam libertátis et	perfectam	perféctam	Jc 1,25
+la-tempora	Pasc5-0	Lectio	pupíllos et viduas in tribulatióne	viduas	víduas	Jc 1,27
+la-tempora	Pasc5-3	Evangelium	a te exivi et credidérunt	exivi	exívi	Jo 17,8
+la-tempora	Pasc5-4	Evangelium	ejícient linguis loquentur novis serpentes	loquentur	loquéntur	Mc 16,17
+la-tempora	Pasc5-4	Evangelium	loquentur novis serpentes tollent et	serpentes	serpéntes	Mc 16,18
+la-tempora	Pasc5-4	Lectio	cœpit Jesus facere et docére	facere	fácere	Ac 1,1
+la-tempora	Pasc5-5	Evangelium	ejícient linguis loquentur novis serpentes	loquentur	loquéntur	Mc 16,17
+la-tempora	Pasc5-5	Evangelium	loquentur novis serpentes tollent et	serpentes	serpéntes	Mc 16,18
+la-tempora	Pasc5-5	Lectio	cœpit Jesus facere et docére	facere	fácere	Ac 1,1
+la-tempora	Pasc5-6	Evangelium	ejícient linguis loquentur novis serpentes	loquentur	loquéntur	Mc 16,17
+la-tempora	Pasc5-6	Evangelium	loquentur novis serpentes tollent et	serpentes	serpéntes	Mc 16,18
+la-tempora	Pasc5-6	Lectio	cœpit Jesus facere et docére	facere	fácere	Ac 1,1
+la-tempora	Pasc6-1	Evangelium	ejícient linguis loquentur novis serpentes	loquentur	loquéntur	Mc 16,17
+la-tempora	Pasc6-1	Evangelium	loquentur novis serpentes tollent et	serpentes	serpéntes	Mc 16,18
+la-tempora	Pasc6-1	Lectio	cœpit Jesus facere et docére	facere	fácere	Ac 1,1
+la-tempora	Pasc6-2	Evangelium	ejícient linguis loquentur novis serpentes	loquentur	loquéntur	Mc 16,17
+la-tempora	Pasc6-2	Evangelium	loquentur novis serpentes tollent et	serpentes	serpéntes	Mc 16,18
+la-tempora	Pasc6-2	Lectio	cœpit Jesus facere et docére	facere	fácere	Ac 1,1
+la-tempora	Pasc6-3	Evangelium	ejícient linguis loquentur novis serpentes	loquentur	loquéntur	Mc 16,17
+la-tempora	Pasc6-3	Evangelium	loquentur novis serpentes tollent et	serpentes	serpéntes	Mc 16,18
+la-tempora	Pasc6-3	Lectio	cœpit Jesus facere et docére	facere	fácere	Ac 1,1
+la-tempora	Pasc6-4	Evangelium	ejícient linguis loquentur novis serpentes	loquentur	loquéntur	Mc 16,17
+la-tempora	Pasc6-4	Evangelium	loquentur novis serpentes tollent et	serpentes	serpéntes	Mc 16,18
+la-tempora	Pasc6-4	Lectio	cœpit Jesus facere et docére	facere	fácere	Ac 1,1
+la-tempora	Pasc6-5	Evangelium	ejícient linguis loquentur novis serpentes	loquentur	loquéntur	Mc 16,17
+la-tempora	Pasc6-5	Evangelium	loquentur novis serpentes tollent et	serpentes	serpéntes	Mc 16,18
+la-tempora	Pasc6-5	Lectio	cœpit Jesus facere et docére	facere	fácere	Ac 1,1
+la-tempora	Pasc6-6	Evangelium	Patrem et alium Paráclitum dabit	alium	álium	Jo 14,16
+la-tempora	Pasc6-6	Lectio	dixérunt In Joannis baptísmate Dixit	Joannis	Joánnis	Ac 19,3
+la-tempora	Pasc7-0	Lectio	omnes discípuli pariter in eódem	pariter	páriter	Ac 2,1
+la-tempora	Pasc7-0	Lectio	ubi erant sedentes Et apparuérunt	sedentes	sedéntes	Ac 2,2
+la-tempora	Pasc7-1	Lectio	verba hæc cecidit Spíritus Sanctus	cecidit	cécidit	Ac 10,44
+la-tempora	Pasc7-3	Lectio	ut in pláteas ejícerent infírmos	pláteas	platéas	Ac 5,15
+la-tempora	Pasc7-3	LectioL1	in sánguinem antequam véniat dies	antequam	ántequam	Ac 2,20
+la-tempora	Pasc7-6	Lectio	in tribulatiónibus scientes quod tribulátio	scientes	sciéntes	Rm 5,3
+la-tempora	Pasc7-6	LectioL3	nos et respexit humilitátem nostram	respexit	respéxit	Dt 26,7
+la-tempora	Pent01-0	Lectio	Quis enim cognovit sensum Dómini	cognovit	cognóvit	Rm 11,34
+la-tempora	Pent01-1	Evangelium	sinum vestrum Eadem quippe mensúra	Eadem	Eádem	Lc 6,38
+la-tempora	Pent01-1	Evangelium	discípulus super magistrum perféctus autem	magistrum	magístrum	Lc 6,40
+la-tempora	Pent01-1	Evangelium	sit sicut magister ejus Quid	magister	magíster	Lc 6,40
+la-tempora	Pent01-1	Evangelium	ipse in oculo tuo trabem	oculo	óculo	Lc 6,42
+la-tempora	Pent01-1	Evangelium	trabem de oculo tuo et	oculo	óculo	Lc 6,42
+la-tempora	Pent01-1	Lectio	in die judicii quia sicut	judicii	judícii	1 Jo 4,17
+la-tempora	Pent01-1	Lectio	ut qui diligit Deum díligat	diligit	díligit	1 Jo 4,21
+la-tempora	Pent01-2	Evangelium	sinum vestrum Eadem quippe mensúra	Eadem	Eádem	Lc 6,38
+la-tempora	Pent01-2	Evangelium	discípulus super magistrum perféctus autem	magistrum	magístrum	Lc 6,40
+la-tempora	Pent01-2	Evangelium	sit sicut magister ejus Quid	magister	magíster	Lc 6,40
+la-tempora	Pent01-2	Evangelium	ipse in oculo tuo trabem	oculo	óculo	Lc 6,42
+la-tempora	Pent01-2	Evangelium	trabem de oculo tuo et	oculo	óculo	Lc 6,42
+la-tempora	Pent01-2	Lectio	in die judicii quia sicut	judicii	judícii	1 Jo 4,17
+la-tempora	Pent01-2	Lectio	ut qui diligit Deum díligat	diligit	díligit	1 Jo 4,21
+la-tempora	Pent01-3	Evangelium	sinum vestrum Eadem quippe mensúra	Eadem	Eádem	Lc 6,38
+la-tempora	Pent01-3	Evangelium	discípulus super magistrum perféctus autem	magistrum	magístrum	Lc 6,40
+la-tempora	Pent01-3	Evangelium	sit sicut magister ejus Quid	magister	magíster	Lc 6,40
+la-tempora	Pent01-3	Evangelium	ipse in oculo tuo trabem	oculo	óculo	Lc 6,42
+la-tempora	Pent01-3	Evangelium	trabem de oculo tuo et	oculo	óculo	Lc 6,42
+la-tempora	Pent01-3	Lectio	in die judicii quia sicut	judicii	judícii	1 Jo 4,17
+la-tempora	Pent01-3	Lectio	ut qui diligit Deum díligat	diligit	díligit	1 Jo 4,21
+la-tempora	Pent01-4	Lectio	et de calice bibat Qui	calice	cálice	1 Co 11,28
+la-tempora	Pent01-5	Evangelium	sinum vestrum Eadem quippe mensúra	Eadem	Eádem	Lc 6,38
+la-tempora	Pent01-5	Evangelium	discípulus super magistrum perféctus autem	magistrum	magístrum	Lc 6,40
+la-tempora	Pent01-5	Evangelium	sit sicut magister ejus Quid	magister	magíster	Lc 6,40
+la-tempora	Pent01-5	Evangelium	ipse in oculo tuo trabem	oculo	óculo	Lc 6,42
+la-tempora	Pent01-5	Evangelium	trabem de oculo tuo et	oculo	óculo	Lc 6,42
+la-tempora	Pent01-5	Lectio	in die judicii quia sicut	judicii	judícii	1 Jo 4,17
+la-tempora	Pent01-5	Lectio	ut qui diligit Deum díligat	diligit	díligit	1 Jo 4,21
+la-tempora	Pent01-6	Evangelium	sinum vestrum Eadem quippe mensúra	Eadem	Eádem	Lc 6,38
+la-tempora	Pent01-6	Evangelium	discípulus super magistrum perféctus autem	magistrum	magístrum	Lc 6,40
+la-tempora	Pent01-6	Evangelium	sit sicut magister ejus Quid	magister	magíster	Lc 6,40
+la-tempora	Pent01-6	Evangelium	ipse in oculo tuo trabem	oculo	óculo	Lc 6,42
+la-tempora	Pent01-6	Evangelium	trabem de oculo tuo et	oculo	óculo	Lc 6,42
+la-tempora	Pent01-6	Lectio	in die judicii quia sicut	judicii	judícii	1 Jo 4,17
+la-tempora	Pent01-6	Lectio	ut qui diligit Deum díligat	diligit	díligit	1 Jo 4,21
+la-tempora	Pent02-0	Evangelium	cito in pláteas et vicos	pláteas	platéas	Lc 14,21
+la-tempora	Pent02-0	Evangelium	et claudos íntroduc huc Et	íntroduc	intróduc	Lc 14,21
+la-tempora	Pent02-0	Evangelium	et compélle intrare ut impleátur	intrare	intráre	Lc 14,23
+la-tempora	Pent02-5	Evangelium	Et íterum alia Scriptúra dicit	alia	ália	Jo 19,37
+la-tempora	Pent02-5	Lectio	fundáti ut póssitis comprehéndere cum	póssitis	possítis	Ep 3,18
+la-tempora	Pent03-0	Evangelium	hic peccatóres recipit et mandúcat	recipit	récipit	Lc 15,2
+la-tempora	Pent03-0	Lectio	vobis Sóbrii estote et vigiláte	estote	estóte	1 Pe 5,8
+la-tempora	Pent03-0	Lectio	leo rúgiens circuit quærens quem	circuit	círcuit	1 Pe 5,8
+la-tempora	Pent04-0	Evangelium	terram návibus relictis ómnibus secuti	relictis	relíctis	Lc 5,11
+la-tempora	Pent04-0	Evangelium	relictis ómnibus secuti sunt eum	secuti	secúti	Lc 5,11
+la-tempora	Pent06-0	Lectio	quod Christus resurgens ex mórtuis	resurgens	resúrgens	Rm 6,9
+la-tempora	Pent08-0	Evangelium	Quid hoc audio de te	audio	áudio	Lc 16,2
+la-tempora	Pent08-0	Evangelium	suas Convocátis itaque síngulis debitóribus	itaque	ítaque	Lc 16,5
+la-tempora	Pent08-0	Evangelium	fácite vobis amicos de mammóna	amicos	amícos	Lc 16,9
+la-tempora	Pent08-0	Lectio	spíritu Dei aguntur ii sunt	aguntur	agúntur	Rm 8,14
+la-tempora	Pent09-0	Evangelium	fecístis illam speluncam latrónum Et	speluncam	spelúncam	Lc 19,46
+la-tempora	Pent09-0	Lectio	provéntum ut póssitis sustinére	póssitis	possítis	1 Co 10,13
+la-tempora	Pent11-0	Evangelium	ait illi Ephphetha quod est	Ephphetha	Ephphétha	Mc 7,34
+la-tempora	Pent11-0	Lectio	salvámini qua ratione prædicáverim vobis	ratione	ratióne	1 Co 15,2
+la-tempora	Pent11-0	Lectio	quóniam Christus mortuus est pro	mortuus	mórtuus	1 Co 15,3
+la-tempora	Pent11-0	Lectio	hoc úndecim Deinde visus est	Deinde	Deínde	1 Co 15,6
+la-tempora	Pent11-0	Lectio	autem dormiérunt Deinde visus est	Deinde	Deínde	1 Co 15,7
+la-tempora	Pent11-0	Lectio	est Jacóbo deinde Apóstolis ómnibus	deinde	deínde	1 Co 15,7
+la-tempora	Pent12-0	Evangelium	quæ vos videtis Dico enim	videtis	vidétis	Lc 10,23
+la-tempora	Pent12-0	Evangelium	quæ vos videtis et non	videtis	vidétis	Lc 10,24
+la-tempora	Pent12-0	Evangelium	vidérunt et audire quæ audítis	audire	audíre	Lc 10,24
+la-tempora	Pent12-0	Evangelium	et dicens Magister quid faciéndo	Magister	Magíster	Lc 10,25
+la-tempora	Pent12-0	Evangelium	autem ut sacerdos quidam descénderet	sacerdos	sacérdos	Lc 10,31
+la-tempora	Pent12-0	Evangelium	apprópians alligávit vulnera ejus infúndens	vulnera	vúlnera	Lc 10,34
+la-tempora	Pent12-0	Lectio	in fáciem Moysi propter glóriam	Moysi	Móysi	2 Co 3,7
+la-tempora	Pent13-0	Evangelium	Deum et cecidit in fáciem	cecidit	cécidit	Lc 17,16
+la-tempora	Pent13-0	Lectio	Deus Quid igitur lex Propter	igitur	ígitur	Ga 3,19
+la-tempora	Pent14-0	Lectio	quóniam qui talia agunt regnum	talia	tália	Ga 5,21
+la-tempora	Pent15-0	Lectio	Non efficiámur inanis glóriæ cúpidi	inanis	inánis	Ga 5,26
+la-tempora	Pent15-0	Lectio	ad omnes maxime autem ad	maxime	máxime	Ga 6,10
+la-tempora	Pent16-0	Evangelium	ad hæc respóndere illi Dicebat	respóndere	respondére	Lc 14,6
+la-tempora	Pent16-0	Evangelium	respóndere illi Dicebat autem et	Dicebat	Dicébat	Lc 14,7
+la-tempora	Pent16-0	Lectio	fundáti ut póssitis comprehéndere cum	póssitis	possítis	Ep 3,18
+la-tempora	Pent17-0	Evangelium	Et nemo poterat ei respóndere	poterat	póterat	Mt 22,46
+la-tempora	Pent17-0	Evangelium	poterat ei respóndere verbum neque	respóndere	respondére	Mt 22,46
+la-tempora	Pent19-0	Evangelium	invitátos ad nuptias et nolébant	nuptias	núptias	Mt 22,3
+la-tempora	Pent19-0	Evangelium	cum audísset iratus est et	iratus	irátus	Mt 22,7
+la-tempora	Pent19-0	Evangelium	ergo ad exitus viárum et	exitus	éxitus	Mt 22,9
+la-tempora	Pent19-0	Lectio	sol non occídat super iracúndiam	occídat	óccidat	Ep 4,26
+la-tempora	Pent20-0	Lectio	et Patri Subjecti ínvicem in	Subjecti	Subjécti	Ep 5,21
+la-tempora	Pent21-0	Lectio	Dei ut póssitis stare advérsus	póssitis	possítis	Ep 6,11
+la-tempora	Pent21-0	Lectio	Dei ut póssitis resístere in	póssitis	possítis	Ep 6,13
+la-tempora	Pent21-0	Lectio	in quo póssitis ómnia tela	póssitis	possítis	Ep 6,16
+la-tempora	Pent23-0	Evangelium	turbam tumultuántem dicebat Recédite non	dicebat	dicébat	Mt 9,23
+la-tempora	Pent24-0	Lectio	crescéntes in scientia Dei in	scientia	sciéntia	Col 1,10
+la-tempora	Pent24-0	Lectio	gáudio grátias agentes Deo Patri	agentes	agéntes	Col 1,12
+la-tempora	PentEpi3-0	Evangelium	et male torquetur Et ait	torquetur	torquétur	Mt 8,6
+la-tempora	PentEpi3-0	Evangelium	vadit et alii Veni et	alii	álii	Mt 8,9
+la-tempora	PentEpi3-0	Evangelium	vobis non inveni tantam fidem	inveni	invéni	Mt 8,10
+la-tempora	PentEpi5-0	Evangelium	tríticum Sínite utráque créscere usque	utráque	útraque	Mt 13,30
+la-tempora	Quad1-0	Evangelium	quadragínta nóctibus postea esúriit Et	postea	póstea	Mt 4,2
+la-tempora	Quad1-0	Evangelium	valde et ostendit ei ómnia	ostendit	osténdit	Mt 4,8
+la-tempora	Quad1-1	Evangelium	sitiéntem et dedimus tibi potum	dedimus	dédimus	Mt 25,37
+la-tempora	Quad1-1	Lectio	et quod confractum fúerat alligábo	confractum	confráctum	Ez 34,16
+la-tempora	Quad1-2	Evangelium	et púeros clamantes in templo	clamantes	clamántes	Mt 21,15
+la-tempora	Quad1-2	Lectio	Non enim cogitationes meæ cogitatiónes	cogitationes	cogitatiónes	Is 55,8
+la-tempora	Quad1-2	Lectio	fáciet quæcúmque volui et prosperábitur	volui	vólui	Is 55,11
+la-tempora	Quad1-3	Evangelium	fínibus terræ audire sapiéntiam Salomónis	audire	audíre	Mt 12,42
+la-tempora	Quad1-3	Evangelium	et non invénit Tunc dicit	invénit	ínvenit	Mt 12,43
+la-tempora	Quad1-3	Evangelium	Et véniens invénit eam vacántem	invénit	ínvenit	Mt 12,44
+la-tempora	Quad1-3	Lectio	Angelus Dómini secundo et tétigit	secundo	secúndo	3 Reg 19,7
+la-tempora	Quad1-3	LectioL1	Israël Surrexérunt Moyses et Josue	Moyses	Móyses	Ex 24,13
+la-tempora	Quad1-3	LectioL1	Moyses et Josue miníster ejus	Josue	Jósue	Ex 24,13
+la-tempora	Quad1-3	LectioL1	ejus ascendénsque Moyses in montem	Moyses	Móyses	Ex 24,13
+la-tempora	Quad1-3	LectioL1	Cumque ascendísset Moyses opéruit nubes	Moyses	Móyses	Ex 24,15
+la-tempora	Quad1-6	Lectio	pusillánimes suscípite infirmos patiéntes estóte	infirmos	infírmos	1 Th 5,14
+la-tempora	Quad1-6	LectioL1	habitáculo et benedic pópulo tuo	benedic	bénedic	Dt 26,15
+la-tempora	Quad2-0	Lectio	vobis Per Dominum Jesum Hæc	Dominum	Dóminum	1 Th 4,2
+la-tempora	Quad2-1	Evangelium	vobis Multa habeo de vobis	habeo	hábeo	Jo 8,26
+la-tempora	Quad2-5	Evangelium	servis ejus alium cecidérunt alium	alium	álium	Mt 21,35
+la-tempora	Quad2-5	Evangelium	alium cecidérunt alium occidérunt álium	alium	álium	Mt 21,35
+la-tempora	Quad2-6	Lectio	pópuli et adorent te tribus	adorent	adórent	Gn 27,29
+la-tempora	Quad2-6	Lectio	At ille subjunxit Juste vocátum	subjunxit	subjúnxit	Gn 27,36
+la-tempora	Quad3-0	Evangelium	cum vénerit invénit eam scopis	invénit	ínvenit	Lc 11,25
+la-tempora	Quad3-0	Lectio	immúndus aut ávarus quod est	ávarus	avárus	Ep 5,5
+la-tempora	Quad3-2	Lectio	inquit vende oleum et redde	oleum	óleum	4 Reg 4,7
+la-tempora	Quad3-3	Lectio	ad pópulum Nolite timére ut	Nolite	Nolíte	Ex 20,20
+la-tempora	Quad3-5	Evangelium	Da mihi bibere tu fórsitan	bibere	bíbere	Jo 4,10
+la-tempora	Quad3-5	Evangelium	ad eum mulier Dómine da	mulier	múlier	Jo 4,15
+la-tempora	Quad3-5	Evangelium	Dicit ei mulier Scio quia	mulier	múlier	Jo 4,25
+la-tempora	Quad3-5	Evangelium	aut quid loquéris cum ea	loquéris	lóqueris	Jo 4,27
+la-tempora	Quad3-5	Evangelium	cum ea Reliquit ergo hýdriam	Reliquit	Relíquit	Jo 4,28
+la-tempora	Quad3-5	Evangelium	Ego cibum habeo manducáre quem	habeo	hábeo	Jo 4,32
+la-tempora	Quad3-5	Evangelium	non laborástis alii laboravérunt et	alii	álii	Jo 4,38
+la-tempora	Quad3-5	Lectio	fílii Israël adversum Móysen et	adversum	advérsum	Num 20,2
+la-tempora	Quad3-6	Lectio	et accépit uxorem nómine Susánnam	uxorem	uxórem	Dn 13,2
+la-tempora	Quad3-6	Lectio	ómnium Et constítuti sunt de	constítuti	constitúti	Dn 13,5
+la-tempora	Quad3-6	Lectio	et commiscére nobiscum Quod si	nobiscum	nobíscum	Dn 13,20
+la-tempora	Quad3-6	Lectio	autem non egero non effúgiam	egero	égero	Dn 13,22
+la-tempora	Quad3-6	Lectio	et senes adversus eam Et	adversus	advérsus	Dn 13,24
+la-tempora	Quad3-6	Lectio	pomárii et aperuit Cum ergo	aperuit	apéruit	Dn 13,25
+la-tempora	Quad3-6	Lectio	cognátis suis Flébant ígitur sui	Flébant	Flebant	Dn 13,33
+la-tempora	Quad3-6	Lectio	vídimus eos pariter commiscéri Et	pariter	páriter	Dn 13,38
+la-tempora	Quad3-6	Lectio	spíritum sanctum pueri junióris cujus	pueri	púeri	Dn 13,45
+la-tempora	Quad3-6	Lectio	ergo si vidisti eam dic	vidisti	vidísti	Dn 13,54
+la-tempora	Quad3-6	Lectio	sub qua arbóre vidéris eos	arbóre	árbore	Dn 13,54
+la-tempora	Quad3-6	Lectio	sub qua arbóre comprehénderis eos	arbóre	árbore	Dn 13,58
+la-tempora	Quad3-6	Lectio	vos Exclamávit itaque omnis cœtus	itaque	ítaque	Dn 13,60
+la-tempora	Quad4-1	Lectio	illa dicébat Mentiris fílius quippe	Mentiris	Mentíris	3 Reg 3,22
+la-tempora	Quad4-3	Evangelium	et unxit oculos meos et	oculos	óculos	Jo 9,11
+la-tempora	Quad4-3	Evangelium	Lutum mihi posuit super oculos	posuit	pósuit	Jo 9,15
+la-tempora	Quad4-3	Evangelium	posuit super oculos et lavi	oculos	óculos	Jo 9,15
+la-tempora	Quad4-3	Evangelium	quia vos néscitis unde sit	néscitis	nescítis	Jo 9,30
+la-tempora	Quad4-3	Lectio	díscite benefácere quærite judícium subveníte	quærite	quǽrite	Is 1,17
+la-tempora	Quad4-4	Lectio	vade Si occurrérit tibi homo	occurrérit	occúrrerit	4 Reg 4,29
+la-tempora	Quad4-4	Lectio	sépties aperuítque oculos At ille	oculos	óculos	4 Reg 4,35
+la-tempora	Quad4-5	Evangelium	eis maniféste Lazarus mórtuus est	Lazarus	Lázarus	Jo 11,14
+la-tempora	Quad4-5	Evangelium	eo Venit itaque Jesus et	itaque	ítaque	Jo 11,17
+la-tempora	Quad4-5	Evangelium	cæci nati facere ut hic	facere	fácere	Jo 11,37
+la-tempora	Quad4-6	Lectio	misereátur fílio uteri sui et	uteri	úteri	Is 49,15
+la-tempora	Quad5-1	Lectio	Nínive erat civitas magna itínere	civitas	cívitas	Jon 3,3
+la-tempora	Quad5-1	Lectio	saccis a majore usque ad	majore	majóre	Jon 3,5
+la-tempora	Quad5-2	Evangelium	facis manifésta teipsum mundo Neque	teipsum	teípsum	Jo 7,4
+la-tempora	Quad5-2	Lectio	te Surgénsque Daniel comédit Porro	Daniel	Dániel	Dn 14,38
+la-tempora	Quad5-6	Evangelium	et audíerat dicebat tonítruum esse	dicebat	dicébat	Jo 12,29
+la-tempora	Quad5-6	Evangelium	exaltári Fílium hominis Quis est	hominis	hóminis	Jo 12,34
+la-tempora	Quad5-6	Evangelium	iste Fílius hominis Dixit ergo	hominis	hóminis	Jo 12,34
+la-tempora	Quad6-0	Evangelium	duóbus fíliis Zebedæi cœpit contristári	Zebedæi	Zebedǽi	Mt 26,37
+la-tempora	Quad6-0	Evangelium	hic et vigilate mecum C	vigilate	vigiláte	Mt 26,38
+la-tempora	Quad6-0	Evangelium	íterum et invenit eos dormiéntes	invenit	invénit	Mt 26,43
+la-tempora	Quad6-0	Evangelium	ergo implebúntur Scripturæ quia sic	Scripturæ	Scriptúræ	Mt 26,54
+la-tempora	Quad6-0	Evangelium	quia sic oportet fíeri C	oportet	opórtet	Mt 26,54
+la-tempora	Quad6-0	Evangelium	ut adimpleréntur Scripturæ Prophetárum Tunc	Scripturæ	Scriptúræ	Mt 26,56
+la-tempora	Quad6-0	Evangelium	cum Jesu Galilæo eras C	Galilæo	Galilǽo	Mt 26,69
+la-tempora	Quad6-0	Evangelium	Póntio Piláto præsidi Tunc videns	præsidi	prǽsidi	Mt 27,2
+la-tempora	Quad6-0	Evangelium	stetit ante præsidem et interrogávit	præsidem	prǽsidem	Mt 27,11
+la-tempora	Quad6-0	Evangelium	senióres persuasérunt populis ut péterent	populis	pópulis	Mt 27,20
+la-tempora	Quad6-0	Evangelium	Tunc mílites præsidis suscipiéntes Jesum	præsidis	prǽsidis	Mt 27,27
+la-tempora	Quad6-0	Evangelium	invenérunt hóminem Cyrenæum nómine Simónem	Cyrenæum	Cyrenǽum	Mt 27,32
+la-tempora	Quad6-0	Evangelium	gustásset nóluit bibere Postquam autem	bibere	bíbere	Mt 27,34
+la-tempora	Quad6-0	Evangelium	per Prophétam dicentem Divisérunt sibi	dicentem	dicéntem	Mt 27,35
+la-tempora	Quad6-0	Evangelium	Jesum a Galilæa ministrántes ei	Galilæa	Galilǽa	Mt 27,55
+la-tempora	Quad6-0	Evangelium	mater filiórum Zebedæi Cum autem	Zebedæi	Zebedǽi	Mt 27,56
+la-tempora	Quad6-0	Evangelium	dives ab Arimathæa nómine Joseph	Arimathæa	Arimathǽa	Mt 27,57
+la-tempora	Quad6-1	Lectio	confúsus ídeo posui fáciem meam	posui	pósui	Is 50,7
+la-tempora	Quad6-1	Lectio	vestiméntum conteréntur tinea cómedet eos	tinea	tínea	Is 50,9
+la-tempora	Quad6-2	Evangelium	quid vobis videtur C Qui	videtur	vidétur	Mc 14,64
+la-tempora	Quad6-2	Evangelium	dextris et alium a sinístris	alium	álium	Mc 15,27
+la-tempora	Quad6-3	Evangelium	percútimus in gladio C Et	gladio	gládio	Lc 22,49
+la-tempora	Quad6-3	Evangelium	nam et Galilæus est C	Galilæus	Galilǽus	Lc 22,59
+la-tempora	Quad6-3	Evangelium	C Et alia multa blasphemántes	alia	ália	Lc 22,65
+la-tempora	Quad6-3	Evangelium	concílium suum dicentes S Si	dicentes	dicéntes	Lc 22,66
+la-tempora	Quad6-3	Evangelium	J Vos dicitis quia ego	dicitis	dícitis	Lc 22,70
+la-tempora	Quad6-3	Evangelium	tribúta dare Cæsari et dicéntem	Cæsari	Cǽsari	Lc 23,2
+la-tempora	Quad6-3	Evangelium	per univérsam Judæam incípiens a	Judæam	Judǽam	Lc 23,5
+la-tempora	Quad6-3	Evangelium	incípiens a Galilæa usque huc	Galilæa	Galilǽa	Lc 23,5
+la-tempora	Quad6-3	Evangelium	autem áudiens Galilæam interrogávit si	Galilæam	Galilǽam	Lc 23,6
+la-tempora	Quad6-3	Evangelium	si homo Galilæus esset Et	Galilæus	Galilǽus	Lc 23,6
+la-tempora	Quad6-3	Evangelium	seditiónem quandam fáctam in civitáte	fáctam	factam	Lc 23,19
+la-tempora	Quad6-3	Evangelium	dixit J Filiæ Jerúsalem nolíte	Filiæ	Fíliæ	Lc 23,28
+la-tempora	Quad6-3	Evangelium	autem et alii duo nequam	alii	álii	Lc 23,32
+la-tempora	Quad6-3	Evangelium	Jesus autem dicebat J Pater	dicebat	dicébat	Lc 23,34
+la-tempora	Quad6-3	Evangelium	Christus Dei electus C Illudébant	electus	eléctus	Lc 23,35
+la-tempora	Quad6-3	Evangelium	quod in eadem damnatióne es	eadem	eádem	Lc 23,40
+la-tempora	Quad6-3	Evangelium	C Et dicebat ad Jesum	dicebat	dicébat	Lc 23,42
+la-tempora	Quad6-3	Lectio	vidébit semen longævum et volúntas	longævum	longǽvum	Is 53,10
+la-tempora	Quad6-4	Lectio	manducándum Et alius quidem ésurit	alius	álius	1 Co 11,21
+la-tempora	Quad6-5	Prelude	Mihi non loquéris Nescis quia	loquéris	lóqueris	Jo 19,10
+la-tempora	Quad6-6	Prelude	terram Terra áutem erat inánis	áutem	autem	Gn 1,2
+la-tempora	Quad6-6	Prelude	vocávit Deus aridam Terram congregationísque	aridam	áridam	Gn 1,10
+la-tempora	Quad6-6	Prelude	tértius Dixit áutem Deus Fiant	áutem	autem	Gn 1,14
+la-tempora	Quad6-6	Prelude	eis Fílii áutem Israël perrexérunt	áutem	autem	Ex 14,29
+la-tempora	Quadp1-0	Evangelium	parábolam hanc Simile est regnum	Simile	Símile	Mt 20,1
+la-tempora	Quadp1-0	Evangelium	Amíce non facio tibi injúriam	facio	fácio	Mt 20,13
+la-tempora	Quadp1-1	Evangelium	parábolam hanc Simile est regnum	Simile	Símile	Mt 20,1
+la-tempora	Quadp1-1	Evangelium	Amíce non facio tibi injúriam	facio	fácio	Mt 20,13
+la-tempora	Quadp1-2	Evangelium	parábolam hanc Simile est regnum	Simile	Símile	Mt 20,1
+la-tempora	Quadp1-2	Evangelium	Amíce non facio tibi injúriam	facio	fácio	Mt 20,13
+la-tempora	Quadp1-3	Evangelium	parábolam hanc Simile est regnum	Simile	Símile	Mt 20,1
+la-tempora	Quadp1-3	Evangelium	Amíce non facio tibi injúriam	facio	fácio	Mt 20,13
+la-tempora	Quadp1-4	Evangelium	parábolam hanc Simile est regnum	Simile	Símile	Mt 20,1
+la-tempora	Quadp1-4	Evangelium	Amíce non facio tibi injúriam	facio	fácio	Mt 20,13
+la-tempora	Quadp1-5	Evangelium	parábolam hanc Simile est regnum	Simile	Símile	Mt 20,1
+la-tempora	Quadp1-5	Evangelium	Amíce non facio tibi injúriam	facio	fácio	Mt 20,13
+la-tempora	Quadp1-6	Evangelium	parábolam hanc Simile est regnum	Simile	Símile	Mt 20,1
+la-tempora	Quadp1-6	Evangelium	Amíce non facio tibi injúriam	facio	fácio	Mt 20,13
+la-tempora	Quadp2-0	Lectio	et ego Hebræi sunt et	Hebræi	Hebrǽi	2 Co 11,22
+la-tempora	Quadp2-0	Lectio	frequénter A Judæis quínquies quadragénas	Judæis	Judǽis	2 Co 11,24
+la-tempora	Quadp2-0	Lectio	multis in frigóre et nuditáte	frigóre	frígore	2 Co 11,27
+la-tempora	Quadp2-0	Lectio	est in paradisum et audivit	paradisum	paradísum	2 Co 12,4
+la-tempora	Quadp2-0	Lectio	paradisum et audivit arcána verba	audivit	audívit	2 Co 12,4
+la-tempora	Quadp2-0	Lectio	non licet homini loqui Pro	homini	hómini	2 Co 12,4
+la-tempora	Quadp2-1	Lectio	et ego Hebræi sunt et	Hebræi	Hebrǽi	2 Co 11,22
+la-tempora	Quadp2-1	Lectio	frequénter A Judæis quínquies quadragénas	Judæis	Judǽis	2 Co 11,24
+la-tempora	Quadp2-1	Lectio	multis in frigóre et nuditáte	frigóre	frígore	2 Co 11,27
+la-tempora	Quadp2-1	Lectio	est in paradisum et audivit	paradisum	paradísum	2 Co 12,4
+la-tempora	Quadp2-1	Lectio	paradisum et audivit arcána verba	audivit	audívit	2 Co 12,4
+la-tempora	Quadp2-1	Lectio	non licet homini loqui Pro	homini	hómini	2 Co 12,4
+la-tempora	Quadp2-2	Lectio	et ego Hebræi sunt et	Hebræi	Hebrǽi	2 Co 11,22
+la-tempora	Quadp2-2	Lectio	frequénter A Judæis quínquies quadragénas	Judæis	Judǽis	2 Co 11,24
+la-tempora	Quadp2-2	Lectio	multis in frigóre et nuditáte	frigóre	frígore	2 Co 11,27
+la-tempora	Quadp2-2	Lectio	est in paradisum et audivit	paradisum	paradísum	2 Co 12,4
+la-tempora	Quadp2-2	Lectio	paradisum et audivit arcána verba	audivit	audívit	2 Co 12,4
+la-tempora	Quadp2-2	Lectio	non licet homini loqui Pro	homini	hómini	2 Co 12,4
+la-tempora	Quadp2-3	Lectio	et ego Hebræi sunt et	Hebræi	Hebrǽi	2 Co 11,22
+la-tempora	Quadp2-3	Lectio	frequénter A Judæis quínquies quadragénas	Judæis	Judǽis	2 Co 11,24
+la-tempora	Quadp2-3	Lectio	multis in frigóre et nuditáte	frigóre	frígore	2 Co 11,27
+la-tempora	Quadp2-3	Lectio	est in paradisum et audivit	paradisum	paradísum	2 Co 12,4
+la-tempora	Quadp2-3	Lectio	paradisum et audivit arcána verba	audivit	audívit	2 Co 12,4
+la-tempora	Quadp2-3	Lectio	non licet homini loqui Pro	homini	hómini	2 Co 12,4
+la-tempora	Quadp2-4	Lectio	et ego Hebræi sunt et	Hebræi	Hebrǽi	2 Co 11,22
+la-tempora	Quadp2-4	Lectio	frequénter A Judæis quínquies quadragénas	Judæis	Judǽis	2 Co 11,24
+la-tempora	Quadp2-4	Lectio	multis in frigóre et nuditáte	frigóre	frígore	2 Co 11,27
+la-tempora	Quadp2-4	Lectio	est in paradisum et audivit	paradisum	paradísum	2 Co 12,4
+la-tempora	Quadp2-4	Lectio	paradisum et audivit arcána verba	audivit	audívit	2 Co 12,4
+la-tempora	Quadp2-4	Lectio	non licet homini loqui Pro	homini	hómini	2 Co 12,4
+la-tempora	Quadp2-5	Lectio	et ego Hebræi sunt et	Hebræi	Hebrǽi	2 Co 11,22
+la-tempora	Quadp2-5	Lectio	frequénter A Judæis quínquies quadragénas	Judæis	Judǽis	2 Co 11,24
+la-tempora	Quadp2-5	Lectio	multis in frigóre et nuditáte	frigóre	frígore	2 Co 11,27
+la-tempora	Quadp2-5	Lectio	est in paradisum et audivit	paradisum	paradísum	2 Co 12,4
+la-tempora	Quadp2-5	Lectio	paradisum et audivit arcána verba	audivit	audívit	2 Co 12,4
+la-tempora	Quadp2-5	Lectio	non licet homini loqui Pro	homini	hómini	2 Co 12,4
+la-tempora	Quadp2-6	Lectio	et ego Hebræi sunt et	Hebræi	Hebrǽi	2 Co 11,22
+la-tempora	Quadp2-6	Lectio	frequénter A Judæis quínquies quadragénas	Judæis	Judǽis	2 Co 11,24
+la-tempora	Quadp2-6	Lectio	multis in frigóre et nuditáte	frigóre	frígore	2 Co 11,27
+la-tempora	Quadp2-6	Lectio	est in paradisum et audivit	paradisum	paradísum	2 Co 12,4
+la-tempora	Quadp2-6	Lectio	paradisum et audivit arcána verba	audivit	audívit	2 Co 12,4
+la-tempora	Quadp2-6	Lectio	non licet homini loqui Pro	homini	hómini	2 Co 12,4
+la-tempora	Quadp3-0	Evangelium	de Fílio hominis Tradétur enim	hominis	hóminis	Lc 18,31
+la-tempora	Quadp3-0	Lectio	autem non habuero nihil mihi	habuero	habúero	1 Co 13,3
+la-tempora	Quadp3-0	Lectio	prodest Cáritas patiens est benígna	patiens	pátiens	1 Co 13,4
+la-tempora	Quadp3-0	Lectio	éxcidit sive prophétiæ evacuabúntur sive	prophétiæ	prophetíæ	1 Co 13,8
+la-tempora	Quadp3-1	Evangelium	de Fílio hominis Tradétur enim	hominis	hóminis	Lc 18,31
+la-tempora	Quadp3-1	Lectio	autem non habuero nihil mihi	habuero	habúero	1 Co 13,3
+la-tempora	Quadp3-1	Lectio	prodest Cáritas patiens est benígna	patiens	pátiens	1 Co 13,4
+la-tempora	Quadp3-1	Lectio	éxcidit sive prophétiæ evacuabúntur sive	prophétiæ	prophetíæ	1 Co 13,8
+la-tempora	Quadp3-2	Evangelium	de Fílio hominis Tradétur enim	hominis	hóminis	Lc 18,31
+la-tempora	Quadp3-2	Lectio	autem non habuero nihil mihi	habuero	habúero	1 Co 13,3
+la-tempora	Quadp3-2	Lectio	prodest Cáritas patiens est benígna	patiens	pátiens	1 Co 13,4
+la-tempora	Quadp3-2	Lectio	éxcidit sive prophétiæ evacuabúntur sive	prophétiæ	prophetíæ	1 Co 13,8
+la-tempora	Quadp3-3	Lectio	senes congregáte parvulos et sugéntes	parvulos	párvulos	Jl 2,16
+la-tempora	Quadp3-3	Lectio	vestíbulum et altare plorábunt sacerdótes	altare	altáre	Jl 2,17
+la-tempora	Quadp3-3	Lectio	et dixit populo suo Ecce	populo	pópulo	Jl 2,19
+la-tempora	Quadp3-3	Prelude	Memento homo quia	Memento	Meménto	Est 14,12
+la-tempora	Quadp3-4	Evangelium	vadit et alii Veni et	alii	álii	Mt 8,9
+la-tempora	Quadp3-5	Evangelium	dictum est Diliges próximum tuum	Diliges	Díliges	Mt 5,43
+la-tempora	Quadp3-5	Evangelium	solem suum oriri facit super	oriri	oríri	Mt 5,45
+la-tempora	Quadp3-5	Lectio	jejúnii vestri invénitur volúntas vestra	invénitur	invenítur	Is 58,3
+la-tempora	Quadp3-5	Lectio	víderis nudum operi eum et	operi	óperi	Is 58,7
+la-tempora	Quadp3-6	Lectio	et non invénitur volúntas tua	invénitur	invenítur	Is 58,13
+la-sancti	01-00	Lectio	est in alio áliquo salus	alio	álio	Ac 4,12
+la-sancti	01-00	Lectio	Nec enim aliud nomen est	aliud	áliud	Ac 4,12
+la-sancti	01-05cc	Evangelium	Joánnem Baptístam alii autem Elíam	alii	álii	Mt 16,14
+la-sancti	01-05cc	Lectio	vobis sunt obsécro consénior et	obsécro	óbsecro	1 Pe 5,1
+la-sancti	01-06	Evangelium	ab Oriénte venerunt Jerosólymam dicéntes	venerunt	venérunt	Mt 2,1
+la-sancti	01-06	Evangelium	rex Judæórum Vidimus enim stellam	Vidimus	Vídimus	Mt 2,2
+la-sancti	01-06	Evangelium	Heródes rex turbatus est et	turbatus	turbátus	Mt 2,3
+la-sancti	01-06	Evangelium	cóngregans omnes principes sacerdotum et	principes	príncipes	Mt 2,4
+la-sancti	01-06	Evangelium	omnes principes sacerdotum et scribas	sacerdotum	sacerdótum	Mt 2,4
+la-sancti	01-06	Evangelium	ubi Christus nasceretur At illi	nasceretur	nascerétur	Mt 2,4
+la-sancti	01-06	Evangelium	Heródem per aliam viam revérsi	aliam	áliam	Mt 2,12
+la-sancti	01-07	Evangelium	ab Oriénte venerunt Jerosólymam dicéntes	venerunt	venérunt	Mt 2,1
+la-sancti	01-07	Evangelium	rex Judæórum Vidimus enim stellam	Vidimus	Vídimus	Mt 2,2
+la-sancti	01-07	Evangelium	Heródes rex turbatus est et	turbatus	turbátus	Mt 2,3
+la-sancti	01-07	Evangelium	cóngregans omnes principes sacerdotum et	principes	príncipes	Mt 2,4
+la-sancti	01-07	Evangelium	omnes principes sacerdotum et scribas	sacerdotum	sacerdótum	Mt 2,4
+la-sancti	01-07	Evangelium	ubi Christus nasceretur At illi	nasceretur	nascerétur	Mt 2,4
+la-sancti	01-07	Evangelium	Heródem per aliam viam revérsi	aliam	áliam	Mt 2,12
+la-sancti	01-08	Evangelium	ab Oriénte venerunt Jerosólymam dicéntes	venerunt	venérunt	Mt 2,1
+la-sancti	01-08	Evangelium	rex Judæórum Vidimus enim stellam	Vidimus	Vídimus	Mt 2,2
+la-sancti	01-08	Evangelium	Heródes rex turbatus est et	turbatus	turbátus	Mt 2,3
+la-sancti	01-08	Evangelium	cóngregans omnes principes sacerdotum et	principes	príncipes	Mt 2,4
+la-sancti	01-08	Evangelium	omnes principes sacerdotum et scribas	sacerdotum	sacerdótum	Mt 2,4
+la-sancti	01-08	Evangelium	ubi Christus nasceretur At illi	nasceretur	nascerétur	Mt 2,4
+la-sancti	01-08	Evangelium	Heródem per aliam viam revérsi	aliam	áliam	Mt 2,12
+la-sancti	01-09	Evangelium	ab Oriénte venerunt Jerosólymam dicéntes	venerunt	venérunt	Mt 2,1
+la-sancti	01-09	Evangelium	rex Judæórum Vidimus enim stellam	Vidimus	Vídimus	Mt 2,2
+la-sancti	01-09	Evangelium	Heródes rex turbatus est et	turbatus	turbátus	Mt 2,3
+la-sancti	01-09	Evangelium	cóngregans omnes principes sacerdotum et	principes	príncipes	Mt 2,4
+la-sancti	01-09	Evangelium	omnes principes sacerdotum et scribas	sacerdotum	sacerdótum	Mt 2,4
+la-sancti	01-09	Evangelium	ubi Christus nasceretur At illi	nasceretur	nascerétur	Mt 2,4
+la-sancti	01-09	Evangelium	Heródem per aliam viam revérsi	aliam	áliam	Mt 2,12
+la-sancti	01-10	Evangelium	ab Oriénte venerunt Jerosólymam dicéntes	venerunt	venérunt	Mt 2,1
+la-sancti	01-10	Evangelium	rex Judæórum Vidimus enim stellam	Vidimus	Vídimus	Mt 2,2
+la-sancti	01-10	Evangelium	Heródes rex turbatus est et	turbatus	turbátus	Mt 2,3
+la-sancti	01-10	Evangelium	cóngregans omnes principes sacerdotum et	principes	príncipes	Mt 2,4
+la-sancti	01-10	Evangelium	omnes principes sacerdotum et scribas	sacerdotum	sacerdótum	Mt 2,4
+la-sancti	01-10	Evangelium	ubi Christus nasceretur At illi	nasceretur	nascerétur	Mt 2,4
+la-sancti	01-10	Evangelium	Heródem per aliam viam revérsi	aliam	áliam	Mt 2,12
+la-sancti	01-11	Evangelium	Joánnem Baptístam alii autem Elíam	alii	álii	Mt 16,14
+la-sancti	01-11	Lectio	vobis sunt obsécro consénior et	obsécro	óbsecro	1 Pe 5,1
+la-sancti	01-12	Evangelium	ab Oriénte venerunt Jerosólymam dicéntes	venerunt	venérunt	Mt 2,1
+la-sancti	01-12	Evangelium	rex Judæórum Vidimus enim stellam	Vidimus	Vídimus	Mt 2,2
+la-sancti	01-12	Evangelium	Heródes rex turbatus est et	turbatus	turbátus	Mt 2,3
+la-sancti	01-12	Evangelium	cóngregans omnes principes sacerdotum et	principes	príncipes	Mt 2,4
+la-sancti	01-12	Evangelium	omnes principes sacerdotum et scribas	sacerdotum	sacerdótum	Mt 2,4
+la-sancti	01-12	Evangelium	ubi Christus nasceretur At illi	nasceretur	nascerétur	Mt 2,4
+la-sancti	01-12	Evangelium	Heródem per aliam viam revérsi	aliam	áliam	Mt 2,12
+la-sancti	01-14	Evangelium	sunt Sic luceat lux vestra	luceat	lúceat	Mt 5,16
+la-sancti	01-14	Lectio	insta opportúne importune árgue óbsecra	importune	importúne	2 Tim 4,2
+la-sancti	01-14	Lectio	coacervábunt sibi magistros pruriéntes áuribus	magistros	magístros	2 Tim 4,3
+la-sancti	01-16	Evangelium	Joánnem Baptístam alii autem Elíam	alii	álii	Mt 16,14
+la-sancti	01-16	Lectio	vobis sunt obsécro consénior et	obsécro	óbsecro	1 Pe 5,1
+la-sancti	01-17	Evangelium	præcíncti et lucernæ ardéntes in	lucernæ	lucérnæ	Lc 12,35
+la-sancti	01-18r	Evangelium	omnes vírgines íllæ et ornavérunt	íllæ	illæ	Mt 25,7
+la-sancti	01-18r	Lectio	a láqueo línguæ iníquæ et	línguæ	linguæ	Si 51,3
+la-sancti	01-18r	Lectio	es mihi adjutor Et liberasti	adjutor	adjútor	Si 51,3
+la-sancti	01-18r	Lectio	adjutor Et liberasti me secúndum	liberasti	liberásti	Si 51,4
+la-sancti	01-19	Evangelium	et éritis odio ómnibus géntibus	odio	ódio	Mt 24,9
+la-sancti	01-19	Evangelium	tradent et odio habébunt ínvicem	odio	ódio	Mt 24,10
+la-sancti	01-19	Lectio	cognoscéntes vos habere meliórem et	habere	habére	He 10,34
+la-sancti	01-19	Lectio	substántiam Nolíte itaque amíttere confidéntiam	itaque	ítaque	He 10,35
+la-sancti	01-20	Evangelium	ipse elevátis oculis in discípulos	oculis	óculis	Lc 6,20
+la-sancti	01-20	Lectio	egéntes angustiáti afflicti quibus dignus	afflicti	afflícti	He 11,37
+la-sancti	01-20	Lectio	in solitudínibus errantes in móntibus	errantes	errántes	He 11,38
+la-sancti	01-21	Evangelium	omnes vírgines íllæ et ornavérunt	íllæ	illæ	Mt 25,7
+la-sancti	01-21	Lectio	a láqueo línguæ iníquæ et	línguæ	linguæ	Si 51,3
+la-sancti	01-21	Lectio	es mihi adjutor Et liberasti	adjutor	adjútor	Si 51,3
+la-sancti	01-21	Lectio	adjutor Et liberasti me secúndum	liberasti	liberásti	Si 51,4
+la-sancti	01-22	Evangelium	reges et praesides propter nomen	praesides	prǽsides	Lc 21,12
+la-sancti	01-22	Evangelium	cui non potérunt resístere et	potérunt	póterunt	Lc 21,15
+la-sancti	01-22	Lectio	 Justorum ánimæ in	Justorum	Justórum	Sap 3,1
+la-sancti	01-22	Lectio	Visi sunt oculis insipiéntium mori	oculis	óculis	Sap 3,2
+la-sancti	01-22	Lectio	est afflíctio exitus illórum et	exitus	éxitus	Sap 3,2
+la-sancti	01-22	Lectio	eos et invenit illos dignos	invenit	invénit	Sap 3,5
+la-sancti	01-22	Lectio	erit respéctus illorum Fulgébunt justi	illorum	illórum	Sap 3,6
+la-sancti	01-23	Evangelium	præcíncti et lucernæ ardéntes in	lucernæ	lucérnæ	Lc 12,35
+la-sancti	01-23	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	01-24	Lectio	conféssus bonam confessionem coram multis	confessionem	confessiónem	1 Tim 6,12
+la-sancti	01-25r	Lectio	ut visum recipiat Respóndit autem	recipiat	recípiat	Ac 9,12
+la-sancti	01-25r	Lectio	et confundébat Judæos qui habitábant	Judæos	Judǽos	Ac 9,22
+la-sancti	01-27	Evangelium	sunt Sic luceat lux vestra	luceat	lúceat	Mt 5,16
+la-sancti	01-27	Lectio	insta opportúne importune árgue óbsecra	importune	importúne	2 Tim 4,2
+la-sancti	01-27	Lectio	coacervábunt sibi magistros pruriéntes áuribus	magistros	magístros	2 Tim 4,3
+la-sancti	01-28	Evangelium	præcíncti et lucernæ ardéntes in	lucernæ	lucérnæ	Lc 12,35
+la-sancti	01-28	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	01-29	Evangelium	sunt Sic luceat lux vestra	luceat	lúceat	Mt 5,16
+la-sancti	01-29	Lectio	insta opportúne importune árgue óbsecra	importune	importúne	2 Tim 4,2
+la-sancti	01-29	Lectio	coacervábunt sibi magistros pruriéntes áuribus	magistros	magístros	2 Tim 4,3
+la-sancti	01-30	Evangelium	omnes vírgines íllæ et ornavérunt	íllæ	illæ	Mt 25,7
+la-sancti	01-30	Lectio	a láqueo línguæ iníquæ et	línguæ	linguæ	Si 51,3
+la-sancti	01-30	Lectio	es mihi adjutor Et liberasti	adjutor	adjútor	Si 51,3
+la-sancti	01-30	Lectio	adjutor Et liberasti me secúndum	liberasti	liberásti	Si 51,4
+la-sancti	01-31	Evangelium	nisi convérsi fueritis et efficiámini	fueritis	fuéritis	Mt 18,3
+la-sancti	01-31	Lectio	vera quæcúmque púdica quæcúmque justa	púdica	pudíca	Ph 4,8
+la-sancti	01-31	Lectio	me hæc agite et Deus	agite	ágite	Ph 4,9
+la-sancti	02-01	Evangelium	quis mihi mínistrat me sequátur	mínistrat	minístrat	Jo 12,26
+la-sancti	02-01	Lectio	tribulátio an angustia an fames	angustia	angústia	Rm 8,35
+la-sancti	02-01	Lectio	neque creatúra alia poterit nos	alia	ália	Rm 8,39
+la-sancti	02-01	Lectio	creatúra alia poterit nos separáre	poterit	póterit	Rm 8,39
+la-sancti	02-02	Evangelium	témpore Postquam impleti sunt dies	impleti	impléti	Lc 2,22
+la-sancti	02-02	Evangelium	secúndum legem Moysi tulérunt Jesum	Moysi	Móysi	Lc 2,22
+la-sancti	02-02	Evangelium	púerum Jesum parentes ejus ut	parentes	paréntes	Lc 2,27
+la-sancti	02-02	Lectio	quem vos quæritis et Angelus	quæritis	quǽritis	Mal 3,1
+la-sancti	02-03	Lectio	et illéctus Deinde Concupiscéntia cum	Deinde	Deínde	Jc 1,15
+la-sancti	02-03	Lectio	mortem Nolíte itaque erráre fratres	itaque	ítaque	Jc 1,16
+la-sancti	02-03	Lectio	simus inítium aliquod creatúræ ejus	aliquod	áliquod	Jc 1,18
+la-sancti	02-05	Evangelium	uxóre non expédit núbere Qui	expédit	éxpedit	Mt 19,10
+la-sancti	02-06	Evangelium	ventúrus Et dicebat illis Messis	dicebat	dicébat	Lc 10,2
+la-sancti	02-08	Evangelium	præcíncti et lucernæ ardéntes in	lucernæ	lucérnæ	Lc 12,35
+la-sancti	02-08	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	02-09	Evangelium	sunt Sic luceat lux vestra	luceat	lúceat	Mt 5,16
+la-sancti	02-09	Lectio	insta opportúne importune árgue óbsecra	importune	importúne	2 Tim 4,2
+la-sancti	02-09	Lectio	coacervábunt sibi magistros pruriéntes áuribus	magistros	magístros	2 Tim 4,3
+la-sancti	02-10	Evangelium	omnes vírgines íllæ et ornavérunt	íllæ	illæ	Mt 25,7
+la-sancti	02-10	Lectio	supportáte me æmulor enim vos	æmulor	ǽmulor	2 Co 11,2
+la-sancti	02-11	Evangelium	in civitátem Galilææ cui nomen	Galilææ	Galilǽæ	Lc 1,26
+la-sancti	02-12	Lectio	prudéntia sua præditi nuntiántes in	præditi	prǽditi	Si 44,3
+la-sancti	02-14	Lectio	rectas et ostendit illi regnum	ostendit	osténdit	Sap 10,10
+la-sancti	02-14	Lectio	et complévit labores illíus In	labores	labóres	Sap 10,10
+la-sancti	02-15	Evangelium	ipse elevátis oculis in discípulos	oculis	óculis	Lc 6,20
+la-sancti	02-18	Lectio	et illéctus Deinde Concupiscéntia cum	Deinde	Deínde	Jc 1,15
+la-sancti	02-18	Lectio	mortem Nolíte itaque erráre fratres	itaque	ítaque	Jc 1,16
+la-sancti	02-18	Lectio	simus inítium aliquod creatúræ ejus	aliquod	áliquod	Jc 1,18
+la-sancti	02-22	Evangelium	Joánnem Baptístam alii autem Elíam	alii	álii	Mt 16,14
+la-sancti	02-22	Lectio	per ignem probatur inveniátur in	probatur	probátur	1 Pe 1,7
+la-sancti	02-23r	Evangelium	sunt Sic luceat lux vestra	luceat	lúceat	Mt 5,16
+la-sancti	02-23r	Lectio	insta opportúne importune árgue óbsecra	importune	importúne	2 Tim 4,2
+la-sancti	02-23r	Lectio	coacervábunt sibi magistros pruriéntes áuribus	magistros	magístros	2 Tim 4,3
+la-sancti	02-27	Evangelium	Offerébant Jesu parvulos ut tángeret	parvulos	párvulos	Mc 10,13
+la-sancti	02-27	Evangelium	ait illis Sinite párvulos veníre	Sinite	Sínite	Mc 10,14
+la-sancti	02-27	Evangelium	fraudem féceris Hónora patrem tuum	Hónora	Honóra	Mc 10,19
+la-sancti	03-04	Evangelium	præcíncti et lucernæ ardéntes in	lucernæ	lucérnæ	Lc 12,35
+la-sancti	03-04	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	03-06	Lectio	a láqueo línguæ iníquæ et	línguæ	linguæ	Si 51,3
+la-sancti	03-06	Lectio	es mihi adjutor Et liberasti	adjutor	adjútor	Si 51,3
+la-sancti	03-06	Lectio	adjutor Et liberasti me secúndum	liberasti	liberásti	Si 51,4
+la-sancti	03-07	Evangelium	sunt Sic luceat lux vestra	luceat	lúceat	Mt 5,16
+la-sancti	03-07	Lectio	comparatióne illíus arena est exígua	arena	aréna	Sap 7,9
+la-sancti	03-08	Evangelium	Et nemo poterat ei respóndere	poterat	póterat	Mt 22,46
+la-sancti	03-08	Evangelium	poterat ei respóndere verbum neque	respóndere	respondére	Mt 22,46
+la-sancti	03-08	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	03-10	Evangelium	ipse elevátis oculis in discípulos	oculis	óculis	Lc 6,20
+la-sancti	03-10	Lectio	egéntes angustiáti afflicti quibus dignus	afflicti	afflícti	He 11,37
+la-sancti	03-10	Lectio	in solitudínibus errantes in móntibus	errantes	errántes	He 11,38
+la-sancti	03-12	Evangelium	Joánnem Baptístam alii autem Elíam	alii	álii	Mt 16,14
+la-sancti	03-12	Lectio	vobis sunt obsécro consénior et	obsécro	óbsecro	1 Pe 5,1
+la-sancti	03-18	Evangelium	servus super Dominum suum Súfficit	Dominum	Dóminum	Mt 10,24
+la-sancti	03-24	Evangelium	in civitátem Galilææ cui nomen	Galilææ	Galilǽæ	Lc 1,26
+la-sancti	03-25	Evangelium	In illo tempore Missus est	tempore	témpore	Lc 1,20
+la-sancti	03-25	Evangelium	Deo in civitatem Galilǽæ cui	civitatem	civitátem	Lc 1,26
+la-sancti	03-25	Lectio	homínibus quia molesti estis et	molesti	molésti	Is 7,13
+la-sancti	03-25	Lectio	ut sciat reprobare malum et	reprobare	reprobáre	Is 7,15
+la-sancti	03-27	Evangelium	scribæ et pharisæi si in	pharisæi	pharisǽi	Lc 6,7
+la-sancti	03-27	Lectio	rectas et ostendit illi regnum	ostendit	osténdit	Sap 10,10
+la-sancti	03-27	Lectio	et complévit labores illíus In	labores	labóres	Sap 10,10
+la-sancti	03-28	Lectio	rectas et ostendit illi regnum	ostendit	osténdit	Sap 10,10
+la-sancti	03-28	Lectio	et complévit labores illíus In	labores	labóres	Sap 10,10
+la-sancti	04-02	Evangelium	præcíncti et lucernæ ardéntes in	lucernæ	lucérnæ	Lc 12,35
+la-sancti	04-04	Evangelium	sunt Sic luceat lux vestra	luceat	lúceat	Mt 5,16
+la-sancti	04-04	Lectio	insta opportúne importune árgue óbsecra	importune	importúne	2 Tim 4,2
+la-sancti	04-04	Lectio	coacervábunt sibi magistros pruriéntes áuribus	magistros	magístros	2 Tim 4,3
+la-sancti	04-05	Evangelium	præcíncti et lucernæ ardéntes in	lucernæ	lucérnæ	Lc 12,35
+la-sancti	04-05	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	04-11	Evangelium	Joánnem Baptístam alii autem Elíam	alii	álii	Mt 16,14
+la-sancti	04-11	Lectio	vobis sunt obsécro consénior et	obsécro	óbsecro	1 Pe 5,1
+la-sancti	04-13	Lectio	rectas et ostendit illi regnum	ostendit	osténdit	Sap 10,10
+la-sancti	04-13	Lectio	et complévit labores illíus In	labores	labóres	Sap 10,10
+la-sancti	04-14	Evangelium	his qui occidunt corpus et	occidunt	occídunt	Lc 12,4
+la-sancti	04-14	Evangelium	et capílli capitis vestri omnes	capitis	cápitis	Lc 12,7
+la-sancti	04-14	Lectio	sapiéntiam Deum placuit Deo per	placuit	plácuit	1 Co 1,21
+la-sancti	04-14	Lectio	Quóniam et Judæi signa petunt	Judæi	Judǽi	1 Co 1,22
+la-sancti	04-14	Lectio	Christum crucifíxum Judæis quidem scándalum	Judæis	Judǽis	1 Co 1,23
+la-sancti	04-14	Lectio	autem vocátis Judæis atque Græcis	Judæis	Judǽis	1 Co 1,24
+la-sancti	04-17	Evangelium	Joánnem Baptístam alii autem Elíam	alii	álii	Mt 16,14
+la-sancti	04-17	Lectio	vobis sunt obsécro consénior et	obsécro	óbsecro	1 Pe 5,1
+la-sancti	04-21	Evangelium	sunt Sic luceat lux vestra	luceat	lúceat	Mt 5,16
+la-sancti	04-21	Lectio	insta opportúne importune árgue óbsecra	importune	importúne	2 Tim 4,2
+la-sancti	04-21	Lectio	coacervábunt sibi magistros pruriéntes áuribus	magistros	magístros	2 Tim 4,3
+la-sancti	04-22	Evangelium	Joánnem Baptístam alii autem Elíam	alii	álii	Mt 16,14
+la-sancti	04-22	Lectio	vobis sunt obsécro consénior et	obsécro	óbsecro	1 Pe 5,1
+la-sancti	04-24	Lectio	rectas et ostendit illi regnum	ostendit	osténdit	Sap 10,10
+la-sancti	04-24	Lectio	et complévit labores illíus In	labores	labóres	Sap 10,10
+la-sancti	04-25	Evangelium	ventúrus Et dicebat illis Messis	dicebat	dicébat	Lc 10,2
+la-sancti	04-25	Lectio	dextris ipsórum quatuor fácies autem	quatuor	quátuor	Ez 1,10
+la-sancti	04-25	Lectio	Hæc erat visio discúrrens in	visio	vísio	Ez 1,13
+la-sancti	04-26	Evangelium	Joánnem Baptístam alii autem Elíam	alii	álii	Mt 16,14
+la-sancti	04-26	Lectio	vobis sunt obsécro consénior et	obsécro	óbsecro	1 Pe 5,1
+la-sancti	04-27	Evangelium	sunt Sic luceat lux vestra	luceat	lúceat	Mt 5,16
+la-sancti	04-27	Lectio	insta opportúne importune árgue óbsecra	importune	importúne	2 Tim 4,2
+la-sancti	04-27	Lectio	coacervábunt sibi magistros pruriéntes áuribus	magistros	magístros	2 Tim 4,3
+la-sancti	04-28	Evangelium	ventúrus Et dicebat illis Messis	dicebat	dicébat	Lc 10,2
+la-sancti	04-30	Evangelium	omnes vírgines íllæ et ornavérunt	íllæ	illæ	Mt 25,7
+la-sancti	04-30	Lectio	supportáte me æmulor enim vos	æmulor	ǽmulor	2 Co 11,2
+la-sancti	05-02	Evangelium	discípulus super magistrum nec servus	magistrum	magístrum	Mt 10,24
+la-sancti	05-02	Evangelium	sit sicut magister ejus et	magister	magíster	Mt 10,25
+la-sancti	05-03r	Evangelium	reges et praesides propter nomen	praesides	prǽsides	Lc 21,12
+la-sancti	05-03r	Evangelium	cui non potérunt resístere et	potérunt	póterunt	Lc 21,15
+la-sancti	05-03r	Lectio	 Justorum ánimæ in	Justorum	Justórum	Sap 3,1
+la-sancti	05-03r	Lectio	Visi sunt oculis insipiéntium mori	oculis	óculis	Sap 3,2
+la-sancti	05-03r	Lectio	est afflíctio exitus illórum et	exitus	éxitus	Sap 3,2
+la-sancti	05-03r	Lectio	eos et invenit illos dignos	invenit	invénit	Sap 3,5
+la-sancti	05-03r	Lectio	erit respéctus illorum Fulgébunt justi	illorum	illórum	Sap 3,6
+la-sancti	05-05	Evangelium	Joánnem Baptístam alii autem Elíam	alii	álii	Mt 16,14
+la-sancti	05-05	Lectio	vobis sunt obsécro consénior et	obsécro	óbsecro	1 Pe 5,1
+la-sancti	05-07	Lectio	et illéctus Deinde Concupiscéntia cum	Deinde	Deínde	Jc 1,15
+la-sancti	05-07	Lectio	mortem Nolíte itaque erráre fratres	itaque	ítaque	Jc 1,16
+la-sancti	05-07	Lectio	simus inítium aliquod creatúræ ejus	aliquod	áliquod	Jc 1,18
+la-sancti	05-09	Evangelium	sunt Sic luceat lux vestra	luceat	lúceat	Mt 5,16
+la-sancti	05-11r	Evangelium	cor vestrum Creditis in Deum	Creditis	Créditis	Jo 14,1
+la-sancti	05-11r	Evangelium	Patrem et sufficit nobis Dicit	sufficit	súfficit	Jo 14,8
+la-sancti	05-11r	Lectio	Vidéntes turbabúntur timore horríbili et	timore	timóre	Sap 5,2
+la-sancti	05-12	Lectio	Vidéntes turbabúntur timore horríbili et	timore	timóre	Sap 5,2
+la-sancti	05-13	Evangelium	sunt Sic luceat lux vestra	luceat	lúceat	Mt 5,16
+la-sancti	05-13	Lectio	comparatióne illíus arena est exígua	arena	aréna	Sap 7,9
+la-sancti	05-14	Lectio	rectas et ostendit illi regnum	ostendit	osténdit	Sap 10,10
+la-sancti	05-14	Lectio	et complévit labores illíus In	labores	labóres	Sap 10,10
+la-sancti	05-15	Evangelium	regnum cœlórum Quicumque ergo humiliáverit	Quicumque	Quicúmque	Mt 18,4
+la-sancti	05-15	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	05-17	Evangelium	præcíncti et lucernæ ardéntes in	lucernæ	lucérnæ	Lc 12,35
+la-sancti	05-17	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	05-18	Lectio	rectas et ostendit illi regnum	ostendit	osténdit	Sap 10,10
+la-sancti	05-18	Lectio	et complévit labores illíus In	labores	labóres	Sap 10,10
+la-sancti	05-19	Evangelium	Joánnem Baptístam alii autem Elíam	alii	álii	Mt 16,14
+la-sancti	05-19	Lectio	vobis sunt obsécro consénior et	obsécro	óbsecro	1 Pe 5,1
+la-sancti	05-20	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	05-25	Evangelium	Joánnem Baptístam alii autem Elíam	alii	álii	Mt 16,14
+la-sancti	05-25	Lectio	vobis sunt obsécro consénior et	obsécro	óbsecro	1 Pe 5,1
+la-sancti	05-26	Evangelium	præcíncti et lucernæ ardéntes in	lucernæ	lucérnæ	Lc 12,35
+la-sancti	05-26	Lectio	comparatióne illíus arena est exígua	arena	aréna	Sap 7,9
+la-sancti	05-27	Evangelium	sunt Sic luceat lux vestra	luceat	lúceat	Mt 5,16
+la-sancti	05-27	Lectio	insta opportúne importune árgue óbsecra	importune	importúne	2 Tim 4,2
+la-sancti	05-27	Lectio	coacervábunt sibi magistros pruriéntes áuribus	magistros	magístros	2 Tim 4,3
+la-sancti	05-28	Evangelium	ventúrus Et dicebat illis Messis	dicebat	dicébat	Lc 10,2
+la-sancti	05-28	Lectio	enim aliquándo fuimus in sermóne	fuimus	fúimus	1 Th 2,5
+la-sancti	05-29	Evangelium	omnes vírgines íllæ et ornavérunt	íllæ	illæ	Mt 25,7
+la-sancti	05-29	Lectio	supportáte me æmulor enim vos	æmulor	ǽmulor	2 Co 11,2
+la-sancti	05-30	Evangelium	Joánnem Baptístam alii autem Elíam	alii	álii	Mt 16,14
+la-sancti	05-30	Lectio	vobis sunt obsécro consénior et	obsécro	óbsecro	1 Pe 5,1
+la-sancti	06-01	Evangelium	omnes vírgines íllæ et ornavérunt	íllæ	illæ	Mt 25,7
+la-sancti	06-01	Lectio	supportáte me æmulor enim vos	æmulor	ǽmulor	2 Co 11,2
+la-sancti	06-02	Evangelium	reges et praesides propter nomen	praesides	prǽsides	Lc 21,12
+la-sancti	06-02	Evangelium	cui non potérunt resístere et	potérunt	póterunt	Lc 21,15
+la-sancti	06-04	Evangelium	præcíncti et lucernæ ardéntes in	lucernæ	lucérnæ	Lc 12,35
+la-sancti	06-05	Evangelium	propter me gaudete et exsultáte	gaudete	gaudéte	Mt 5,12
+la-sancti	06-05	Lectio	prudéntia sua præditi nuntiántes in	præditi	prǽditi	Si 44,3
+la-sancti	06-11	Evangelium	prudéntes sicut serpentes et símplices	serpentes	serpéntes	Mt 10,16
+la-sancti	06-11	Evangelium	et ad præsides et ad	præsides	prǽsides	Mt 10,18
+la-sancti	06-11	Evangelium	et éritis odio ómnibus propter	odio	ódio	Mt 10,22
+la-sancti	06-11	Lectio	et plenus Spiritu Sancto et	Spiritu	Spíritu	Ac 11,24
+la-sancti	06-11	Lectio	Tarsum ut quæreret Saulum quem	quæreret	quǽreret	Ac 11,25
+la-sancti	06-11	Lectio	jejunántes et orantes imponentésque eis	orantes	orántes	Ac 13,3
+la-sancti	06-12	Evangelium	præcíncti et lucernæ ardéntes in	lucernæ	lucérnæ	Lc 12,35
+la-sancti	06-12	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	06-13	Evangelium	sunt Sic luceat lux vestra	luceat	lúceat	Mt 5,16
+la-sancti	06-13	Lectio	insta opportúne importune árgue óbsecra	importune	importúne	2 Tim 4,2
+la-sancti	06-13	Lectio	coacervábunt sibi magistros pruriéntes áuribus	magistros	magístros	2 Tim 4,3
+la-sancti	06-14	Evangelium	et non potuerit perfícere omnes	potuerit	potúerit	Lc 14,29
+la-sancti	06-14	Lectio	insta opportúne importune árgue óbsecra	importune	importúne	2 Tim 4,2
+la-sancti	06-14	Lectio	coacervábunt sibi magistros pruriéntes áuribus	magistros	magístros	2 Tim 4,3
+la-sancti	06-15	Evangelium	vobis potestátem calcandi supra serpéntes	calcandi	calcándi	Lc 10,19
+la-sancti	06-15	Lectio	 Justorum ánimæ in	Justorum	Justórum	Sap 3,1
+la-sancti	06-15	Lectio	Visi sunt oculis insipiéntium mori	oculis	óculis	Sap 3,2
+la-sancti	06-15	Lectio	est afflíctio exitus illórum et	exitus	éxitus	Sap 3,2
+la-sancti	06-15	Lectio	eos et invenit illos dignos	invenit	invénit	Sap 3,5
+la-sancti	06-15	Lectio	erit respéctus illorum Fulgébunt justi	illorum	illórum	Sap 3,6
+la-sancti	06-18	Evangelium	sunt Sic luceat lux vestra	luceat	lúceat	Mt 5,16
+la-sancti	06-18	Lectio	insta opportúne importune árgue óbsecra	importune	importúne	2 Tim 4,2
+la-sancti	06-18	Lectio	coacervábunt sibi magistros pruriéntes áuribus	magistros	magístros	2 Tim 4,3
+la-sancti	06-19	Evangelium	omnes vírgines íllæ et ornavérunt	íllæ	illæ	Mt 25,7
+la-sancti	06-19	Lectio	supportáte me æmulor enim vos	æmulor	ǽmulor	2 Co 11,2
+la-sancti	06-20	Evangelium	Joánnem Baptístam alii autem Elíam	alii	álii	Mt 16,14
+la-sancti	06-20	Lectio	Mémores estóte verborum quæ prædícta	verborum	verbórum	Judæ 1,17
+la-sancti	06-20	Lectio	dilectióne Dei servate exspectántes misericórdiam	servate	serváte	Judæ 1,21
+la-sancti	06-21	Evangelium	doctrína ejus Pharisæi autem audiéntes	Pharisæi	Pharisǽi	Mt 22,34
+la-sancti	06-21	Evangelium	siléntium imposuísset sadducæis convenérunt in	sadducæis	sadducǽis	Mt 22,34
+la-sancti	06-21	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	06-23	Evangelium	Heródis regis Judææ sacérdos quidam	Judææ	Judǽæ	Lc 1,5
+la-sancti	06-23	Evangelium	incénsi Et Zacharias turbátus est	Zacharias	Zacharías	Lc 1,12
+la-sancti	06-23	Lectio	mandávero tibi lóqueris Ne tímeas	lóqueris	loquéris	Jer 1,7
+la-sancti	06-24	Evangelium	est autem illico os ejus	illico	íllico	Lc 1,64
+la-sancti	06-24	Evangelium	ómnia montána Judææ divulgabántur ómnia	Judææ	Judǽæ	Lc 1,65
+la-sancti	06-24	Evangelium	pater ejus repletus est Spíritu	repletus	replétus	Lc 1,67
+la-sancti	06-24	Lectio	ab útero vocavit me de	vocavit	vocávit	Is 49,1
+la-sancti	06-24	Lectio	adorábunt propter Dominum et sanctum	Dominum	Dóminum	Is 49,7
+la-sancti	06-26	Lectio	defuérunt cum semine eórum pérmanent	semine	sémine	Si 44,11
+la-sancti	06-28r	Lectio	ut eleemósynam acciperet Intuens autem	acciperet	accíperet	Ac 3,3
+la-sancti	06-28r	Lectio	quod autem habeo hoc tibi	habeo	hábeo	Ac 3,6
+la-sancti	06-28r	Lectio	eum et protínus consolidátæ sunt	protínus	prótinus	Ac 3,7
+la-sancti	06-28r	Lectio	vidit omnis populus eum ambulántem	populus	pópulus	Ac 3,9
+la-sancti	06-28r	Lectio	impléti sunt stupore et écstasi	stupore	stupóre	Ac 3,10
+la-sancti	06-29	Evangelium	Joánnem Baptístam alii autem Elíam	alii	álii	Mt 16,14
+la-sancti	06-29	Lectio	de ecclésia Occidit autem Jacóbum	Occidit	Occídit	Ac 12,2
+la-sancti	06-29	Lectio	quia placéret Judæis appósuit ut	Judæis	Judǽis	Ac 12,3
+la-sancti	06-30	Evangelium	prudéntes sicut serpentes et símplices	serpentes	serpéntes	Mt 10,16
+la-sancti	06-30	Evangelium	et ad præsides et ad	præsides	prǽsides	Mt 10,18
+la-sancti	06-30	Evangelium	et éritis odio ómnibus propter	odio	ódio	Mt 10,22
+la-sancti	06-30	Lectio	Notum vobis facio Evangélium quod	facio	fácio	Ga 1,11
+la-sancti	06-30	Lectio	exsístens paternárum mearum traditiónum Cum	mearum	meárum	Ga 1,14
+la-sancti	07-01	Evangelium	trádidit spíritum Judæi ergo quóniam	Judæi	Judǽi	Jo 19,31
+la-sancti	07-01	Evangelium	autem cum venissent ut vidérunt	venissent	veníssent	Jo 19,33
+la-sancti	07-02	Evangelium	est ut audivit salutatiónem Maríæ	audivit	audívit	Lc 1,41
+la-sancti	07-05	Evangelium	fraudem féceris honora patrem tuum	honora	honóra	Mc 10,19
+la-sancti	07-05	Lectio	ad ómnia utilis est promissiónem	utilis	útilis	1 Tim 4,8
+la-sancti	07-05	Lectio	ómnium hóminum maxime fidélium Præcipe	maxime	máxime	1 Tim 4,10
+la-sancti	07-05	Lectio	maxime fidélium Præcipe hæc et	Præcipe	Prǽcipe	1 Tim 4,11
+la-sancti	07-05	Lectio	doce Nemo adolescentiam tuam contémnat	adolescentiam	adolescéntiam	1 Tim 4,12
+la-sancti	07-05	Lectio	sit ómnibus Attende tibi et	Attende	Atténde	1 Tim 4,16
+la-sancti	07-07	Evangelium	ventúrus Et dicebat illis Messis	dicebat	dicébat	Lc 10,2
+la-sancti	07-10	Evangelium	illo témpore Loquente Jesu ad	Loquente	Loquénte	Mt 12,46
+la-sancti	07-11	Evangelium	Joánnem Baptístam alii autem Elíam	alii	álii	Mt 16,14
+la-sancti	07-11	Lectio	vobis sunt obsécro consénior et	obsécro	óbsecro	1 Pe 5,1
+la-sancti	07-12	Evangelium	dictum est Diliges próximum tuum	Diliges	Díliges	Mt 5,43
+la-sancti	07-12	Evangelium	solem suum oriri facit super	oriri	oríri	Mt 5,45
+la-sancti	07-12	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	07-14	Evangelium	sunt Sic luceat lux vestra	luceat	lúceat	Mt 5,16
+la-sancti	07-14	Lectio	insta opportúne importune árgue óbsecra	importune	importúne	2 Tim 4,2
+la-sancti	07-14	Lectio	coacervábunt sibi magistros pruriéntes áuribus	magistros	magístros	2 Tim 4,3
+la-sancti	07-15	Evangelium	præcíncti et lucernæ ardéntes in	lucernæ	lucérnæ	Lc 12,35
+la-sancti	07-15	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	07-17	Lectio	dívites fíeri incídunt in tentatiónem	incídunt	íncidunt	1 Tim 6,9
+la-sancti	07-18	Evangelium	fructus vester maneat ut quodcúmque	maneat	máneat	Jo 15,16
+la-sancti	07-19	Evangelium	ventúrus Et dicebat illis Messis	dicebat	dicébat	Lc 10,2
+la-sancti	07-19	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	07-20	Evangelium	ecce unus accedens ait illi	accedens	accédens	Mt 19,16
+la-sancti	07-20	Evangelium	testimónium dices Hónora patrem tuum	Hónora	Honóra	Mt 19,19
+la-sancti	07-20	Lectio	víderis nudum operi eum et	operi	óperi	Is 58,7
+la-sancti	07-20	Lectio	sánitas tua citius oriétur et	citius	cítius	Is 58,8
+la-sancti	07-20	Lectio	Dóminus exáudiet clamabis et dicet	clamabis	clamábis	Is 58,9
+la-sancti	07-20	Lectio	Oriétur in tenebris lux tua	tenebris	ténebris	Is 58,10
+la-sancti	07-21r	Evangelium	sunt Sic luceat lux vestra	luceat	lúceat	Mt 5,16
+la-sancti	07-21r	Lectio	insta opportúne importune árgue óbsecra	importune	importúne	2 Tim 4,2
+la-sancti	07-21r	Lectio	coacervábunt sibi magistros pruriéntes áuribus	magistros	magístros	2 Tim 4,3
+la-sancti	07-22	Lectio	vicos et pláteas quæram quem	pláteas	platéas	Ct 3,2
+la-sancti	07-23	Evangelium	an qui mínistrat nonne qui	mínistrat	minístrat	Lc 22,27
+la-sancti	07-23	Evangelium	sicut qui mínistrat Vos autem	mínistrat	minístrat	Lc 22,27
+la-sancti	07-23	Lectio	vobis sunt obsecro consénior et	obsecro	óbsecro	1 Pe 5,1
+la-sancti	07-23	Lectio	de vobis Sobrii estóte et	Sobrii	Sóbrii	1 Pe 5,8
+la-sancti	07-23	Lectio	in fide scientes eándem passiónem	scientes	sciéntes	1 Pe 5,9
+la-sancti	07-24r	Evangelium	omnes vírgines íllæ et ornavérunt	íllæ	illæ	Mt 25,7
+la-sancti	07-24r	Lectio	a láqueo línguæ iníquæ et	línguæ	linguæ	Si 51,3
+la-sancti	07-24r	Lectio	es mihi adjutor Et liberasti	adjutor	adjútor	Si 51,3
+la-sancti	07-24r	Lectio	adjutor Et liberasti me secúndum	liberasti	liberásti	Si 51,4
+la-sancti	07-25	Evangelium	illo témpore Accessit ad Jesum	Accessit	Accéssit	Mt 20,20
+la-sancti	07-25	Evangelium	mater filiórum Zebedæi cum fíliis	Zebedæi	Zebedǽi	Mt 20,20
+la-sancti	07-25	Evangelium	Jesus dixit Néscitis quid petátis	Néscitis	Nescítis	Mt 20,22
+la-sancti	07-25	Lectio	et cólaphis cædimur et instábiles	cædimur	cǽdimur	1 Co 4,11
+la-sancti	07-27	Lectio	rectas et ostendit illi regnum	ostendit	osténdit	Sap 10,10
+la-sancti	07-27	Lectio	et complévit labores illíus In	labores	labóres	Sap 10,10
+la-sancti	07-28	Evangelium	reges et praesides propter nomen	praesides	prǽsides	Lc 21,12
+la-sancti	07-28	Evangelium	cui non potérunt resístere et	potérunt	póterunt	Lc 21,15
+la-sancti	07-28	Lectio	mercédem labórum suorum et deduxit	suorum	suórum	Sap 10,17
+la-sancti	07-28	Lectio	suorum et deduxit illos in	deduxit	dedúxit	Sap 10,17
+la-sancti	07-28	Lectio	in velaménto diei et in	diei	diéi	Sap 10,17
+la-sancti	07-28	Lectio	justi tulérunt spolia impiórum et	spolia	spólia	Sap 10,19
+la-sancti	07-29	Lectio	supportáte me æmulor enim vos	æmulor	ǽmulor	2 Co 11,2
+la-sancti	07-30	Evangelium	propter me gaudete et exsultáte	gaudete	gaudéte	Mt 5,12
+la-sancti	07-31	Evangelium	ventúrus Et dicebat illis Messis	dicebat	dicébat	Lc 10,2
+la-sancti	08-02	Evangelium	ventúrus Et dicebat illis Messis	dicebat	dicébat	Lc 10,2
+la-sancti	08-02	Lectio	erunt et alios docére Labóra	alios	álios	2 Tim 2,2
+la-sancti	08-02	Lectio	se negótiis sǽculáribus ut ei	sǽculáribus	sæculáribus	2 Tim 2,4
+la-sancti	08-04	Evangelium	præcíncti et lucernæ ardéntes in	lucernæ	lucérnæ	Lc 12,35
+la-sancti	08-04	Lectio	regnum ejus prædica verbum insta	prædica	prǽdica	2 Tim 4,2
+la-sancti	08-04	Lectio	ministérium tuum ímple Sóbrius esto	ímple	imple	2 Tim 4,5
+la-sancti	08-04	Lectio	enim jam délibor et tempus	délibor	delíbor	2 Tim 4,6
+la-sancti	08-06	Evangelium	apparuérunt illis Moyses et Elías	Moyses	Móyses	Mt 17,3
+la-sancti	08-06	Evangelium	dixítque eis Surgite et nolíte	Surgite	Súrgite	Mt 17,7
+la-sancti	08-06	Lectio	secúti notam fecimus vobis Dómini	fecimus	fécimus	2 Pe 1,16
+la-sancti	08-06	Lectio	præséntiam sed speculatores facti illíus	speculatores	speculatóres	2 Pe 1,16
+la-sancti	08-06	Lectio	facti illíus magnitudinis Accipiens enim	magnitudinis	magnitúdinis	2 Pe 1,16
+la-sancti	08-06	Lectio	illíus magnitudinis Accipiens enim a	Accipiens	Accípiens	2 Pe 1,17
+la-sancti	08-06	Lectio	glóriam voce delapsa ad eum	delapsa	delápsa	2 Pe 1,17
+la-sancti	08-06	Lectio	ad eum hujuscemodi a magnifica	hujuscemodi	hujuscémodi	2 Pe 1,17
+la-sancti	08-06	Lectio	hujuscemodi a magnifica glória Hic	magnifica	magnífica	2 Pe 1,17
+la-sancti	08-06	Lectio	quo mihi complacui ipsum audíte	complacui	complácui	2 Pe 1,17
+la-sancti	08-06	Lectio	vocem nos audivimus de cœlo	audivimus	audívimus	2 Pe 1,18
+la-sancti	08-06	Lectio	de cœlo allatam cum essemus	allatam	allátam	2 Pe 1,18
+la-sancti	08-06	Lectio	allatam cum essemus cum ipso	essemus	essémus	2 Pe 1,18
+la-sancti	08-06	Lectio	habémus firmiórem propheticum sermónem cui	propheticum	prophéticum	2 Pe 1,19
+la-sancti	08-06	Lectio	bene facitis attendentes quasi lucérnæ	attendentes	attendéntes	2 Pe 1,19
+la-sancti	08-06	Lectio	donec dies elucescat et lucifer	elucescat	elucéscat	2 Pe 1,19
+la-sancti	08-06	Lectio	elucescat et lucifer oriátur in	lucifer	lúcifer	2 Pe 1,19
+la-sancti	08-07	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	08-09	Evangelium	præcíncti et lucernæ ardéntes in	lucernæ	lucérnæ	Lc 12,35
+la-sancti	08-09	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	08-09t	Evangelium	Qui enim voluerit ánimam suam	voluerit	volúerit	Mt 16,25
+la-sancti	08-09t	Lectio	a láqueo línguæ iníquæ et	línguæ	linguæ	Si 51,3
+la-sancti	08-09t	Lectio	es mihi adjutor Et liberasti	adjutor	adjútor	Si 51,3
+la-sancti	08-09t	Lectio	adjutor Et liberasti me secúndum	liberasti	liberásti	Si 51,4
+la-sancti	08-10	Evangelium	quis mihi mínistrat me sequátur	mínistrat	minístrat	Jo 12,26
+la-sancti	08-10	Lectio	ex necessitáte hilárem enim datórem	hilárem	hílarem	2 Co 9,7
+la-sancti	08-10	Lectio	Qui autem admínistrat semen seminánti	admínistrat	adminístrat	2 Co 9,10
+la-sancti	08-11	Evangelium	ipse elevátis oculis in discípulos	oculis	óculis	Lc 6,20
+la-sancti	08-11	Lectio	egéntes angustiáti afflicti quibus dignus	afflicti	afflícti	He 11,37
+la-sancti	08-11	Lectio	in solitudínibus errantes in móntibus	errantes	errántes	He 11,38
+la-sancti	08-12	Evangelium	omnes vírgines íllæ et ornavérunt	íllæ	illæ	Mt 25,7
+la-sancti	08-12	Lectio	supportáte me æmulor enim vos	æmulor	ǽmulor	2 Co 11,2
+la-sancti	08-13	Evangelium	ipse elevátis oculis in discípulos	oculis	óculis	Lc 6,20
+la-sancti	08-15	Lectio	Dómino Deo excelso præ ómnibus	excelso	excélso	Jdt 13,23
+la-sancti	08-16	Evangelium	quæ fuit Uriæ Sálomon autem	Uriæ	Uríæ	Mt 1,6
+la-sancti	08-16	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	08-17	Evangelium	præcíncti et lucernæ ardéntes in	lucernæ	lucérnæ	Lc 12,35
+la-sancti	08-17	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	08-18r	Evangelium	quis mihi mínistrat me sequátur	mínistrat	minístrat	Jo 12,26
+la-sancti	08-18r	Lectio	rectas et ostendit illi regnum	ostendit	osténdit	Sap 10,10
+la-sancti	08-18r	Lectio	et complévit labores illíus In	labores	labóres	Sap 10,10
+la-sancti	08-19	Evangelium	præcíncti et lucernæ ardéntes in	lucernæ	lucérnæ	Lc 12,35
+la-sancti	08-19	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	08-20	Evangelium	sunt Sic luceat lux vestra	luceat	lúceat	Mt 5,16
+la-sancti	08-22	Evangelium	fílius tuus Deinde dicit discípulo	Deinde	Deínde	Jo 19,27
+la-sancti	08-23	Evangelium	præcíncti et lucernæ ardéntes in	lucernæ	lucérnæ	Lc 12,35
+la-sancti	08-23	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	08-24	Evangelium	factus esset vocavit discípulos suos	vocavit	vocávit	Lc 6,13
+la-sancti	08-24	Evangelium	Petrum et Andream fratrem ejus	Andream	Andréam	Lc 6,14
+la-sancti	08-24	Evangelium	Philíppum et Bartholomæum Matthǽum et	Bartholomæum	Bartholomǽum	Lc 6,14
+la-sancti	08-24	Evangelium	Thomam Jacóbum Alphæi et Simónem	Alphæi	Alphǽi	Lc 6,15
+la-sancti	08-24	Evangelium	ab omni Judæa et Jerúsalem	Judæa	Judǽa	Lc 6,17
+la-sancti	08-24	Lectio	apóstolos secúndo prophetas tertio doctores	prophetas	prophétas	1 Co 12,28
+la-sancti	08-24	Lectio	prophetas tertio doctores deinde virtútes	doctores	doctóres	1 Co 12,28
+la-sancti	08-24	Lectio	tertio doctores deinde virtútes exinde	deinde	deínde	1 Co 12,28
+la-sancti	08-24	Lectio	deinde virtútes exinde grátias curationum	exinde	exínde	1 Co 12,28
+la-sancti	08-24	Lectio	exinde grátias curationum opitulatiónes gubernatiónes	curationum	curatiónum	1 Co 12,28
+la-sancti	08-24	Lectio	opitulatiónes gubernatiónes genera linguarum interpretatiónes	genera	génera	1 Co 12,28
+la-sancti	08-24	Lectio	gubernatiónes genera linguarum interpretatiónes sermonum	linguarum	linguárum	1 Co 12,28
+la-sancti	08-24	Lectio	linguarum interpretatiónes sermonum Numquid omnes	sermonum	sermónum	1 Co 12,28
+la-sancti	08-24	Lectio	grátiam habent curationum numquid omnes	curationum	curatiónum	1 Co 12,30
+la-sancti	08-25	Evangelium	ábiit in regionem longínquam accípere	regionem	regiónem	Lc 19,12
+la-sancti	08-25	Evangelium	astántibus dixit Auferte ab illo	Auferte	Auférte	Lc 19,24
+la-sancti	08-25	Lectio	rectas et ostendit illi regnum	ostendit	osténdit	Sap 10,10
+la-sancti	08-25	Lectio	et complévit labores illíus In	labores	labóres	Sap 10,10
+la-sancti	08-26	Evangelium	Joánnem Baptístam alii autem Elíam	alii	álii	Mt 16,14
+la-sancti	08-26	Lectio	vobis sunt obsécro consénior et	obsécro	óbsecro	1 Pe 5,1
+la-sancti	08-27	Evangelium	ádvocans Jesus parvulum státuit eum	parvulum	párvulum	Mt 18,2
+la-sancti	08-27	Evangelium	párvuli non intrabitis in regnum	intrabitis	intrábitis	Mt 18,3
+la-sancti	08-27	Lectio	rectas et ostendit illi regnum	ostendit	osténdit	Sap 10,10
+la-sancti	08-27	Lectio	et complévit labores illíus In	labores	labóres	Sap 10,10
+la-sancti	08-28	Evangelium	sunt Sic luceat lux vestra	luceat	lúceat	Mt 5,16
+la-sancti	08-28	Lectio	insta opportúne importune árgue óbsecra	importune	importúne	2 Tim 4,2
+la-sancti	08-28	Lectio	coacervábunt sibi magistros pruriéntes áuribus	magistros	magístros	2 Tim 4,3
+la-sancti	08-29	Evangelium	propter Herodíadem uxorem Philíppi fratris	uxorem	uxórem	Mc 6,17
+la-sancti	08-29	Evangelium	dúxerat eam Dicebat enim Joánnes	Dicebat	Dicébat	Mc 6,18
+la-sancti	08-29	Evangelium	et primis Galilææ Cumque introísset	Galilææ	Galilǽæ	Mc 6,21
+la-sancti	08-29	Evangelium	Volo ut protínus des mihi	protínus	prótinus	Mc 6,25
+la-sancti	08-29	Evangelium	puéllæ et puella dedit matri	puella	puélla	Mc 6,28
+la-sancti	08-29	Lectio	tibi Ne formides a fácie	formides	formídes	Jer 1,17
+la-sancti	08-29	Lectio	in murum æreum super omnem	æreum	ǽreum	Jer 1,18
+la-sancti	08-29	Lectio	et non prævalebunt quia ego	prævalebunt	prævalébunt	Jer 1,19
+la-sancti	08-30	Evangelium	omnes vírgines íllæ et ornavérunt	íllæ	illæ	Mt 25,7
+la-sancti	08-30	Lectio	supportáte me æmulor enim vos	æmulor	ǽmulor	2 Co 11,2
+la-sancti	08-31	Evangelium	præcíncti et lucernæ ardéntes in	lucernæ	lucérnæ	Lc 12,35
+la-sancti	08-31	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	09-01	Evangelium	præcíncti et lucernæ ardéntes in	lucernæ	lucérnæ	Lc 12,35
+la-sancti	09-01	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	09-02	Evangelium	ábiit in regionem longínquam accípere	regionem	regiónem	Lc 19,12
+la-sancti	09-02	Evangelium	astántibus dixit Auferte ab illo	Auferte	Auférte	Lc 19,24
+la-sancti	09-02	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	09-08	Evangelium	quæ fuit Uriæ Sálomon autem	Uriæ	Uríæ	Mt 1,6
+la-sancti	09-08	Lectio	Dóminus possedit me in	possedit	possédit	Pr 8,22
+la-sancti	09-08	Lectio	abýssos quando æthera firmábat sursum	æthera	ǽthera	Pr 8,28
+la-sancti	09-08	Lectio	esse cum filiis hóminum Nunc	filiis	fíliis	Pr 8,31
+la-sancti	09-08	Lectio	Nunc ergo filii audíte me	filii	fílii	Pr 8,32
+la-sancti	09-09	Lectio	rectas et ostendit illi regnum	ostendit	osténdit	Sap 10,10
+la-sancti	09-09	Lectio	et complévit labores illíus In	labores	labóres	Sap 10,10
+la-sancti	09-10	Evangelium	præcíncti et lucernæ ardéntes in	lucernæ	lucérnæ	Lc 12,35
+la-sancti	09-10	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	09-11	Evangelium	ipse elevátis oculis in discípulos	oculis	óculis	Lc 6,20
+la-sancti	09-12	Evangelium	In illo tempore Missus est	tempore	témpore	Lc 1,20
+la-sancti	09-12	Evangelium	Deo in civitatem Galilǽæ cui	civitatem	civitátem	Lc 1,26
+la-sancti	09-14	Evangelium	si exaltátus fuero a terra	fuero	fúero	Jo 12,32
+la-sancti	09-14	Evangelium	traham ad meipsum Hoc autem	meipsum	meípsum	Jo 12,32
+la-sancti	09-15	Evangelium	fílius tuus Deinde dicit discípulo	Deinde	Deínde	Jo 19,27
+la-sancti	09-16	Evangelium	reges et praesides propter nomen	praesides	prǽsides	Lc 21,12
+la-sancti	09-16	Evangelium	cui non potérunt resístere et	potérunt	póterunt	Lc 21,15
+la-sancti	09-16	Lectio	 Justorum ánimæ in	Justorum	Justórum	Sap 3,1
+la-sancti	09-16	Lectio	Visi sunt oculis insipiéntium mori	oculis	óculis	Sap 3,2
+la-sancti	09-16	Lectio	est afflíctio exitus illórum et	exitus	éxitus	Sap 3,2
+la-sancti	09-16	Lectio	eos et invenit illos dignos	invenit	invénit	Sap 3,5
+la-sancti	09-16	Lectio	erit respéctus illorum Fulgébunt justi	illorum	illórum	Sap 3,6
+la-sancti	09-17	Evangelium	Qui enim voluerit ánimam suam	voluerit	volúerit	Mt 16,25
+la-sancti	09-17	Lectio	Dei De cetero nemo mihi	cetero	cétero	Ga 6,17
+la-sancti	09-18	Evangelium	invitátos ad nuptias et nolébant	nuptias	núptias	Mt 22,3
+la-sancti	09-18	Evangelium	cum audísset iratus est et	iratus	irátus	Mt 22,7
+la-sancti	09-18	Evangelium	ergo ad exitus viárum et	exitus	éxitus	Mt 22,9
+la-sancti	09-18	Lectio	loquar et Angelorum caritátem autem	Angelorum	Angelórum	1 Co 13,1
+la-sancti	09-18	Lectio	si habúero prophetiam et nóverim	prophetiam	prophetíam	1 Co 13,2
+la-sancti	09-18	Lectio	éxcidit sive prophétiæ evacuabúntur sive	prophétiæ	prophetíæ	1 Co 13,8
+la-sancti	09-19	Evangelium	et éritis odio ómnibus géntibus	odio	ódio	Mt 24,9
+la-sancti	09-19	Evangelium	tradent et odio habébunt ínvicem	odio	ódio	Mt 24,10
+la-sancti	09-20	Evangelium	ipse elevátis oculis in discípulos	oculis	óculis	Lc 6,20
+la-sancti	09-21	Evangelium	Et vidéntes pharisæi dicébant discípulis	pharisæi	pharisǽi	Mt 9,11
+la-sancti	09-21	Lectio	dextris ipsórum quatuor fácies autem	quatuor	quátuor	Ez 1,10
+la-sancti	09-21	Lectio	Hæc erat visio discúrrens in	visio	vísio	Ez 1,13
+la-sancti	09-23	Evangelium	Joánnem Baptístam alii autem Elíam	alii	álii	Mt 16,14
+la-sancti	09-23	Lectio	vobis sunt obsécro consénior et	obsécro	óbsecro	1 Pe 5,1
+la-sancti	09-26	Evangelium	ipse elevátis oculis in discípulos	oculis	óculis	Lc 6,20
+la-sancti	09-27	Evangelium	ipse elevátis oculis in discípulos	oculis	óculis	Lc 6,20
+la-sancti	09-28	Lectio	rectas et ostendit illi regnum	ostendit	osténdit	Sap 10,10
+la-sancti	09-28	Lectio	et complévit labores illíus In	labores	labóres	Sap 10,10
+la-sancti	09-29	Evangelium	me credunt expédit ei ut	expédit	éxpedit	Mt 18,6
+la-sancti	09-29	Evangelium	ad vitam ingrédi débilem vel	ingrédi	íngredi	Mt 18,8
+la-sancti	09-30	Evangelium	sunt Sic luceat lux vestra	luceat	lúceat	Mt 5,16
+la-sancti	09-30	Lectio	insta opportúne importune árgue óbsecra	importune	importúne	2 Tim 4,2
+la-sancti	09-30	Lectio	coacervábunt sibi magistros pruriéntes áuribus	magistros	magístros	2 Tim 4,3
+la-sancti	10-02	Evangelium	me credunt expédit ei ut	expédit	éxpedit	Mt 18,6
+la-sancti	10-02	Evangelium	ad vitam ingrédi débilem vel	ingrédi	íngredi	Mt 18,8
+la-sancti	10-02	Lectio	via et intróducat in locum	intróducat	introdúcat	Ex 23,20
+la-sancti	10-02	Lectio	tuis et affligam affligéntes te	affligam	afflígam	Ex 23,22
+la-sancti	10-03	Evangelium	cœlórum Et advocans Jesus párvulum	advocans	ádvocans	Mt 18,2
+la-sancti	10-04	Lectio	Dei De cetero nemo mihi	cetero	cétero	Ga 6,17
+la-sancti	10-05	Evangelium	ipse elevátis oculis in discípulos	oculis	óculis	Lc 6,20
+la-sancti	10-06	Evangelium	præcíncti et lucernæ ardéntes in	lucernæ	lucérnæ	Lc 12,35
+la-sancti	10-06	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	10-07	Evangelium	In illo tempore Missus est	tempore	témpore	Lc 1,20
+la-sancti	10-07	Evangelium	Deo in civitatem Galilǽæ cui	civitatem	civitátem	Lc 1,26
+la-sancti	10-09	Evangelium	ventúrus Et dicebat illis Messis	dicebat	dicébat	Lc 10,2
+la-sancti	10-09	Lectio	in gratiárum actione abúndet in	actione	actióne	2 Co 4,15
+la-sancti	10-09	Lectio	quod non deficimus sed licet	deficimus	defícimus	2 Co 4,16
+la-sancti	10-09	Lectio	intus est renovatur de die	renovatur	renovátur	2 Co 4,16
+la-sancti	10-09	Lectio	quod in præsenti est momentáneum	præsenti	præsénti	2 Co 4,17
+la-sancti	10-11	Evangelium	venérunt iter diei et requirébant	diei	diéi	Lc 2,44
+la-sancti	10-13	Evangelium	præcíncti et lucernæ ardéntes in	lucernæ	lucérnæ	Lc 12,35
+la-sancti	10-13	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	10-14	Evangelium	Joánnem Baptístam alii autem Elíam	alii	álii	Mt 16,14
+la-sancti	10-14	Lectio	vobis sunt obsécro consénior et	obsécro	óbsecro	1 Pe 5,1
+la-sancti	10-15	Evangelium	omnes vírgines íllæ et ornavérunt	íllæ	illæ	Mt 25,7
+la-sancti	10-15	Lectio	supportáte me æmulor enim vos	æmulor	ǽmulor	2 Co 11,2
+la-sancti	10-17	Evangelium	vos et discite a me	discite	díscite	Mt 11,29
+la-sancti	10-17	Evangelium	enim meum suave est et	suave	suáve	Mt 11,30
+la-sancti	10-17	Lectio	fundáti ut póssitis comprehéndere cum	póssitis	possítis	Ep 3,18
+la-sancti	10-18	Evangelium	ventúrus Et dicebat illis Messis	dicebat	dicébat	Lc 10,2
+la-sancti	10-20	Evangelium	præcíncti et lucernæ ardéntes in	lucernæ	lucérnæ	Lc 12,35
+la-sancti	10-20	Lectio	hábeat Numquid poterit fides salváre	poterit	póterit	Jc 2,14
+la-sancti	10-24	Evangelium	cognominátur hebráice Bethsaida quinque pórticus	Bethsaida	Bethsáida	Jo 5,2
+la-sancti	10-24	Evangelium	aquæ sanus fiebat a quacúmque	fiebat	fiébat	Jo 5,4
+la-sancti	10-24	Lectio	a morte liberat et ipsa	liberat	líberat	Tb 12,9
+la-sancti	10-24	Lectio	et facit invenire misericórdiam et	invenire	inveníre	Tb 12,9
+la-sancti	10-24	Lectio	Qui autem faciunt peccátum et	faciunt	fáciunt	Tb 12,10
+la-sancti	10-25	Lectio	 Justorum ánimæ in	Justorum	Justórum	Sap 3,1
+la-sancti	10-25	Lectio	Visi sunt oculis insipiéntium mori	oculis	óculis	Sap 3,2
+la-sancti	10-25	Lectio	est afflíctio exitus illórum et	exitus	éxitus	Sap 3,2
+la-sancti	10-25	Lectio	eos et invenit illos dignos	invenit	invénit	Sap 3,5
+la-sancti	10-25	Lectio	erit respéctus illorum Fulgébunt justi	illorum	illórum	Sap 3,6
+la-sancti	10-26	Evangelium	Joánnem Baptístam alii autem Elíam	alii	álii	Mt 16,14
+la-sancti	10-26	Lectio	vobis sunt obsécro consénior et	obsécro	óbsecro	1 Pe 5,1
+la-sancti	10-28	Evangelium	priórem vobis odio hábuit Si	odio	ódio	Jo 15,18
+la-sancti	10-28	Evangelium	sed ego elegi vos de	elegi	elégi	Jo 15,19
+la-sancti	10-28	Evangelium	peccátum non háberent nunc autem	háberent	habérent	Jo 15,22
+la-sancti	11-01	Evangelium	propter me gaudete et exsultáte	gaudete	gaudéte	Mt 5,12
+la-sancti	11-01	Lectio	duódecim mília signati Ex tribu	signati	signáti	Ap 7,5
+la-sancti	11-02	Evangelium	vobis Qui mánducat meam carnem	mánducat	mandúcat	Jo 6,55
+la-sancti	11-02m1	Lectio	corruptíbile hoc induere incorruptiónem et	induere	indúere	1 Co 15,53
+la-sancti	11-02m2	Lectio	cogitátio pro defunctis exoráre ut	defunctis	defúnctis	2 Ma 12,46
+la-sancti	11-02m3	Evangelium	Litigábant ergo Judæi ad ínvicem	Judæi	Judǽi	Jo 6,53
+la-sancti	11-02m3	Evangelium	vobis Qui mánducat meam carnem	mánducat	mandúcat	Jo 6,55
+la-sancti	11-08r	Evangelium	propter me gaudete et exsultáte	gaudete	gaudéte	Mt 5,12
+la-sancti	11-08r	Lectio	egéntes angustiáti afflicti quibus dignus	afflicti	afflícti	He 11,37
+la-sancti	11-08r	Lectio	in solitudínibus errantes in móntibus	errantes	errántes	He 11,38
+la-sancti	11-10	Evangelium	præcíncti et lucernæ ardéntes in	lucernæ	lucérnæ	Lc 12,35
+la-sancti	11-10	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	11-12	Evangelium	Joánnem Baptístam alii autem Elíam	alii	álii	Mt 16,14
+la-sancti	11-12	Lectio	vobis sunt obsécro consénior et	obsécro	óbsecro	1 Pe 5,1
+la-sancti	11-13	Evangelium	præcíncti et lucernæ ardéntes in	lucernæ	lucérnæ	Lc 12,35
+la-sancti	11-13	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	11-14	Lectio	iis qui ígnorant et errant	ígnorant	ignórant	He 5,2
+la-sancti	11-15	Evangelium	sunt Sic luceat lux vestra	luceat	lúceat	Mt 5,16
+la-sancti	11-15	Lectio	insta opportúne importune árgue óbsecra	importune	importúne	2 Tim 4,2
+la-sancti	11-15	Lectio	coacervábunt sibi magistros pruriéntes áuribus	magistros	magístros	2 Tim 4,3
+la-sancti	11-16	Evangelium	omnes vírgines íllæ et ornavérunt	íllæ	illæ	Mt 25,7
+la-sancti	11-16	Lectio	supportáte me æmulor enim vos	æmulor	ǽmulor	2 Co 11,2
+la-sancti	11-20	Evangelium	præcíncti et lucernæ ardéntes in	lucernæ	lucérnæ	Lc 12,35
+la-sancti	11-20	Lectio	ætérna qui potuit tránsgredi et	potuit	pótuit	Si 31,10
+la-sancti	11-22	Evangelium	omnes vírgines íllæ et ornavérunt	íllæ	illæ	Mt 25,7
+la-sancti	11-23	Evangelium	Joánnem Baptístam alii autem Elíam	alii	álii	Mt 16,14
+la-sancti	11-24	Evangelium	sunt Sic luceat lux vestra	luceat	lúceat	Mt 5,16
+la-sancti	11-24	Lectio	insta opportúne importune árgue óbsecra	importune	importúne	2 Tim 4,2
+la-sancti	11-24	Lectio	coacervábunt sibi magistros pruriéntes áuribus	magistros	magístros	2 Tim 4,3
+la-sancti	11-25	Evangelium	omnes vírgines íllæ et ornavérunt	íllæ	illæ	Mt 25,7
+la-sancti	11-25	Lectio	a láqueo línguæ iníquæ et	línguæ	linguæ	Si 51,3
+la-sancti	11-25	Lectio	es mihi adjutor Et liberasti	adjutor	adjútor	Si 51,3
+la-sancti	11-25	Lectio	adjutor Et liberasti me secúndum	liberasti	liberásti	Si 51,4
+la-sancti	11-29r	Lectio	rectas et ostendit illi regnum	ostendit	osténdit	Sap 10,10
+la-sancti	11-29r	Lectio	et complévit labores illíus In	labores	labóres	Sap 10,10
+la-sancti	11-30	Evangelium	fratres Jacóbum Zebedæi et Joánnem	Zebedæi	Zebedǽi	Mt 4,21
+la-sancti	11-30	Evangelium	navi cum Zebedæo patre eórum	Zebedæo	Zebedǽo	Mt 4,21
+la-sancti	12-02	Evangelium	omnes vírgines íllæ et ornavérunt	íllæ	illæ	Mt 25,7
+la-sancti	12-02	Lectio	a láqueo línguæ iníquæ et	línguæ	linguæ	Si 51,3
+la-sancti	12-02	Lectio	es mihi adjutor Et liberasti	adjutor	adjútor	Si 51,3
+la-sancti	12-02	Lectio	adjutor Et liberasti me secúndum	liberasti	liberásti	Si 51,4
+la-sancti	12-04	Evangelium	sunt Sic luceat lux vestra	luceat	lúceat	Mt 5,16
+la-sancti	12-04	Lectio	insta opportúne importune árgue óbsecra	importune	importúne	2 Tim 4,2
+la-sancti	12-04	Lectio	coacervábunt sibi magistros pruriéntes áuribus	magistros	magístros	2 Tim 4,3
+la-sancti	12-06	Lectio	qui tabernáculo deserviunt Quorum enim	deserviunt	desérviunt	He 13,10
+la-sancti	12-07	Evangelium	sunt Sic luceat lux vestra	luceat	lúceat	Mt 5,16
+la-sancti	12-07	Lectio	insta opportúne importune árgue óbsecra	importune	importúne	2 Tim 4,2
+la-sancti	12-07	Lectio	coacervábunt sibi magistros pruriéntes áuribus	magistros	magístros	2 Tim 4,3
+la-sancti	12-08	Evangelium	in civitátem Galilææ cui nomen	Galilææ	Galilǽæ	Lc 1,26
+la-sancti	12-08	Lectio	Dóminus possedit me in	possedit	possédit	Pr 8,22
+la-sancti	12-08	Lectio	abýssos quando æthera firmábat sursum	æthera	ǽthera	Pr 8,28
+la-sancti	12-08	Lectio	esse cum filiis hóminum Nunc	filiis	fíliis	Pr 8,31
+la-sancti	12-08	Lectio	Nunc ergo filii audíte me	filii	fílii	Pr 8,32
+la-sancti	12-10o	Evangelium	Joánnem Baptístam alii autem Elíam	alii	álii	Mt 16,14
+la-sancti	12-10o	Lectio	vobis sunt obsécro consénior et	obsécro	óbsecro	1 Pe 5,1
+la-sancti	12-11	Evangelium	Joánnem Baptístam alii autem Elíam	alii	álii	Mt 16,14
+la-sancti	12-11	Lectio	vobis sunt obsécro consénior et	obsécro	óbsecro	1 Pe 5,1
+la-sancti	12-13r	Lectio	supportáte me æmulor enim vos	æmulor	ǽmulor	2 Co 11,2
+la-sancti	12-16	Lectio	et illéctus Deinde Concupiscéntia cum	Deinde	Deínde	Jc 1,15
+la-sancti	12-16	Lectio	mortem Nolíte itaque erráre fratres	itaque	ítaque	Jc 1,16
+la-sancti	12-16	Lectio	simus inítium aliquod creatúræ ejus	aliquod	áliquod	Jc 1,18
+la-sancti	12-21	Evangelium	ergo ei alii discípuli Vídimus	alii	álii	Jo 20,25
+la-sancti	12-21	Evangelium	eis Nisi videro in mánibus	videro	vídero	Jo 20,25
+la-sancti	12-21	Evangelium	Pax vobis Deinde dicit Thomæ	Deinde	Deínde	Jo 20,27
+la-sancti	12-21	Evangelium	Jesus Quia vidisti me Thoma	vidisti	vidísti	Jo 20,29
+la-sancti	12-25m1	Evangelium	edíctum a Cæsare Augústo ut	Cæsare	Cǽsare	Lc 2,1
+la-sancti	12-25m1	Evangelium	est a præside Sýriæ Cyríno	præside	prǽside	Lc 2,2
+la-sancti	12-25m1	Evangelium	Joseph a Galilæa de civitáte	Galilæa	Galilǽa	Lc 2,4
+la-sancti	12-25m1	Evangelium	Názareth in Judæam in civitátem	Judæam	Judǽam	Lc 2,4
+la-sancti	12-25m1	Evangelium	David quæ vocatur Béthlehem eo	vocatur	vocátur	Lc 2,4
+la-sancti	12-25m1	Evangelium	domo et fámilia David ut	fámilia	família	Lc 2,4
+la-sancti	12-25m1	Evangelium	terra pax hóminibus bonæ voluntátis	hóminibus	homínibus	Lc 2,14
+la-sancti	12-25m2	Evangelium	revérsi sunt pastores glorificántes et	pastores	pastóres	Lc 2,20
+la-sancti	12-26	Evangelium	sánguinem Zacharíæ filii Barachíæ quem	filii	fílii	Mt 23,35
+la-sancti	12-26	Lectio	In diebus illis Stéphanus	diebus	diébus	Ac 6,1
+la-sancti	12-26	Lectio	et ímpetum fecerunt unanímiter in	fecerunt	fecérunt	Ac 7,56
+la-sancti	12-26	Lectio	eum extra civitatem lapidábant et	civitatem	civitátem	Ac 7,57
+la-sancti	12-28r	Evangelium	per Jeremíam Prophetam dicéntem Vox	Prophetam	Prophétam	Mt 2,17
+la-sancti	12-28r	Lectio	centum quadragínta quatuor mília habéntes	quatuor	quátuor	Ap 14,1
+la-sancti	12-29r	Lectio	et illéctus Deinde Concupiscéntia cum	Deinde	Deínde	Jc 1,15
+la-sancti	12-29r	Lectio	mortem Nolíte itaque erráre fratres	itaque	ítaque	Jc 1,16
+la-sancti	12-29r	Lectio	simus inítium aliquod creatúræ ejus	aliquod	áliquod	Jc 1,18
+la-sancti	12-31r	Evangelium	Joánnem Baptístam alii autem Elíam	alii	álii	Mt 16,14
+la-sancti	12-31r	Lectio	vobis sunt obsécro consénior et	obsécro	óbsecro	1 Pe 5,1
+la-sancti	C10Pasc	Evangelium	fílius tuus Deinde dicit discípulo	Deinde	Deínde	Jo 19,27
+la-sancti	C10b	Evangelium	revérsi sunt pastores glorificántes et	pastores	pastóres	Lc 2,20
+la-sancti	12-25m3	Lectio		figúra substántia? ejus	figúra substántiæ ejus	He 1 3
+la-sancti	11-02m1	Lectio		quidem resurgámus	quidem resurgémus	1 Co 15 51
+la-sancti	12-21	Evangelium		Inter dígitum	Infer dígitum	Jo 20 27
+la-sancti	11-30	Lectio		evangelizándum bona	evangelizántium bona	Rm 10 15
+la-sancti	12-03	Lectio		evangelizándum bona	evangelizántium bona	Rm 10 15
+la-tempora	Adv3-6	LectioL1		revertántur ad	reverténtur ad	Is 19 22
+la-sancti	12-26	Evangelium		quóies	quóties	Mt 23 37
+la-sancti	09-29	Evangelium		niitti	mitti	Mt 18 8
+la-sancti	10-02	Evangelium		niitti	mitti	Mt 18 8
+la-sancti	09-17	Lectio		pax sin per illos	pax super illos	Ga 6 16
+la-sancti	10-04	Lectio		pax sin per illos	pax super illos	Ga 6 16
+la-sancti	09-18	Lectio		distribúere in	distribúero in	1 Co 13 3
+la-sancti	09-18	Lectio		tradídere corpus	tradídero corpus	1 Co 13 3
+la-sancti	10-25	Evangelium		persequántur	persequéntur	Lc 11 49
+la-sancti	10-28	Evangelium		persequántur	persequéntur	Lc 11 49
+la-sancti	01-20	Evangelium		exprobréverint	exprobráverint	Lc 6 22
+la-sancti	02-15	Evangelium		exprobréverint	exprobráverint	Lc 6 22
+la-sancti	03-10	Evangelium		exprobréverint	exprobráverint	Lc 6 22
+la-sancti	08-11	Evangelium		exprobréverint	exprobráverint	Lc 6 22
+la-sancti	08-13	Evangelium		exprobréverint	exprobráverint	Lc 6 22
+la-sancti	09-11	Evangelium		exprobréverint	exprobráverint	Lc 6 22
+la-sancti	09-20	Evangelium		exprobréverint	exprobráverint	Lc 6 22
+la-sancti	09-26	Evangelium		exprobréverint	exprobráverint	Lc 6 22
+la-sancti	09-27	Evangelium		exprobréverint	exprobráverint	Lc 6 22
+la-sancti	10-05	Evangelium		exprobréverint	exprobráverint	Lc 6 22
+la-sancti	01-22	Lectio		æstimála	æstimáta	Sap 3 2
+la-sancti	05-03r	Lectio		æstimála	æstimáta	Sap 3 2
+la-sancti	06-15	Lectio		æstimála	æstimáta	Sap 3 2
+la-sancti	09-16	Lectio		æstimála	æstimáta	Sap 3 2
+la-sancti	10-25	Lectio		æstimála	æstimáta	Sap 3 2
+la-sancti	01-15	Lectio		defriménta	detriménta	Ph 3 7
+la-sancti	04-02	Lectio		defriménta	detriménta	Ph 3 7
+la-sancti	10-19	Lectio		defriménta	detriménta	Ph 3 7
+la-tempora	Pasc5-4	Lectio		in multas arguméntis	in multis arguméntis	Ac 1 3
+la-tempora	Pasc5-5	Lectio		in multas arguméntis	in multis arguméntis	Ac 1 3
+la-tempora	Pasc5-6	Lectio		in multas arguméntis	in multis arguméntis	Ac 1 3
+la-tempora	Pasc6-1	Lectio		in multas arguméntis	in multis arguméntis	Ac 1 3
+la-tempora	Pasc6-2	Lectio		in multas arguméntis	in multis arguméntis	Ac 1 3
+la-tempora	Pasc6-3	Lectio		in multas arguméntis	in multis arguméntis	Ac 1 3
+la-tempora	Pasc6-4	Lectio		in multas arguméntis	in multis arguméntis	Ac 1 3
+la-tempora	Pasc6-5	Lectio		in multas arguméntis	in multis arguméntis	Ac 1 3
+la-tempora	Quadp2-0	Lectio		magnitúdo revelatiónem	magnitúdo revelatiónum	2 Co 12 7
+la-tempora	Quadp2-1	Lectio		magnitúdo revelatiónem	magnitúdo revelatiónum	2 Co 12 7
+la-tempora	Quadp2-2	Lectio		magnitúdo revelatiónem	magnitúdo revelatiónum	2 Co 12 7
+la-tempora	Quadp2-3	Lectio		magnitúdo revelatiónem	magnitúdo revelatiónum	2 Co 12 7
+la-tempora	Quadp2-4	Lectio		magnitúdo revelatiónem	magnitúdo revelatiónum	2 Co 12 7
+la-tempora	Quadp2-5	Lectio		magnitúdo revelatiónem	magnitúdo revelatiónum	2 Co 12 7
+la-tempora	Quadp2-6	Lectio		magnitúdo revelatiónem	magnitúdo revelatiónum	2 Co 12 7
+la-sancti	05-11r	Evangelium		Non turbátur cor	Non turbétur cor	Jo 14 1
+la-sancti	05-11r	Evangelium		ámodo cognoscátis	ámodo cognoscétis	Jo 14 7
+la-tempora	Pasc0-6	Lectio		non confundátur	non confundétur	1 Pe 2 6
+la-tempora	Pasc0-4	Lectio		Scriptúræ, quam	Scriptúræ, quem	Ac 8 32
+la-tempora	Pasc0-1	Evangelium		congregátas	congregátos	Lc 24 33
+la-tempora	Pent12-0	Lectio		inténdere fili Israël	inténdere fílii Israël	2 Co 3 7
+la-sancti	06-04	Lectio		Jactus	factus	Sap 4 10
+la-sancti	06-23	Lectio		sanctificári te	sanctificávi te	Jer 1 5
+la-sancti	04-14	Evangelium		postquam occídent	postquam occíderit	Lc 12 5
+la-tempora	Quad1-4	Lectio		avértent manum	avérterit manum	Ez 18 8
+la-tempora	Quad3-3	Lectio		audiámus	audiémus	Ex 20 19
+la-tempora	Quad2-2	Lectio		en, cóllige	en, cólligo	3 Reg 17 12
+la-tempora	Quad6-3	Lectio		manu ejus dirigátur	manu ejus dirigétur	Is 53 10
+la-tempora	Quad6-5	Prelude		ipse cœpit, et	ipse cepit, et	Os 6 2
+la-tempora	Quadp3-0	Communio		saturári sunt	saturáti sunt	Ps 77 29
+la-tempora	Quadp3-1	Communio		saturári sunt	saturáti sunt	Ps 77 29
+la-tempora	Quadp3-2	Communio		saturári sunt	saturáti sunt	Ps 77 29
+la-sancti	07-02	Tractus		invénia es	invénta es	missa/Latin/Sancti/07-16.txt
+la-sancti	07-16	Tractus		invénia es	invénta es	missa/Latin/Sancti/07-16.txt
+la-sancti	08-05	Tractus		invénia es	invénta es	missa/Latin/Sancti/07-16.txt
+la-sancti	08-15	Tractus		invénia es	invénta es	missa/Latin/Sancti/07-16.txt
+la-sancti	09-08	Tractus		invénia es	invénta es	missa/Latin/Sancti/07-16.txt
+la-sancti	09-12	Tractus		invénia es	invénta es	missa/Latin/Sancti/07-16.txt
+la-sancti	09-15	Tractus		invénia es	invénta es	missa/Latin/Sancti/07-16.txt
+la-sancti	09-24	Tractus		invénia es	invénta es	missa/Latin/Sancti/07-16.txt
+la-sancti	10-07	Tractus		invénia es	invénta es	missa/Latin/Sancti/07-16.txt
+la-sancti	10-11	Tractus		invénia es	invénta es	missa/Latin/Sancti/07-16.txt
+la-sancti	11-21	Tractus		invénia es	invénta es	missa/Latin/Sancti/07-16.txt
+la-sancti	C10c	Tractus		invénia es	invénta es	missa/Latin/Sancti/07-16.txt
+la-sancti	09-15	Graduale		capift	capit	missa/Latin/Ordo/OrdoS.txt
+la-tempora	Adv3-3	Secreta		Acépta	Accépta	missa/Latin/Sancti/12-25m1.txt
+la-sancti	09-26	Oratio		pæsídia	præsídia	missa/Latin/Sancti/08-11.txt
+la-sancti	05-27	Oratio		ilustrári	illustrári	horas/Latin/Sancti/05-27.txt
+la-sancti	07-18	Secreta		Gamíllo	Camíllo	sentido
+la-sancti	08-10	Graduale		cœcos	cæcos	missa/Latin/Tempora/Pent02-0.txt
+la-sancti	06-24	Graduale		santificávi	sanctificávi	Jer 1 5
+la-sancti	06-05	Secreta		operátur; et de	operétur; et de	horas/Latin/Sancti/Neerlandia/06-05-Bonifatius.txt
+la-tempora	Quad6-6	Prelude		Angus	Agnus	missa/Latin/Ordo/OrdoS.txt
+la-tempora	Quad6-5	Prelude		dimittibus	dimíttimus	missa/Latin/Ordo/Prayers.txt
+la-tempora	Quad6-5	Prelude		formǽti	formáti	missa/Latin/Ordo/OrdoN.txt
+la-tempora	Quad6-5	Prelude		primogénitus suis	primogénitis suis	missa/Latin/Tempora/Quad6-5.txt
+la-tempora	Quad6-5	Prelude		concéde novis	concéde nobis	missa/Latin/Sancti/04-05.txt
+la-tempora	Quad6-5	Prelude		lax víscera	laxa víscera	missa/Latin/Tempora/Quad6-5.txt
+la-tempora	Quad6-5	Prelude		naúfrago	náufrago	missa/Latin/Tempora/Quad6-5.txt
+la-tempora	Quad6-5	Prelude		Unus Triníque	Uníus Triníque	missa/Latin/Tempora/Quad6-5.txt
+la-tempora	Quad6-0	Prelude		damántes	clamántes	missa/Latin/Sancti/08-03.txt
+la-tempora	Quad6-0	Prelude		tecérunt	fecérunt	Mt 21 7
+la-tempora	Quad6-6	Prelude		remissiónem peccatórem	remissiónem peccatórum	missa/Latin/Ordo/Prayers.txt
+la-tempora	Quad6-6	Prelude		factu sunt velut	facti sunt velut	Mt 28 4
+la-tempora	Quad6-6	Prelude		conctis	cunctis	missa/Latin/Ordo/OrdoS.txt
+la-tempora	Quad6-6	Prelude		santæ	sanctæ	missa/Latin/Ordo/Ordo.txt
+la-tempora	Quad6-6	Prelude		munda primordia	mundi primordia	horas/Latin/Sancti/12-14bmv.txt
+la-tempora	Quad6-6	Prelude		cpmpeténter	competénter	missa/Latin/Ordo/Ordo.txt
+la-tempora	Quad6-6	Prelude		sæcolorum	sæculórum	missa/Latin/Ordo/Prayers.txt
+la-tempora	Quad6-6	Prelude		luminária maius	lumináre maius	Gn 1 16
+la-tempora	Quad6-6	Prelude		congregationísque	congregationésque	Gn 1 10
+la-tempora	Quad6-6	Prelude		seméntum	seméntem	Gn 1 29
+la-tempora	Quad6-6	Prelude		ascensórum	ascensórem	Ex 15 1
+la-tempora	Quad6-6	Prelude		conplévit	complévit	Dt 31 24
+la-sancti	01-25r	Lectio		Ei conféstim	Et conféstim	Ac 9 18
+la-sancti	01-25r	Lectio		accés sit	accéssit	Ac 9 1
+la-sancti	01-25r	Lectio		intrœúntem	introëúntem	Ac 9 12
+la-sancti	01-25r	Lectio		vinctos illos dúcere	vinctos illos dúceret	Ac 9 21
+la-sancti	12-08	Graduale		Benedícta es tu. Virgo	Benedícta es tu, Virgo	horas/Latin/Sancti/aliquibus locis/10-DT-PuritasBMV.txt
+la-tempora	Quad1-5	Graduale		servum tuum. Deus meus	servum tuum, Deus meus	missa/Latin/Tempora/Pent15-0.txt
+la-tempora	Quad2-2	Introitus		vultum tuum. vultum tuum	vultum tuum, vultum tuum	missa/Latin/Tempora/Pasc6-0.txt
+la-sancti	02-27	Evangelium		Ne adúlteris	Ne adúlteres	Mc 10,19
+la-sancti	02-27	Evangelium		Ne furóris	Ne furéris	Mc 10,19

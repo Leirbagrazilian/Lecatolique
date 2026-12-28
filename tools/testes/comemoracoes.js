@@ -128,5 +128,16 @@ if (process.env.DO_REPO) {
   eq('Latim sem marcas internas do DO, variantes impressas nem palavras coladas', ruins, []);
 }
 
+/* Missas de setembro a dezembro e latim das leituras do ano (rodada do Juiz) */
+{
+  const v = (me, d) => m.ver(D(2027, me, d));
+  const g = v(10, 3).html('Graduale'), ptT = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../../data/missal/pt-tempora.json'), 'utf8'));
+  eq('20º domingo depois de Pentecostes: o versículo do Gradual em linha própria', [/ V\. Aperis/.test(g), /Aperis tu manum/.test(g), /^Abris a vossa mão/.test(ptT['Pent20-0'].Graduale[1])], [false, true, true]);
+  eq('22/9: o pai do menino fala a Jesus por "tu"', /eu te trouxe meu filho/.test(ptT['093-3'].Evangelium[1]), true);
+  const maus = /invénia es|exprobréverint|æstimála|defriménta|multas arguméntis|niitti|sin per illos|Inter dígitum|quóies|substántia\?|dimittibus|verus est Angus|capift|pæsídia|cpmpet|tecérunt|damántes/, achados = [];
+  for (const f of ['T', 'S']) for (const [k, x] of Object.entries(dados[f])) for (const [p, ls] of Object.entries({ ...x.p, ...x.pP })) for (const l of ls) if (maus.test(l)) achados.push(k + ' ' + p);
+  eq('Latim sem os erros de digitação da tabela correcoes.tsv', achados, []);
+}
+
 console.log(falhas ? falhas + ' falha(s)' : 'Tudo certo.');
 process.exit(falhas ? 1 : 0);

@@ -28,7 +28,7 @@ PARTES = ('Oratio', 'Secreta', 'Postcommunio')
 SECOES = {'oitava-natal': 'Sancti/12-26', 'ladainhas': 'Sancti/04-25'}
 
 # erros de digitação do DO, corrigidos com a grafia do próprio DO (Coleta do mesmo dia; versão mais nova do arquivo)
-CORRECOES = {'Martyris tu iet Episcopi Donati': 'Martyris tui et Epíscopi Donáti', 'sanetórum': 'sanctórum'}
+CORRECOES = {'Martyris tu iet Episcopi Donati': 'Martyris tui et Epíscopi Donáti', 'sanetórum': 'sanctórum', 'annis cœléstibus': 'armis cœléstibus'}
 
 # Santa Sabina, mártir e não virgem: o DO (Sancti/08-29cc) manda tirar "Vírginis et" também da Pós-comunhão, onde o Comum
 # diz "Vírgine et"; em Commune/C7 a mesma troca está escrita certa ("s/Vírgine et //").
