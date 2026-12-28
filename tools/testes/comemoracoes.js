@@ -117,5 +117,16 @@ if (process.env.DO_REPO) {
   eq('Círio pascal: só na Ascensão', [v(5, 6), v(5, 14)].map(x => /Cereus|círio/i.test(x.html('Evangelium'))), [true, false]);
 }
 
+/* Missas de junho a agosto (rodada do Juiz) */
+{
+  const v = (me, d) => m.ver(D(2027, me, d));
+  eq('2 e 3/6: Missa do 2º domingo depois de Pentecostes, não a de Corpus Christi (299)', [2, 3].map(d => /factus est Dóminus protéctor meus/i.test(v(6, d).html('Introitus'))), [true, true]);
+  eq('São Lourenço: com Glória e sem Credo (476 b)', [v(8, 10).it({ cond: 'gloria', r: 'x' }) !== '', v(8, 10).it({ cond: 'credo', r: 'x' }) !== ''], [true, false]);
+  eq('Vigílias de São Lourenço e de São Pedro e São Paulo: prefácio comum; a festa, dos Apóstolos', [v(8, 9).pref, v(6, 28).pref, v(6, 29).pref], ['Communis', 'Communis', 'Apostolis']);
+  const ruins = [];
+  for (const f of ['T', 'S']) for (const [k, x] of Object.entries(dados[f])) for (const l of Object.values(x.p || {}).flat()) if (/^[tVR]/.test(l) && /\(\(|\(commemorati|Non dicitur|quǽsumus\. Dóm|\p{Ll}\p{Lu}/u.test(l)) ruins.push(k + ': ' + l.slice(0, 60));
+  eq('Latim sem marcas internas do DO, variantes impressas nem palavras coladas', ruins, []);
+}
+
 console.log(falhas ? falhas + ' falha(s)' : 'Tudo certo.');
 process.exit(falhas ? 1 : 0);

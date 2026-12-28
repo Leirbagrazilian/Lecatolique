@@ -95,9 +95,48 @@ def classe_de(rank):
     return 1 if num >= 6 else 2 if num >= 5 else 3 if num >= 2 else 4
 
 
+# Erros de digitação e pontuação do Divinum Officium, corrigidos em todo o latim com a grafia do próprio DO em outro lugar
+# (provas em docs/guia/missal.md, 3.5); avisos e variantes impressas que não se rezam ("(commemoratióne)") saem do texto.
+CORRECOES_TEXTO = [
+    # São Gabriel, 24/3, cai sempre na Quaresma: é sempre comemoração
+    ('festum (commemoratiónem) ejus', 'commemoratiónem ejus'),
+    ('suávis estDóminus', 'suávis est Dóminus'),
+    ('in cœlis ei in terra', 'in cœlis et in terra'),
+    ('in foramínibus petra,', 'in foramínibus petræ,'),
+    ('ex hoc nunc, ei usque', 'ex hoc nunc, et usque'),
+    ('per heec mystéria', 'per hæc mystéria'),
+    ('dispósuii mihi', 'dispósuit mihi'),
+    ('glória Dómini cólligete.', 'glória Dómini cólliget te.'),
+    ('nostra devotiónis offérimus', 'nostræ devotiónis offérimus'),
+    ('ipsi misericórdiam consequántur', 'ipsi misericórdiam consequéntur'),
+    ('quǽsumus. Dómine', 'quǽsumus, Dómine'),
+    ('hóstias tibi. Dómine', 'hóstias tibi, Dómine'),
+    ('Díligam te. Dómine', 'Díligam te, Dómine'),
+    ('Sana me. Dómine', 'Sana me, Dómine'),
+    ('clamávi ad te. Dómine', 'clamávi ad te, Dómine'),
+    ('ab infántia sacras; lítteras', 'ab infántia sacras lítteras'),
+    ('notum vobisfacio', 'notum vobis fácio'),
+    ('Joannes 21:15-10', 'Joannes 21:15-19'),
+    ('magnum deI córem ímpones', 'magnum decórem impónes'),
+    ('et dat dimídiam partem uni', 'et date dimídiam partem uni'),
+    ('per beátos Confessóris tuos', 'per beátos Confessóres tuos'),
+    ('festivitáte (commemoratióne) gloriámur', 'festivitáte gloriámur'),
+    ('festivitáte commemoratione Sanctórum', 'festivitáte Sanctórum'),
+    ('festivitáte (memória) perégimus', 'festivitáte perégimus'),
+    (' Non dicitur Glória in excélsis.', ''),
+    ('Ne quæro dicant Ægýptii', 'Ne quæso dicant Ægýptii'),
+    ('regnum Dei non consequántur', 'regnum Dei non consequéntur'),
+    ('((', '('),
+    ('))', ')'),
+]
+
+
 def converter(texto):
     """Seção bruta -> lista de linhas 'x|texto'."""
     out = []
+    for antes, depois in CORRECOES_TEXTO:
+        texto = texto.replace(antes, depois)
+    texto = re.sub(r'^1\. Tim 4:8-16\.$', '1 Tim 4:8-16', re.sub(r'^!1\. Tim 4:8-16\.$', '!1 Tim 4:8-16', texto, flags=re.M), flags=re.M)
     texto = html.unescape(re.sub(r'~\s*\n\s*', ' ', texto))  # "~": continua na próxima; &#509; -> ǽ
     for ln in texto.split('\n'):
         ln = ln.rstrip()
@@ -174,6 +213,9 @@ CORRECOES = {('Quad5-0', 'Introitus'): [('ipsa me de duxérunt', 'ipsa me dedux�
              # o DO escreve "fácies vestræ non" em Tempora/Quad4-3 e Pent07-0, e "cujus précibus" em horas/Latin/Sancti/09-08
              ('05-26', 'Graduale'): [('fácies vestra? non', 'fácies vestræ non')],
              ('05-31', 'Offertorium'): [('præscibus', 'précibus')],
+             # Santa Marta: o arquivo do DO vem sem acentos; acentos e pontuação da Vulgata do próprio DO (horas/Help/vulgate.txt, Lc 10, 38-42)
+             ('07-29', 'Evangelium'): [('In illo témpore: Intravit Jesus in quoddam castellum: et mulier quaedam, Martha nomine, excepit illum in domum suam et huic erat soror nomine Maria quae etiam sedens secus pedes Domini audiebat verbum illius. ¶ Martha autem satagebat circa frequens ministerium quae stetit, et ait: Domine non est tibi curae quod soror mea reliquit me solam ministrare dic ergo illi ut me adiuvet et respondens dixit illi Dominus: “Martha, Martha, sollicita es, et turbaris erga plurima: porro unum est necessarium. Maria optimam partem elegit, quae non auferetur ab ea.”',
+              'In illo témpore: Intrávit Jesus in quoddam castéllum: et múlier quædam, Martha nómine, excépit illum in domum suam, et huic erat soror nómine María, quæ étiam sedens secus pedes Dómini, audiébat verbum illíus. ¶ Martha autem satagébat circa frequens ministérium: quæ stetit, et ait: Dómine, non est tibi curæ quod soror mea relíquit me solam ministráre? dic ergo illi ut me ádjuvet. Et respóndens dixit illi Dóminus: Martha, Martha, sollícita es, et turbáris erga plúrima, porro unum est necessárium. María óptimam partem elégit, quæ non auferétur ab ea.')],
              ('09-15', 'Sequentia'): [('Vidit suum dulcem', 'Vidit suum dulcem Natum'), ('Natum Moriéndo', 'Moriéndo')]}
 
 
@@ -401,6 +443,9 @@ def gerar(raiz_do):
         if missa and missa['p']:
             missa['arq'] = arq
             tempora[base] = missa
+    # Férias da semana do 2º domingo depois de Pentecostes: o DO ainda as remete a Corpus Christi (oitava abolida); a Missa é a do domingo (n. 299)
+    for n in '1234':
+        tempora['Pent02-' + n].update(p=tempora['Pent02-0']['p'], ord=tempora['Pent02-0']['ord'], cm=None, pf=None)
     # Férias sem Missa própria repetem o domingo: guardar só a referência
     for base, missa in list(tempora.items()):
         m = re.match(r'^(.*)-([1-6])$', base)
@@ -443,6 +488,8 @@ def gerar(raiz_do):
             normal['c'] = 1  # as três Missas de Finados são de 1ª classe
         if chave in PREFACIO_APOSTOLOS:
             normal['pf'] = 'Apostolis'
+        if chave == '08-10':
+            normal['cr'] = False  # São Lourenço, mártir de 2ª classe: sem Credo (Rubricas do Missal, n. 476 b)
         if arq in SABADO_MARIA:
             # C10b junta dois Tractos com "_" e "!" que a substituição do DO deixa colados na linha
             if chave == 'C10b':

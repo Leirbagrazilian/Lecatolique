@@ -15,6 +15,7 @@ Memória entre uma execução e outra do comando `salve-regina`. Atualizar no fi
 - **stp-v44:** data da confissão grava também depois de abrir a Missa; "Apagar mesmo?" do Caderno já não passa para outra anotação; palavra ou endereço longo não alarga a página; "Todos os textos" das Pregações volta à lista; trilha abre o Catecismo no topo.
 - **stp-v45:** rodada do Juiz sobre 63 dias (28/12/2026 a 28/2/2027): Santa Maria no sábado (12 sábados em 2027), férias de 7 a 12/1 com a Missa certa, Evangelho de 25/1 (Mt 19, 27-29), Ofertório de 2/2 e seis frases da tradução.
 - **stp-v46:** Juiz de 1/3 a 31/5/2027 (92 dias; calendário sem divergência): Paixão sem o cerimonial do Evangelho comum, férias depois da Trindade, prefácios de 11/5 e Corpus Christi, Hanc ígitur da Vigília de Pentecostes, Dóminus vobíscum nas Missas de várias leituras, Aspérges na Paixão, orações a Deus em "vós" e outras frases da tradução.
+- **stp-v47:** Juiz de 1/6 a 31/8/2027 e leitura integral das férias da Quaresma e das Paixões: férias da semana de Corpus Christi, Credo de São Lourenço, prefácio de duas vigílias, cerca de 25 erros de latim herdados do DO e cerca de 20 frases da tradução.
 
 ## Recusado (não propor de novo)
 - Áudio do terço; notificação com o app fechado (exige servidor); login; versão para computador; sequências e contagem de dias perdidos; regras de jejum da CNBB; conteúdo da RCC.
@@ -29,7 +30,7 @@ Memória entre uma execução e outra do comando `salve-regina`. Atualizar no fi
 
 ## Pendente
 - Conferir num Missal impresso: Evangelho de 25/1, prefácio dos Papas (São Marcelo, 16/1; São Gregório VII, 25/5: Apóstolos ou Comum) e de Corpus Christi (Comum, pela rubrica).
-- Juiz: falta conferir de junho a dezembro de 2027, e ler por inteiro as leituras das férias da Quaresma e as Paixões. Santas tratadas ora por "tu", ora por "vós" na mesma Missa (30/4, 4/5, 29/5).
+- Juiz: falta conferir de setembro a dezembro de 2027 e as partes curtas das férias de 10 a 27/2. Santas tratadas ora por "tu", ora por "vós" na mesma Missa (30/4, 4/5, 29/5). Título de 10/7 não nomeia Santas Rufina e Segunda. Is 58, 12 (13/2): "restaurador de veredas para habitar" segue o hebraico, não a Vulgata.
 - Gravuras que faltam: Santos Inocentes (só achadas com nudez ou com a cena pequena), São Matias, São João Bosco. São Bento (21/3) e Santo Tomás (7/3) ficaram de fora porque a féria da Quaresma quase sempre vence.
 - RM 438b. O "N." de Santo Hilarião (Secreta e Pós-comunhão) e de Santo Antônio Maria Claret (Pós-comunhão) fica: procurado duas vezes em todo o Divinum Officium, a forma com acento não existe lá. Só reabrir com missal impresso.
 - Exercícios de Santo Inácio e Catecismo Romano em português: nenhum texto digital em domínio público achado (o Pinamonti, Coimbra, 1726, parece adaptação). Só reabrir com o arquivo de uma edição antiga em mãos.

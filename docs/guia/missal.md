@@ -70,6 +70,9 @@ Conclusão), mostradas por `ritoQuintaHTML` nos dois modos e no Índice; rubrica
 - **25/1**: o DO remete a Lc 12, 32-34; o app usa Mt 19, 27-29 (`EVANGELHO_DE` no gerador), que é o que o próprio DO lê nas Matinas e o que trazem folhas de Próprios publicadas. Falta conferir num Missal impresso.
 - **Condições do Ordinário** (`condOK`): `naoPassio` e `jube` (Paixão em Ramos, terça e quarta-feira Santa, RM 472), `umaLeitura` (com várias leituras, o *Dóminus vobíscum* só antes da última oração); o Aspérges perde o Glória Patri na Paixão.
 - **Prefácios que o DO não dá para 1962**: Apóstolos em 11/5 (RM 497), Comum em Corpus Christi (RM 482, 484, 498). Férias depois da Trindade: Missa `Pent01-0a`.
+- **Correções do latim do DO** (`CORRECOES_TEXTO` em `gerar_missal.py`, valem também para as comemorações): cada uma tem a grafia certa no próprio DO ou na Vulgata dele (`horas/Help/vulgate.txt`, acentuada; é a segunda fonte para dúvida de leitura). Mudou o latim: mudar a chave em `traducao/linhas/*.tsv`.
+- **Tu e vós:** a Deus, na oração, sempre "vós"; quem fala com Jesus na narração do Evangelho, "tu".
+- **Férias da semana de Corpus Christi** (`Pent02-1` a `-4`): Missa do 2º domingo (RM 299). **São Lourenço:** sem Credo (RM 476 b). **Vigílias** com texto do Comum dos Apóstolos ou de papas: prefácio comum.
 - Não feito: RM 438b (trocar a oração quando as duas são quase iguais).
 - Testes: `velas.js`, `comemoracoes.js`, `quinta-santa.js`, `nomes.js` (o latim, com `DO_REPO=<pasta do DO>`).
 

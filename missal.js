@@ -147,7 +147,8 @@ function nomePrefacio(m, c) {
   if (/^Pasc[56]/.test(tk)) return 'Asc';
   if (/^Pasc7/.test(tk)) return 'Spiritu';
   if (m.bmv) return 'Maria';
-  if (/^C1/.test(m.cm || '') || /^C[234]b/.test(m.cm || '')) return 'Apostolis';
+  /* as vigílias tomam do Comum só os textos: prefácio comum (Missal, n. 497 e 498) */
+  if (/^C1$/.test(m.cm || '') || (/^C[234]b/.test(m.cm || '') && m.k !== '08-09t')) return 'Apostolis';
   return c.domingo ? 'Trinitate' : 'Communis';
 }
 const dentroAdvento = (dt, k) => dt >= k.adv1 && dt < k.natal;
