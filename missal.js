@@ -325,12 +325,13 @@ function soProprioHTML(m, c) {
 /* Guarda a parte visível (e quanto dela já passou) por 3 horas, no mesmo dia: trocar de aba ou recarregar volta ali.
    É a exceção à regra de que trocar de seção volta ao topo. */
 const M_LUGAR_HORAS = 3 * 36e5;
+let mAntes = '';   /* modo a repor depois de "Ler o Próprio", que vale uma só visita */
 let mVoltar = false, mDestino = '', mRelogio = 0;
 const mBlocos = () => [...document.querySelectorAll('#v-missa .mbloco, #m-casa')];
 function lembrarMissa() {
   clearTimeout(mRelogio); mRelogio = 0;
   const v = document.getElementById('v-missa');
-  if (mVoltar || !v || v.hidden) return;
+  if (mAntes || mVoltar || !v || v.hidden) return;
   const todos = mBlocos(); if (!todos.length) return;
   const el = todos.filter(x => x.getBoundingClientRect().top <= 100).pop();
   if (!el) { try { localStorage.removeItem('stp:missaLugar'); } catch (e) {} return; }
@@ -350,10 +351,11 @@ if (typeof window !== 'undefined') {   /* os testes em node carregam este arquiv
 const mLugar = () => { const l = store.get('missaLugar', null, ehObj); return l && l.h === iso(HOJE()) && Date.now() - l.t < M_LUGAR_HORAS ? l : null; };
 /* Chamada pelo roteador. destino: 'proprio' ou 'casa' (botões do Hoje de domingo), senão volta ao lugar guardado. */
 function entrarMissa(chegando, destino) {
+  if (chegando && mAntes) { mModo = mAntes; mAntes = ''; }
   if (destino === 'proprio' || destino === 'casa') {
     lerPreferenciasMissa();
     mDestino = destino; mVoltar = false; missaDia = null;
-    if (destino === 'proprio') mModo = 'proprio';   /* só desta vez: não muda a preferência guardada */
+    if (destino === 'proprio' && mModo !== 'proprio') { mAntes = mModo; mModo = 'proprio'; }   /* só desta vez: não muda a preferência guardada */
   } else if (chegando) mVoltar = true;
 }
 function irNaMissa(topo) {
@@ -481,7 +483,7 @@ function renderMissa() {
   const seg = (id, fn) => { const s = document.getElementById(id); if (s) s.addEventListener('click', e => { const b = e.target.closest('button'); if (b) fn(b); }); };
   seg('mOp', b => { mOpcao[chaveDia] = +b.dataset.i; renderMissa(); });
   seg('mLang', b => { MLANG = b.dataset.v; store.set('missaLang', MLANG); renderMissa(); });
-  seg('mModo', b => { mModo = b.dataset.v; store.set('missaModo', mModo); renderMissa(); });
+  seg('mModo', b => { mAntes = ''; mModo = b.dataset.v; store.set('missaModo', mModo); renderMissa(); });
   $('#mRub').addEventListener('click', () => { mRub = !mRub; store.set('missaRub', mRub); renderMissa(); });
   /* Folhas: Índice e Opções */
   const fIndice = $('#mIndice'), fOpts = $('#mOpts');

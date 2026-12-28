@@ -138,7 +138,7 @@ function vsLembrar() {
 }
 function oferecerViaSacra() {
   const l = store.get('vsLugar', null, ehObj);
-  if (!lugarVale(l) || !(l.i > 0 && l.i < VS.passos.length)) return;
+  if (!lugarVale(l) || !(Number.isInteger(l.i) && l.i > 0 && l.i < VS.passos.length)) return;
   const p = VS.passos[l.i], onde = p.t === 'estacao' ? 'Estação ' + ROMANO[p.e.n] + ' · ' + p.e.titulo : 'Oração final';
   VS.oferta = true;
   folhaContinuar($('#vsBox'), onde, p.t === 'estacao' ? 'Continuar na ' + ROMANO[p.e.n] + ' estação' : 'Continuar', 'Do começo',

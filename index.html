@@ -1982,7 +1982,7 @@ function pintarHero(fig, id, src, alt, cred) {
 /* Oração do momento, pela hora do aparelho: [quando, título, linha de apoio, destino, botão] */
 function oracaoDoMomento(now, mist, pascal) {
   const h = now.getHours() + now.getMinutes() / 60, ang = pascal ? 'Regina Caeli' : 'Angelus';
-  if (h >= 3 && h < 11) return ['Para esta manhã', 'Oração da manhã', 'Sinal da Cruz, oferecimento do dia e Sub tuum praesidium', '#oracoes/manha', 'Rezar agora'];
+  if (h >= 3 && h < 11) return ['Para esta manhã', 'Oração da manhã', 'Adoração, Santo Anjo e oferecimento do dia', '#oracoes/manha', 'Rezar agora'];
   if (h >= 11 && h < 14) return ['Ao meio-dia', ang, 'Às 6h, às 12h e às 18h', '#oracoes/angelus', 'Rezar o ' + ang];
   if (h >= 17.5 && h < 19) return ['Ao cair da tarde', ang, 'Às 6h, às 12h e às 18h', '#oracoes/angelus', 'Rezar o ' + ang];
   if (h >= 14 && h < 21) return [h < 18 ? 'Para esta tarde' : 'Para esta noite', 'Santo Terço', mist.nome, '#rosario/rezar', 'Rezar o terço'];
@@ -2054,7 +2054,7 @@ function renderHoje() {
     const abre = (dest, mais) => `<a href="${dest}"${mais || ''} aria-label="Abrir: ${esc(t)}">abrir</a>`;
     const hh = id === 'terco' ? '<a href="#rosario">abrir</a>' : id === 'oferecimento' ? abre('#oracoes/manha') : id === 'sacerdotes' ? abre('#oracoes/sacerdotes')
       : id === 'exame' ? abre('#oracoes/noite') : id === 'meditacao' ? abre('#hoje', ' data-ir="hMed"') : h;
-    return `<label for="r-${id}"><input type="checkbox" id="r-${id}" data-id="${id}" ${marcados[id] ? 'checked' : ''}><span class="t">${esc(t)}${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</span><span class="h">${hh}</span></label>`;
+    return `<label for="r-${id}"><input type="checkbox" id="r-${id}" data-id="${id}" aria-label="${esc(t + (sub ? ': ' + sub : ''))}" ${marcados[id] ? 'checked' : ''}><span class="t">${esc(t)}${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</span><span class="h">${hh}</span></label>`;
   };
   $('#v-hoje').innerHTML = `
   <div class="stack-lg">
@@ -2290,6 +2290,9 @@ const LUGAR_HORAS = 6 * 36e5;
 const lugarVale = l => !!l && ehObj(l) && (l.d === iso(HOJE()) || Date.now() - l.t < LUGAR_HORAS);
 function lembrarTerco() {
   if (!rez) return;
+  /* outros mistérios no mesmo dia: o lugar guardado só cede quando a primeira dezena começa */
+  const l = store.get('tercoLugar', null, ehObj);
+  if (l && l.set !== rez.setId && l.d === rez.dia && lugarVale(l) && rez.passos[rez.i][1] == null) return;
   if (rez.i > 0) store.set('tercoLugar', { d: rez.dia, set: rez.setId, i: rez.i, t: Date.now() });
   else try { localStorage.removeItem('stp:tercoLugar'); } catch (e) {}
 }
@@ -2299,8 +2302,9 @@ function folhaContinuar(box, onde, rotContinuar, rotComeco, continuar, comecar, 
   fundo.forEach(x => { x.inert = true; });
   const f = document.createElement('div');
   f.className = 'rz-fim rz-volta';
+  f.setAttribute('role', 'group'); f.setAttribute('aria-labelledby', 'rzVoltaTit'); f.setAttribute('aria-describedby', 'rzVoltaOnde');
   f.innerHTML = `<button type="button" class="rz-x rz-volta-x" aria-label="Sair">✕</button><span class="orn" aria-hidden="true">❦</span>
-    <h2>Continuar de onde parou?</h2><div class="rz-fim-txt"><p>${esc(onde)}</p></div>
+    <h2 id="rzVoltaTit">Continuar de onde parou?</h2><div class="rz-fim-txt" id="rzVoltaOnde"><p>${esc(onde)}</p></div>
     <button class="btn primario grande" type="button" data-a="c">${esc(rotContinuar)}</button>
     <button class="linkbtn" type="button" data-a="z">${esc(rotComeco)}</button>`;
   box.appendChild(f);
@@ -2314,7 +2318,7 @@ function oferecerTerco() {
   const l = store.get('tercoLugar', null, ehObj), box = $('#rezar');
   if (!lugarVale(l) || !Object.prototype.hasOwnProperty.call(MISTERIOS, l.set) || (l.set !== rez.setId && l.d === iso(HOJE()))) return;
   const set = MISTERIOS[l.set], passos = passosTerco(set);
-  if (!(l.i > 0 && l.i < passos.length)) return;
+  if (!(Number.isInteger(l.i) && l.i > 0 && l.i < passos.length)) return;
   const [tipo, m, i] = passos[l.i];
   const onde = m != null ? ROM[m + 1] + ' mistério' : tipo === 'salve' ? 'oração final' : 'orações iniciais';
   const curto = n => n.replace('Mistérios ', '').toLowerCase(), outro = l.set !== rez.setId;
@@ -2852,7 +2856,7 @@ function carregarOracoes() {
   /* As Completas de cada dia vêm à parte; se faltarem, ficam as do domingo (oracoes.json). */
   const dias = fetch('data/completas.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
   if (!oracPromessa) oracPromessa = fetch('data/oracoes.json').then(r => { if (!r.ok) throw new Error('oracoes: ' + r.status); return r.json(); })
-    .then(d => dias.then(j => { d.completasDia = j; return (ORAC = d); })).catch(e => { oracPromessa = null; throw e; });
+    .then(d => dias.then(j => { d.completasDia = j; if (j) ORAC = d; else oracPromessa = null; return d; })).catch(e => { oracPromessa = null; throw e; });
   return oracPromessa;
 }
 const MARC = { V: '℣.', R: '℟.', B: '℟. br.', A: 'Ant.' };
@@ -2889,6 +2893,7 @@ function marianaDe(dt) {
 const DET_ABERTOS = new Set();
 const detHTML = (id, titulo, corpo) => `<details class="det" data-det="${id}"${DET_ABERTOS.has(id) ? ' open' : ''}><summary>${esc(titulo)}</summary><div class="det-corpo">${corpo}</div></details>`;
 /* Completas do dia (completas.js, rubricas de 1960). Até as 3h da manhã ainda valem as da noite anterior. */
+let noiteDaTela = '';
 const noiteDe = () => (new Date().getHours() < 3 ? add(HOJE(), -1) : HOJE());
 const completasDe = dt => completasDoDia(dt, { diaLiturgico, datas, marianaDe, diff, add });
 function completasHTML(d, lang, dt = noiteDe()) {
@@ -2897,7 +2902,7 @@ function completasHTML(d, lang, dt = noiteDe()) {
     ? `<h3 class="par-h">Antífona mariana: ${esc(a.t)}</h3><p class="par-r">${esc(a.quando)}.</p>${parHTML(a.rows, lang)}`
     : `<p class="par-r">${c.tipo === 'defuntos' ? 'No Ofício dos Defuntos' : 'Da Quinta-feira Santa ao Sábado Santo'} não se reza antífona mariana.</p>`;
   const canto = typeof cantoDet === 'function' ? cantoDet : () => '';   /* canto.js: partitura recolhível */
-  const nota = `<p class="par-r">${esc(c.titulo)}. ${esc(c.motivo.replace(/ \([^)]*\)$/, ''))}. Breviário Romano de 1962.</p>`;
+  const nota = !d.completasDia ? '<p class="par-r">Não foi possível carregar as Completas de hoje; estas são as do domingo. Abra o app uma vez com internet.</p>' : `<p class="par-r">${esc(c.titulo)}. ${esc(c.motivo.replace(/ \([^)]*\)$/, ''))}. Breviário Romano de 1962.</p>`;
   return nota + parHTML(d.completasDia ? montarCompletas(c, d.completasDia) : d.completas.rows, lang, { laus: c.laus }) +
     (c.tipo === 'normal' ? canto('te-lucis') : '') + fim + (mk ? canto(mk.replace(/-.*/, '')) : '');
 }
@@ -2919,6 +2924,7 @@ function ligarDetalhes(el) {
 
 function renderOracoes() {
   if (novArg[0] === 'canto' && typeof cantoPagina === 'function') return cantoPagina($('#v-oracoes'));   /* #oracoes/canto: partituras (canto.js) */
+  noiteDaTela = iso(noiteDe());
   const L = diaLiturgico(HOJE()), pascal = L.tempo.id === 'pascoa' || L.tempo.id === 'pentecostes';
   const sep = '<div class="fio" aria-hidden="true"><span>✠</span></div>';
   /* Catecismo de São Pio X, n. 974 e 984: as mesmas orações pela manhã e à noite */
@@ -3016,7 +3022,7 @@ function renderDevocoes() {
   const mo = $('#montOr'), nMont = inicio ? diff(fromIso(inicio), hoje) + 1 : 0;
   ligarDetalhes(mo);
   if (nMont === 34) DET_ABERTOS.add('mont-ato'); else DET_ABERTOS.delete('mont-ato');
-  carregarOracoes().then(d => { if (mo.isConnected) mo.innerHTML = (nMont >= 1 && nMont <= 33 ? marianasHTML(d, LANG) : '') + detHTML('mont-ato', d.montfort.t, parHTML(d.montfort.rows, LANG)); }).catch(() => {});
+  carregarOracoes().then(d => { if (mo.isConnected) mo.innerHTML = (nMont >= 1 && nMont <= 33 ? marianasHTML(d, LANG) + '<p class="small muted">O Veni Creator está em <a href="#oracoes/canto">Partituras</a>. As ladainhas do Espírito Santo e do Nome de Jesus não estão no app: use o seu livro de orações.</p>' : '') + detHTML('mont-ato', d.montfort.t, parHTML(d.montfort.rows, LANG)); }).catch(() => {});
   const ops = $('#mOps'); if (ops) ops.addEventListener('click', e => { const b = e.target.closest('button[data-ini]'); if (!b) return; store.set('montfortInicio', b.dataset.ini); renderDevocoes(); });
   const rs = $('#mReset'); if (rs) rs.addEventListener('click', () => { store.set('montfortInicio', ''); renderDevocoes(); });
   const toggle = (key, id) => $('#' + id).addEventListener('click', e => {
@@ -3648,7 +3654,8 @@ document.addEventListener('visibilitychange', () => {
 /* O dia virou: redesenha. Com o terço, a Via Sacra ou uma gravura abertos, espera fecharem: quem começou antes da
    meia-noite continua os mesmos mistérios, e o Voltar não fica com entrada morta. */
 function conferirDia() {
-  if (diaDaTela === null || iso(HOJE()) === diaDaTela || rez || vis || (typeof VS !== 'undefined' && VS)) return;
+  const noite = vistaAtual === 'oracoes' && noiteDaTela !== iso(noiteDe());   /* as Completas trocam às 3h, não à meia-noite */
+  if (diaDaTela === null || (iso(HOJE()) === diaDaTela && !noite) || rez || vis || (typeof VS !== 'undefined' && VS)) return;
   calMes = null; calSel = null; rosDia = null; guia = null;
   rota();
 }
