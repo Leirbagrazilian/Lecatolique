@@ -239,6 +239,8 @@ body:has(#v-hoje:not([hidden]),#v-missa:not([hidden]) .hero,#v-rosario:not([hidd
 .cred:empty{display:none}
 /* Ação do momento: a única folha que sobe sobre o topo */
 .agora{position:relative;margin-top:-68px;background:var(--surface-panel);border-radius:var(--radius-panel);box-shadow:var(--sombra);padding:18px;display:flex;flex-direction:column;gap:var(--s4)}
+.agora #agoraNoite{align-self:center;justify-content:center}
+.agora #agoraNoite[hidden]{display:none}
 .agora .qd{font-size:var(--t-sm);color:var(--text-muted);line-height:1.3}
 .agora h2{font-size:32px;line-height:1.05}
 .agora .btn.primario,.btn.grande{min-height:54px;font-size:20px;width:100%}
@@ -2129,12 +2131,14 @@ let hojeLigado = false;
 function horaDoHoje() {
   const botao = $('#agoraBtn'); if (!botao) return;
   const dt = HOJE(), L = diaLiturgico(dt), pascal = L.tempo.id === 'pascoa' || L.tempo.id === 'pentecostes';
-  const mom = oracaoDoMomento(new Date(), MISTERIOS[MISTERIO_DO_DIA[dt.getDay()]], pascal);
+  const mist = MISTERIOS[MISTERIO_DO_DIA[dt.getDay()]], mom = momentoDoHoje(new Date(), mist, pascal), at = atalhoTerco(mist);
   const bloco = botao.closest('.agora'), ref = $('#v-hoje .duas'), acima = bloco.getBoundingClientRect().bottom < 0, antes = ref.getBoundingClientRect().top;
   const por = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
   por(bloco.querySelector('.qd'), mom[0]); por($('#hAgora'), mom[1]); por($('#agoraApoio'), mom[2]); por(botao, mom[4]);
   if (botao.getAttribute('href') !== mom[3]) botao.setAttribute('href', mom[3]);
-  $('#atTerco').hidden = mom[3] === '#rosario/rezar';
+  const atT = $('#atTerco');
+  atT.hidden = mom[3].startsWith('#rosario/'); atT.setAttribute('href', at[0]); por(atT.querySelector('b'), at[1]); por(atT.querySelector('span span'), at[2]);
+  $('#agoraNoite').hidden = mom[3] !== '#oracoes/completas';
   por($('#v-hoje .ang-row .sub'), 'Próximo: ' + pad(proximoAngelus().getHours()) + 'h');
   /* quem já rolou para baixo continua vendo a mesma linha */
   const d = ref.getBoundingClientRect().top - antes;
@@ -2152,7 +2156,7 @@ function renderHoje() {
   const ang = proximoAngelus();
   const pascal = L.tempo.id === 'pascoa' || L.tempo.id === 'pentecostes';
   const av = avisos(dt);
-  const linhaAviso = avisoDoDia(dt, store.iso('ultimaConfissao')), mom = oracaoDoMomento(new Date(), mist, pascal);
+  const linhaAviso = avisoDoDia(dt, store.iso('ultimaConfissao')), mom = momentoDoHoje(new Date(), mist, pascal), at = atalhoTerco(mist);
   const guarda = diaSantoDeGuarda(dt), prox = marcos(dt, 5);
   const novs = novenasEm(dt);
   const oculto = store.arr('roteiroOculto');
@@ -2187,10 +2191,11 @@ function renderHoje() {
     <section class="agora" aria-labelledby="hAgora">
       <div><p class="qd">${mom[0]}</p><h2 id="hAgora">${mom[1]}</h2><p class="small muted" id="agoraApoio">${mom[2]}</p></div>
       <a class="btn primario" id="agoraBtn" href="${mom[3]}">${mom[4]}</a>
+      <a class="alvo small" id="agoraNoite" href="#oracoes/noite"${mom[3] === '#oracoes/completas' ? '' : ' hidden'}>Só a oração da noite</a>
     </section>
     <nav class="atalhos" aria-label="Atalhos de hoje">
       <a class="atalho" href="#missa">${ICONE.missa}<span><b>Missa de hoje</b><span>${typeof novusEscolhido === 'function' && novusEscolhido() ? 'Missa nova' : 'Missal de 1962'}</span></span></a>
-      <a class="atalho" id="atTerco" href="#rosario"${mom[3] === '#rosario/rezar' ? ' hidden' : ''}>${document.querySelector('.bottombar a[href="#rosario"] svg').outerHTML}<span><b>Terço de hoje</b><span>${mist.nome.replace('Mistérios ', '')}</span></span></a>
+      <a class="atalho" id="atTerco" href="${at[0]}"${mom[3].startsWith('#rosario/') ? ' hidden' : ''}>${document.querySelector('.bottombar a[href="#rosario"] svg').outerHTML}<span><b>${at[1]}</b><span>${at[2]}</span></span></a>
     </nav>
 
     ${dt.getDay() === 0 ? `<section class="folio stack" id="hojeCasa" aria-labelledby="hCasa">
@@ -2231,6 +2236,7 @@ function renderHoje() {
       <h2>${esc(tema.t)}</h2>
       <p class="${capClasse(tema.d).trim()}">${esc(tema.d)}</p>
       <p class="small muted">Para estudar: ${esc(tema.ref)}</p>
+      <div><a class="btn" href="#rosario/meditar">Meditar ${MED.dur} min</a></div>
       ${detHTML('videos-hoje', 'Vídeos sobre o tema', `
       <div class="links small">
         <a href="${yt('Padre Paulo Ricardo ' + tema.t)}" target="_blank" rel="noopener">Pe. Paulo Ricardo: vídeos sobre "${esc(tema.t)}"</a>
@@ -2297,7 +2303,7 @@ window.addEventListener('resize', () => { if (innerWidth !== larguraTopo) { larg
 
 /* renderMissa(): está em missal.js (Missal Romano de 1962) */
 
-let rosDia = null, guia = null, rosPref = false;
+let rosDia = null, guia = null, rosPref = false, medTema = false;   /* medTema: a meditação foi aberta pelo tema do Hoje */
 
 /* === Rosário: gravuras, modo Rezar, métodos e meditação ================ */
 const CLAUSULAS = {
@@ -2434,6 +2440,24 @@ function lembrarTerco() {
   if (l && l.set !== rez.setId && l.d === rez.dia && lugarVale(l) && rez.passos[rez.i][1] == null) return;
   if (rez.i > 0) store.set('tercoLugar', { d: rez.dia, set: rez.setId, i: rez.i, t: Date.now() });
   else try { localStorage.removeItem('stp:tercoLugar'); } catch (e) {}
+}
+/* Terço pela metade, ainda dentro do prazo: { set, onde } ou null */
+function tercoParado() {
+  const l = store.get('tercoLugar', null, ehObj);
+  if (!lugarVale(l) || !Object.prototype.hasOwnProperty.call(MISTERIOS, l.set)) return null;
+  const passos = passosTerco(MISTERIOS[l.set]);
+  if (!(Number.isInteger(l.i) && l.i > 0 && l.i < passos.length)) return null;
+  const [tipo, m] = passos[l.i];
+  return { set: l.set, onde: m != null ? ROM[m + 1] + ' mistério' : tipo === 'salve' ? 'Oração final' : 'Orações iniciais' };
+}
+/* a oração do momento; na hora do terço, continua o que ficou pela metade */
+function momentoDoHoje(now, mist, pascal) {
+  const m = oracaoDoMomento(now, mist, pascal), p = m[3] === '#rosario/rezar' && tercoParado();
+  return p ? [m[0], m[1], p.onde, '#rosario/continuar', 'Continuar o terço'] : m;
+}
+function atalhoTerco(mist) {
+  const p = tercoParado();
+  return p ? ['#rosario/continuar', 'Continuar o terço', p.onde] : ['#rosario', 'Terço de hoje', mist.nome.replace('Mistérios ', '')];
 }
 /* Folha "continuar ou começar", sobre o modo Rezar. Sem cobrança: só as duas escolhas. */
 function folhaContinuar(box, onde, rotContinuar, rotComeco, continuar, comecar, sair) {
@@ -2765,6 +2789,12 @@ function renderRosario() {
   const hoje = HOJE().getDay();
   const rezarJa = novArg[0] === 'rezar';   /* #rosario/rezar: vem do botão do Hoje e abre direto o modo Rezar */
   if (rezarJa) { novArg = []; rosDia = hoje; history.replaceState(null, '', '#rosario'); }
+  /* #rosario/continuar: abre os mistérios do terço que ficou pela metade, mesmo que não sejam os de hoje */
+  const parado = novArg[0] === 'continuar' ? tercoParado() : null;
+  if (novArg[0] === 'continuar') { novArg = []; rosDia = parado ? MISTERIO_DO_DIA.indexOf(parado.set) : hoje; history.replaceState(null, '', '#rosario'); }
+  const meditarJa = novArg[0] === 'meditar';   /* #rosario/meditar: botão do tema do dia */
+  if (meditarJa) { novArg = []; medTema = true; DET_ABERTOS.add('ros-med'); history.replaceState(null, '', '#rosario'); }
+  const temaMed = medTema ? temaDoDia(HOJE()) : null;
   if (rosDia == null) rosDia = hoje;
   const setId = MISTERIO_DO_DIA[rosDia], set = MISTERIOS[setId];
   const passos = passosTerco(set);
@@ -2827,13 +2857,14 @@ function renderRosario() {
       </ul>
     </div>`)}
       ${detHTML('ros-med', 'Meditação de 15 minutos', `<div class="stack metodo">
-      <p class="small muted">Método da <i>Filoteia</i> (São Francisco de Sales, parte II). Matéria de hoje: ${set.nome}.</p>
+      <p class="small muted">Método da <i>Filoteia</i> (São Francisco de Sales, parte II). Matéria de hoje: ${esc(temaMed ? temaMed.t : set.nome)}.</p>
+      ${temaMed ? `<p>${esc(temaMed.d)}</p>` : ''}
       <ol>
-        <li><b>Preparação</b>: pôr-se na presença de Deus; pedir a graça de rezar bem; imaginar a cena do mistério.</li>
-        <li><b>Considerações</b>: ler devagar a meditação do mistério (já existe no app) e deter-se onde a alma se move.</li>
+        <li><b>Preparação</b>: pôr-se na presença de Deus; pedir a graça de rezar bem; imaginar a cena ${temaMed ? 'ou a verdade que se medita' : 'do mistério'}.</li>
+        <li><b>Considerações</b>: ${temaMed ? 'reler devagar o tema do dia' : 'ler devagar a meditação do mistério (já existe no app)'} e deter-se onde a alma se move.</li>
         <li><b>Afetos e resoluções</b>: tirar um afeto (amor, arrependimento, confiança) e <b>uma</b> resolução concreta para hoje.</li>
         <li><b>Conclusão</b>: agradecer, oferecer, pedir; terminar com um Pai-Nosso e uma Ave-Maria.</li>
-        <li><b>Ramalhete espiritual</b>: escolher uma frase ou imagem do mistério para lembrar durante o dia.</li>
+        <li><b>Ramalhete espiritual</b>: escolher uma frase ou imagem ${temaMed ? 'da meditação' : 'do mistério'} para lembrar durante o dia.</li>
       </ol>
       <div class="stack" id="medTimer">${medTimerHTML()}</div>
       <label class="stack" style="gap:4px"><span class="small muted">Resolução de hoje (uma linha, só para você)</span><input class="med-res" id="medRes" type="text" maxlength="160" autocomplete="off"></label>
@@ -2862,7 +2893,8 @@ function renderRosario() {
     const fig = $('#rosFig'), id = idGravura(setId, 0), c = CRED && CRED[id];
     if (fig && !fig.firstChild) pintarHero(fig, id, c && 'img/misterios/' + id + '.jpg', set.itens[0][0], c);
   });
-  if (rezarJa) abrirRezar(setId);
+  if (rezarJa || parado) abrirRezar(setId);
+  if (meditarJa) requestAnimationFrame(() => { const d = $('#v-rosario [data-det="ros-med"]'); if (d) { d.id = 'rosMed'; irPara('rosMed'); } });
   $('#rosDias').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (!b) return; rosDia = +b.dataset.d; guia = null; renderRosario(); });
   const ini = $('#gIni'); if (ini) ini.addEventListener('click', () => { guia = 0; renderRosario(); $('#guia').scrollIntoView({ block: 'start' }); });
   if (guia != null) {
@@ -2972,7 +3004,7 @@ function renderNovena() {
   const hoje = HOJE(), el = $('#v-novena'), [id, dArg] = novArg, nov = NOVENAS.find(n => n.id === id);
   if (!nov) {
     el.innerHTML = `<div class="stack-lg"><div class="stack"><span class="rubrica">Devoção</span><h1>Novenas</h1><p class="muted">Nove dias de oração, ligados ao calendário. Oferecer uma novena é devoção privada: reze como puder, sem aflição.</p></div>
-      <div class="folio novlista">${NOVENAS.map(n => { const p = proximoPeriodoNovena(n, hoje), em = novenasEm(hoje).find(x => x.n === n); return `<a href="#novena/${n.id}">${estampaHTML(ESTAMPA_NOVENA[n.id])}<span><b>${esc(n.nome)}</b><br><span class="small muted">${em ? 'Em curso: dia ' + em.dia + ' de 9' : periodoTxt(p)}</span></span><span aria-hidden="true">›</span></a>`; }).join('')}</div>
+      <div class="folio novlista">${NOVENAS.slice().sort((a, b) => proximoPeriodoNovena(a, hoje).ini - proximoPeriodoNovena(b, hoje).ini).map(n => { const p = proximoPeriodoNovena(n, hoje), em = novenasEm(hoje).find(x => x.n === n); return `<a href="#novena/${n.id}">${estampaHTML(ESTAMPA_NOVENA[n.id])}<span><b>${esc(n.nome)}</b><br><span class="small muted">${em ? 'Em curso: dia ' + em.dia + ' de 9' : periodoTxt(p)}</span></span><span aria-hidden="true">›</span></a>`; }).join('')}</div>
       <p class="cred">Gravuras em domínio público: Dürer, Wierix, Schnorr von Carolsfeld e irmãos Klauber. O crédito de cada uma está na sua novena.</p></div>`;
     pintarEstampas(el);
     return;
@@ -3008,9 +3040,11 @@ function renderJejum() {
     const d = add(hoje, i), jt = jejumTradicional(d);
     if (jt.jejum) prox.push([d, jt, diaLiturgico(d)]);
   }
+  /* A Tentação no deserto só em dia de penitência, na Septuagésima e na Quaresma; nos outros, a gravura do dia ou só a faixa */
+  const tentacao = hj.jejum || hj.abst || ['septuagesima', 'quaresma', 'paixao', 'semanasanta'].includes(tempo(hoje).id);
   $('#v-jejum').innerHTML = `
   <div class="stack-lg">
-    ${heroHTML(diaLiturgico(hoje).cor, 'jejFig', `
+    ${heroHTML(diaLiturgico(hoje).cor, tentacao || idGravuraDoDia(hoje) ? 'jejFig' : '', `
       <span class="data">Hoje, ${dataCurta(hoje)}</span>
       <h1 class="hoje-st">${statusTxt(hj)}</h1>
       <p class="small">${esc(hj.nota)}</p>`)}
@@ -3040,10 +3074,13 @@ function renderJejum() {
     <p class="cred"></p>
   </div>`;
   $('#v-jejum .hero').dataset.topo = 'moldura';
-  /* A tentação no deserto, depois dos quarenta dias de jejum do Senhor */
-  carregarCredTempos().then(() => {
-    const fig = $('#jejFig'), c = CRED_T && CRED_T.tentacao;
-    if (fig && !fig.firstChild) pintarHero(fig, 'tentacao', c && 'img/tempos/tentacao.jpg', 'A tentação de Cristo no deserto', c);
+  Promise.all([carregarCreditos(), carregarCredTempos()]).then(() => {
+    const fig = $('#jejFig'); if (!fig || fig.firstChild) return;
+    if (tentacao) { const c = CRED_T && CRED_T.tentacao; pintarHero(fig, 'tentacao', c && 'img/tempos/tentacao.jpg', 'A tentação de Cristo no deserto', c); return; }
+    const g = gravuraDoDia(hoje);
+    if (!g) { fig.closest('.hero').classList.add('faixa'); fig.remove(); return; }
+    pintarHero(fig, g.id, g.src, g.cred.titulo || 'Gravura do dia', g.cred);
+    const img = fig.querySelector('img'); if (img) img.style.cssText = 'object-position:50% ' + (FOCO_LIMPO[g.id] != null ? FOCO_LIMPO[g.id] : 35) + '%';
   });
 }
 
@@ -3192,13 +3229,15 @@ function renderOracoes() {
   const sep = '<div class="fio" aria-hidden="true"><span>✠</span></div>';
   /* Catecismo de São Pio X, n. 974 e 984: as mesmas orações pela manhã e à noite */
   const comuns = v => detHTML('cat-' + v, 'Pai-Nosso, Ave-Maria e Credo', '<div class="stack-lg">' + ['pai', 'ave', 'credo'].map(k => oracaoHTML(k)).join(sep) + '</div>') + detHTML('atos-' + v, 'Atos de fé, esperança e caridade', '<div class="stack-lg">' + ['fe', 'esperanca', 'caridade'].map(k => oracaoHTML(k)).join(sep) + '</div>');
+  /* Fecho da Manhã e da Noite: só o botão marca o item do roteiro */
+  const terminei = id => `<div class="stack"><div class="fio" aria-hidden="true"><span>❦</span></div><div><button type="button" class="btn grande" data-terminei="${id}">Terminei</button></div></div>`;
   $('#v-oracoes').innerHTML = `
   <div class="stack-lg">
     <div class="stack">${aberturaHTML('oracoes', 'Orações', 'O ritmo do dia')}
       <nav class="saltos" id="orSaltos" aria-label="Ir para">${[['manha', 'Manhã'], ['angelus', pascal ? 'Regina Caeli' : 'Angelus'], ['noite', 'Noite'], ['completas', 'Completas'], ['ladainhas', 'Ladainhas'], ['mesa', 'Bênção da mesa'], ['jaculatorias', 'Jaculatórias']].map(([v, l]) => `<button type="button" data-ir="${v}">${l}</button>`).join('')}</nav>
       ${segLang('langOr')}<a class="alvo" href="#oracoes/canto">Partituras do canto gregoriano ›</a></div>
     <div class="folio stack-lg" id="or-manha"><span class="rubrica">Manhã</span>${oracaoHTML('sinal')}${sep}${oracaoHTML('adoracao')}${sep}${oracaoHTML('anjo')}${sep}${oracaoHTML('oferecimento')}${sep}${oracaoHTML('subtuum')}
-      <div>${comuns('manha')}</div></div>
+      <div>${comuns('manha')}</div>${terminei('oferecimento')}</div>
     <div class="folio stack-lg" id="or-angelus"><span class="rubrica">6h, 12h e 18h</span>${oracaoHTML(pascal ? 'reginacaeli' : 'angelus')}
       <p class="small muted">${pascal ? 'No Tempo Pascal reza-se o Regina Caeli em lugar do Angelus.' : 'Do domingo da Páscoa até o sábado depois de Pentecostes, reza-se o Regina Caeli.'}</p></div>
     <div class="folio stack larga" id="or-noite">
@@ -3207,6 +3246,7 @@ function renderOracoes() {
       <p>Ponha-se na presença de Deus, agradeça o dia, peça luz e recorde com calma o que fez, disse, pensou e deixou de fazer. Depois peça perdão.</p>
       <div>${comuns('noite')}</div>
       ${sep}${oracaoHTML('contricao')}${sep}${oracaoHTML('adormecer')}${sep}${oracaoHTML('inmanus')}
+      ${terminei('exame')}
     </div>
     <div class="folio stack-lg"><span class="rubrica">Marianas</span>${oracaoHTML('salve')}<div id="orMarianas"></div></div>
     <div class="folio stack-lg"><span class="rubrica">Pelos defuntos e pelos sacerdotes</span>${oracaoHTML('requiem')}<div>${detHTML('rol', 'Por quem rezo', '<div id="rolCaixa">' + rolHTML() + '</div>')}</div>${sep}<div id="or-sacerdotes">${oracaoHTML('sacerdotes')}</div></div>
@@ -3216,6 +3256,11 @@ function renderOracoes() {
     <p class="small muted">As indulgências seguem hoje o <i>Enchiridion Indulgentiarum</i>; as contagens em dias da antiga <i>Raccolta</i> são históricas.
       Latim: Divinum Officium (licença MIT) e Wikisource latina (domínio público). Português: tradução de apoio do app.</p>
   </div>`;
+  document.querySelectorAll('#v-oracoes [data-terminei]').forEach(b => b.addEventListener('click', () => {
+    const id = b.dataset.terminei, chaveDia = 'roteiro:' + iso(id === 'exame' ? noiteDe() : HOJE());   /* até as 3h, a noite é a de ontem */
+    const m = store.obj(chaveDia); m[id] = true; store.set(chaveDia, m);
+    location.hash = '#hoje';
+  }));
   $('#exCompleto').addEventListener('click', () => store.set('consParte', 'exame'));
   ligarLang('langOr', renderOracoes);
   ligarRol();
@@ -3823,6 +3868,7 @@ function rota() {
   if (h === 'mestres') { history.replaceState(null, '', '#formacao'); h = 'formacao'; novArg = ['mestres']; }   /* rota antiga */
   if (h === 'pureza') { store.set('consParte', 'pureza'); history.replaceState(null, '', '#consciencia'); h = 'consciencia'; }   /* rota antiga */
   const v = Object.prototype.hasOwnProperty.call(VIEWS, h) ? h : 'hoje';   /* #constructor, #__proto__ etc. caem em Hoje */
+  if (v !== 'rosario') medTema = false;
   if (v !== 'consciencia') { veuAberto = false; exMarcas.clear(); confOferta = ''; }
   const mudou = vistaAtual !== null && vistaAtual !== v, args = novArg, antes = vistaAtual;
   if (antes === 'missa' && v !== 'missa') lembrarMissa();

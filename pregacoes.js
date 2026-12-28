@@ -53,6 +53,8 @@ function pregDoDia(dt) {
   return Object.keys(grupos).map(Number).sort((a, b) => b - a).flatMap(p => { const g = grupos[p], i = giro % g.length; return g.slice(i).concat(g.slice(0, i)).map(e => ({ e, p })); });
 }
 const pregQuando = (p, dt) => p >= 90 ? 'Para hoje' : p === 60 ? 'Para esta semana' : p === 45 ? 'Para este mês' : 'Para ' + ({ advento: 'o Advento', natal: 'o tempo do Natal', septuagesima: 'a Septuagésima', quaresma: 'a Quaresma', paixao: 'o tempo da Paixão', semanasanta: 'a Semana Santa', pascoa: 'o Tempo Pascal', pentecostes: 'a oitava de Pentecostes' }[tempo(dt).id] || 'estes dias');
+/* "São José, 19 de março" não se escreve em 1º de maio: ocasião com data só vale na própria data */
+const pregOcasiaoDe = (q, dt) => { const d = [...q.matchAll(/(\d{1,2})º? de ([a-zç]+)/g)]; return !d.length || d.some(m => +m[1] === dt.getDate() && m[2] === MESES[dt.getMonth()]); };
 const pregRota = e => '#formacao/pregacoes/' + e.id;
 
 /* ---------- Lista e filtros ---------- */
@@ -153,8 +155,9 @@ function pregConvite(alvo, dt, minimo) {
   carregarPregacoes().then(() => {
     const x = pregDoDia(dt)[0];
     if (!alvo.isConnected || !x || x.p < minimo) return;
-    alvo.innerHTML = `<span class="rubrica">${minimo > 40 ? 'Sobre este dia' : 'Para ler hoje'}</span><h2>${esc(x.e.t)}</h2>
-      <p class="muted">${esc(x.e.a)}. ${esc(x.e.q)}.</p><div><a class="btn" href="${pregRota(x.e)}">Ler o resumo</a></div>`;
+    const noDia = x.p >= 90;   /* fora do próprio dia, o rótulo diz por que vale e o nome da festa não aparece */
+    alvo.innerHTML = `<span class="rubrica">${!noDia ? pregQuando(x.p, dt) : minimo > 40 ? 'Sobre este dia' : 'Para ler hoje'}</span><h2>${esc(x.e.t)}</h2>
+      <p class="muted">${esc(x.e.a)}.${noDia && pregOcasiaoDe(x.e.q, dt) ? ' ' + esc(x.e.q) + '.' : ''}</p><div><a class="btn" href="${pregRota(x.e)}">Ler o resumo</a></div>`;
     alvo.hidden = false;
   }).catch(() => { /* sem conexão na primeira vez: fica escondido */ });
 }
