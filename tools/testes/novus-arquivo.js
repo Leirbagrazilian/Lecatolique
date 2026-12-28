@@ -43,6 +43,7 @@ for (const [nome, refs] of Object.entries(n.NOVUS_PARTES)) {
   if (nome !== 'sinal' && nome !== 'bencao') ok(!l.some(x => (x.la + x.pt).includes('✠')), 'sobrou ✠ em ' + nome);
 }
 ok(n.novusLinhas(ordo, 'pax')[0].la === 'Pax Dómini sit semper vobíscum.', 'Pax: ' + n.novusLinhas(ordo, 'pax')[0].la);
+ok(n.novusLinhas(ordo, 'pater')[0].la.startsWith('Præcéptis') && n.novusLinhas(ordo, 'pater')[0].pt.startsWith('Advertidos'), 'convite ao Pai-Nosso sem "Orémus"');
 
 /* o arquivo da pessoa não passa por store, cópia, precache nem cartão */
 const src = fs.readFileSync(path.join(raiz, 'novus.js'), 'utf8');

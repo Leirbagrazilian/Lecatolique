@@ -509,7 +509,7 @@ function renderMissa() {
       ${c.triduo ? '<p class="small muted">Neste dia a liturgia é própria e vem inteira abaixo, na ordem: não se usa o Ordinário.</p>' : ''}
     ${op.opcoes.length > 1 || c.triduo ? '</div>' : ''}
 
-    ${m.p.Prelude ? `<section class="folio mbloco" id="m-rito"><div class="mcab"><h2>${c.triduo ? tituloRito : RITO_ANTES[m.k] || 'Antes da Missa'}</h2><span class="mla">Ritus</span></div>${linhasHTML(m.p.Prelude, ptParte(m, 'Prelude'))}</section>` : ''}
+    ${m.p.Prelude ? `<section class="folio mbloco" id="m-rito"><div class="mcab"><h2>${c.triduo ? tituloRito : RITO_ANTES[m.k] || 'Antes da Missa'}</h2><span class="mla">Ritus</span></div>${linhasHTML(m.p.Prelude, ptParte(m, 'Prelude')).replace(rub(RITO_ANTES[m.k] || ' '), '')}</section>` : ''}
     ${corpo}
 
     <section class="secao stack" id="mPreg" aria-label="Sobre este dia" hidden></section>

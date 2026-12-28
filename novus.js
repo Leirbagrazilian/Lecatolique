@@ -124,8 +124,11 @@ const NOVUS_PARTES = {
 /* Devolve [{w, la, pt}] de uma parte; o sinal ✠ só fica onde o gesto continua (sinal da cruz e bênção) */
 function novusLinhas(ordo, nome) {
   return NOVUS_PARTES[nome].map(([b, ini, w]) => {
-    const bloco = ordo.blocos.find(x => x.id === b), it = bloco && bloco.itens.find(x => x.la && x.la.startsWith(ini));
+    const bloco = ordo.blocos.find(x => x.id === b);
+    let it = bloco && bloco.itens.find(x => x.la && x.la.startsWith(ini));
     if (!it) return null;
+    /* o Missal atual começa o convite ao Pai-Nosso em "Præcéptis", sem "Orémus" (o ordinario.json é o de 1962 e fica como está) */
+    if (nome === 'pater' && ini.startsWith('Orémus')) it = { la: it.la.replace(/^Orémus: /, ''), pt: it.pt.replace(/^Oremos\. /, '') };
     const limpo = s => nome === 'sinal' || nome === 'bencao' ? s : s.replace('vobís ✠ cum', 'vobíscum').replace('con ✠ vosco', 'convosco').replace(/✠ ?/g, '');
     return { w, la: limpo(it.la), pt: limpo(it.pt) };
   }).filter(Boolean);
@@ -209,15 +212,15 @@ function novusCorpo(dt, d, c) {
       R('De joelhos para a consagração. O sacerdote reza a Oração Eucarística; o Cânon Romano é a primeira delas. Nas elevações, adora-se em silêncio; depois da consagração, o povo diz uma aclamação. A oração termina com a doxologia, e o povo responde Amém.') +
       meu('oracaoEucaristica')) +
     bloco('comunhao', 'Rito da Comunhão', 'Ritus communionis',
-      h('Pai-Nosso') + R('De pé. O povo reza junto com o sacerdote.') + L('pater') +
+      h('Pai-Nosso') + R('De pé. O povo reza junto com o sacerdote.') + L('pater') + R('O sacerdote continua com uma oração, e o povo a conclui com uma aclamação.') +
       h('Rito da paz') + R('O sacerdote reza pela paz e a anuncia; pode seguir o sinal da paz.') + L('pax') +
-      h('Fração do pão') + L('agnus') +
-      h('Comunhão') + R('O sacerdote mostra a Hóstia e acrescenta um convite à ceia do Cordeiro:') + L('ecce') + meu('antifonaComunhao') +
+      h('Fração do pão') + L('agnus') + R('Pode repetir-se enquanto dura a fração; a última vez termina sempre pedindo a paz.') +
+      h('Comunhão') + R('O sacerdote mostra a Hóstia e acrescenta um convite à ceia do Cordeiro:') + L('ecce') + R('Diz-se uma só vez, o sacerdote e o povo juntos.') + meu('antifonaComunhao') +
       R('Quem não puder comungar pode fazer a comunhão espiritual:') + `<div class="mesp"><p class="mp">${esc(ORACOES.comunhao.pt)}</p></div>` +
       h('Oração depois da Comunhão') + L('oremos') + meu('posComunhao')) +
     bloco('finais', 'Ritos finais', 'Ritus conclusionis',
       R('Avisos, se houver.') + L('bencao') + meu('bencao') + L('ite') +
-      R('Há outras fórmulas de despedida; nas oitavas da Páscoa e em Pentecostes acrescentam-se dois aleluias.'));
+      R('Há outras fórmulas de despedida; na Oitava da Páscoa e em Pentecostes acrescentam-se dois aleluias.'));
 }
 
 const NOVUS_GRAU_ROTULO = { memoria: 'memória', feria: 'féria' };
@@ -227,9 +230,10 @@ function novusContexto(dt, d) {
   const k = datas(dt.getFullYear()), ep = diff(k.pascoa, dt), grau = nvNorm(d.grau), tempo = nvNorm(d.tempo), dom = dt.getDay() === 0;
   const sole = grau.includes('solenidade'), penit = /advento|quaresma/.test(tempo);
   const oitava = (ep >= 0 && ep <= 7) || (dt.getMonth() === 11 && dt.getDate() >= 25);
+  const finados = dt.getMonth() === 10 && dt.getDate() === 2;   /* o Missal não traz Glória nem Credo nesse dia */
   return {
-    gloria: sole || oitava || grau.includes('festa') || (dom && !penit),
-    credo: dom || (sole && !(ep > 0 && ep < 7)),   /* os dias da Oitava da Páscoa têm grau de solenidade, mas não Credo */
+    gloria: !finados && (ep === -3 || sole || oitava || grau.includes('festa') || (dom && !penit)),   /* ep -3: Quinta-feira Santa */
+    credo: !finados && ep !== -3 && (dom || (sole && !(ep > 0 && ep < 7))),   /* os dias da Oitava da Páscoa têm grau de solenidade, mas não Credo */
     semMissa: ep === -2 ? 'Sexta-feira Santa: não se celebra a Missa. A Igreja faz a celebração da Paixão do Senhor.' :
       ep === -1 ? 'Sábado Santo: durante o dia não se celebra a Missa. À noite, a Vigília Pascal, com rito próprio.' : ''
   };
@@ -312,7 +316,7 @@ function renderNovus() {
     ${corpo}
     ${nvArquivoHTML(iso(dt))}
     <section class="secao stack">
-      <p class="small muted">Aqui estão a ordem da Missa, explicada com palavras do app, e as orações cujo latim é o mesmo que o app já traz. O português é tradução de apoio do app, não a oficial: na paróquia, siga a assembleia.</p>
+      <p class="small muted">Aqui estão a ordem da Missa, explicada com palavras do app, e as orações cujo latim é o mesmo que o app já traz (conferido com o Missal Romano de 2008). O português é tradução de apoio do app, não a oficial: na paróquia, siga a assembleia.</p>
       ${d && d.fontes.length ? `<details class="det"><summary>Fontes do calendário</summary><div class="det-corpo">${d.fontes.map(f => `<p class="small muted nv-fonte">${esc(f)}</p>`).join('')}</div></details>` : ''}
     </section>
   </div>
