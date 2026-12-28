@@ -12,6 +12,7 @@ Memória entre uma execução e outra do comando `salve-regina`. Atualizar no fi
 - **stp-v41:** gravuras antigas (acervo aberto do Met) para mais onze festas: Sagrado Coração, Marcos, Lucas, Mateus, André, Tiago, Inácio, Teresa, Agostinho, Domingos e Antônio.
 - **stp-v42:** partituras desenhadas uma de cada vez, só perto da tela: em celular lento (CPU 4x), entrar trava 0,12 s em vez de 0,54 s, girar 0 em vez de 0,62 s. A página de partituras já não alarga ao girar.
 - **stp-v43:** sílabas das partituras já não se sobrepõem no tablet (uma folha de estilo por tamanho de letra); dia de jejum não sugere outra penitência e o Hoje não repete o jejum; Quaresma numa linha na tela Jejum; Completas depois da Noite; título da Missa nova sem a data de 17 a 24/12; meditação do dia combina com o dia; data da Missa se ajusta ao girar.
+- **stp-v44:** data da confissão grava também depois de abrir a Missa; "Apagar mesmo?" do Caderno já não passa para outra anotação; palavra ou endereço longo não alarga a página; "Todos os textos" das Pregações volta à lista; trilha abre o Catecismo no topo.
 
 ## Recusado (não propor de novo)
 - Áudio do terço; notificação com o app fechado (exige servidor); login; versão para computador; sequências e contagem de dias perdidos; regras de jejum da CNBB; conteúdo da RCC.

@@ -44,3 +44,4 @@ Casos que devem passar (ano → resultado esperado):
 
 `node tools/testes/busca.js` confere a busca: fora do carregamento inicial, no precache, sem Caderno/Consciência/rol/penitência, sem gravar nada, texto escapado, sem acento.
 - `latim-u.js`: a regra que impede a fonte de desenhar "v" no lugar de "u" em `lang="la"` (erro que saiu em stp-v37).
+- `ids.js`: nenhum `id` repetido entre arquivos (as abas ficam no mesmo documento).
