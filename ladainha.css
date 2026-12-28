@@ -1,7 +1,8 @@
-/* Protótipo da ladainha: complementa .viasacra. Só tokens. */
+/* Rezar a ladainha: complementa .viasacra. Só tokens. */
 .ladainha .est-top{flex:0 0 66%}
 .ladainha .est-img{cursor:pointer;touch-action:pan-y}
-.ladainha .est-img img{width:100%;height:100%;mix-blend-mode:multiply}
+.ladainha .est-img{filter:var(--img-filter)}   /* no pano inteiro, não na gravura: senão o papel dela aparece como um retângulo no Vigília */
+.ladainha .est-img img{width:100%;height:100%;mix-blend-mode:multiply;filter:none}
 .ladainha .est-meio{position:relative}
 .lad-fio{position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--gold);transform-origin:left}
 .ladainha .est-zona{align-items:center;text-align:center;justify-content:safe center;gap:var(--s2);padding-top:var(--s3)}
