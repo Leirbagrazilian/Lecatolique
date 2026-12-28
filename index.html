@@ -842,6 +842,7 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 
 <script src="missal.js"></script>
 <script src="formacao.js"></script>
+<script src="gravuras.js"></script>
 <script src="biblia.js"></script>
 <script src="pregacoes.js"></script>
 <script src="caminhos.js"></script>
@@ -3610,13 +3611,25 @@ let imgImaculadaOk = null;
 
 /* PWA: registra o service worker (funciona sem internet depois da primeira visita) */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const avisoSW = reg => {   /* versão nova instalada e à espera: linha discreta no topo; o toque ativa e recarrega */
-    const w = reg && reg.waiting; if (!w || !navigator.serviceWorker.controller) return;
+  const mostrarNova = w => {   /* linha discreta no topo; só o toque faz a versão nova valer */
     $('#swNovo').hidden = false;
-    $('#swNovoBtn').onclick = () => w.postMessage({ tipo: 'ATIVAR' });
+    $('#swNovoBtn').onclick = () => w();
+  };
+  const avisoSW = reg => {   /* versão nova instalada e à espera */
+    const w = reg && reg.waiting; if (!w || !navigator.serviceWorker.controller) return;
+    mostrarNova(() => w.postMessage({ tipo: 'ATIVAR' }));
   };
   let recarregou = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!recarregou && !$('#swNovo').hidden) { recarregou = true; location.reload(); } });
+  const recarregar = () => { if (!recarregou) { recarregou = true; location.reload(); } };
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!$('#swNovo').hidden) recarregar(); });
+  /* o service worker novo pode ativar sozinho (app fechado e reaberto): a versão antiga segue em uso até o toque */
+  navigator.serviceWorker.addEventListener('message', e => {
+    const m = e.data || {};
+    if (m.tipo === 'ATUALIZADO') recarregar();
+    if (m.tipo === 'ESTADO' && m.emUso !== m.nova) mostrarNova(() => { const c = navigator.serviceWorker.controller; if (c) c.postMessage({ tipo: 'ATUALIZAR' }); });
+  });
+  navigator.serviceWorker.startMessages();
+  navigator.serviceWorker.ready.then(() => { const c = navigator.serviceWorker.controller; if (c) c.postMessage({ tipo: 'ESTADO' }); });
   window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js').then(reg => {
     avisoSW(reg);
     reg.addEventListener('updatefound', () => { const n = reg.installing; if (n) n.addEventListener('statechange', () => { if (n.state === 'installed') avisoSW(reg); }); });

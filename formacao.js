@@ -488,7 +488,7 @@ function fmLigar(el) {
    precisa de uma linha aqui (tools/testes/backup.js falha se faltar). Cada validador devolve o valor limpo,
    ou undefined para recusar; `ig(n)` soma itens recusados dentro de uma lista ou objeto. */
 const COPIA_APP = 'sub-tuum', COPIA_FORMATO = 1, COPIA_MAX = 5 * 1024 * 1024;
-const COPIA_LOCAIS = ['imgImaculada', 'ultimaCopia', 'persistPedido'];   /* só deste aparelho: não saem no arquivo nem são tocadas ao restaurar */
+const COPIA_LOCAIS = ['imgImaculada', 'ultimaCopia', 'persistPedido', 'gravurasGuardar'];   /* só deste aparelho: não saem no arquivo nem são tocadas ao restaurar */
 const cpBool = v => typeof v === 'boolean' ? v : undefined;
 const cpTexto = max => v => typeof v === 'string' && v.length <= max ? v : undefined;
 const cpUm = lista => v => lista().includes(v) ? v : undefined;
@@ -682,12 +682,13 @@ function renderPreferencias() {
         <label for="prefVeu"><input type="checkbox" id="prefVeu" ${veu ? 'checked' : ''}><span class="t">Véu de discrição na aba Consciência<span class="sub">Cobre a tela até um toque longo. É só discrição diante de quem olha a tela.</span></span></label>
         <label for="prefVib"><input type="checkbox" id="prefVib" ${vib ? 'checked' : ''}><span class="t">Vibração leve no terço<span class="sub">No iPhone o navegador não permite vibração.</span></span></label></div></div>
     ${lembretesHTML()}
+    ${typeof gravurasHTML === 'function' ? gravurasHTML() : ''}
     <div class="folio stack"><span class="rubrica">Cópia de segurança</span>
       <p class="muted">Os seus dados ficam só neste aparelho. Se limpar os dados do navegador ou trocar de telefone, só uma cópia guardada antes os traz de volta.</p>
       <p class="small">O arquivo não é cifrado e contém as anotações do Caderno: quem o abrir pode lê-las. Guarde-o em lugar reservado.</p>
       <div class="stack" id="prefCopia"></div>
       <input type="file" id="copiaArq" accept=".json,application/json" aria-label="Arquivo da cópia" hidden></div></div>`;
-  ligarCopia(); ligarLembretes();
+  ligarCopia(); ligarLembretes(); if (typeof ligarGravuras === 'function') ligarGravuras();
   $('#prefEstado').addEventListener('change', e => { if (e.target.name === 'estado') store.set('estado', e.target.value); });
   $('#prefTema').addEventListener('click', e => { const b = e.target.closest('button[data-tema]'); if (!b) return; store.set('tema', b.dataset.tema); aplicarTema(b.dataset.tema, true); renderPreferencias(); });
   $('#prefVeu').addEventListener('change', e => store.set('veu', e.target.checked));
