@@ -24,8 +24,8 @@ Memória entre uma execução e outra do comando `salve-regina`. Atualizar no fi
 
 ## Pendente
 - Gravuras que faltam: Santos Inocentes (só achadas com nudez ou com a cena pequena), São Matias, São João Bosco. São Bento (21/3) e Santo Tomás (7/3) ficaram de fora porque a féria da Quaresma quase sempre vence.
-- RM 438b; "N." que ainda resta em Santo Hilarião e Santo Antônio Maria Claret (falta fonte do latim declinado).
-- Exercícios de Santo Inácio; Catecismo Romano.
+- RM 438b. O "N." de Santo Hilarião (Secreta e Pós-comunhão) e de Santo Antônio Maria Claret (Pós-comunhão) fica: procurado duas vezes em todo o Divinum Officium, a forma com acento não existe lá. Só reabrir com missal impresso.
+- Exercícios de Santo Inácio e Catecismo Romano em português: nenhum texto digital em domínio público achado (o Pinamonti, Coimbra, 1726, parece adaptação). Só reabrir com o arquivo de uma edição antiga em mãos.
 - Missa nova: conferir com o Diretório da CNBB os graus de Dulce, Galvão, Roque González, Pedro de Alcântara e Benedito.
 - Conferir num telefone real (iPhone e Android).
 
