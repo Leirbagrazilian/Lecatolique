@@ -15,7 +15,7 @@
 @media (max-width:359px){.bib-ref{font-size:var(--t-lg)}.bib-num{font-size:48px}}
 /* listas de dias: número à esquerda, referências empilhadas */
 .bib-lista{list-style:none;margin:0;padding:0}
-.bib-lista li{display:grid;grid-template-columns:3.2ch 1fr auto;gap:var(--s3);align-items:baseline;padding:var(--s3) 0;border-bottom:var(--bw) solid var(--border)}
+.bib-lista li{display:grid;grid-template-columns:3.8ch 1fr auto;gap:var(--s3);align-items:baseline;padding:var(--s3) 0;border-bottom:var(--bw) solid var(--border)}
 .bib-lista li:last-child{border-bottom:0}
 .bib-d{font-family:var(--f-display);font-weight:600;font-size:var(--t-lg);line-height:1.1;color:var(--text-accent);font-variant-numeric:lining-nums tabular-nums;text-align:right}
 .bib-rs{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:var(--t-sm);line-height:1.35;overflow-wrap:anywhere}

@@ -3,7 +3,7 @@
 /* ---------- Via Sacra: modo Rezar (tela cheia, uma estação por tela) ---------- */
 .viasacra{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:var(--surface-page);color:var(--text);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 .viasacra:focus{outline:none}
-.est-top{flex:0 0 48%;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:var(--s1);padding:env(safe-area-inset-top,0px) var(--gutter) var(--s2)}
+.est-top{flex:0 0 48%;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:var(--s1);padding:max(var(--s2),env(safe-area-inset-top,0px)) var(--gutter) var(--s2)}
 .est-bar{display:flex;align-items:center;gap:var(--s2);min-height:var(--tap);flex:none}
 .est-rot{flex:1;min-width:0;font-size:var(--t-sm);font-weight:500;color:var(--text-accent)}
 .est-lang,.est-x{height:var(--tap);min-width:var(--tap);background:none;border:0;border-radius:var(--radius-control);color:var(--text);font:inherit;cursor:pointer}
