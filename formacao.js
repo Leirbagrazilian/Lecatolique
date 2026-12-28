@@ -527,7 +527,7 @@ const COPIA_CHAVES = {
   'catIni': cpData, 'catRoteiro': cpBool, 'catLang': cpUm(() => ['pt', 'it']),
   'tema': cpUm(() => Object.keys(TEMAS_UI)), 'veu': cpBool, 'vibrar': cpBool,
   'lang': cpUm(() => ['la', 'pt', 'ambos']), 'letra': cpUm(() => [0, 1, 2, 3]), 'clausulas': cpBool, 'rosDica': cpBool, 'medDur': cpUm(() => [10, 15, 20]),
-  'missaLang': cpUm(() => ['la', 'pt', 'ambos']), 'missaModo': cpUm(() => ['completa', 'proprio']), 'missaRub': cpBool, 'tlm': cpTexto(20000),
+  'missaRito': cpUm(() => ['1962', 'nova']), 'missaLang': cpUm(() => ['la', 'pt', 'ambos']), 'missaModo': cpUm(() => ['completa', 'proprio']), 'missaRub': cpBool, 'tlm': cpTexto(20000),
   'consParte': cpUm(() => CONS_PARTES.map(p => p[0])), 'exPart': cpTexto(200),
   'montfortInicio': cpData, 'novJose': cpData, 'ultimaConfissao': cpData,
   'primeirasSextas': cpFeitos(9), 'primeirosSabados': cpFeitos(5),

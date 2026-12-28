@@ -1,0 +1,13 @@
+Arquivo de textos da Missa nova ("Usar meu arquivo"). JSON em UTF-8, até 6 MB.
+
+{ "formato": "stp-missa-nova", "versao": 1, "titulo": "opcional, até 120 letras",
+  "dias":  { "AAAA-MM-DD": { <parte>: { "la": "...", "pt": "..." } } },
+  "fixos": { <parte>: { "la": "...", "pt": "..." } } }
+
+Partes: entrada, atoPenitencial, coleta, leitura1, salmo, leitura2, aclamacao, evangelho,
+oferendas, prefacio, oracaoEucaristica, antifonaComunhao, posComunhao, bencao.
+"la" e "pt": pelo menos um; texto simples (sem HTML), até 20 mil caracteres; \n separa parágrafos.
+Até 1500 datas. "fixos" vale em qualquer dia; a data tem precedência. Outros campos são recusados.
+
+O arquivo fica só no aparelho (IndexedDB). Não o coloque no repositório: os textos oficiais têm
+direitos reservados. Ele não entra na cópia de segurança; guarde o original.

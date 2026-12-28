@@ -1,0 +1,16 @@
+{
+  "formato": "stp-missa-nova",
+  "versao": 1,
+  "titulo": "MODELO com textos inventados (não é oração da Igreja)",
+  "dias": {
+    "2027-01-03": {
+      "entrada": { "pt": "TEXTO FALSO DE EXEMPLO: o girassol de plástico cumprimenta a chaleira." },
+      "coleta": { "la": "Exemplum fictum: non est oratio.", "pt": "TEXTO FALSO DE EXEMPLO: esta não é a oração do dia.\nUm segundo parágrafo, também inventado." },
+      "leitura1": { "pt": "TEXTO FALSO DE EXEMPLO: era uma vez um guarda-chuva amarelo. Isto não é a Bíblia." },
+      "evangelho": { "pt": "TEXTO FALSO DE EXEMPLO: aqui entraria o Evangelho do seu arquivo." }
+    }
+  },
+  "fixos": {
+    "oracaoEucaristica": { "pt": "TEXTO FALSO DE EXEMPLO: lugar reservado para o texto que você tiver." }
+  }
+}

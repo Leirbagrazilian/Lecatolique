@@ -1,0 +1,15 @@
+/* Missa nova (novus.js). Só tokens. */
+.mrito{margin-top:var(--s3)}
+.stack>.seg.mrito,.mcabeca .seg.mrito{width:100%;max-width:420px}
+.nv-ref{font-size:var(--t-lg);margin:0}
+.nv-leituras{margin:0}
+.nv-leituras>div{padding:var(--s2) 0;border-top:var(--bw) solid var(--border)}
+.nv-leituras>div:first-child{border-top:0}
+.nv-leituras dt{color:var(--text-muted);font-size:var(--t-sm)}
+.nv-leituras dd{margin:0;font-size:var(--t-lg);overflow-wrap:anywhere}
+.nv-meu{border-left:2px solid var(--border-strong);padding-left:var(--s3);margin:var(--s3) 0;overflow-wrap:anywhere}
+.nv-de{color:var(--text-muted);font-size:var(--t-sm);margin:0}
+.nv-talvez{margin-block:var(--s3)}
+.nv-fonte{overflow-wrap:anywhere}
+.nv-arquivo h2{margin:0}
+.nv-arquivo #nvMsg:empty{display:none}

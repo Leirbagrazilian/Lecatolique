@@ -787,6 +787,7 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 }
 </style>
 <link rel="stylesheet" href="cartao.css">
+<link rel="stylesheet" href="novus.css">
 <link rel="stylesheet" href="biblia.css">
 </head>
 <body>
@@ -885,6 +886,8 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 </dialog>
 
 <script src="missal.js"></script>
+<script src="novus-dados.js"></script>
+<script src="novus.js"></script>
 <script src="formacao.js"></script>
 <script src="gravuras.js"></script>
 <script src="biblia.js"></script>
@@ -2136,7 +2139,7 @@ function renderHoje() {
       <a class="btn primario" id="agoraBtn" href="${mom[3]}">${mom[4]}</a>
     </section>
     <nav class="atalhos" aria-label="Atalhos de hoje">
-      <a class="atalho" href="#missa">${ICONE.missa}<span><b>Missa de hoje</b><span>Missal de 1962</span></span></a>
+      <a class="atalho" href="#missa">${ICONE.missa}<span><b>Missa de hoje</b><span>${typeof novusEscolhido === 'function' && novusEscolhido() ? 'Missa nova' : 'Missal de 1962'}</span></span></a>
       <a class="atalho" id="atTerco" href="#rosario"${mom[3] === '#rosario/rezar' ? ' hidden' : ''}>${document.querySelector('.bottombar a[href="#rosario"] svg').outerHTML}<span><b>Terço de hoje</b><span>${mist.nome.replace('Mistérios ', '')}</span></span></a>
     </nav>
 
