@@ -60,7 +60,7 @@
     s.textContent = `
 .canto-box{position:relative;min-height:56px;max-width:100%}
 .canto-fig{display:block;width:100%;color:var(--text,inherit)}
-.canto-fig{contain-intrinsic-size:auto 200px}
+.canto-fig{contain-intrinsic-height:auto 200px}   /* só a altura: lembrar a largura alargava a página ao girar o aparelho */
 .canto-fig.longe{content-visibility:auto}   /* só longe da tela: o telefone não recalcula a partitura já desenhada; perto, o desenho é o de sempre */
 .canto-fig svg use{fill:var(--text,currentColor)}
 .canto-fig .DoClef use,.canto-fig .FaClef use{fill:var(--text-accent,#8B1E24)}
@@ -70,10 +70,10 @@
 .canto-nota{font-size:var(--t-sm,14px);color:var(--text-muted,inherit);margin:var(--s2,8px) 0 0}
 .canto-cred{font-size:var(--t-sm,14px);color:var(--text-muted,inherit);margin:var(--s3,12px) 0 0;line-height:1.45}
 .canto-cred a{overflow-wrap:anywhere}
-.canto-pagina .canto-lista{display:grid;align-items:start;gap:var(--s4,16px);margin:0;padding:0;list-style:none}
+.canto-pagina .canto-lista{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:var(--s4,16px);margin:0;padding:0;list-style:none}
 .canto-pag-t{display:flex;flex-direction:column;gap:2px;margin:0 0 var(--s3,12px)}
 .canto-pag-t .canto-q{font-size:var(--t-sm,14px);color:var(--text-muted,inherit)}
-@media (min-width:768px){.canto-pagina .canto-lista{grid-template-columns:1fr 1fr}.canto-pagina .canto-lista>.larga{grid-column:1/-1}}
+@media (min-width:768px){.canto-pagina .canto-lista{grid-template-columns:repeat(2,minmax(0,1fr))}.canto-pagina .canto-lista>.larga{grid-column:1/-1}}
 `;
     document.head.appendChild(s);
   }
@@ -94,6 +94,11 @@ const TAMANHO = w => (w < 360 ? 18.4 : 20), ESCALA_NOTAS = 1.2, MARGEM = 18, REC
   const respiro = () => new Promise(r => { let feito = false; const ir = () => { if (!feito) { feito = true; r(); } };
     requestAnimationFrame(() => setTimeout(ir, 0)); setTimeout(ir, 100); });   /* deixa a tela pintar e responder ao toque */
   let fila = Promise.resolve();
+  function regrasNaPagina(regras) {
+    let folha = document.getElementById('canto-svg-css');
+    if (!folha) { folha = document.createElement('style'); folha.id = 'canto-svg-css'; document.head.appendChild(folha); }
+    if (folha.textContent !== regras) folha.textContent = regras;
+  }
   function desenhar(box) {
     if (!box._peca || box._naFila) return;
     box._naFila = true;
@@ -103,7 +108,7 @@ const TAMANHO = w => (w < 360 ? 18.4 : 20), ESCALA_NOTAS = 1.2, MARGEM = 18, REC
     const peca = box._peca, fig = box.querySelector('.canto-fig'), largura = Math.floor(fig.clientWidth);
     if (largura < 120) return;   /* fechado ou ainda sem caixa */
     const cor = cores(fig), chave = largura + '|' + cor.tinta + '|' + cor.rubrica;
-    if (box._chave === chave) return;
+    if (box._chave === chave) { regrasNaPagina(box._regras); return; }   /* outra partitura, de outra largura, pode ter trocado a folha */
     const velho = () => !box.isConnected;
     try {
       let feito = prontos.get(peca.id + '|' + chave);
@@ -132,6 +137,7 @@ const TAMANHO = w => (w < 360 ? 18.4 : 20), ESCALA_NOTAS = 1.2, MARGEM = 18, REC
         await respiro(); if (velho()) return;
         const svg = score.createSvg(ctxt);
         feito = { svg: typeof svg === 'string' ? svg : '', n: box._id || 0 };
+        if (prontos.size > 40) prontos.clear();   /* girar e trocar de tema muitas vezes não enche a memória */
         prontos.set(peca.id + '|' + chave, feito);
         await respiro(); if (velho()) return;
       }
@@ -150,9 +156,7 @@ const TAMANHO = w => (w < 360 ? 18.4 : 20), ESCALA_NOTAS = 1.2, MARGEM = 18, REC
       el.setAttribute('aria-hidden', 'true'); el.setAttribute('focusable', 'false');
       /* cada desenho traz um <style> que vale para a página inteira: ao entrar, obrigava o telefone a recalcular todas as partituras. Fica um só, no <head>, trocado apenas se mudar */
       const regras = Array.from(el.querySelectorAll('style'), x => { x.remove(); return x.textContent; }).join('\n');
-      let folha = document.getElementById('canto-svg-css');
-      if (!folha) { folha = document.createElement('style'); folha.id = 'canto-svg-css'; document.head.appendChild(folha); }
-      if (folha.textContent !== regras) folha.textContent = regras;
+      box._regras = regras; regrasNaPagina(regras);
       /* as linhas entram escondidas e aparecem uma por quadro; o quadro (viewBox) já tem a altura final, a página não pula */
       const linhas = Array.from(el.querySelectorAll('.chantLine'), l => { const antes = l.getAttribute('style'); l.style.display = 'none'; return [l, antes]; });
       box._chave = null;

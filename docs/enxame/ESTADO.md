@@ -10,6 +10,7 @@ Memória entre uma execução e outra do comando `salve-regina`. Atualizar no fi
 - **stp-v39:** 22 gravuras de santos (Dürer) em 28 datas; São José, Santa Ana e São Joaquim deixam de mostrar a Assunção.
 - **stp-v40:** latim do modo Rezar sem "v" no lugar de "u" (erro do stp-v37 ao stp-v39); intenção por dezena; ladainha em gravuras guarda o lugar; Coroa das Sete Dores (Lisboa, 1858); foco no título ao trocar de aba.
 - **stp-v41:** gravuras antigas (acervo aberto do Met) para mais onze festas: Sagrado Coração, Marcos, Lucas, Mateus, André, Tiago, Inácio, Teresa, Agostinho, Domingos e Antônio.
+- **stp-v42:** partituras desenhadas uma de cada vez, só perto da tela: em celular lento (CPU 4x), entrar trava 0,12 s em vez de 0,54 s, girar 0 em vez de 0,62 s. A página de partituras já não alarga ao girar.
 
 ## Recusado (não propor de novo)
 - Áudio do terço; notificação com o app fechado (exige servidor); login; versão para computador; sequências e contagem de dias perdidos; regras de jejum da CNBB; conteúdo da RCC.
@@ -25,11 +26,11 @@ Memória entre uma execução e outra do comando `salve-regina`. Atualizar no fi
 - Gravuras que faltam: Santos Inocentes (só achadas com nudez ou com a cena pequena), São Matias, São João Bosco. São Bento (21/3) e Santo Tomás (7/3) ficaram de fora porque a féria da Quaresma quase sempre vence.
 - RM 438b; "N." que ainda resta em Santo Hilarião e Santo Antônio Maria Claret (falta fonte do latim declinado).
 - Exercícios de Santo Inácio; Catecismo Romano.
-- Partituras pesadas em celular lento.
 - Missa nova: conferir com o Diretório da CNBB os graus de Dulce, Galvão, Roque González, Pedro de Alcântara e Benedito.
 - Conferir num telefone real (iPhone e Android).
 
 ## Lições
+- `content-visibility` com `contain-intrinsic-size` lembra também a largura: usar só `contain-intrinsic-height`, e testar girar **depois de rolar a página inteira**.
 - Olhar o latim na tela, letra por letra, sempre que marcar `lang="la"`: a fonte muda o desenho e nenhum teste de texto percebe.
 - Cada subagente geral começava com cerca de 93 mil tokens, 48% de toda a entrada. O guia foi dividido em `docs/guia/` e há o agente `pesquisa`: medir se caiu.
 - O limite de uso de 5 horas para os agentes sem religar: soltar em levas e pedir relatório gravado aos poucos.
