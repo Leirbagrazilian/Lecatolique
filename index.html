@@ -1161,6 +1161,19 @@ const ORACOES = {
   subtuum: { t: 'Sub tuum praesidium',
     la: 'Sub tuum praesidium confugimus, sancta Dei Genetrix; nostras deprecationes ne despicias in necessitatibus; sed a periculis cunctis libera nos semper, Virgo gloriosa et benedicta.',
     pt: 'À vossa proteção recorremos, santa Mãe de Deus; não desprezeis as nossas súplicas em nossas necessidades, mas livrai-nos sempre de todos os perigos, ó Virgem gloriosa e bendita.' },
+  /* Manhã e noite segundo o Catecismo Maior de São Pio X (data/catecismo.json, n. 974, 984 e 985). */
+  adoracao: { t: 'Ato de adoração',
+    pt: 'Adoro-vos, meu Deus, e amo-vos de todo o coração; agradeço-vos por me haverdes criado, feito cristão e conservado nesta noite; ofereço-vos todas as minhas ações, e peço-vos que me preserveis neste dia do pecado e me livreis de todo o mal. Assim seja.' },
+  /* Os três atos são os mesmos de data/oracoes.json (preparação para a Missa); tools/testes/oracoes.js confere. */
+  fe: { t: 'Ato de fé', pt: 'Meu Deus, eu creio firmemente em tudo o que revelastes e a Santa Igreja nos ensina, porque sois a própria Verdade, que não pode enganar-se nem enganar-nos.' },
+  esperanca: { t: 'Ato de esperança', pt: 'Meu Deus, espero de vossa bondade, pelos méritos de Jesus Cristo, a vida eterna e as graças necessárias para alcançá-la, porque sois infinitamente bom, poderoso e fiel às vossas promessas.' },
+  caridade: { t: 'Ato de caridade', pt: 'Meu Deus, eu vos amo sobre todas as coisas, de todo o meu coração, porque sois infinitamente bom e digno de ser amado; e amo o meu próximo como a mim mesmo, por amor de vós.' },
+  /* Latim: la.wikisource.org, "Angele Dei". Português: a fórmula tradicional no Brasil. */
+  anjo: { t: 'Santo Anjo da Guarda',
+    la: 'Ángele Dei, qui custos es mei, me, tibi commíssum pietáte supérna, illúmina, custódi, rege et gubérna. Amen.',
+    pt: 'Santo Anjo do Senhor, meu zeloso guardador, se a ti me confiou a piedade divina, sempre me rege, me guarda, me governa e me ilumina. Amém.' },
+  adormecer: { t: 'Antes de adormecer',
+    pt: 'Senhor e Deus meu, eu vos dou todo o meu coração; Santíssima Trindade, dai-me graça de bem viver e de bem morrer; Jesus, José e Maria, eu vos recomendo a minha alma.' },
   oferecimento: { t: 'Oferecimento do dia',
     pt: 'Divino Coração de Jesus, eu vos ofereço, pelo Coração Imaculado de Maria, as orações, obras e sofrimentos deste dia, em reparação das ofensas que vos são feitas e por todas as intenções pelas quais vos imolais continuamente sobre o altar. Amém.' },
   comunhao: { t: 'Comunhão espiritual (Santo Afonso de Ligório)',
@@ -1311,11 +1324,13 @@ const FESTAS_MARIANAS = [
   ['05-31','Realeza de Maria'],['07-02','Visitação'],['08-15','Assunção'],['09-08','Natividade de Nossa Senhora'],
   ['10-07','Nossa Senhora do Rosário'],['11-21','Apresentação de Nossa Senhora']
 ];
+/* Conferido com o Tratado da Verdadeira Devoção (edições de 1896, archive.org cihm_06362, e 1904, treatiseontruede00grig): três semanas;
+   nos doze dias o livro não fixa orações, elas vêm do costume dos manuais. */
 const MONTFORT_FASES = [
-  [1, 12, 'Desapego do espírito do mundo', 'Doze dias preliminares: rezar o Veni Creator, a Ave Maris Stella e o Magnificat; examinar o que no mundo prende a alma.'],
-  [13, 19, 'Conhecimento de si mesmo', 'Primeira semana: ladainha do Espírito Santo, ladainha de Nossa Senhora; pedir luz sobre os próprios pecados e misérias.'],
-  [20, 26, 'Conhecimento da Santíssima Virgem', 'Segunda semana: ladainha de Nossa Senhora e terço; meditar as virtudes e a missão de Maria.'],
-  [27, 33, 'Conhecimento de Jesus Cristo', 'Terceira semana: ladainha do Santíssimo Nome de Jesus, Ave Maris Stella; meditar a vida e a Paixão do Senhor.']
+  [1, 12, 'Desapego do espírito do mundo', 'Doze dias para esvaziar-se do espírito do mundo, contrário ao de Jesus Cristo. O Tratado não fixa orações; é costume rezar o Veni Creator, a Ave, maris stella e o Magnificat.'],
+  [13, 19, 'Conhecimento de si mesmo', 'Primeira semana: pedir o conhecimento de si e a contrição dos pecados. Todos os dias, a Ave, maris stella e a ladainha do Espírito Santo ou a de Nossa Senhora.'],
+  [20, 26, 'Conhecimento da Santíssima Virgem', 'Segunda semana: pedir ao Espírito Santo o conhecimento de Maria. Todos os dias, a ladainha do Espírito Santo, a Ave, maris stella e o Rosário, ou ao menos o terço.'],
+  [27, 33, 'Conhecimento de Jesus Cristo', 'Terceira semana: "Senhor, que eu vos conheça!" Todos os dias, a ladainha do Espírito Santo, a Ave, maris stella e a ladainha do Santíssimo Nome de Jesus.']
 ];
 
 /* === 2. DATAS ======================================================== */
@@ -2738,6 +2753,7 @@ function completasHTML(d, lang) {
 const JACULATORIAS = ['Jesus, Maria, José.', 'Ó Maria concebida sem pecado, rogai por nós que recorremos a vós.', 'Sagrado Coração de Jesus, eu confio em vós.', 'Meu Jesus, misericórdia.',
   'Doce Coração de Maria, sede a minha salvação.', 'Jesus, manso e humilde de coração, fazei o meu coração semelhante ao vosso.', 'Meu Deus e meu tudo.', 'São José, rogai por nós.',
   'São Miguel Arcanjo, defendei-nos no combate.', 'Anjo da minha guarda, rogai por mim.'];
+const marianasHTML = (d, lang) => d.marianas.map(m => detHTML('mar-' + m.id, m.t, parHTML(m.rows, lang))).join('');
 function oracoesExtraHTML(d, lang) {
   const lits = d.ladainhas.map(l => detHTML('lit-' + l.id, l.t, parHTML(l.rows, lang))).join('');
   const mesa = d.mesa.map(m => `<h3 class="par-h">${esc(m.t)}</h3>${parHTML(m.rows, lang)}`).join('');
@@ -2754,21 +2770,25 @@ function renderOracoes() {
   if (novArg[0] === 'canto' && typeof cantoPagina === 'function') return cantoPagina($('#v-oracoes'));   /* #oracoes/canto: partituras (canto.js) */
   const L = diaLiturgico(HOJE()), pascal = L.tempo.id === 'pascoa' || L.tempo.id === 'pentecostes';
   const sep = '<div class="fio" aria-hidden="true"><span>✠</span></div>';
+  /* Catecismo de São Pio X, n. 974 e 984: as mesmas orações pela manhã e à noite */
+  const comuns = v => detHTML('cat-' + v, 'Pai-Nosso, Ave-Maria e Credo', '<div class="stack-lg">' + ['pai', 'ave', 'credo'].map(k => oracaoHTML(k)).join(sep) + '</div>') + detHTML('atos-' + v, 'Atos de fé, esperança e caridade', '<div class="stack-lg">' + ['fe', 'esperanca', 'caridade'].map(k => oracaoHTML(k)).join(sep) + '</div>');
   $('#v-oracoes').innerHTML = `
   <div class="stack-lg">
     <div class="stack"><span class="rubrica">Orações</span><h1>O ritmo do dia</h1>
       <nav class="saltos" id="orSaltos" aria-label="Ir para">${[['manha', 'Manhã'], ['angelus', pascal ? 'Regina Caeli' : 'Angelus'], ['noite', 'Noite'], ['completas', 'Completas'], ['ladainhas', 'Ladainhas'], ['mesa', 'Bênção da mesa'], ['jaculatorias', 'Jaculatórias']].map(([v, l]) => `<button type="button" data-ir="${v}">${l}</button>`).join('')}</nav>
       ${segLang('langOr')}<a class="alvo" href="#oracoes/canto">Partituras do canto gregoriano ›</a></div>
-    <div class="folio stack-lg" id="or-manha"><span class="rubrica">Manhã</span>${oracaoHTML('sinal')}${sep}${oracaoHTML('oferecimento')}${sep}${oracaoHTML('subtuum')}</div>
+    <div class="folio stack-lg" id="or-manha"><span class="rubrica">Manhã</span>${oracaoHTML('sinal')}${sep}${oracaoHTML('adoracao')}${sep}${oracaoHTML('anjo')}${sep}${oracaoHTML('oferecimento')}${sep}${oracaoHTML('subtuum')}
+      <div>${comuns('manha')}</div></div>
     <div class="folio stack-lg" id="or-angelus"><span class="rubrica">6h, 12h e 18h</span>${oracaoHTML(pascal ? 'reginacaeli' : 'angelus')}
       <p class="small muted">${pascal ? 'No Tempo Pascal reza-se o Regina Caeli em lugar do Angelus.' : 'Do domingo da Páscoa até o sábado depois de Pentecostes, reza-se o Regina Caeli.'}</p></div>
     <div class="folio stack larga" id="or-noite">
       <span class="rubrica">Noite: exame de consciência</span>
       <div class="links small"><a href="#consciencia" id="exCompleto">Exame completo</a></div>
-      ${EXAME.map(([t, qs]) => `<div><h3>${esc(t)}</h3><ul style="margin:4px 0 0;padding-left:20px">${qs.map(q => `<li>${esc(q)}</li>`).join('')}</ul></div>`).join('')}
-      ${sep}${oracaoHTML('contricao')}${sep}${oracaoHTML('inmanus')}
+      <p>Ponha-se na presença de Deus, agradeça o dia, peça luz e recorde com calma o que fez, disse, pensou e deixou de fazer. Depois peça perdão.</p>
+      <div>${detHTML('exame-noite', 'Perguntas para ajudar', EXAME.map(([t, qs]) => `<h3 class="par-h">${esc(t)}</h3><ul style="margin:4px 0 0;padding-left:20px">${qs.map(q => `<li>${esc(q)}</li>`).join('')}</ul>`).join(''))}${comuns('noite')}</div>
+      ${sep}${oracaoHTML('contricao')}${sep}${oracaoHTML('adormecer')}${sep}${oracaoHTML('inmanus')}
     </div>
-    <div class="folio stack-lg"><span class="rubrica">Marianas</span>${oracaoHTML('salve')}</div>
+    <div class="folio stack-lg"><span class="rubrica">Marianas</span>${oracaoHTML('salve')}<div id="orMarianas"></div></div>
     <div class="folio stack-lg"><span class="rubrica">Pelos defuntos e pelos sacerdotes</span>${oracaoHTML('requiem')}${sep}${oracaoHTML('sacerdotes')}</div>
     <div class="folio stack larga" id="or-jaculatorias"><span class="rubrica">Jaculatórias</span><p class="small muted">Orações curtas, para repetir ao longo do dia.</p>
       <ul class="jac">${JACULATORIAS.map(j => `<li>${esc(j)}</li>`).join('')}</ul></div>
@@ -2778,13 +2798,13 @@ function renderOracoes() {
   </div>`;
   $('#exCompleto').addEventListener('click', () => store.set('consParte', 'exame'));
   ligarLang('langOr', renderOracoes);
-  const extra = $('#oraExtra'); ligarDetalhes(extra);
+  const extra = $('#oraExtra'); ligarDetalhes(extra.parentElement);
   /* #oracoes/<parte> (botão do Hoje) e os atalhos do topo: as partes de baixo só existem depois de carregar oracoes.json */
   const alvo = novArg[0]; let pend = null;
   const ir = v => { const d = document.querySelector('#or-' + v + ' details'); if (d && v !== 'ladainhas') d.open = true; if ($('#or-' + v)) irPara('or-' + v); else { pend = v; irPara('oraExtra'); } };
   $('#orSaltos').addEventListener('click', e => { const b = e.target.closest('button[data-ir]'); if (b) ir(b.dataset.ir); });
   if (alvo) { novArg = []; history.replaceState(null, '', '#oracoes'); if (/^(manha|angelus|noite|completas|ladainhas|mesa|jaculatorias)$/.test(alvo)) requestAnimationFrame(() => ir(alvo)); }
-  carregarOracoes().then(d => { if (extra.isConnected) { extra.innerHTML = oracoesExtraHTML(d, LANG); if (pend) { const v = pend; pend = null; ir(v); } } })
+  carregarOracoes().then(d => { if (extra.isConnected) { extra.innerHTML = oracoesExtraHTML(d, LANG); $('#orMarianas').innerHTML = marianasHTML(d, LANG); if (pend) { const v = pend; pend = null; ir(v); } } })
     .catch(() => { if (extra.isConnected) extra.innerHTML = '<p class="small muted">Não foi possível carregar essas orações. Abra o app uma vez com internet para guardá-las no aparelho.</p>'; });
 }
 
@@ -2817,7 +2837,7 @@ function renderDevocoes() {
   $('#v-devocoes').innerHTML = `
   <div class="stack-lg">
     <div class="stack"><span class="rubrica">Devoções</span><h1>Totus tuus</h1></div>
-    <div class="folio principal stack"><span class="rubrica">Consagração a Nossa Senhora (São Luís de Montfort)</span>${montHTML}</div>
+    <div class="folio principal stack"><span class="rubrica">Consagração a Nossa Senhora (São Luís de Montfort)</span>${montHTML}<div id="montOr"></div></div>
     <div class="grid2">
       <div class="folio stack"><span class="rubrica">Nove primeiras sextas-feiras</span>
         <p class="small">Comungar em reparação ao Sagrado Coração na primeira sexta de nove meses seguidos.</p>
@@ -2841,6 +2861,11 @@ function renderDevocoes() {
         <li><span>Rezar todos os dias pelos sacerdotes, a começar pelo seu pároco.</span></li>
       </ul></div>
   </div>`;
+  /* Orações da preparação e o ato de consagração (data/oracoes.json); no dia da consagração o ato já vem aberto */
+  const mo = $('#montOr'), nMont = inicio ? diff(fromIso(inicio), hoje) + 1 : 0;
+  ligarDetalhes(mo);
+  if (nMont === 34) DET_ABERTOS.add('mont-ato'); else DET_ABERTOS.delete('mont-ato');
+  carregarOracoes().then(d => { if (mo.isConnected) mo.innerHTML = (nMont >= 1 && nMont <= 33 ? marianasHTML(d, LANG) : '') + detHTML('mont-ato', d.montfort.t, parHTML(d.montfort.rows, LANG)); }).catch(() => {});
   const ops = $('#mOps'); if (ops) ops.addEventListener('click', e => { const b = e.target.closest('button[data-ini]'); if (!b) return; store.set('montfortInicio', b.dataset.ini); renderDevocoes(); });
   const rs = $('#mReset'); if (rs) rs.addEventListener('click', () => { store.set('montfortInicio', ''); renderDevocoes(); });
   const toggle = (key, id) => $('#' + id).addEventListener('click', e => {
@@ -3008,6 +3033,7 @@ const EX_GERAL = [
     'Duvidei voluntariamente da fé, ou pus a fé em perigo com leituras e conversas?',
     'Recorri a superstição, horóscopo, cartomancia ou espiritismo?',
     'Recebi a Comunhão em pecado mortal?',
+    'Calei de propósito, na confissão, algum pecado que eu sabia ser grave?',
     'Desesperei da misericórdia de Deus, ou abusei dela pecando porque "depois me confesso"?']],
   ['2º — Não tomar o santo nome de Deus em vão', [
     'Usei o nome de Deus, de Nossa Senhora ou dos Santos sem respeito?',
@@ -3024,6 +3050,7 @@ const EX_GERAL = [
   ['5º — Não matar', [
     'Guardei ódio, rancor ou desejo de vingança? Recusei perdoar?',
     'Feri alguém com palavras, brigas ou desprezo?',
+    'Procurei um aborto, ou aconselhei, ajudei ou paguei para que se fizesse?',
     'Pus em risco a minha saúde ou a dos outros (bebida, drogas, imprudência)?',
     'Dei mau exemplo ou levei alguém a pecar?']],
   ['6º e 9º — Castidade (não pecar contra a castidade; não desejar a mulher nem o marido do próximo)', [
@@ -3043,6 +3070,7 @@ const EX_GERAL = [
   ['Preceitos da Igreja', [
     'Deixei de jejuar ou de me abster nos dias mandados?',
     'Passei mais de um ano sem me confessar? Deixei de comungar no tempo pascal?',
+    'Deixei, por culpa minha, de cumprir a penitência dada na confissão?',
     'Deixei de ajudar as necessidades da Igreja, segundo as minhas possibilidades?']],
   ['Pecados capitais (para o exame mais profundo)', [
     ['Soberba:', 'vaidade, desejo de aparecer, desprezo pelos outros, não aceitar correção.'],
@@ -3053,6 +3081,7 @@ const EX_GERAL = [
     ['Inveja:', 'tristeza pelo bem alheio.'],
     ['Preguiça:', 'negligência nos deveres e na vida espiritual.']]]
 ];
+const EX_GERAL_NOTA = 'O que se esqueceu sem culpa não invalida a confissão: acusa-se na próxima (Catecismo de São Pio X, n. 753 e 754 no app). O que já foi bem confessado não precisa ser repetido. Na dúvida, fale com o confessor com simplicidade.';
 const EX_NAMORO_ABERTURA = 'O namoro cristão é um tempo de conhecer-se em vista do matrimônio, na castidade, na oração e no respeito. Este exame não substitui o conselho do confessor.';
 const EX_NAMORO = [
   'Vivo o namoro com o propósito sério de discernir o matrimônio, ou só pelo prazer da companhia?',
@@ -3139,7 +3168,7 @@ function exameHTML() {
   let corpo;
   if (exTipo === 'particular') corpo = exParticularHTML();
   else {
-    if (exTipo === 'geral') corpo = `<div class="folio stack">${oracaoTexto('Oração antes do exame', EX_ORACAO)}</div>` + EX_GERAL.map(([t, qs], i) => exGrupo('g' + i, t, qs)).join('');
+    if (exTipo === 'geral') corpo = `<div class="folio stack">${oracaoTexto('Oração antes do exame', EX_ORACAO)}</div>` + EX_GERAL.map(([t, qs], i) => exGrupo('g' + i, t, qs)).join('') + `<p class="small muted">${esc(EX_GERAL_NOTA)}</p>`;
     else if (exTipo === 'namoro') corpo = `<p class="muted">${esc(EX_NAMORO_ABERTURA)}</p>` + exGrupo('n', '', EX_NAMORO);
     else if (exTipo === 'casado') corpo = `<p class="muted">${esc(EX_CASADO_ABERTURA)}</p>` + exGrupo('c', '', EX_CASADO);
     else if (exTipo === 'discernimento') corpo = `<p class="muted">${esc(EX_DISC_ABERTURA)}</p>` + exGrupo('d', '', EX_DISC) + `<p class="muted">${esc(EX_DISC_NOTA)}</p>`;
