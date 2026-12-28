@@ -149,7 +149,7 @@ HTML + CSS + JavaScript puro, sem bibliotecas, já como **PWA** instalável:
 - `pregacoes.js` — Pregações (`pregacoesHTML`, `pregDoDia(d)`, `pregConvite(el, d, minimo)` usado no Hoje e na Missa) e lembretes `.ics` (`lembretesICS(quais, hoje)`, `entregarArquivo`, também usado pela cópia de segurança).
 - `data/pregacoes.json` — 85 **resumos redigidos para o app** (48 publicados pela FSSPX no Brasil, muitos deles de santos e papas; 37 da FSSP), com autor, data e link. Nunca copiar o texto das páginas: o repositório é público. Campos e chaves de data no cabeçalho de `pregacoes.js`. Fato, nome ou data nova só depois de conferir na página.
 - `data/catecismo.json` — Catecismo Maior de São Pio X: `{n, parte, capitolo, sezione, domanda, risposta}` (italiano) e, quando traduzido, `{parte_pt, capitulo_pt, secao_pt, pergunta, resposta}`. Cabe no pré-cache do service worker (menos de 1,5 MB).
-- `cartao.js` + `cartao.css` — carregados **depois** do script principal. (1) **Cartão do dia** (botão "Cartão do dia" no Hoje, entre os atalhos e os avisos; e "Cartão para compartilhar" em cada mistério da lista do Rosário): figura 1080x1350 em canvas, santinho de missal (pano da cor litúrgica com trama, folha de papel com moldura de rubrica e ouro, painel de pano com raios, gravura em tom único sobre passe-partout, título em Cormorant, crédito, "Sub tuum praesidium" no pé; sem gravura, o emblema da Imaculada). `desenhar(spec)` espera as fontes hospedadas (`document.fonts.load` com o texto) antes de desenhar; `cartaoDesenhar(dt)` e `cartaoMisterioDesenhar(set, m)` ficam em `window` para testes. **Nada pessoal entra no cartão**: o trecho do cartão não lê `store` (tools/testes/letra.js confere). Prévia em `<dialog class="sheet">`, depois `entregarArquivo` (navigator.share com arquivo se `canShare`, senão download). (2) **Tamanho do texto**: `store` `letra` (0 a 3, padrão 0), controle A−/A+ em Preferências e na folha Opções da Missa; `data-letra` no `<html>` vem do `<head>` antes da primeira pintura; o CSS multiplica `--t-xs…--t-xl` por `--ls` só em Missa, Orações, Novenas, Rosário, Formação e no modo Rezar (os controles, barras e folhas repõem os valores de `:root`, literais que o teste confere; nenhum passo diminui o texto). (3) **Armazenamento**: `navigator.storage.persist()` pedido uma vez (`persistPedido`, só do aparelho, em `COPIA_LOCAIS`) depois da primeira gravação de algo do usuário (`store.set` embrulhado; ver `GRAVA_ALGO`); em Preferências, uma frase com o estado, ao lado da cópia de segurança. Os blocos entram nas telas por um `MutationObserver` em `<main>` (`injetar`, idempotente): **não há ganchos em `index.html` além do `<link>`, do script do `<head>` e do `<script>`**.
+- `cartao.js` + `cartao.css` — carregados **depois** do script principal. (1) **Cartão do dia** (botão "Cartão do dia" no pé do Hoje, antes do crédito da gravura; e "Cartão para compartilhar" em cada mistério da lista do Rosário): figura 1080x1350 em canvas, santinho de missal (pano da cor litúrgica com trama, folha de papel com moldura de rubrica e ouro, painel de pano com raios, gravura em tom único sobre passe-partout, título em Cormorant, crédito, "Sub tuum praesidium" no pé; sem gravura, o emblema da Imaculada). `desenhar(spec)` espera as fontes hospedadas (`document.fonts.load` com o texto) antes de desenhar; `cartaoDesenhar(dt)` e `cartaoMisterioDesenhar(set, m)` ficam em `window` para testes. **Nada pessoal entra no cartão**: o trecho do cartão não lê `store` (tools/testes/letra.js confere). Prévia em `<dialog class="sheet">`, depois `entregarArquivo` (navigator.share com arquivo se `canShare`, senão download). (2) **Tamanho do texto**: `store` `letra` (0 a 3, padrão 0), controle A−/A+ em Preferências e na folha Opções da Missa; `data-letra` no `<html>` vem do `<head>` antes da primeira pintura; o CSS multiplica `--t-xs…--t-xl` por `--ls` só em Missa, Orações, Novenas, Rosário, Formação e no modo Rezar (os controles, barras e folhas repõem os valores de `:root`, literais que o teste confere; nenhum passo diminui o texto). (3) **Armazenamento**: `navigator.storage.persist()` pedido uma vez (`persistPedido`, só do aparelho, em `COPIA_LOCAIS`) depois da primeira gravação de algo do usuário (`store.set` embrulhado; ver `GRAVA_ALGO`); em Preferências, uma frase com o estado, ao lado da cópia de segurança. Os blocos entram nas telas por um `MutationObserver` em `<main>` (`injetar`, idempotente): **não há ganchos em `index.html` além do `<link>`, do script do `<head>` e do `<script>`**.
 - `fonts/` — fontes **hospedadas** (nada de Google Fonts): EB Garamond (normal 400–500 e itálico 400) e Cormorant Garamond (500–600), fontes variáveis em woff2, só latim e latim estendido (`unicode-range`), `font-display: swap`; licenças SIL OFL em `OFL-*.txt`. Os `@font-face` ficam no começo do `<style>` do `index.html` e os 6 arquivos (~300 KB) estão no precache. Não voltar a usar CDN de fontes.
 - `icons/` — `icon.svg` (fonte) e PNGs 180/192/512 + maskable 512, gerados a partir do SVG.
   `icons/atalho-*.svg|png` (missa, rosario, oracoes, calendario): ícones de traço dos `shortcuts` do `manifest.json` (Missa de hoje `#missa`, Rezar o terço `#rosario/rezar`, Orações, Calendário; abrem direto de uma partida a frio). `img/instalar/*.jpg`: capturas do `screenshots` do manifesto (estreitas 780x1688 e largas 1180x820; fora do precache de propósito).
@@ -201,7 +201,7 @@ Ao trocar de seção, a página volta ao topo; **exceção:** a Missa volta ao t
 
 ### Estrutura do script (procure pelos cabeçalhos `/* === ... === */`)
 
-1. `DADOS` — `SANTORAL` (texto `MM-DD|nome|classe|cor|L`), `MISTERIOS`, `ORACOES`, `TEMAS`, `PENITENCIAS`, `EXAME`.
+1. `DADOS` — `SANTORAL` (texto `MM-DD|nome|classe|cor|L`), `MISTERIOS`, `ORACOES`, `TEMAS`, `PENITENCIAS`. (As perguntas do exame ficam só em Consciência.)
 2. `DATAS` — `pascoa(ano)`, `advento1(ano)`, `datas(ano)` (todas as datas móveis, Têmporas, vigílias).
 3. `MOTOR LITÚRGICO` — `tempo(d)`, `nomeDomingo`, `nomeFeria`, `diaLiturgico(d)` com precedência simplificada.
 4. `JEJUM` — `jejumTradicional(d)` (a única regra; `jejumAtual` foi removida).
@@ -288,11 +288,33 @@ Partituras em notação quadrada, só para os olhos (**sem áudio**). Fica em ar
 
 ### 3.4 Visual da stp-v35 (vale sobre o que a seção 1 diz do topo do Hoje)
 
-- **Topo do Hoje:** a gravura inteira em **moldura** sobre o pano do dia, sem `multiply`, degradê nem texto sobre o desenho (`TOPO_HOJE`: `'moldura'` ou `'sangrada'`). `ajustarTopo()` encolhe a gravura nos dias de nome longo, para o botão da oração caber em 390x844. O topo do Rosário segue sangrado.
+- **Topo do Hoje:** a gravura inteira em **moldura** sobre o pano do dia, sem `multiply`, degradê nem texto sobre o desenho (`TOPO_HOJE`: `'moldura'` ou `'sangrada'`). `ajustarTopo()` encolhe a gravura nos dias de nome longo, para o botão da oração caber em 390x844. O topo do Rosário e o do Jejum também são em moldura.
 - **Rezar** abre com a Coroação (`glorioso-5`); sem gravura, o emblema, com `--gold-mat`. **Missa:** a Crucifixão de Dürer (`doloroso-5`) antes do Cânon.
 - **Aberturas** (`aberturaHTML`): vinhetas de traço originais em Orações, Formação, Bíblia e Devoções. **Via Sacra:** folha de estampas. **Riscado** só em tarefa feita. Em Devoções, a Via Sacra vem primeiro.
 - **Rezar a ladainha** (`ladainha.js`, `ladainha.css`, `img/ladainha/00..56.jpg`): as 56 gravuras dos irmãos Klauber (1758, domínio público, https://archive.org/details/wotb_8129823), uma por invocação (`LAD_MAPA`); cinco invocações que o livro não traz usam o frontispício. `img/tempos/imaculada.jpg` é a prancha *Mater inviolata* da mesma série; a legenda diz o título real.
 - Gravura nova ou trocada: `node tools/gravuras/montar.js` (refaz `data/gravuras.json`) e aumentar `VERSAO`.
+
+### 3.5 Bênção das velas e comemorações
+
+- **Ritos antes da Missa** (`Prelude`; `RITO_ANTES` em `missal.js`): velas (2/2), cinzas e ramos, com título, Índice e tradução de apoio. Uma rubrica avisa que as orações ao pé do altar se omitem; não se escondem, porque a Missa sem a bênção as conserva.
+- **Comemorações** (2ª e 3ª oração): `comemoracoes()` em `missal.js` e `data/missal/comemoracoes.json` (no precache), pelas rubricas de 1960 (RG 106 a 114, RM 442). Gerado por `tools/missal/gerar_comemoracoes.py`, depois de `gerar_missal.py` e `compilar_traducao.py`; português em `traducao/linhas/comemoracoes.tsv`, nomes em `traducao/comemoracoes-nomes.tsv`. Em 25/4 em domingo, as Ladainhas Maiores tomam o lugar de São Marcos.
+- Não feito: RM 438b (trocar a oração quando as duas são quase iguais) e o "N." no lugar do nome do santo em 89 Missas do Comum.
+- Testes: `velas.js`, `comemoracoes.js`.
+
+### 3.6 Missa nova (`novus.js`, `novus.css`, `novus-dados.js`)
+
+- Seletor "Missal de 1962 | Missa nova" no topo da Missa; chave `missaRito` (padrão `1962`). "Ler o Próprio" e "Domingo em casa" abrem sempre o de 1962.
+- `novusDoDia(data)` dá nome, grau, cor, ciclos, memórias facultativas e **só as referências** das leituras (*Ordo Lectionum Missae* de 1981), com as transferências do Brasil. `novus-dados.js` é **gerado** por `node tools/novus/montar.js` (regras em `motor.js`, santos em `santos.txt`); não editar à mão. Licenças em `data/novus/`. São Carlo Acutis fica fora até haver confirmação da Santa Sé; graus de alguns santos do Brasil vêm só do romcal.
+- Ordem da Missa: rubricas com palavras do app; o latim é só o que `ordinario.json` já traz e que não mudou em 1969, conferido parte por parte com o *Missale Romanum* de 2008 (fonte **só de conferência**: não copiar). O convite ao Pai-Nosso sai sem "Orémus". Cânon, Confiteor, ofertório, prefácios e orações próprias ficam fora.
+- **Textos com direitos reservados** só entram por "Usar meu arquivo" (formato em `tools/novus/FORMATO.txt`, modelo com textos falsos): validador estrito, guardado só em IndexedDB (`stp-novus`). Nunca no repositório, na cópia de segurança, no precache nem no cartão.
+- Testes: `novus.js`, `novus-arquivo.js`. `scripts.js` acusa nome declarado em dois arquivos (desliga o segundo inteiro, sem aviso).
+
+### 3.7 Vida diária (stp-v36)
+
+- **Imitação de Cristo:** `imitacao` = `{n, d}` segue quem lê, não o calendário; ponto de partida em Formação > Leituras. Teste `imitacao.js`.
+- **Confissão:** "Confessei-me hoje" oferece apagar as notas "Para a confissão" (nunca automático). "Penitência a cumprir" em `penitConf`, **só do aparelho** (`COPIA_LOCAIS`); no Hoje aparece só "Há um propósito a cumprir".
+- **Por quem rezo** (Orações, defuntos): `rol` (até 60) e `rolHoje`; um vivo e um falecido por dia dentro da "Intenção do dia"; aviso nos 7 dias antes do aniversário da morte. Sem contagem.
+- **Roteiro:** `roteiroOculto` esconde itens (Preferências); a contagem vale só para os visíveis.
 
 ---
 
@@ -303,8 +325,7 @@ Partituras em notação quadrada, só para os olhos (**sem áudio**). Fica em ar
 - **Nossa Senhora Aparecida (10-12, 1ª classe, próprio do Brasil)** está no santoral, mas não há Missa própria nos dados: a aba Missa avisa e mostra a Missa do dia. Não inventar o texto.
 - **Missal:** a tradução de apoio cobre todas as Missas, mas não passou por revisor humano; o texto que vale é o latino.
   A Quinta-feira Santa já tem Cânon próprio (Communicantes, Hanc igitur, Qui pridie), sem bênção final nem Último Evangelho, mas não traz o Lava-pés nem a trasladação do Santíssimo (seções `Maundi` e
-  `Post Missam` do DO); a Apresentação do Senhor não traz a bênção das velas. Comemorações
-  (2ª oração) ainda não são acrescentadas automaticamente.
+  `Post Missam` do DO).
 - **Imitação de Cristo**: o app indica livro e capítulo, mas não traz o texto. Usar tradução em domínio público.
 - **Notificações com o app fechado** exigem um servidor de push, que não existe. Saída atual: Preferências cria um `.ics` (Angelus, jejum, festas, primeiras sextas e sábados) para o calendário do telefone.
 - **Dados ficam no navegador** (`localStorage`). Se limpar os dados do navegador, as anotações somem, a não ser que haja uma cópia guardada (Preferências → Cópia de segurança). A cópia é manual e o arquivo não é cifrado.
@@ -317,7 +338,7 @@ Partituras em notação quadrada, só para os olhos (**sem áudio**). Fica em ar
 2. **Separar dados em arquivos JSON** (`data/santoral.json`, `data/oracoes.json`, `data/temas.json`)
    para facilitar revisão.
 3. **Santoral completo de 1962** e precedência exata, com testes (ver seção 6).
-4. **Missal** — feito para domingos e festas de 1ª/2ª classe. Falta: comemorações, Lava-pés e bênção das velas.
+4. **Missal** — feito para domingos e festas de 1ª/2ª classe. Comemorações e bênção das velas feitas (3.5). Falta: Lava-pés e trasladação.
 5. **Catecismos em perguntas e respostas** (São Pio X; Romano de Trento), com busca.
 6. **Exercícios Espirituais de Santo Inácio**: roteiro de meditação (preparação, pontos, colóquio).
 7. **Novenas** e plano de leitura bíblica (como no Mapa do Católico), na tradução que o usuário escolher.
@@ -328,7 +349,7 @@ Partituras em notação quadrada, só para os olhos (**sem áudio**). Fica em ar
      disciplina tradicional (1917) e manda questões de consciência ao confessor;
    - conferir parâmetros e preços atuais em https://docs.claude.com antes de implementar.
    - A chave da API **nunca** vai no front-end: usar um pequeno servidor ou função serverless.
-9. **Missa nova (Novus Ordo, rito romano)** — pedido do Gabriel para o futuro, ainda não começado: uma aba **dentro do Missal**, ao lado da de 1962, em latim.
+9. **Missa nova (Novus Ordo, rito romano)** — feita na stp-v36 (ver 3.6): uma aba **dentro do Missal**, ao lado da de 1962.
    Separar bem os dois (calendário, leituras e textos próprios; nada de misturar com os dados de 1962) e manter o tom do princípio 3.
    O Gabriel quer latim com português ao lado e prefere a edição da **Paulus**. Pesquisa de 27/12/2026 (só resultados de busca; as páginas do Vaticano e da Paulus não abriram daqui, conferir antes de usar):
    - *Missal Dominical* e *Missal Cotidiano — Missal da Assembleia Cristã* (Paulus) são em português. A *Liturgia Dominical* (Paulus, 2025, `deg.paulus.com.br/7609.pdf`) substitui o Dominical **sem os textos do Missal Romano**, que ficaram exclusivos das Edições CNBB, e com leituras da Nova Bíblia Pastoral.
