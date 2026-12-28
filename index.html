@@ -1713,8 +1713,8 @@ function diaLiturgico(input) {
 const GRAV_DATA = { '01-06': 'epifania', '02-02': 'gozoso-4', '03-25': 'gozoso-1', '08-15': 'glorioso-4', '11-01': 'todos-santos', '11-02': 'defuntos', '12-08': 'imaculada' };
 /* Santos (img/santos/: Dürer e outras gravuras antigas do Met): só quando a festa do santo é o título do dia. Data do santoral → id. */
 const GRAV_SANTO = {
-  '01-15': 'santos-eremitas', '01-17': 'santos-eremitas', '01-20': 'sao-sebastiao', '01-25': 'sao-paulo', '02-22': 'sao-pedro', '03-07': 'santo-tomas', '03-12': 'estevao-lourenco',
-  '03-19': 'sao-jose', '03-21': 'sao-bento', '04-23': 'sao-jorge', '04-25': 'sao-marcos', '05-01': 'sao-jose', '05-11': 'sao-filipe', '06-13': 'santo-antonio', '06-24': 'sao-joao-batista',
+  '01-15': 'santos-eremitas', '01-17': 'santos-eremitas', '01-20': 'sao-sebastiao', '01-25': 'sao-paulo', '02-22': 'sao-pedro', '03-12': 'estevao-lourenco',
+  '03-19': 'sao-jose', '04-23': 'sao-jorge', '04-25': 'sao-marcos', '05-01': 'sao-jose', '05-11': 'sao-filipe', '06-13': 'santo-antonio', '06-24': 'sao-joao-batista',
   '06-29': 'sao-pedro-sao-paulo', '06-30': 'sao-paulo', '07-25': 'sao-tiago-maior', '07-26': 'santa-ana', '07-31': 'santo-inacio', '08-04': 'sao-domingos', '08-10': 'estevao-lourenco',
   '08-16': 'sao-joaquim', '08-24': 'sao-bartolomeu', '08-28': 'santo-agostinho', '08-29': 'degolacao-batista', '09-17': 'sao-francisco', '09-21': 'sao-mateus', '09-29': 'sao-miguel',
   '09-30': 'sao-jeronimo', '10-04': 'sao-francisco', '10-15': 'santa-teresa', '10-18': 'sao-lucas', '10-28': 'sao-simao', '11-25': 'santa-catarina', '11-30': 'santo-andre', '12-06': 'sao-nicolau',
@@ -4016,7 +4016,7 @@ let vtAtual = null;
 
 /* Imagem opcional: se existir img/imaculada.jpg (uma pintura em domínio público), ela substitui o emblema no frontispício. */
 const IMG_IMACULADA = 'img/imaculada.jpg';
-const APP_VERSAO = 'stp-v40';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
+const APP_VERSAO = 'stp-v41';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
 let imgImaculadaOk = null;
 /* A sonda gerava um 404 a cada carregamento: o resultado negativo fica em store ('imgImaculada') junto com a versão do app e só é refeito depois de uma atualização. */
 (function () {

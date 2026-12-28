@@ -216,14 +216,6 @@
     "url": "https://www.metmuseum.org/art/collection/search/342779"
   },
   {
-    "id": "sao-bento",
-    "artista": "Claude Mellan",
-    "titulo": "São Bento em êxtase",
-    "data": "século XVII",
-    "licenca": "domínio público",
-    "url": "https://www.metmuseum.org/art/collection/search/395162"
-  },
-  {
     "id": "santo-inacio",
     "artista": "Claude Mellan",
     "titulo": "Santo Inácio em êxtase",
@@ -262,14 +254,6 @@
     "data": "c. 1500–1527",
     "licenca": "domínio público",
     "url": "https://www.metmuseum.org/art/collection/search/342555"
-  },
-  {
-    "id": "santo-tomas",
-    "artista": "Jacques Callot",
-    "titulo": "Santo Tomás de Aquino",
-    "data": "1636",
-    "licenca": "domínio público",
-    "url": "https://www.metmuseum.org/art/collection/search/420330"
   },
   {
     "id": "sagrado-coracao",

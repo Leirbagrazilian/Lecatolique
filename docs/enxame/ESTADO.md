@@ -9,6 +9,7 @@ Memória entre uma execução e outra do comando `salve-regina`. Atualizar no fi
 - **stp-v38:** busca no app inteiro (`#busca`); Quinta-feira Santa com Lava-pés, trasladação e desnudação dos altares; nome do santo no lugar do "N." em 210 orações; Mandamentos da Igreja e Corpo Místico pelo Catecismo; Secreta de São Agapito corrigida.
 - **stp-v39:** 22 gravuras de santos (Dürer) em 28 datas; São José, Santa Ana e São Joaquim deixam de mostrar a Assunção.
 - **stp-v40:** latim do modo Rezar sem "v" no lugar de "u" (erro do stp-v37 ao stp-v39); intenção por dezena; ladainha em gravuras guarda o lugar; Coroa das Sete Dores (Lisboa, 1858); foco no título ao trocar de aba.
+- **stp-v41:** gravuras antigas (acervo aberto do Met) para mais onze festas: Sagrado Coração, Marcos, Lucas, Mateus, André, Tiago, Inácio, Teresa, Agostinho, Domingos e Antônio.
 
 ## Recusado (não propor de novo)
 - Áudio do terço; notificação com o app fechado (exige servidor); login; versão para computador; sequências e contagem de dias perdidos; regras de jejum da CNBB; conteúdo da RCC.
@@ -21,7 +22,7 @@ Memória entre uma execução e outra do comando `salve-regina`. Atualizar no fi
 - Desligar plugins e conectores que o app não usa. Testar `codeburn` (medir) e `unslop-anything` (visual), ambos MIT.
 
 ## Pendente
-- Gravuras que faltam: Sagrado Coração, São Bento, Santa Teresa, Santo Inácio, Santo Agostinho, Santo André, São Tiago, evangelistas (fonte possível: Baring-Gould, *Lives of the Saints*, 1914). Santa Maria Madalena de Dürer foi recusada (nudez).
+- Gravuras que faltam: Santos Inocentes (só achadas com nudez ou com a cena pequena), São Matias, São João Bosco. São Bento (21/3) e Santo Tomás (7/3) ficaram de fora porque a féria da Quaresma quase sempre vence.
 - RM 438b; "N." que ainda resta em Santo Hilarião e Santo Antônio Maria Claret (falta fonte do latim declinado).
 - Exercícios de Santo Inácio; Catecismo Romano.
 - Partituras pesadas em celular lento.
