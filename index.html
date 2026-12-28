@@ -2233,6 +2233,9 @@ function ajustarTopo() {
   if (sobra > 0) fig.style.height = Math.max(200, fig.offsetHeight - sobra) + 'px';
 }
 
+let larguraTopo = innerWidth;   /* só a largura: a barra do navegador que some ao rolar não mexe na gravura */
+window.addEventListener('resize', () => { if (innerWidth !== larguraTopo) { larguraTopo = innerWidth; ajustarTopo(); } });
+
 /* renderMissa(): está em missal.js (Missal Romano de 1962) */
 
 let rosDia = null, guia = null, rosPref = false;
@@ -2470,6 +2473,7 @@ function abrirRezar(setId) {
     <div class="rz-sr" id="rzLive" aria-live="polite"></div>`;
   document.body.appendChild(box);
   const wrap = document.querySelector('.wrap'); if (wrap) wrap.inert = true;
+  $('.bottombar').inert = true;
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   box.querySelector('#rzX').addEventListener('click', () => fecharRezar());
   const z = box.querySelector('#rzZona'); let p0 = null;
@@ -2494,6 +2498,7 @@ function fecharRezar(semVoltar, depois) {
   document.removeEventListener('keydown', teclaRezar);
   const box = $('#rezar'); if (box) box.remove();
   const wrap = document.querySelector('.wrap'); if (wrap) wrap.inert = false;
+  $('.bottombar').inert = false;
   const b = $('#rzIni'); if (b && !depois) b.focus({ preventScroll: true });
   if (voltar) {   /* tira a entrada empurrada: nenhuma entrada morta no histórico */
     if (depois) window.addEventListener('popstate', depois, { once: true });
@@ -2553,6 +2558,7 @@ function abrirVisor(o) {
   const wrap = document.querySelector('.wrap'), rezBox = document.getElementById('rezar');
   const antes = { wrap: wrap && wrap.inert, rez: rezBox && rezBox.inert };
   if (wrap) wrap.inert = true; if (rezBox) rezBox.inert = true;
+  antes.bar = $('.bottombar').inert; $('.bottombar').inert = true;
   vis = { el, antes, abridor: o.abridor || document.activeElement, voltarFoco: o.voltarFoco };
   let sc = 1, x = 0, y = 0;
   const limitar = () => {
@@ -2616,8 +2622,8 @@ function abrirVisor(o) {
     else if (sc > 1 && /^Arrow/.test(e.key)) { e.preventDefault(); const k = 60; if (e.key === 'ArrowLeft') x += k; if (e.key === 'ArrowRight') x -= k; if (e.key === 'ArrowUp') y += k; if (e.key === 'ArrowDown') y -= k; aplicar(true); }
   };
   document.addEventListener('keydown', vis.tecla, true);
-  window.addEventListener('resize', aplicar.bind(null, false));
-  vis.aplicar = aplicar;
+  vis.aplicar = () => aplicar(false);
+  window.addEventListener('resize', vis.aplicar);
   try { history.pushState({ visor: 1 }, ''); } catch (e) {}
   if (!reduz) { el.classList.add('entrando'); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('entrando'))); }
   el.querySelector('[data-vs=x]').focus({ preventScroll: true });
@@ -2632,6 +2638,7 @@ function fecharVisor(semVoltar) {
   el.remove();
   const wrap = document.querySelector('.wrap'), rezBox = document.getElementById('rezar');
   if (wrap) wrap.inert = !!antes.wrap; if (rezBox) rezBox.inert = !!antes.rez;
+  $('.bottombar').inert = !!antes.bar;
   const alvo = abridor && abridor.isConnected ? abridor : voltarFoco && document.querySelector(voltarFoco);
   if (alvo) alvo.focus({ preventScroll: true });
   if (voltar) { popIgnorar++; history.back(); }
@@ -3000,8 +3007,8 @@ function ligarDetalhes(el) {
 }
 
 function renderOracoes() {
+  noiteDaTela = iso(noiteDe());   /* antes do canto: senão conferirDia redesenha a página a cada volta */
   if (novArg[0] === 'canto' && typeof cantoPagina === 'function') return cantoPagina($('#v-oracoes'));   /* #oracoes/canto: partituras (canto.js) */
-  noiteDaTela = iso(noiteDe());
   const L = diaLiturgico(HOJE()), pascal = L.tempo.id === 'pascoa' || L.tempo.id === 'pentecostes';
   const sep = '<div class="fio" aria-hidden="true"><span>✠</span></div>';
   /* Catecismo de São Pio X, n. 974 e 984: as mesmas orações pela manhã e à noite */
@@ -3700,6 +3707,7 @@ let imgImaculadaOk = null;
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   const mostrarNova = w => {   /* linha discreta no topo; só o toque faz a versão nova valer */
     $('#swNovo').hidden = false;
+    ajustarTopo();
     $('#swNovoBtn').onclick = () => w();
   };
   const avisoSW = reg => {   /* versão nova instalada e à espera */

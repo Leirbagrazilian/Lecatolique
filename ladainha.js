@@ -2,7 +2,7 @@
    Só declarações; reaproveita as classes .viasacra/.est-* de caminhos.css. */
 /* Prancha (img/ladainha/NN.jpg) de cada uma das 61 invocações de data/oracoes.json; 0 = o livro de 1758 não a traz (usa o frontispício, 00) */
 const LAD_MAPA = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,0,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,0,0,0,0,54,55,56];
-let LAD = null, ladWake = null, LAD_CRED = null;
+let LAD = null, ladWake = null, ladPedindo = false, LAD_CRED = null;
 const ladSrc = n => 'img/ladainha/' + String(n).padStart(2, '0') + '.jpg';
 function ladPassos(d) {
   const l = d.ladainhas.find(x => x.id === 'lauretana'), inv = l.rows.filter(r => r[0] === 'L'), fim = l.rows.filter(r => r[0] !== 'L');
@@ -46,14 +46,15 @@ function ladTecla(e) {
   else if (['ArrowLeft', 'ArrowUp', 'Backspace', 'PageUp'].includes(e.key)) { e.preventDefault(); ladVoltar(); }
 }
 async function ladPedirWake() {
-  if (!LAD || !('wakeLock' in navigator) || ladWake) return;
-  try { const l = await navigator.wakeLock.request('screen'); if (!LAD) l.release(); else { ladWake = l; l.addEventListener('release', () => { if (ladWake === l) ladWake = null; }); } } catch (e) { ladWake = null; }
+  if (!LAD || !('wakeLock' in navigator) || ladWake || ladPedindo) return;
+  ladPedindo = true;
+  try { const l = await navigator.wakeLock.request('screen'); if (!LAD) l.release(); else { ladWake = l; l.addEventListener('release', () => { if (ladWake === l) ladWake = null; }); } } catch (e) { ladWake = null; } finally { ladPedindo = false; }
 }
 function abrirLadainha() {
   if (LAD) return;
   carregarOracoes().then(d => {
     if (LAD) return;
-    LAD = { passos: ladPassos(d), i: 0, volta: document.activeElement };
+    LAD = { passos: ladPassos(d), i: 0, volta: document.activeElement, lang: LANG };
     const box = document.createElement('div');
     box.id = 'ladBox'; box.className = 'viasacra ladainha'; box.tabIndex = -1;
     box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Rezar a ladainha');
@@ -88,12 +89,18 @@ function abrirLadainha() {
 }
 function fecharLadainha(semVoltar) {
   if (!LAD) return;
-  const voltar = !semVoltar && history.state && history.state.lad, foco = LAD.volta;
+  const voltar = !semVoltar && history.state && history.state.lad, mudou = LAD.lang !== LANG;
+  let foco = LAD.volta;
   LAD = null; try { if (ladWake) ladWake.release(); } catch (e) {} ladWake = null;
   document.removeEventListener('keydown', ladTecla);
   const box = $('#ladBox'); if (box) box.remove();
   document.querySelectorAll('.wrap,.bottombar').forEach(x => { x.inert = false; });
   document.documentElement.classList.remove('est-aberto');
+  if (mudou && vistaAtual === 'oracoes' && location.hash === '#oracoes') {   /* também no Voltar do Android */
+    const y = scrollY; renderOracoes();
+    requestAnimationFrame(() => { scrollTo(0, y); const b = $('[data-rezar-ladainha]'); if (b) b.focus({ preventScroll: true }); });
+    foco = null;
+  }
   if (foco && foco.isConnected) foco.focus({ preventScroll: true });
   if (voltar) history.back();
 }

@@ -160,19 +160,22 @@ function vsTecla(e) {
   if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); vsAvancar(); }
   else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'Backspace' || e.key === 'PageUp') { e.preventDefault(); vsVoltar(); }
 }
+let vsPedindo = false;
 async function vsPedirWake() {
-  if (!VS || !('wakeLock' in navigator) || vsWake) return;
+  if (!VS || !('wakeLock' in navigator) || vsWake || vsPedindo) return;
+  vsPedindo = true;
   try {
     const l = await navigator.wakeLock.request('screen');
     if (!VS) { try { l.release(); } catch (e) {} } else { vsWake = l; l.addEventListener('release', () => { if (vsWake === l) vsWake = null; }); }
-  } catch (e) { vsWake = null; }
+  } catch (e) { vsWake = null; } finally { vsPedindo = false; }
 }
 function vsSoltarWake() { try { if (vsWake) vsWake.release(); } catch (e) {} vsWake = null; }
 /* Abre o modo Rezar da Via Sacra na estação i (0 = oração inicial, 1 a 14 = estações, 15 = oração final) */
 function abrirViaSacra(i) {
   if (VS || !VS_DADOS) return;
+  const langAntes = LANG;
   vsDica = store.get('vsDica', false);
-  VS = { d: VS_DADOS, passos: vsPassos(VS_DADOS), i: Math.max(0, Math.min(15, i | 0)), orac: false, dia: iso(HOJE()) };
+  VS = { d: VS_DADOS, passos: vsPassos(VS_DADOS), i: Math.max(0, Math.min(15, i | 0)), orac: false, dia: iso(HOJE()), lang: langAntes };
   const box = document.createElement('div');
   box.id = 'vsBox'; box.className = 'viasacra'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Rezar a Via Sacra'); box.tabIndex = -1;
   box.innerHTML = `<div class="est-top"><div class="est-bar"><span class="est-rot" id="vsRot"></span><button class="est-lang" id="vsLangBtn" type="button"></button><button class="est-x" id="vsX" type="button" aria-label="Sair da Via Sacra">✕</button></div>
@@ -207,13 +210,14 @@ function abrirViaSacra(i) {
 /* Voltar do Android: abrir empurra uma entrada no histórico (mesmo hash); voltar fecha. Igual ao modo Rezar do terço. */
 function fecharViaSacra(semVoltar) {
   if (!VS) return;
-  const voltar = !semVoltar && history.state && history.state.vs;
+  const voltar = !semVoltar && history.state && history.state.vs, mudou = VS.lang !== LANG;
   VS = null; vsSoltarWake(); setTimeout(conferirDia, 80);
   document.removeEventListener('keydown', vsTecla);
   const box = $('#vsBox'); if (box) box.remove();
   const wrap = document.querySelector('.wrap'); if (wrap) wrap.inert = false;
   const bb = document.querySelector('.bottombar'); if (bb) bb.inert = false;
   document.documentElement.classList.remove('est-aberto');
+  if (mudou && location.hash === '#devocoes/viasacra') { const y = scrollY; renderViaSacra(false); requestAnimationFrame(() => scrollTo(0, y)); }
   const b = $('#vsIni'); if (b) b.focus({ preventScroll: true });
   if (voltar) history.back();
 }
