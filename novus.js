@@ -220,7 +220,7 @@ function novusCorpo(dt, d, c) {
       R('Há outras fórmulas de despedida; nas oitavas da Páscoa e em Pentecostes acrescentam-se dois aleluias.'));
 }
 
-const NV_GRAU = { memoria: 'memória', feria: 'féria' };
+const NOVUS_GRAU_ROTULO = { memoria: 'memória', feria: 'féria' };
 
 /* Glória e Credo: só decide se a parte aparece aberta ou recolhida */
 function novusContexto(dt, d) {
@@ -293,7 +293,7 @@ function renderNovus() {
       <div class="mcabeca">
         ${h1HTML(nome)}
         ${d && d.nomeLa ? `<p class="mlatim"><i lang="la">${esc(d.nomeLa)}</i></p>` : ''}
-        ${d ? `<p class="mmeta">${[CORES[cor], esc(NV_GRAU[d.grau] || d.grau), ciclo && esc(ciclo)].filter(Boolean).join(' · ')}</p>` : ''}
+        ${d ? `<p class="mmeta">${[CORES[cor], esc(NOVUS_GRAU_ROTULO[d.grau] || d.grau), ciclo && esc(ciclo)].filter(Boolean).join(' · ')}</p>` : ''}
         <div class="mnav">
           <button class="btn" type="button" id="mPrev" aria-label="Dia anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
           <label class="mdata"><span class="mdata-txt" aria-hidden="true" data-d="${iso(dt)}">${esc(dataLonga)}</span>
