@@ -8,14 +8,14 @@
    ===================================================================== */
 
 const MISSAL = { la: null, pt: { T: {}, S: {} }, ordo: null, laOrdo: null, kal: null, carregando: null, erro: null };
-const ARQ_MISSAL = ['la-tempora', 'la-sancti', 'la-ordo', 'kalendarium', 'ordinario', 'pt-tempora', 'pt-sancti'];
+const ARQ_MISSAL = ['la-tempora', 'la-sancti', 'la-ordo', 'kalendarium', 'ordinario', 'pt-tempora', 'pt-sancti', 'comemoracoes'];
 
 function carregarMissal() {
   if (MISSAL.carregando) return MISSAL.carregando;
   const get = n => fetch('data/missal/' + n + '.json').then(r => { if (!r.ok) throw new Error(n + ': ' + r.status); return r.json(); });
   const opcional = n => get(n).catch(() => ({}));
-  MISSAL.carregando = Promise.all([get('la-tempora'), get('la-sancti'), get('la-ordo'), get('kalendarium'), get('ordinario'), opcional('pt-tempora'), opcional('pt-sancti')])
-    .then(([t, s, lo, k, o, pt, ps]) => { MISSAL.erro = null; MISSAL.la = { T: t, S: s }; MISSAL.laOrdo = lo; MISSAL.kal = k; MISSAL.ordo = o; MISSAL.pt = { T: pt, S: ps }; })
+  MISSAL.carregando = Promise.all([get('la-tempora'), get('la-sancti'), get('la-ordo'), get('kalendarium'), get('ordinario'), opcional('pt-tempora'), opcional('pt-sancti'), opcional('comemoracoes')])
+    .then(([t, s, lo, k, o, pt, ps, com]) => { MISSAL.erro = null; MISSAL.la = { T: t, S: s }; MISSAL.laOrdo = lo; MISSAL.kal = k; MISSAL.ordo = o; MISSAL.pt = { T: pt, S: ps }; MISSAL.com = com; })
     .catch(e => { MISSAL.erro = e; MISSAL.carregando = null; throw e; });
   return MISSAL.carregando;
 }
@@ -45,6 +45,7 @@ function chaveTempora(dt) {
   if (m === 12 && d >= 25) return wd === 0 ? 'Nat1-0' : d >= 29 ? 'Nat' + d : null;
   if (m === 1 && d <= 13) {
     if (same(dt, k.santoNome)) return 'Nat2-0';
+    if (same(dt, k.sagradaFamilia)) return 'Epi1-0';   /* inclusive a 13/1 */
     if (d >= 2 && d <= 5) return 'Nat0' + d;
     if (d >= 7 && d <= 12) return wd === 0 ? 'Epi1-0' : 'Epi1-' + wd;
     return null;
@@ -78,8 +79,8 @@ function missasDoDia(dt) {
   const tk = chaveTempora(dt);
   if (sk && MISSAL.kal[sk] && LA.S[MISSAL.kal[sk].a]) return uma('S', MISSAL.kal[sk].a);
   if (tk && LA.T[tk]) {
-    /* féria simples (4ª classe) com santo de 3ª classe no calendário de 1962 */
-    if (L.classe === 4 && !L.domingo && kal && LA.S[kal.a] && LA.S[kal.a].c <= 3) return uma('S', kal.a);
+    /* féria simples (4ª classe) com santo de 3ª classe no calendário de 1962 (a Vigília de São Lourenço no sábado se omite: ver precedencia) */
+    if (L.classe === 4 && !L.domingo && !(mmdd === '08-09' && dt.getDay() === 6) && kal && LA.S[kal.a] && LA.S[kal.a].c <= 3) return uma('S', kal.a);
     return uma('T', tk);
   }
   if (kal && LA.S[kal.a]) return uma('S', kal.a);
@@ -152,6 +153,48 @@ function nomeCommunicantes(c) {
   return 'C-common1962';
 }
 
+/* ---------- Comemorações (2ª e 3ª oração) ---------- */
+/* Rubricas gerais de 1960, n. 106 a 114, e do Missal, n. 433 a 443:
+   - privilegiadas: domingo, oitava do Natal, Têmporas de setembro, férias do Advento e da Quaresma, Ladainhas Maiores;
+   - 1ª classe: só uma, e privilegiada; domingo de 2ª classe: só uma festa de 2ª classe, que cede à privilegiada;
+     outros dias de 2ª classe: uma; 3ª e 4ª classe: até duas. A do Tempo vem primeiro;
+   - festa do Senhor exclui a do domingo; vigília em domingo omite-se de todo.
+   Devolve [{ nome, partes, pt }], com as partes Oratio, Secreta e Postcommunio. */
+function comemoracoes(dt, m, c) {
+  const L = diaLiturgico(dt), dom = dt.getDay() === 0, mmdd = chaveSanto(dt), dia = chave(dt), C = MISSAL.com || {}, k = datas(dt.getFullYear());
+  if (c.triduo || c.quintaSanta || c.defuntos || !C.la || /^12-2[45]/.test(dia)) return [];
+  const s = L.santoChave && SANTORAL[L.santoChave], priv = [], ord = [];
+  const daMissa = (f, chv, nome) => { const x = obterMissa(f, chv); if (x && x.p.Oratio) return { nome, partes: { ...x.p, ...(c.gradPascal && x.pP ? x.pP : {}) }, pt: p => ptParte(x, c.gradPascal && x.pP && x.pP[p] ? 'P:' + p : p) }; };
+  const extra = chv => C.la[chv] && { nome: C.nome[chv], partes: C.la[chv], pt: p => C.pt[chv][p] };
+  if (m.f === 'S') {
+    const tk = chaveTempora(dt);
+    if (tk && (dom ? !(s && s.senhor) && !same(dt, k.cristoRei) : /^(Adv|Quad[1-6]-|Quadp3-[3-6]|093)/.test(tk)))
+      priv.push(daMissa('T', tk, dom ? nomeDomingo(dt, k, dt.getFullYear())[0] : nomeFeria(dt, k, dt.getFullYear(), L.tempo)[0]));
+    if (/^12-2[678]$/.test(dia)) priv.push(extra('oitava-natal'));
+  }
+  const pasc = diff(k.pascoa, new Date(dt.getFullYear(), 3, 25, 12));          /* 25/4, ou terça se cair no domingo ou na segunda de Páscoa */
+  if (same(dt, pasc === 0 || pasc === 1 ? add(k.pascoa, 2) : new Date(dt.getFullYear(), 3, 25, 12))) priv.push(extra('ladainhas'));
+  const kal = MISSAL.kal[mmdd], S = kal && MISSAL.la.S[kal.a];
+  const vigiliaOmitida = SANTORAL[mmdd] && /^Vigília/.test(SANTORAL[mmdd].nome) && (dom || (mmdd === '08-09' && dt.getDay() === 6));
+  if (S && !L.transladada && m.k !== kal.a && !vigiliaOmitida && !/^01-(0[1-46-9]|1[0-3])$/.test(mmdd))
+    ord.push({ cl: S.c, ...daMissa('S', kal.a, (SANTORAL[mmdd] || {}).nome || C.nome[mmdd]) });
+  if (!L.transladada) (C.dia[mmdd] || []).forEach(chv => ord.push({ cl: 4, ...extra(chv) }));
+  const cl = L.classe;
+  if (cl === 1) return priv.slice(0, 1);
+  if (dom) return (priv.length ? priv : ord.filter(x => x.cl === 2)).slice(0, 1);
+  return priv.concat(ord).filter(Boolean).slice(0, cl === 2 ? 1 : 2);
+}
+/* As comemorações ficam sob uma só conclusão (n. 437): a de cada uma, menos a da última, não se diz */
+function comemoracoesHTML(m, c, parte) {
+  const cs = comemoracoes(c.dt, m, c);
+  return cs.map((x, i) => {
+    let l = x.partes[parte] || [];
+    if (l.some(y => y[0] === 'r')) l = l.slice(0, l.findIndex(y => y[0] === 'r'));
+    if (i < cs.length - 1) l = l.filter(y => y[0] !== 'k');
+    return `<h4 class="mcom">Comemoração: ${esc(x.nome)}</h4>` + (i === 0 && parte !== 'Secreta' ? linha('S', 'Orémus.', 'Oremos.') : '') + linhasHTML(l, x.pt(parte));
+  }).join('');
+}
+
 /* ---------- Texto ---------- */
 const LIVROS = { Ps: 'Sl', Psalm: 'Sl', Matt: 'Mt', Matth: 'Mt', Marc: 'Mc', Luc: 'Lc', Joann: 'Jo', Joan: 'Jo', Rom: 'Rm', Cor: 'Cor', Gal: 'Gl', Eph: 'Ef', Ephes: 'Ef', Phil: 'Fl', Philipp: 'Fl', Col: 'Cl', Thess: 'Ts', Tim: 'Tm', Tit: 'Tt', Hebr: 'Hb', Heb: 'Hb', Jac: 'Tg', Petri: 'Pd', Pet: 'Pd', Apoc: 'Ap', Act: 'At', Gen: 'Gn', Exod: 'Ex', Lev: 'Lv', Num: 'Nm', Deut: 'Dt', Jos: 'Js', Judic: 'Jz', Par: 'Cr', Tob: 'Tb', Judith: 'Jt', Esth: 'Est', Job: 'Jó', Prov: 'Pr', Eccl: 'Ecl', Cant: 'Ct', Sap: 'Sb', Eccli: 'Eclo', Is: 'Is', Isa: 'Is', Jer: 'Jr', Thren: 'Lm', Bar: 'Br', Ezech: 'Ez', Dan: 'Dn', Osee: 'Os', Joel: 'Jl', Joël: 'Jl', Amos: 'Am', Jon: 'Jn', Mich: 'Mq', Hab: 'Hab', Soph: 'Sf', Agg: 'Ag', Zach: 'Zc', Mal: 'Ml', Malach: 'Ml', Mach: 'Mc' };
 const REG = { '1': '1Sm', '2': '2Sm', '3': '1Rs', '4': '2Rs' };
@@ -163,6 +206,9 @@ function citacaoPT(s) {
   }).replace(/(\d):(\d)/g, '$1, $2');
 }
 const RUB_PT = { 'Tractus': 'Tracto', 'Oratio super populum': 'Oração sobre o povo', 'Oratio super Populum': 'Oração sobre o povo', 'Sequentia': 'Sequência', 'Graduale': 'Gradual', 'Evangelium': 'Evangelho', 'Lectio prima': 'Primeira leitura', 'Oratio': 'Oração', 'Hymnus': 'Hino', 'Canticum': 'Cântico', 'Responsorium': 'Responsório', 'Antiphona.': 'Antífona' };
+
+/* Rubricas longas (bênção das velas): tradução de apoio em ordinario.json, "rubricas"; sem tradução, fica o latim */
+const rubricaPT = s => RUB_PT[s] || (MISSAL.ordo.rubricas || {})[s] || s;
 
 function fmt(s) {
   return esc(s)
@@ -191,7 +237,7 @@ function linhasHTML(latinas, ptArr) {
     const t = ln[0], s = ln.slice(2);
     if (t === 's') { out += '<div class="msep"></div>'; continue; }
     if (t === 'c') { out += `<p class="mcit">${esc(MLANG === 'la' ? s : citacaoPT(s))}</p>`; continue; }
-    if (t === 'r') { out += mRub ? `<p class="mrub">${fmt(MLANG === 'la' ? s : (RUB_PT[s] || s))}</p>` : ''; continue; }
+    if (t === 'r') { out += mRub ? `<p class="mrub">${fmt(MLANG === 'la' ? s : rubricaPT(s))}</p>` : ''; continue; }
     if (t === 'k') { out += fixoHTML('or:' + aliasFixo(s)); continue; }
     const pt = ptArr ? ptArr[i] : null; i++;
     out += linha(t, s, pt);
@@ -239,12 +285,13 @@ function oratioHTML(m, c) {
     if (i < extras && !c.gradPascal) out += linha('V', 'Flectámus génua.', 'Ajoelhemo-nos.') + linha('R', 'Leváte.', 'Levantai-vos.');
     out += parteHTML(m, c, 'OratioL' + i);
   }
-  return out;
+  return out + comemoracoesHTML(m, c, 'Oratio');
 }
 function proprioHTML(m, c, parte) {
   if (parte === 'Oratio') return oratioHTML(m, c);
   if (parte === 'Graduale') return gradualHTML(m, c);
-  if (parte === 'Postcommunio') return parteHTML(m, c, 'Postcommunio') + (m.p['Super populum'] ? parteHTML(m, c, 'Super populum', MLANG === 'la' ? 'Oratio super populum' : 'Oração sobre o povo') : '');
+  if (parte === 'Postcommunio') return parteHTML(m, c, 'Postcommunio') + comemoracoesHTML(m, c, 'Postcommunio') + (m.p['Super populum'] ? parteHTML(m, c, 'Super populum', MLANG === 'la' ? 'Oratio super populum' : 'Oração sobre o povo') : '');
+  if (parte === 'Secreta') return parteHTML(m, c, parte) + comemoracoesHTML(m, c, parte);
   return parteHTML(m, c, parte);
 }
 function prefacioHTML(m, c) {
@@ -302,6 +349,9 @@ function itemHTML(it, m, c) {
 }
 function blocoHTML(b, m, c) {
   if (!condOK(b.cond, m, c)) return '';
+  /* Depois da bênção das velas, das cinzas ou dos ramos não há orações ao pé do altar (Rubricas do Missal de 1960, n. 424).
+     A Missa sem a bênção as conserva: por isso o app avisa e não as esconde. */
+  const semPe = b.id === 'pe' && m.p.Prelude ? rub('Omitem-se quando a Missa se segue à ' + (RITO_ANTES[m.k] || 'bênção').toLowerCase() + ': o sacerdote sobe logo ao altar e começa o Intróito.') : '';
   /* No Cânon a primeira linha sai sem o "S.": o T do Te igitur é a capitular */
   const itens = b.itens.map((it, i) => itemHTML(b.id === 'canon' && i === 0 ? { ...it, w: 't' } : it, m, c)).join('');
   if (!itens.trim()) return '';
@@ -309,7 +359,7 @@ function blocoHTML(b, m, c) {
   return `${b.id === 'canon' ? pranchaCanonHTML() : ''}<section class="folio mbloco" id="m-${b.id}">
     <div class="mcab"><h2>${esc(b.titulo)}</h2><span class="mla">${esc(b.la)}</span></div>
     ${(b.pos && mRub) ? `<p class="mpos">${esc(b.pos)}</p>` : ''}${(b.nota && mRub) ? `<p class="small muted">${esc(b.nota)}</p>` : ''}
-    ${itens}${typeof cantoDet === 'function' && (b.id === 'asperges' || b.id === 'kyrie') ? (b.id === 'kyrie' ? cantoDet('kyrie-viii', 'Partitura: Kyrie VIII') : cantoDet(c.pascal ? 'vidi-aquam' : 'asperges')) : ''}</section>`;   /* canto.js: partitura recolhível */
+    ${semPe}${itens}${typeof cantoDet === 'function' && (b.id === 'asperges' || b.id === 'kyrie') ? (b.id === 'kyrie' ? cantoDet('kyrie-viii', 'Partitura: Kyrie VIII') : cantoDet(c.pascal ? 'vidi-aquam' : 'asperges')) : ''}</section>`;   /* canto.js: partitura recolhível */
 }
 
 /* Prancha da Crucifixão diante do Cânon, como nos missais de altar */
@@ -326,6 +376,9 @@ function ligarPrancha() {
     b.addEventListener('click', () => abrirVisor({ src: 'img/misterios/doloroso-5.jpg', titulo: 'A Crucifixão', cred, abridor: b }));
   });
 }
+
+/* O rito que vem antes da Missa (parte Prelude) */
+const RITO_ANTES = { '02-02': 'Bênção das velas', 'Quadp3-3': 'Bênção das cinzas', 'Quad6-0': 'Bênção dos ramos' };
 
 const PARTES_PROPRIO = [['Introitus', 'Intróito'], ['Oratio', 'Coleta'], ['Lectio', 'Epístola'], ['Graduale', 'Gradual'], ['Evangelium', 'Evangelho'], ['Offertorium', 'Ofertório'], ['Secreta', 'Secreta'], ['_prefacio', 'Prefácio'], ['Communio', 'Comunhão'], ['Postcommunio', 'Pós-Comunhão']];
 const LA_PARTE = { Introitus: 'Introitus', Oratio: 'Oratio', Lectio: 'Lectio', Graduale: 'Graduale', Evangelium: 'Evangelium', Offertorium: 'Offertorium', Secreta: 'Secreta', _prefacio: 'Præfatio', Communio: 'Communio', Postcommunio: 'Postcommunio' };
@@ -421,6 +474,7 @@ function renderMissa() {
     ? PARTES_PROPRIO.filter(([p]) => p === '_prefacio' || m.p[p]).map(([p, t]) => [`m-p-${p}`, t])
     : [['m-introito', 'Intróito'], ['m-gloria', 'Glória'], ['m-coleta', 'Coleta'], ['m-epistola', 'Epístola'], ['m-evangelho', 'Evangelho'], ['m-credo', 'Credo'], ['m-ofertorio', 'Ofertório'], ['m-prefacio', 'Prefácio e Sanctus'], ['m-canon', 'Cânon'], ['m-pater', 'Pai-Nosso'], ['m-agnus', 'Agnus Dei'], ['m-comunhao', 'Comunhão'], ['m-conclusao', 'Conclusão']]
       .filter(([id]) => corpo.includes(`id="${id}"`));   /* Glória e Credo só nos dias que os têm */
+  if (!c.triduo && m.p.Prelude) indice.unshift(['m-rito', RITO_ANTES[m.k] || 'Antes da Missa']);
   /* A classe é a do dia (motor litúrgico): uma féria da 3ª semana do Advento usa a mesma Missa antes e depois de 17/12,
      mas de 17 a 23/12 é de 2ª classe (Rubricas gerais de 1960, n. 24). */
 
@@ -449,7 +503,7 @@ function renderMissa() {
       ${c.triduo ? '<p class="small muted">Neste dia a liturgia é própria e vem inteira abaixo, na ordem: não se usa o Ordinário.</p>' : ''}
     ${op.opcoes.length > 1 || c.triduo ? '</div>' : ''}
 
-    ${m.p.Prelude ? `<section class="folio mbloco" id="m-rito"><div class="mcab"><h2>${c.triduo ? tituloRito : 'Antes da Missa'}</h2><span class="mla">Ritus</span></div>${linhasHTML(m.p.Prelude, ptParte(m, 'Prelude'))}</section>` : ''}
+    ${m.p.Prelude ? `<section class="folio mbloco" id="m-rito"><div class="mcab"><h2>${c.triduo ? tituloRito : RITO_ANTES[m.k] || 'Antes da Missa'}</h2><span class="mla">Ritus</span></div>${linhasHTML(m.p.Prelude, ptParte(m, 'Prelude'))}</section>` : ''}
     ${corpo}
 
     <section class="secao stack" id="mPreg" aria-label="Sobre este dia" hidden></section>

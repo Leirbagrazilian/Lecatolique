@@ -718,6 +718,7 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 .mcab h2{font-size:31px}
 .mla{font-size:var(--t-sm);font-style:italic;color:var(--text-muted)}
 .mpos{font-size:var(--t-sm);font-weight:500;color:var(--text-link)}
+.mcom{font-family:var(--f-display);font-size:var(--t-md);font-weight:600;color:var(--text-accent);margin-top:var(--s3)}
 .mparte{font-family:var(--f-display);font-size:var(--t-lg);font-weight:600;color:var(--text-accent);margin-top:var(--s3)}
 .mlin{line-height:var(--lh-text)}
 .mlin.par{display:grid;grid-template-columns:1fr;gap:3px;margin-block:6px}
@@ -1497,6 +1498,7 @@ function nomeDomingo(dt, k, y) {
   if (dt > k.natal) return ['Domingo na Oitava do Natal', 2, 'w'];
   if (same(dt, k.santoNome)) return ['Santíssimo Nome de Jesus', 2, 'w'];
   if (same(dt, k.sagradaFamilia)) return ['Sagrada Família (1º Domingo depois da Epifania)', 2, 'w'];
+  if (same(dt, k.epifania)) return ['Epifania de Nosso Senhor', 2, 'w'];   /* a festa, de 1ª classe, vence */
   if (dt < k.septuagesima) return [ord(Math.ceil(diff(k.epifania, dt) / 7)) + ' Domingo depois da Epifania', 2, 'g'];
   const fixos = [
     [k.septuagesima, 'Domingo da Septuagésima', 2, 'v'], [k.sexagesima, 'Domingo da Sexagésima', 2, 'v'],
@@ -1524,6 +1526,7 @@ function nomeDomingo(dt, k, y) {
 /* Retorna [título, classe, cor, flags] para um dia de semana */
 function nomeFeria(dt, k, y, t) {
   const ep = diff(k.pascoa, dt), wd = DIAS[dt.getDay()];
+  if (same(dt, k.santoNome)) return ['Santíssimo Nome de Jesus', 2, 'w'];   /* sem domingo de 2 a 5/1, a festa é a 2/1 (Rubricas gerais de 1960, n. 17a) */
   if (same(dt, k.cinzas)) return ['Quarta-feira de Cinzas', 1, 'v'];
   if (ep >= -6 && ep <= -1) {
     const nomes = ['Segunda-feira Santa','Terça-feira Santa','Quarta-feira Santa','Quinta-feira Santa (Ceia do Senhor)','Sexta-feira Santa (Paixão do Senhor)','Sábado Santo (Vigília Pascal)'];
@@ -1564,7 +1567,11 @@ function precedencia(input) {
   let base = domingo ? nomeDomingo(dt, k, y) : nomeFeria(dt, k, y, t);
   if (same(dt, k.cristoRei)) base = ['Festa de Nosso Senhor Jesus Cristo Rei', 1, 'w'];
   const [bt, bc, bcor, flag] = base;
-  const s = SANTORAL[chaveSanto(dt)] || null;
+  let s = SANTORAL[chaveSanto(dt)] || null;
+  /* 13/1 em domingo é a Sagrada Família, sem comemorar o Batismo do Senhor (Variationes de 1960, n. 24). Vigília de 2ª ou 3ª classe
+     em domingo, ou cuja festa cai em domingo e só se comemora (São Lourenço, 10/8), omite-se de todo (Rubricas gerais de 1960, n. 33). */
+  if (s && domingo && same(dt, k.sagradaFamilia)) s = null;
+  else if (s && s.classe > 1 && /^Vigília/.test(s.nome) && (domingo || (chaveSanto(dt) === '08-09' && dt.getDay() === 6))) s = null;
   let vence = false;
   if (s) {
     if (s.classe === 4) vence = false;
@@ -1631,7 +1638,7 @@ function diaLiturgico(input) {
     if (para) {
       santo = s.nome + ' (transferida para ' + pad(para.getDate()) + '/' + pad(para.getMonth() + 1) + ')';
     } else if (vence) {
-      titulo = s.nome; classe = s.classe; cor = s.cor; santoChave = chaveSanto(dt); secundario = bt.startsWith('Féria') ? null : bt;
+      titulo = s.nome; classe = s.classe; cor = s.cor; santoChave = chaveSanto(dt); secundario = bt.startsWith('Féria') || bt === s.nome || chave(dt) === '12-25' ? null : bt;
     } else if (s.classe === 1) {
       santo = s.nome + ' (transferida neste ano)';
     } else if (domingo) {
@@ -3466,7 +3473,7 @@ const NOVENA_JOSE = [
   ['A humildade', 'Descendente de reis, José viveu escondido, como carpinteiro. Nunca buscou ser visto: bastava-lhe servir a Jesus e a Maria. A humildade guarda a pureza, porque quem não se julga forte desconfia de si e recorre a Deus.', 'Prestar hoje um serviço escondido, sem que ninguém perceba.'],
   ['A fortaleza nas provações', 'José passou pela dúvida, pela viagem a Belém sem abrigo, pela fuga ao Egito e pela perda do Menino em Jerusalém. Em cada prova manteve-se firme e confiou. Nas tentações, a fortaleza é não largar a oração e recomeçar quantas vezes for preciso.', 'Na primeira dificuldade de hoje, rezar uma Ave-Maria antes de reagir.'],
   ['A fidelidade ao dever', 'São José foi o guarda fiel da Sagrada Família. Cumpriu o seu dever todos os dias, sem brilho e sem falhar. A fidelidade nas coisas pequenas prepara a vitória nas grandes lutas.', 'Cumprir hoje cada dever na hora certa, sem adiar.'],
-  ['A boa morte nos braços de Jesus e Maria', 'Segundo a tradição, São José morreu assistido por Jesus e por Maria, e por isso é invocado como padroeiro da boa morte. Quem vive em graça nada tem a temer na hora final. Lembrar-se dela ajuda a recusar o pecado.', 'Rezar hoje uma Ave-Maria pela hora da própria morte, pedindo a assistência de Jesus e de Maria.']
+  ['A boa morte nos braços de Jesus e Maria', 'Segundo a tradição, São José morreu assistido por Jesus e por Maria, e por isso é invocado como padroeiro da boa morte. Quem procura viver em graça pode esperar a hora final com confiança. Lembrar-se dela ajuda a recusar o pecado.', 'Rezar hoje uma Ave-Maria pela hora da própria morte, pedindo a assistência de Jesus e de Maria.']
 ];
 function novenaHTML() {
   const ini = store.iso('novJose'), n = ini ? diff(fromIso(ini), HOJE()) + 1 : 0;

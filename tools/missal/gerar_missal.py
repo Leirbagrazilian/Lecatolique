@@ -389,6 +389,7 @@ def gerar(raiz_do):
             dif = {k: v for k, v in pasc['p'].items() if normal['p'].get(k) != v}
             if dif:
                 normal['pP'] = dif
+        corrigir(arq.split('/', 1)[1], normal)
         normal['arq'] = arq
         if re.match(r'Sancti/11-02m\d', arq):
             normal['c'] = 1  # as três Missas de Finados são de 1ª classe
