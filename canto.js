@@ -60,6 +60,8 @@
     s.textContent = `
 .canto-box{position:relative;min-height:56px;max-width:100%}
 .canto-fig{display:block;width:100%;color:var(--text,inherit)}
+.canto-fig{contain-intrinsic-size:auto 200px}
+.canto-fig.longe{content-visibility:auto}   /* só longe da tela: o telefone não recalcula a partitura já desenhada; perto, o desenho é o de sempre */
 .canto-fig svg use{fill:var(--text,currentColor)}
 .canto-fig .DoClef use,.canto-fig .FaClef use{fill:var(--text-accent,#8B1E24)}
 .canto-fig svg{display:block;margin-left:6px;width:calc(100% - 6px);height:auto;overflow:visible}   /* 6px = RECUO: a clave sai um pouco à esquerda do quadro */
@@ -86,57 +88,86 @@
   /* ---- Desenho de uma partitura numa caixa ---- */
   /* tamanho-base do desenhador: a letra sai com 0,9 desse valor (18 px em telas largas, 16,5 px em 320; nunca abaixo de 13) */
 const TAMANHO = w => (w < 360 ? 18.4 : 20), ESCALA_NOTAS = 1.2, MARGEM = 18, RECUO = 6;   /* MARGEM: folga à direita para o custos no fim da linha */
+  /* Em telefone lento o desenho de uma página inteira travava a tela. Por isso: uma partitura de cada vez (fila), em etapas,
+     só as que estão perto da tela, e a pauta aparece linha por linha. O desenho pronto fica guardado enquanto a largura e as cores não mudam. */
+  const prontos = new Map();   /* peça|largura|cores → { svg, n } */
+  const respiro = () => new Promise(r => { let feito = false; const ir = () => { if (!feito) { feito = true; r(); } };
+    requestAnimationFrame(() => setTimeout(ir, 0)); setTimeout(ir, 100); });   /* deixa a tela pintar e responder ao toque */
+  let fila = Promise.resolve();
   function desenhar(box) {
-    const peca = box._peca; if (!peca) return Promise.resolve();
-    const fig = box.querySelector('.canto-fig'), largura = Math.floor(fig.clientWidth);
-    if (largura < 120) return Promise.resolve();   /* fechado ou ainda sem caixa */
+    if (!box._peca || box._naFila) return;
+    box._naFila = true;
+    fila = fila.then(() => { box._naFila = false; if (box._perto && box.isConnected) return tracar(box); }).catch(() => {});
+  }
+  async function tracar(box) {
+    const peca = box._peca, fig = box.querySelector('.canto-fig'), largura = Math.floor(fig.clientWidth);
+    if (largura < 120) return;   /* fechado ou ainda sem caixa */
     const cor = cores(fig), chave = largura + '|' + cor.tinta + '|' + cor.rubrica;
-    if (box._chave === chave) return Promise.resolve();
-    const ficha = ++box._ficha;
-    return carregarLib().then(fontes).then(() => new Promise((ok, erro) => {
-      if (ficha !== box._ficha) return ok();
-      const fs = TAMANHO(largura), ctxt = new exsurge.ChantContext();
-      ctxt.textColor = cor.tinta;
-      ctxt.setFont("'EB Garamond', Georgia, serif", fs);
-      ctxt.setRubricColor(cor.rubrica);
-      /* <sc>l</sc> (Alma Redemptoris): o desenhador encolhe a versalete; aqui ela fica do tamanho da letra, em maiúscula, como nas sílabas capitais de TE lucis */
-      ctxt.fontStyleDictionary.sc = { 'font-variant': 'normal', 'text-transform': 'uppercase' };
-      ctxt.neumeLineColor = cor.tinta;
-      ctxt.dividerLineColor = cor.tinta;
-      ctxt.staffLineColor = cor.rubrica;
-      ctxt.negativeFillColor = 'transparent';
-      ctxt.textStyles.dropCap.color = cor.rubrica;
-      ctxt.textStyles.dropCap.size = Math.round(fs * 2.6);
-      ctxt.noteIdPrefix = 'cn' + (box._id || 0) + '-';
-      ctxt.glyphIdPrefix = 'cg' + (box._id || 0) + '-';
-      ctxt.setGlyphScaling(ctxt.glyphScaling * ESCALA_NOTAS);
-      const mapas = exsurge.Gabc.createMappingsFromSource(ctxt, peca.gabc);
-      const score = new exsurge.ChantScore(ctxt, mapas, true);
-      score.performLayout(ctxt);
-      score.layoutChantLines(ctxt, largura - MARGEM - RECUO, () => {
-        try {
-          if (ficha !== box._ficha) return ok();
-          const svg = score.createSvg(ctxt);
-          fig.innerHTML = typeof svg === 'string' ? svg : '';
-          const el = fig.querySelector('svg');
-          if (!el) throw new Error('svg vazio');
-          el.removeAttribute('width'); el.removeAttribute('height');
-          /* o custos do fim da linha cai logo depois da largura de layout: alarga o quadro e a pauta pela folga reservada */
-          const vb = (el.getAttribute('viewBox') || '').split(/\s+/).map(Number);
-          if (vb.length === 4 && vb[2] > 0) { vb[2] += MARGEM; el.setAttribute('viewBox', vb.join(' ')); el.querySelectorAll('line.staffLine').forEach(l => l.setAttribute('x2', vb[2])); }
-          /* depois da capitular o desenhador põe um hífen ("A-ve"); nos livros a capitular se junta à sílaba sem hífen */
-          const l1 = el.querySelector('.chantLine .lyric'), ts = l1 && l1.querySelectorAll('tspan');
-          if (ts && ts.length > 1 && ts[0].textContent === '' && ts[1].textContent === '-' && el.querySelector('.chantLine .dropCap')) ts[1].textContent = '';
-          el.setAttribute('aria-hidden', 'true'); el.setAttribute('focusable', 'false');
-          fig.setAttribute('role', 'img');
-          fig.setAttribute('aria-label', 'Partitura em notação quadrada: ' + peca.titulo + '. Texto latino: ' + cantoTexto(peca.gabc).replace(/\n+/g, ' '));
-          const t = box.querySelector('.canto-txt'); if (t) t.remove();
-          const n = box.querySelector('.canto-nota'); if (n) n.remove();
-          box.removeAttribute('aria-busy'); box._chave = chave;
-          ok();
-        } catch (e) { erro(e); }
-      });
-    })).catch(() => falha(box));
+    if (box._chave === chave) return;
+    const velho = () => !box.isConnected;
+    try {
+      let feito = prontos.get(peca.id + '|' + chave);
+      if (!feito) {
+        await carregarLib(); await fontes(); await respiro(); if (velho()) return;
+        const fs = TAMANHO(largura), ctxt = new exsurge.ChantContext();
+        ctxt.textColor = cor.tinta;
+        ctxt.setFont("'EB Garamond', Georgia, serif", fs);
+        ctxt.setRubricColor(cor.rubrica);
+        /* <sc>l</sc> (Alma Redemptoris): o desenhador encolhe a versalete; aqui ela fica do tamanho da letra, em maiúscula, como nas sílabas capitais de TE lucis */
+        ctxt.fontStyleDictionary.sc = { 'font-variant': 'normal', 'text-transform': 'uppercase' };
+        ctxt.neumeLineColor = cor.tinta;
+        ctxt.dividerLineColor = cor.tinta;
+        ctxt.staffLineColor = cor.rubrica;
+        ctxt.negativeFillColor = 'transparent';
+        ctxt.textStyles.dropCap.color = cor.rubrica;
+        ctxt.textStyles.dropCap.size = Math.round(fs * 2.6);
+        ctxt.noteIdPrefix = 'cn' + (box._id || 0) + '-';
+        ctxt.glyphIdPrefix = 'cg' + (box._id || 0) + '-';
+        ctxt.setGlyphScaling(ctxt.glyphScaling * ESCALA_NOTAS);
+        const mapas = exsurge.Gabc.createMappingsFromSource(ctxt, peca.gabc);
+        const score = new exsurge.ChantScore(ctxt, mapas, true);
+        score.performLayout(ctxt);
+        await respiro(); if (velho()) return;
+        await new Promise((ok, erro) => score.layoutChantLines(ctxt, largura - MARGEM - RECUO, () => { try { ok(); } catch (e) { erro(e); } }));
+        await respiro(); if (velho()) return;
+        const svg = score.createSvg(ctxt);
+        feito = { svg: typeof svg === 'string' ? svg : '', n: box._id || 0 };
+        prontos.set(peca.id + '|' + chave, feito);
+        await respiro(); if (velho()) return;
+      }
+      const molde = document.createElement('template');
+      /* guardado de outra caixa: os identificadores dos sinais passam a ser os desta */
+      molde.innerHTML = feito.n === (box._id || 0) ? feito.svg : feito.svg.replace(new RegExp('(c[ng])' + feito.n + '-', 'g'), '$1' + (box._id || 0) + '-');
+      const el = molde.content.querySelector('svg');
+      if (!el) throw new Error('svg vazio');
+      el.removeAttribute('width'); el.removeAttribute('height');
+      /* o custos do fim da linha cai logo depois da largura de layout: alarga o quadro e a pauta pela folga reservada */
+      const vb = (el.getAttribute('viewBox') || '').split(/\s+/).map(Number);
+      if (vb.length === 4 && vb[2] > 0) { vb[2] += MARGEM; el.setAttribute('viewBox', vb.join(' ')); el.querySelectorAll('line.staffLine').forEach(l => l.setAttribute('x2', vb[2])); }
+      /* depois da capitular o desenhador põe um hífen ("A-ve"); nos livros a capitular se junta à sílaba sem hífen */
+      const l1 = el.querySelector('.chantLine .lyric'), ts = l1 && l1.querySelectorAll('tspan');
+      if (ts && ts.length > 1 && ts[0].textContent === '' && ts[1].textContent === '-' && el.querySelector('.chantLine .dropCap')) ts[1].textContent = '';
+      el.setAttribute('aria-hidden', 'true'); el.setAttribute('focusable', 'false');
+      /* cada desenho traz um <style> que vale para a página inteira: ao entrar, obrigava o telefone a recalcular todas as partituras. Fica um só, no <head>, trocado apenas se mudar */
+      const regras = Array.from(el.querySelectorAll('style'), x => { x.remove(); return x.textContent; }).join('\n');
+      let folha = document.getElementById('canto-svg-css');
+      if (!folha) { folha = document.createElement('style'); folha.id = 'canto-svg-css'; document.head.appendChild(folha); }
+      if (folha.textContent !== regras) folha.textContent = regras;
+      /* as linhas entram escondidas e aparecem uma por quadro; o quadro (viewBox) já tem a altura final, a página não pula */
+      const linhas = Array.from(el.querySelectorAll('.chantLine'), l => { const antes = l.getAttribute('style'); l.style.display = 'none'; return [l, antes]; });
+      box._chave = null;
+      fig.replaceChildren(el);
+      fig.setAttribute('role', 'img');
+      fig.setAttribute('aria-label', 'Partitura em notação quadrada: ' + peca.titulo + '. Texto latino: ' + cantoTexto(peca.gabc).replace(/\n+/g, ' '));
+      const t = box.querySelector('.canto-txt'); if (t) t.remove();
+      const n = box.querySelector('.canto-nota'); if (n) n.remove();
+      for (const [l, antes] of linhas) {
+        await respiro(); if (velho()) return;
+        if (antes === null) l.removeAttribute('style'); else l.setAttribute('style', antes);
+      }
+      box.removeAttribute('aria-busy'); box._chave = chave;
+      if (!box._perto) fig.classList.add('longe');
+    } catch (e) { falha(box); }
   }
   function falha(box) {
     if (box._ficha === undefined || box._morta) return;
@@ -166,7 +197,7 @@ const TAMANHO = w => (w < 360 ? 18.4 : 20), ESCALA_NOTAS = 1.2, MARGEM = 18, REC
   function iniciar() {
     if (io || typeof IntersectionObserver === 'undefined') return;
     estilo();
-    io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) desenhar(e.target); }), { rootMargin: '200px 0px' });
+    io = new IntersectionObserver(es => es.forEach(e => { e.target._perto = e.isIntersecting; const f = e.target.querySelector('.canto-fig'); if (f) f.classList.toggle('longe', !e.isIntersecting && !!f.firstChild); if (e.isIntersecting) desenhar(e.target); }), { rootMargin: '200px 0px' });
     ro = new ResizeObserver(es => es.forEach(e => {
       const box = e.target.closest('.canto-box'); if (!box || !box._peca) return;
       clearTimeout(box._t); box._t = setTimeout(() => desenhar(box), 120);
