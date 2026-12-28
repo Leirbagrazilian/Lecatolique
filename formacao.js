@@ -531,7 +531,12 @@ const COPIA_CHAVES = {
   'consParte': cpUm(() => CONS_PARTES.map(p => p[0])), 'exPart': cpTexto(200),
   'montfortInicio': cpData, 'novJose': cpData, 'ultimaConfissao': cpData,
   'primeirasSextas': cpFeitos(9), 'primeirosSabados': cpFeitos(5),
-  'caminhos': (v, ig) => cpLista(v, ig, x => ['advento', 'quaresma'].includes(x) ? x : undefined), 'vsDica': cpBool   /* caminhos.js */
+  'caminhos': (v, ig) => cpLista(v, ig, x => ['advento', 'quaresma'].includes(x) ? x : undefined), 'vsDica': cpBool,   /* caminhos.js */
+  /* onde a pessoa parou (vale por horas) */
+  'tercoLugar': v => ehObj(v) && isoOk(v.d) && ['gozosos', 'dolorosos', 'gloriosos'].includes(v.set) && cpInt(v.i, 99) && cpInt(v.t, 1e14) ? { d: v.d, set: v.set, i: v.i, t: v.t } : undefined,
+  'vsLugar': v => ehObj(v) && isoOk(v.d) && cpInt(v.i, 15) && cpInt(v.t, 1e14) ? { d: v.d, i: v.i, t: v.t } : undefined,
+  'missaLugar': v => ehObj(v) && isoOk(v.h) && isoOk(v.d) && typeof v.id === 'string' && /^m-[\w-]{1,30}$/.test(v.id) && Number.isFinite(v.r) && Math.abs(v.r) < 10 && ['completa', 'proprio'].includes(v.modo) && cpInt(v.t, 1e14)
+    ? { h: v.h, d: v.d, id: v.id, r: v.r, modo: v.modo, t: v.t } : undefined
 };
 /* famílias "prefixo:sufixo": [o sufixo é aceito?, validador(valor, ig, sufixo)] */
 const COPIA_FAMILIAS = {

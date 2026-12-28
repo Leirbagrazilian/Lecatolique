@@ -297,7 +297,8 @@ body:has(#v-hoje:not([hidden]),#v-missa:not([hidden]) .hero,#v-rosario:not([hidd
 .check .angs input{margin:0}
 .check label:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
 .check .sub{display:block;font-size:var(--t-sm);color:var(--text-muted)}
-.check .h a{display:inline-flex;align-items:center;min-height:var(--tap);margin:-12px -4px;padding:0 4px}
+.check .ang-abrir{min-width:var(--tap)}
+.check .h a{display:inline-flex;align-items:center;justify-content:flex-end;min-width:var(--tap);min-height:var(--tap);margin:-12px -4px;padding:0 4px}
 .check input{appearance:none;-webkit-appearance:none;width:16px;height:16px;border:1.5px solid var(--gold);margin:6px 4px 0;flex:none;cursor:pointer;background:transparent;transform:rotate(45deg);border-radius:0}
 .check input:checked{background:var(--gold)}
 .check .t{flex:1;min-width:0}
@@ -495,6 +496,10 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 .rz-txt{font-size:21px;line-height:1.42;text-align:center;white-space:pre-line;max-width:30em}
 .rz-txt .clausula{font-style:italic;color:var(--text-link)}
 .rz-dica{margin:0;font-size:var(--t-xs);color:var(--text-muted);text-align:center}
+.rz-justo .rz-fig{flex:1 1 0}.rz-justo .rz-img{flex:1 1 0;height:auto}
+.rz-rola .rz-zona::after{content:"Role para ler até o fim ↓";position:sticky;bottom:calc(-1 * var(--s4));flex:none;align-self:stretch;margin-bottom:calc(-1 * var(--s4));padding:var(--s2) 0;background:var(--surface-panel);border-top:var(--bw) solid var(--border);color:var(--text-accent);font-size:var(--t-xs);text-align:center;pointer-events:none}
+.rz-volta-x{position:absolute;top:env(safe-area-inset-top,0px);right:calc(var(--gutter) - 10px);margin:0}
+.rz-fim .rz-volta-x{margin:0}
 .rz-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* Telas baixas em retrato (360x640 etc.): gravura menor e texto mais enxuto, para a oração caber sem rolar */
 @media (max-height:700px) and (orientation:portrait){
@@ -1990,10 +1995,22 @@ function irPara(id) {
   el.scrollIntoView({ block: 'start' });
 }
 
+/* Domingos, festas de 1ª classe e as oitavas do Natal e da Páscoa: o Hoje não sugere penitência. Férias, vigílias e
+   Finados de 1ª classe (Cinzas, Semana Santa, 24/12, vigília de Pentecostes) não são festas. */
+function semPenitencia(dt, L) {
+  if (dt.getDay() === 0) return 'Domingo';
+  const ep = diff(L.k.pascoa, dt), m = dt.getMonth(), d = dt.getDate();
+  if ((m === 11 && d >= 25) || (m === 0 && d === 1)) return 'Oitava do Natal';
+  if (ep >= 0 && ep <= 7) return 'Oitava da Páscoa';
+  const penitencial = ep === -46 || (ep >= -6 && ep < 0) || ep === 48 || (m === 11 && d === 24) || L.santoChave === '11-02' || (m === 10 && d === 2);
+  return L.classe === 1 && !penitencial ? 'Festa de 1ª classe' : '';
+}
+
 function renderHoje() {
   const dt = HOJE(), L = diaLiturgico(dt), jt = jejumTradicional(dt);
   const tema = temaDoDia(dt), imi = imitacaoDoDia(dt), mist = MISTERIOS[MISTERIO_DO_DIA[dt.getDay()]];
   const marcados = store.obj('roteiro:' + iso(dt));
+  const festivo = semPenitencia(dt, L);
   const pen = PENITENCIAS[diaDoAno(dt) % PENITENCIAS.length];
   const intencao = INTENCOES[dt.getDay()];
   const ang = proximoAngelus();
@@ -2010,10 +2027,12 @@ function renderHoje() {
   const feito = ([id]) => id === 'ang' ? ANGELUS.some(([k]) => marcados[k]) : !!marcados[id];   /* Angelus conta quando alguma das três marcações foi feita */
   const linhaRoteiro = ([id, t, h, subx]) => {
     if (id === 'ang') {
-      return `<div class="ang-row"><span class="t">${pascal ? 'Regina Caeli' : 'Angelus'}<span class="sub">Próximo: ${pad(ang.getHours())}h</span></span><div class="angs" role="group" aria-label="${pascal ? 'Regina Caeli' : 'Angelus'}: marcar 6h, 12h e 18h">${ANGELUS.map(([k, hh]) => `<label for="r-${k}"><input type="checkbox" id="r-${k}" data-id="${k}" ${marcados[k] ? 'checked' : ''}><span>${hh}</span></label>`).join('')}</div></div>`;
+      return `<div class="ang-row"><span class="t">${pascal ? 'Regina Caeli' : 'Angelus'}<span class="sub">Próximo: ${pad(ang.getHours())}h</span><a class="alvo small ang-abrir" href="#oracoes/angelus" aria-label="Abrir: ${pascal ? 'Regina Caeli' : 'Angelus'}">abrir</a></span><div class="angs" role="group" aria-label="${pascal ? 'Regina Caeli' : 'Angelus'}: marcar 6h, 12h e 18h">${ANGELUS.map(([k, hh]) => `<label for="r-${k}"><input type="checkbox" id="r-${k}" data-id="${k}" ${marcados[k] ? 'checked' : ''}><span>${hh}</span></label>`).join('')}</div></div>`;
     }
-    const sub = subx || (id === 'terco' ? mist.nome : id === 'leitura' ? `Livro ${imi.livro}, capítulo ${imi.cap}` : '');
-    const hh = id === 'terco' ? '<a href="#rosario">abrir</a>' : h;
+    const sub = subx || (id === 'meditacao' ? '15 min' : id === 'terco' ? mist.nome : id === 'leitura' ? `Livro ${imi.livro}, capítulo ${imi.cap}` : '');
+    const abre = (dest, mais) => `<a href="${dest}"${mais || ''} aria-label="Abrir: ${esc(t)}">abrir</a>`;
+    const hh = id === 'terco' ? '<a href="#rosario">abrir</a>' : id === 'oferecimento' ? abre('#oracoes/manha') : id === 'sacerdotes' ? abre('#oracoes/sacerdotes')
+      : id === 'exame' ? abre('#oracoes/noite') : id === 'meditacao' ? abre('#hoje', ' data-ir="hMed"') : h;
     return `<label for="r-${id}"><input type="checkbox" id="r-${id}" data-id="${id}" ${marcados[id] ? 'checked' : ''}><span class="t">${esc(t)}${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</span><span class="h">${hh}</span></label>`;
   };
   $('#v-hoje').innerHTML = `
@@ -2036,6 +2055,11 @@ function renderHoje() {
       <a class="atalho" href="#rosario">${document.querySelector('.bottombar a[href="#rosario"] svg').outerHTML}<span><b>Terço de hoje</b><span>${mist.nome.replace('Mistérios ', '')}</span></span></a>
     </nav>
 
+    ${dt.getDay() === 0 ? `<section class="folio stack" id="hojeCasa" aria-labelledby="hCasa">
+      <span class="rubrica" id="hCasa">Domingo em casa</span>
+      <p class="small muted">O Próprio da Missa de 1962, a comunhão espiritual e o terço em família.</p>
+      <div class="row"><a class="btn" href="#missa/proprio">Ler o Próprio</a><a class="btn" href="#missa/casa">Abrir Domingo em casa</a></div></section>` : ''}
+
     ${linhaAviso || av.length ? `<div class="stack">${linhaAviso ? `<p class="linha-aviso" id="linhaAviso">${esc(linhaAviso)}</p>` : ''}
     ${av.map(([t, d]) => `<div class="aviso"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}</div>` : ''}
 
@@ -2057,7 +2081,8 @@ function renderHoje() {
     <section class="${diaDeJejum ? 'folio principal stack' : 'secao stack'}" aria-labelledby="hPen">
       <span class="rubrica" id="hPen">${diaDeJejum ? 'Jejum e abstinência hoje' : 'Penitência de hoje'}</span>
       ${diaDeJejum ? `<div class="fast"><div class="lbl">Disciplina tradicional (Código de 1917)</div><div class="st on">${statusTxt(jt)}</div><p class="small muted">${esc(jt.nota)}</p></div>` : ''}
-      <p class="small muted">Penitência sugerida: <b>${esc(pen)}</b> Respeite os limites da sua saúde; penitências maiores, combine com o seu confessor.</p>
+      ${!festivo ? `<p class="small muted">Penitência sugerida: <b>${esc(pen)}</b> Respeite os limites da sua saúde; penitências maiores, combine com o seu confessor.</p>`
+        : diaDeJejum ? '' : `<p class="small muted">${festivo}: hoje não se sugere penitência.</p>`}
     </section>
 
     <section class="secao stack" aria-labelledby="hMed">
@@ -2083,6 +2108,10 @@ function renderHoje() {
     </div></div>
     <p class="cred"></p>
   </div>`;
+  $('#roteiro').addEventListener('click', e => {   /* a meditação está nesta mesma tela */
+    const a = e.target.closest('a[data-ir]'); if (!a) return;
+    e.preventDefault(); irPara(a.dataset.ir);
+  });
   $('#roteiro').addEventListener('change', e => {
     const id = e.target.dataset.id; if (!id) return;
     const m = store.obj('roteiro:' + iso(dt)); m[id] = e.target.checked; store.set('roteiro:' + iso(dt), m);
@@ -2209,24 +2238,88 @@ function pintarRezar() {
   box.querySelector('#rzTxt').innerHTML = textoPasso(tipo, m, setId, set);
   box.querySelector('#rzDica').textContent = store.get('rosDica', false) ? '' : 'Toque para avançar · deslize para a direita para voltar';
   box.querySelector('#rzLive').textContent = (tipo === 'ave' ? 'Ave-Maria ' + i + ' de ' + tot : rot) + (m != null ? ', ' + ROM[m + 1] + ' mistério' : '') + ' (passo ' + (rez.i + 1) + ' de ' + passos.length + ')';
+  ajustarRezar();
+}
+/* A oração inteira na tela, sem encolher a letra: quando não cabe (Pai-Nosso, Credo, Salve; letra grande), a gravura cede
+   espaço e, se preciso, sai. Se nem assim couber, um aviso no pé diz que o texto continua. */
+function ajustarRezar() {
+  const box = $('#rezar'); if (!box || !rez) return;
+  const top = box.querySelector('.rz-top'), fig = box.querySelector('#rzFig'), z = box.querySelector('#rzZona');
+  top.style.flex = ''; fig.style.display = ''; box.classList.remove('rz-justo', 'rz-rola');
+  const sobra = () => z.scrollHeight - z.clientHeight;
+  z.scrollTop = 0;
+  if (sobra() > 0 && getComputedStyle(box).flexDirection === 'column') {
+    box.classList.add('rz-justo');   /* a gravura acompanha a altura do topo */
+    const alt = top.offsetHeight - sobra() - 1, minimo = box.querySelector('.rz-bar').offsetHeight + 100;
+    if (alt >= minimo) top.style.flex = '0 0 ' + alt + 'px';
+    if (alt < minimo || sobra() > 0) { fig.style.display = 'none'; top.style.flex = '0 0 auto'; }
+  }
+  rolaRezar();
+}
+function rolaRezar() {
+  const box = $('#rezar'), z = box && box.querySelector('#rzZona'); if (!z) return;
+  box.classList.toggle('rz-rola', z.scrollHeight - z.clientHeight - z.scrollTop > 2);
+}
+window.addEventListener('resize', ajustarRezar);
+
+/* Onde a pessoa parou (terço e Via Sacra): vale no mesmo dia e, para quem começou antes da meia-noite, por 6 horas. */
+const LUGAR_HORAS = 6 * 36e5;
+const lugarVale = l => !!l && ehObj(l) && (l.d === iso(HOJE()) || Date.now() - l.t < LUGAR_HORAS);
+function lembrarTerco() {
+  if (!rez) return;
+  if (rez.i > 0) store.set('tercoLugar', { d: rez.dia, set: rez.setId, i: rez.i, t: Date.now() });
+  else try { localStorage.removeItem('stp:tercoLugar'); } catch (e) {}
+}
+/* Folha "continuar ou começar", sobre o modo Rezar. Sem cobrança: só as duas escolhas. */
+function folhaContinuar(box, onde, rotContinuar, rotComeco, continuar, comecar, sair) {
+  const fundo = [...box.children].filter(x => !x.matches('[aria-live]'));
+  fundo.forEach(x => { x.inert = true; });
+  const f = document.createElement('div');
+  f.className = 'rz-fim rz-volta';
+  f.innerHTML = `<button type="button" class="rz-x rz-volta-x" aria-label="Sair">✕</button><span class="orn" aria-hidden="true">❦</span>
+    <h2>Continuar de onde parou?</h2><div class="rz-fim-txt"><p>${esc(onde)}</p></div>
+    <button class="btn primario grande" type="button" data-a="c">${esc(rotContinuar)}</button>
+    <button class="linkbtn" type="button" data-a="z">${esc(rotComeco)}</button>`;
+  box.appendChild(f);
+  const feche = fn => () => { f.remove(); fundo.forEach(x => { x.inert = false; }); fn(); };
+  f.querySelector('[data-a="c"]').addEventListener('click', feche(continuar));
+  f.querySelector('[data-a="z"]').addEventListener('click', feche(comecar));
+  f.querySelector('.rz-volta-x').addEventListener('click', sair);
+  f.querySelector('[data-a="c"]').focus({ preventScroll: true });
+}
+function oferecerTerco() {
+  const l = store.get('tercoLugar', null, ehObj), box = $('#rezar');
+  if (!lugarVale(l) || !Object.prototype.hasOwnProperty.call(MISTERIOS, l.set) || (l.set !== rez.setId && l.d === iso(HOJE()))) return;
+  const set = MISTERIOS[l.set], passos = passosTerco(set);
+  if (!(l.i > 0 && l.i < passos.length)) return;
+  const [tipo, m, i] = passos[l.i];
+  const onde = m != null ? ROM[m + 1] + ' mistério' : tipo === 'salve' ? 'oração final' : 'orações iniciais';
+  const curto = n => n.replace('Mistérios ', '').toLowerCase(), outro = l.set !== rez.setId;
+  rez.oferta = true;
+  folhaContinuar(box, set.nome + ' · ' + onde + (tipo === 'ave' ? ' · Ave-Maria ' + i : ''),
+    m != null ? 'Continuar no ' + ROM[m + 1] + ' mistério' : 'Continuar', outro ? 'Começar os ' + curto(rez.set.nome) : 'Do começo',
+    () => { rez.oferta = false; rez.setId = l.set; rez.set = set; rez.passos = passos; rez.i = l.i; rez.dia = l.d; box.querySelector('#rzFig').dataset.id = ''; pintarRezar(); box.querySelector('#rzZona').focus({ preventScroll: true }); },
+    () => { rez.oferta = false; lembrarTerco(); box.querySelector('#rzZona').focus({ preventScroll: true }); },
+    () => fecharRezar());
 }
 function avancarRezar() {
-  if (!rez) return;
+  if (!rez || rez.oferta) return;
   if (!store.get('rosDica', false)) { store.set('rosDica', true); }
   const [tipo, , i, tot] = rez.passos[rez.i];
   if (rez.i >= rez.passos.length - 1) { pintarFimRezar(); return; }
   if (tipo === 'ave') vibrar(i === tot && tot === 10 ? 30 : 10);
-  rez.i++; pintarRezar();
+  rez.i++; lembrarTerco(); pintarRezar();
 }
 function voltarRezar() {
   if (!rez) return;
   if (rez.fim) { desfazerFimRezar(); return; }
-  if (rez.i > 0) { rez.i--; pintarRezar(); }
+  if (rez.i > 0) { rez.i--; lembrarTerco(); pintarRezar(); }
 }
 /* Página final: um fecho quieto depois da última oração. Sem contagem, sem elogio; o texto é o do próprio app (Sub tuum praesidium). */
 function pintarFimRezar() {
   const box = $('#rezar'); if (!box || !rez || rez.fim) return;
   rez.fim = true;
+  try { localStorage.removeItem('stp:tercoLugar'); } catch (e) {}
   const o = ORACOES.subtuum, la = LANG !== 'pt' && o.la, pt = LANG !== 'la' || !o.la;
   const f = document.createElement('div');
   f.className = 'rz-fim'; f.id = 'rzFim';
@@ -2246,6 +2339,7 @@ function pintarFimRezar() {
 function desfazerFimRezar() {
   const box = $('#rezar'); if (!box || !rez || !rez.fim) return;
   rez.fim = false;
+  lembrarTerco();
   const f = box.querySelector('#rzFim'); if (f) f.remove();
   box.querySelector('.rz-top').inert = false; box.querySelector('#rzZona').inert = false;
   box.setAttribute('aria-label', 'Rezar o terço');
@@ -2255,6 +2349,7 @@ function teclaRezar(e) {
   if (!rez || vis) return;
   if (e.key === 'Escape') { e.preventDefault(); fecharRezar(); return; }
   if (e.target.closest && e.target.closest('button')) return;   /* o ✕ trata a própria tecla */
+  if (rez.oferta) return;
   if (rez.fim && !/^(ArrowLeft|ArrowUp|Backspace|PageUp)$/.test(e.key)) return;
   if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); avancarRezar(); }
   else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'Backspace' || e.key === 'PageUp') { e.preventDefault(); voltarRezar(); }
@@ -2262,7 +2357,7 @@ function teclaRezar(e) {
 function abrirRezar(setId) {
   if (rez) return;
   const set = MISTERIOS[setId];
-  rez = { setId, set, passos: passosTerco(set), i: 0 };
+  rez = { setId, set, passos: passosTerco(set), i: 0, dia: iso(HOJE()) };
   const box = document.createElement('div');
   box.id = 'rezar'; box.className = 'rezar'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Rezar o terço');
   box.innerHTML = `<div class="rz-top"><div class="rz-bar"><span class="rz-mist" id="rzMist"></span><button class="rz-x" id="rzX" type="button" aria-label="Sair do modo Rezar">✕</button></div>
@@ -2283,13 +2378,15 @@ function abrirRezar(setId) {
   });
   document.addEventListener('keydown', teclaRezar);
   try { history.pushState({ rezar: 1 }, ''); } catch (e) {}
-  pintarRezar(); carregarCreditos(); pedirWakeLock();
+  z.addEventListener('scroll', rolaRezar, { passive: true });
+  pintarRezar(); oferecerTerco(); carregarCreditos(); pedirWakeLock();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustarRezar);
 }
 /* Voltar do Android: abrir o Rezar empurra uma entrada no histórico (mesmo hash); voltar a fecha. */
 function fecharRezar(semVoltar, depois) {
   if (!rez) return;
   const voltar = !semVoltar && history.state && history.state.rezar;
-  rez = null; soltarWakeLock();
+  rez = null; soltarWakeLock(); setTimeout(conferirDia, 80);
   document.removeEventListener('keydown', teclaRezar);
   const box = $('#rezar'); if (box) box.remove();
   const wrap = document.querySelector('.wrap'); if (wrap) wrap.inert = false;
@@ -2305,6 +2402,31 @@ window.addEventListener('popstate', () => {
   if (rez) fecharRezar(true);
 });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pedirWakeLock(); });
+
+/* Tela acesa também na Missa e com as Completas abertas. Solta ao sair, e depois de 20 minutos sem toque nem rolagem
+   (quem adormece não fica com a tela ligada a noite toda); o próximo toque pede de novo. */
+let telaLock = null, telaPedindo = false, telaRelogio = 0, telaParada = false;
+const querTela = () => !telaParada && document.visibilityState === 'visible' &&
+  (vistaAtual === 'missa' || (vistaAtual === 'oracoes' && !!document.querySelector('#v-oracoes:not([hidden]) details[data-det="completas"][open]')));
+const soltarTela = () => { try { if (telaLock) telaLock.release(); } catch (e) {} telaLock = null; };
+async function ajustarTela() {
+  if (!querTela()) { soltarTela(); clearTimeout(telaRelogio); telaRelogio = 0; return; }
+  if (!telaRelogio) armarTela();
+  if (!('wakeLock' in navigator) || telaLock || telaPedindo) return;
+  telaPedindo = true;
+  try {
+    const l = await navigator.wakeLock.request('screen');
+    if (!querTela()) l.release();
+    else { telaLock = l; l.addEventListener('release', () => { if (telaLock === l) telaLock = null; }); }
+  } catch (e) {} finally { telaPedindo = false; }
+}
+function armarTela() {
+  clearTimeout(telaRelogio);
+  telaRelogio = setTimeout(() => { telaParada = true; soltarTela(); }, 20 * 60000);
+}
+['pointerdown', 'keydown', 'scroll'].forEach(ev => window.addEventListener(ev, () => { telaParada = false; if (telaRelogio) armarTela(); ajustarTela(); }, { passive: true }));
+document.addEventListener('toggle', e => { if (e.target.dataset && e.target.dataset.det === 'completas') ajustarTela(); }, true);
+document.addEventListener('visibilitychange', () => { telaParada = false; ajustarTela(); });
 
 /* Visor de gravuras: tela cheia sobre o passe-partout, com pinça, toque duplo e arrastar.
    Segue o padrão do modo Rezar: abrir empurra uma entrada no histórico (mesmo hash) e o Voltar do Android a fecha. */
@@ -2400,7 +2522,7 @@ function fecharVisor(semVoltar) {
   if (!vis) return;
   const { el, antes, abridor, voltarFoco, tecla, aplicar } = vis;
   const voltar = !semVoltar && history.state && history.state.visor;
-  vis = null;
+  vis = null; setTimeout(conferirDia, 80);
   document.removeEventListener('keydown', tecla, true);
   window.removeEventListener('resize', aplicar);
   el.remove();
@@ -2795,7 +2917,7 @@ function renderOracoes() {
       ${sep}${oracaoHTML('contricao')}${sep}${oracaoHTML('adormecer')}${sep}${oracaoHTML('inmanus')}
     </div>
     <div class="folio stack-lg"><span class="rubrica">Marianas</span>${oracaoHTML('salve')}<div id="orMarianas"></div></div>
-    <div class="folio stack-lg"><span class="rubrica">Pelos defuntos e pelos sacerdotes</span>${oracaoHTML('requiem')}${sep}${oracaoHTML('sacerdotes')}</div>
+    <div class="folio stack-lg"><span class="rubrica">Pelos defuntos e pelos sacerdotes</span>${oracaoHTML('requiem')}${sep}<div id="or-sacerdotes">${oracaoHTML('sacerdotes')}</div></div>
     <div class="folio stack larga" id="or-jaculatorias"><span class="rubrica">Jaculatórias</span><p class="small muted">Orações curtas, para repetir ao longo do dia.</p>
       <ul class="jac">${JACULATORIAS.map(j => `<li>${esc(j)}</li>`).join('')}</ul></div>
     <div id="oraExtra" class="stack-lg">${esqueletoHTML(5)}</div>
@@ -2807,9 +2929,9 @@ function renderOracoes() {
   const extra = $('#oraExtra'); ligarDetalhes(extra.parentElement);
   /* #oracoes/<parte> (botão do Hoje) e os atalhos do topo: as partes de baixo só existem depois de carregar oracoes.json */
   const alvo = novArg[0]; let pend = null;
-  const ir = v => { const d = document.querySelector('#or-' + v + ' details'); if (d && v !== 'ladainhas') d.open = true; if ($('#or-' + v)) irPara('or-' + v); else { pend = v; irPara('oraExtra'); } };
+  const ir = v => { const d = document.querySelector('#or-' + v + ' details'); if (d && /^(completas|mesa)$/.test(v)) d.open = true; if ($('#or-' + v)) irPara('or-' + v); else { pend = v; irPara('oraExtra'); } };
   $('#orSaltos').addEventListener('click', e => { const b = e.target.closest('button[data-ir]'); if (b) ir(b.dataset.ir); });
-  if (alvo) { novArg = []; history.replaceState(null, '', '#oracoes'); if (/^(manha|angelus|noite|completas|ladainhas|mesa|jaculatorias)$/.test(alvo)) requestAnimationFrame(() => ir(alvo)); }
+  if (alvo) { novArg = []; history.replaceState(null, '', '#oracoes'); if (/^(manha|angelus|noite|completas|ladainhas|mesa|jaculatorias|sacerdotes)$/.test(alvo)) requestAnimationFrame(() => ir(alvo)); }
   carregarOracoes().then(d => { if (extra.isConnected) { extra.innerHTML = oracoesExtraHTML(d, LANG); $('#orMarianas').innerHTML = marianasHTML(d, LANG); if (pend) { const v = pend; pend = null; ir(v); } } })
     .catch(() => { if (extra.isConnected) extra.innerHTML = '<p class="small muted">Não foi possível carregar essas orações. Abra o app uma vez com internet para guardá-las no aparelho.</p>'; });
 }
@@ -3361,6 +3483,11 @@ function rota() {
   const v = Object.prototype.hasOwnProperty.call(VIEWS, h) ? h : 'hoje';   /* #constructor, #__proto__ etc. caem em Hoje */
   if (v !== 'consciencia') { veuAberto = false; exMarcas.clear(); }
   const mudou = vistaAtual !== null && vistaAtual !== v, args = novArg, antes = vistaAtual;
+  if (antes === 'missa' && v !== 'missa') lembrarMissa();
+  if (v === 'missa') {   /* missal.js: volta ao lugar da leitura, ou abre onde o Hoje pediu */
+    entrarMissa(antes !== 'missa', args[0]);
+    if (args[0]) history.replaceState(null, '', '#missa');
+  }
   const trocar = () => {
     novArg = args;
     document.querySelectorAll('.view').forEach(s => { s.hidden = s.id !== 'v-' + v; });
@@ -3369,6 +3496,7 @@ function rota() {
     const sheet = $('#maisSheet'); if (sheet.open) sheet.close();
     VIEWS[v]();
     if (mudou) window.scrollTo(0, 0);
+    ajustarTela();
   };
   vistaAtual = v;
   if (vtAtual) { try { vtAtual.skipTransition(); } catch (e) {} vtAtual = null; }
@@ -3427,7 +3555,7 @@ let vtAtual = null;
 
 /* Imagem opcional: se existir img/imaculada.jpg (uma pintura em domínio público), ela substitui o emblema no frontispício. */
 const IMG_IMACULADA = 'img/imaculada.jpg';
-const APP_VERSAO = 'stp-v34';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
+const APP_VERSAO = 'stp-v35';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
 let imgImaculadaOk = null;
 /* A sonda gerava um 404 a cada carregamento: o resultado negativo fica em store ('imgImaculada') junto com a versão do app e só é refeito depois de uma atualização. */
 (function () {
@@ -3467,6 +3595,11 @@ function podarChavesDiarias() {
       const d = m[2], fica = m[1] === 'domingo' ? d >= ontem : (d === hoje || d === ontem);
       if (!fica) localStorage.removeItem(k);
     });
+    /* lugares guardados (terço, Via Sacra, Missa): passada a validade, saem */
+    [['tercoLugar', 'd'], ['vsLugar', 'd'], ['missaLugar', 'h']].forEach(([k, campo]) => {
+      const l = store.get(k, null, ehObj);
+      if (l && l[campo] !== hoje && !(Date.now() - l.t < LUGAR_HORAS)) localStorage.removeItem('stp:' + k);
+    });
   } catch (e) { /* sem armazenamento */ }
 }
 podarChavesDiarias();
@@ -3475,10 +3608,15 @@ window.addEventListener('hashchange', rota);
 /* Ao voltar ao app em outro dia, atualiza a tela (a data só era calculada ao desenhar) */
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden' && vistaAtual === 'consciencia' && store.get('veu', true) !== false) { veuAberto = false; exMarcas.clear(); renderConsciencia(); }
-  if (document.visibilityState !== 'visible' || diaDaTela === null || iso(HOJE()) === diaDaTela) return;
+  if (document.visibilityState === 'visible') conferirDia();
+});
+/* O dia virou: redesenha. Com o terço, a Via Sacra ou uma gravura abertos, espera fecharem: quem começou antes da
+   meia-noite continua os mesmos mistérios, e o Voltar não fica com entrada morta. */
+function conferirDia() {
+  if (diaDaTela === null || iso(HOJE()) === diaDaTela || rez || vis || (typeof VS !== 'undefined' && VS)) return;
   calMes = null; calSel = null; rosDia = null; guia = null;
   rota();
-});
+}
 rota();
 </script>
 <script src="cartao.js"></script>
