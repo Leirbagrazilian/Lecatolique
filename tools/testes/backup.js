@@ -25,7 +25,7 @@ const V = {
   'notas': [{ tipo: 'Dúvida', texto: '<b>jejum</b> & "ceia"\nlinha 2', data: '22 de dezembro de 2026' }], 'estante': [{ id: livro }, { id: 'pabc123', titulo: 'Meu livro', autor: '', proprio: true }],
   'estado': 'solteiro', 'minhaBiblia': 'b-matos', 'fmPlano': 'historia', 'bibEd': 'jerusalem', 'bibPag': 2208, 'bibFim': '2027-12-31', 'fmParte': 'leituras', 'catIni': '2026-12-01', 'catRoteiro': true, 'catLang': 'it', 'tema': 'vigilia', 'veu': false,
   'vibrar': true, 'letra': 2, 'lang': 'la', 'clausulas': true, 'rosDica': true, 'medDur': 20, 'missaLang': 'pt', 'missaModo': 'proprio', 'missaRub': false, 'tlm': 'Capela, 10h', 'consParte': 'pureza',
-  'exPart': 'paciência', 'montfortInicio': '', 'novJose': '2026-12-02', 'ultimaConfissao': '2026-12-20', 'primeirasSextas': ['4 de dezembro de 2026', null, '6 de março de 2026'], 'primeirosSabados': [null], 'caminhos': ['quaresma'], 'vsDica': true,
+  'exPart': 'paciência', 'montfortInicio': '', 'novJose': '2026-12-02', 'ultimaConfissao': '2026-12-20', 'primeirasSextas': ['4 de dezembro de 2026', null, '6 de março de 2026'], 'primeirosSabados': [null], 'imitacao': { n: 25, d: '2026-12-22' }, 'rol': [{ n: '<b>José</b>', f: true, d: '2020-02-29' }, { n: 'Maria', f: false, d: '' }], 'rolHoje': false, 'roteiroOculto': ['ang', 'leitura'], 'caminhos': ['quaresma'], 'vsDica': true,
   'tercoLugar': { d: '2026-12-22', set: 'gozosos', i: 21, t: 1766400000000 }, 'vsLugar': { d: '2026-12-22', i: 5, t: 1766400000000 },
   'missaLugar': { h: '2026-12-22', d: '2026-12-27', id: 'm-evangelho', r: 0.25, modo: 'completa', t: 1766400000000 },
   'trilha:interior': { ini: '2026-12-01', e: 1, c: 3, livre: 'cap. 4', fim: false }, 'biblia:ano': { ini: '2026-12-01', lido: 12 },
@@ -36,9 +36,9 @@ const cheio = () => { const o = {}; Object.keys(V).forEach(k => { o['stp:' + k] 
 /* ida e volta */
 const semExemplo = Object.keys(m.COPIA_CHAVES).filter(k => !(k in V) && k !== 'notas:corrompido').concat(Object.keys(m.COPIA_FAMILIAS).filter(f => !Object.keys(V).some(k => k.startsWith(f))));
 ok('todas as chaves da tabela têm exemplo no teste', !semExemplo.length, semExemplo.join(', '));
-const origem = LS({ ...cheio(), 'stp:imgImaculada': '{"v":"x","ok":true}', 'stp:ultimaCopia': '"2026-12-01"', 'outro': '1' });
+const origem = LS({ ...cheio(), 'stp:imgImaculada': '{"v":"x","ok":true}', 'stp:ultimaCopia': '"2026-12-01"', 'stp:penitConf': '"um terço"', 'outro': '1' });
 const texto = J(m.montarCopia(origem, '2026-12-22T10:00:00.000Z')), v = m.validarCopia(texto);
-ok('arquivo sem chaves locais nem de outros', !/imgImaculada|ultimaCopia|outro/.test(texto));
+ok('arquivo sem chaves locais nem de outros', !/imgImaculada|ultimaCopia|penitConf|um terço|outro/.test(texto));
 ok('nada ignorado na ida e volta', !v.erro && v.ignorados === 0, J(v));
 const destino = LS({ 'stp:notas': '[]', 'stp:exPart': '"x"', 'stp:ultimaCopia': '"2026-11-01"' });
 ok('restaura', m.aplicarCopia(destino, v.dados) === 'ok');
@@ -48,6 +48,13 @@ m.aplicarCopia(troca, m.validarCopia(arquivo({ notas: [], 'notas:corrompido': 'c
 ok('substitui o que não está na cópia', troca.getItem('stp:exPart') === null && troca.getItem('stp:notas') === '[]');
 ok('notas:corrompido do aparelho nunca é apagada', troca.getItem('stp:notas:corrompido') === 'cru daqui');
 ok('Caderno ilegível sai como texto cru', m.montarCopia(LS({ 'stp:notas': '[{' }), '').dados['notas:corrompido'] === '[{');
+
+/* penitência a cumprir: fica só no aparelho, nem entra pelo arquivo nem é apagada ao restaurar */
+const aqui = LS({ 'stp:penitConf': '"daqui"' }), deFora = m.validarCopia(arquivo({ veu: true, penitConf: 'de fora' }));
+m.aplicarCopia(aqui, deFora.dados);
+ok('penitConf: não entra pelo arquivo nem é apagada', deFora.ignorados === 1 && aqui.getItem('stp:penitConf') === '"daqui"');
+const ids = [...new Function('return ' + /const ROTEIRO = (\[[\s\S]*?\n\]);/.exec(idx)[1])()].map(r => r[0]);
+ok('ids escondíveis = ids de ROTEIRO', J(ids) === J(new Function(/const ROTEIRO_IDS = \[.*?\];/.exec(form)[0] + 'return ROTEIRO_IDS;')()), J(ids));
 
 /* recusas do arquivo */
 const recusa = (nome, t) => ok('recusa: ' + nome, !!m.validarCopia(t).erro);
@@ -63,7 +70,9 @@ const ruim = (k, val) => { const r = m.validarCopia(arquivo({ veu: true, [k]: va
 [['primeirasSextas', [x]], ['primeirosSabados', ['4 de ' + x + ' de 2026']], ['primeirasSextas', Array(10).fill(null)], ['primeirasSextas', ['4 de foo de 2026']], ['tema', x], ['tema', 'constructor'], ['letra', 4], ['letra', '2'], ['estado', x], ['minhaBiblia', livro],
   ['medDur', '15'], ['veus', true], ['catIni', '2026-02-31'], ['ultimaConfissao', x], ['notas', { length: 1 }], ['notas', 'x'], ['trilha:interior', { ini: '', e: x, c: 0, livre: '', fim: false }],
   ['trilha:interior', { ini: '', e: 99, c: 0, livre: '', fim: false }], ['trilha:outra', V['trilha:interior']], ['biblia:ano', { ini: '', lido: -1 }], ['biblia:' + x, V['biblia:ano']], ['roteiro:2026-13-01', {}], ['roteiro:2026-12-22', [true]],
-  ['exPart', 'a'.repeat(201)], ['imgImaculada', { v: 'x', ok: true }], ['ultimaCopia', '2026-12-01'], ['constructor', 1], ['toString', 1], ['trilha:__proto__', V['trilha:interior']]].forEach(a => ruim(...a));
+  ['exPart', 'a'.repeat(201)], ['imitacao', { n: 114, d: '' }], ['imitacao', { n: 1, d: x }], ['rol', 'x'], ['roteiroOculto', 'ang'], ['imgImaculada', { v: 'x', ok: true }], ['ultimaCopia', '2026-12-01'], ['constructor', 1], ['toString', 1], ['trilha:__proto__', V['trilha:interior']]].forEach(a => ruim(...a));
+const rol = m.validarCopia(arquivo({ rol: [{ n: 'a', f: false, d: '' }, { n: 'a'.repeat(61), f: true, d: '' }, { n: 'b', f: true, d: '2026-02-31' }, ...Array(61).fill({ n: 'c', f: true, d: '' })], roteiroOculto: ['ang', x, 'catecismo'] }));
+ok('rol: no máximo 60 nomes válidos; roteiroOculto recusa id desconhecido', rol.dados.get('rol').length === 60 && J(rol.dados.get('roteiroOculto')) === '["ang"]' && rol.ignorados === 2 + 2 + 2, J([rol.ignorados]));
 const parcial = m.validarCopia(arquivo({ notas: [V.notas[0], null, { tipo: 'a', texto: 1, data: '' }, { ...V.notas[0], extra: x }], estante: [{ id: x }, { id: 'p1"><i>', titulo: 'a', autor: '', proprio: true }, { id: livro, titulo: x }], 'roteiro:2026-12-22': { [x]: true, a: 1, b: true } }));
 ok('listas: guarda os bons e conta os ruins', parcial.ignorados === 6 && J([...parcial.dados.values()]) === J([[V.notas[0], V.notas[0]], [{ id: livro }], { b: true }]), J([parcial.ignorados, [...parcial.dados]]));
 const proto = m.validarCopia('{"app":"sub-tuum","formato":1,"dados":{"veu":true,"__proto__":{"sujo":1},"roteiro:2026-12-22":{"__proto__":{"sujo":1},"a":true}}}');

@@ -190,7 +190,7 @@ function lembretesICS(quais, hoje) {
     }
     if (quer('primeiros') && d.getDate() <= 7) {
       if (wd === 5) dia('primeira', d, 'Primeira sexta-feira', 'Comunhão reparadora ao Sagrado Coração de Jesus.', 480);
-      if (wd === 6) dia('primeiro', d, 'Primeiro sábado', 'Comunhão reparadora ao Imaculado Coração de Maria.', 480);
+      if (wd === 6) dia('primeiro', d, 'Primeiro sábado', 'Comunhão reparadora ao Imaculado Coração de Maria. A devoção inclui a confissão.', 480);
     }
   }
   const linhas = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sub Tuum Praesidium//Lembretes//PT', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:Sub Tuum Praesidium', ...ev.flat(), 'END:VCALENDAR'];

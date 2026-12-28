@@ -388,10 +388,18 @@ function fmBibliaHTML() {
     <p class="muted">Agora tem tela própria: três leituras por dia (história da salvação, Novo Testamento, Salmos e Sabedoria), com páginas e minutos, e o plano acompanha você, não o calendário. Também estão lá a Ordem da Bíblia e os Evangelhos em 90 dias.</p>
     <div><a class="btn primario" href="#biblia">Abrir a Bíblia em um ano</a></div></div>`;
 }
+/* Onde se está na Imitação de Cristo (o capítulo que o Hoje mostra) */
+function fmImitacaoHTML() {
+  const c = imitacaoDoDia(HOJE()), op = (n, sel) => Array.from({ length: n }, (_, i) => `<option value="${i + 1}"${i + 1 === sel ? ' selected' : ''}>${i + 1}</option>`).join('');
+  return `<div class="folio stack larga"><span class="rubrica">Imitação de Cristo</span><p class="muted small">O capítulo que o Hoje mostra. Se você já está adiante, escolha aqui.</p>
+    <div class="row"><label class="field" for="imiLivro"><span>Livro</span><select id="imiLivro" data-ch="imilivro">${op(IMITACAO.length, c.livro)}</select></label>
+    <label class="field" for="imiCapitulo"><span>Capítulo</span><select id="imiCapitulo" data-ch="imicap">${op(IMITACAO[c.livro - 1], c.cap)}</select></label></div></div>`;
+}
 function fmLeiturasHTML() {
   const e = estadoDeVida(), sug = e ? FM_SUGESTOES[e] : null;
   return fmEstanteHTML() +
     (sug ? `<div class="folio stack larga"><span class="rubrica">Sugestões para o seu estado de vida</span><ul class="list">${sug.map(s => `<li><span>${esc(s)}</span></li>`).join('')}</ul><p class="small muted">Só indicações de leitura; o app não traz o texto dos livros.</p></div>` : '') +
+    fmImitacaoHTML() +
     `<div class="fio" aria-hidden="true"><span>❦</span></div><span class="rubrica">Trilhas de leitura</span><p class="muted small">Um capítulo por dia, quando puder. Pode parar e retomar sem culpa.</p>` +
     FM_TRILHAS.map(fmTrilhaHTML).join('') + `<div class="fio" aria-hidden="true"><span>❦</span></div>` + fmBibliaHTML();
 }
@@ -458,6 +466,10 @@ function fmLigar(el) {
       if (t.checked) arr.push({ id: t.dataset.id });
       store.set('estante', arr); return fmRedesenhar('#est-' + t.dataset.id);
     }
+    if (ch === 'imilivro' || ch === 'imicap') {
+      store.set('imitacao', imiEscolher(+document.getElementById('imiLivro').value, ch === 'imilivro' ? 1 : +t.value));
+      return fmRedesenhar('#' + t.id);
+    }
     if (ch === 'catroteiro') store.set('catRoteiro', t.checked);
     else if (ch === 'catparte') { FM.catParte = +t.value; FM.catCap = 0; FM.catPag = 25; fmRedesenhar('#catParte'); }
     else if (ch === 'catcap') { FM.catCap = +t.value; FM.catPag = 25; fmRedesenhar('#catCap'); }
@@ -488,7 +500,7 @@ function fmLigar(el) {
    precisa de uma linha aqui (tools/testes/backup.js falha se faltar). Cada validador devolve o valor limpo,
    ou undefined para recusar; `ig(n)` soma itens recusados dentro de uma lista ou objeto. */
 const COPIA_APP = 'sub-tuum', COPIA_FORMATO = 1, COPIA_MAX = 5 * 1024 * 1024;
-const COPIA_LOCAIS = ['imgImaculada', 'ultimaCopia', 'persistPedido', 'gravurasGuardar'];   /* só deste aparelho: não saem no arquivo nem são tocadas ao restaurar */
+const COPIA_LOCAIS = ['imgImaculada', 'ultimaCopia', 'persistPedido', 'gravurasGuardar', 'penitConf'];   /* só deste aparelho: não saem no arquivo nem são tocadas ao restaurar */
 const cpBool = v => typeof v === 'boolean' ? v : undefined;
 const cpTexto = max => v => typeof v === 'string' && v.length <= max ? v : undefined;
 const cpUm = lista => v => lista().includes(v) ? v : undefined;
@@ -498,6 +510,10 @@ const cpLista = (v, ig, limpar) => {
   if (!Array.isArray(v)) return undefined;
   const bons = v.map(limpar).filter(x => x !== undefined); ig(v.length - bons.length); return bons;
 };
+/* "Por quem rezo": { n: nome, f: falecido?, d: data da morte ou '' } */
+const ROL_MAX = 60;
+const cpNome = v => ehObj(v) && typeof v.n === 'string' && v.n.trim() && v.n.length <= 60 && typeof v.f === 'boolean' && cpData(v.d) !== undefined ? { n: v.n, f: v.f, d: v.f ? v.d : '' } : undefined;
+const ROTEIRO_IDS = ['oferecimento', 'ang', 'terco', 'leitura', 'meditacao', 'sacerdotes', 'exame'];   /* os ids de ROTEIRO (index.html); o teste confere */
 /* marcas do dia: { id: true|false } */
 const cpMarcas = (v, ig) => {
   if (!ehObj(v)) return undefined;
@@ -531,6 +547,9 @@ const COPIA_CHAVES = {
   'consParte': cpUm(() => CONS_PARTES.map(p => p[0])), 'exPart': cpTexto(200),
   'montfortInicio': cpData, 'novJose': cpData, 'ultimaConfissao': cpData,
   'primeirasSextas': cpFeitos(9), 'primeirosSabados': cpFeitos(5),
+  'imitacao': v => ehObj(v) && cpInt(v.n, 113) && cpData(v.d) !== undefined ? { n: v.n, d: v.d } : undefined,
+  'rol': (v, ig) => { const l = cpLista(v, ig, cpNome); if (l && l.length > ROL_MAX) { ig(l.length - ROL_MAX); return l.slice(0, ROL_MAX); } return l; }, 'rolHoje': cpBool,
+  'roteiroOculto': (v, ig) => cpLista(v, ig, x => ROTEIRO_IDS.includes(x) ? x : undefined),
   'caminhos': (v, ig) => cpLista(v, ig, x => ['advento', 'quaresma'].includes(x) ? x : undefined), 'vsDica': cpBool,   /* caminhos.js */
   /* onde a pessoa parou (vale por horas) */
   'tercoLugar': v => ehObj(v) && isoOk(v.d) && ['gozosos', 'dolorosos', 'gloriosos'].includes(v.set) && cpInt(v.i, 99) && cpInt(v.t, 1e14) ? { d: v.d, set: v.set, i: v.i, t: v.t } : undefined,
@@ -675,6 +694,9 @@ function renderPreferencias() {
       <div class="check marca" role="radiogroup" aria-label="Estado de vida" id="prefEstado">
         ${ESTADOS.map(([v, l]) => `<label for="pe-${v}"><input type="radio" name="estado" id="pe-${v}" value="${v}" ${est === v ? 'checked' : ''}><span class="t">${esc(l)}</span></label>`).join('')}
         <label for="pe-nenhum"><input type="radio" name="estado" id="pe-nenhum" value="" ${est === '' ? 'checked' : ''}><span class="t">Prefiro não dizer<span class="sub">Só o exame geral.</span></span></label></div></div>
+    <div class="folio stack" id="prefRoteiro"><span class="rubrica">O que fazer hoje</span>
+      <p class="muted">Desmarque o que não cabe na sua rotina. Sai da lista do Hoje e da contagem.</p>
+      <div class="check marca">${ROTEIRO.map(([id, t]) => `<label for="pr-${id}"><input type="checkbox" id="pr-${id}" data-id="${id}" ${store.arr('roteiroOculto').includes(id) ? '' : 'checked'}><span class="t">${esc(t || 'Angelus ou Regina Caeli')}</span></label>`).join('')}</div></div>
     <div class="folio stack"><span class="rubrica">Tema</span>
       <div class="seg" role="group" aria-label="Tema" id="prefTema">${Object.entries(TEMAS_UI).map(([v, l]) => `<button type="button" data-tema="${v}" aria-pressed="${tema === v}">${l}</button>`).join('')}</div></div>
     <div class="folio stack"><span class="rubrica">Discrição e terço</span>
@@ -692,5 +714,7 @@ function renderPreferencias() {
   $('#prefEstado').addEventListener('change', e => { if (e.target.name === 'estado') store.set('estado', e.target.value); });
   $('#prefTema').addEventListener('click', e => { const b = e.target.closest('button[data-tema]'); if (!b) return; store.set('tema', b.dataset.tema); aplicarTema(b.dataset.tema, true); renderPreferencias(); });
   $('#prefVeu').addEventListener('change', e => store.set('veu', e.target.checked));
+  $('#prefRoteiro').addEventListener('change', () => store.set('roteiroOculto', [...document.querySelectorAll('#prefRoteiro input:not(:checked)')].map(i => i.dataset.id)));
+  if (novArg[0] === 'roteiro') { novArg = []; history.replaceState(null, '', '#preferencias'); requestAnimationFrame(() => irPara('prefRoteiro')); }
   $('#prefVib').addEventListener('change', e => store.set('vibrar', e.target.checked));
 }
