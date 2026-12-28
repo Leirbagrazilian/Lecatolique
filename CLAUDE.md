@@ -76,6 +76,7 @@ Leia tudo antes de mexer no código.
 8. **Modo de trabalho (pedido do Gabriel): agilizar com subagentes.** Em trabalho grande, dividir desde o começo o que for independente entre subagentes
    em modelos mais baratos, cada um numa cópia própria e sem mexer nos mesmos arquivos, com um revisor em paralelo; quem coordena confere, junta, testa e publica.
    Não dividir tarefa pequena nem tarefa já no meio: custa mais e atrasa.
+9. **Senha "salve Regina" (pedido do Gabriel).** Mensagem que seja só essa expressão, com ou sem aspas = executar a skill `salve-regina` (`.claude/skills/salve-regina/SKILL.md`): liga o enxame de agentes. A memória entre execuções fica em `docs/enxame/ESTADO.md`.
 
 ---
 
