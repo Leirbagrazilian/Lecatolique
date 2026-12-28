@@ -43,3 +43,4 @@ Casos que devem passar (ano → resultado esperado):
 - Sexta-feira comum fora da Quaresma → abstinência; se for dia santo de guarda (ex.: 25/12) → nada.
 
 `node tools/testes/busca.js` confere a busca: fora do carregamento inicial, no precache, sem Caderno/Consciência/rol/penitência, sem gravar nada, texto escapado, sem acento.
+- `latim-u.js`: a regra que impede a fonte de desenhar "v" no lugar de "u" em `lang="la"` (erro que saiu em stp-v37).

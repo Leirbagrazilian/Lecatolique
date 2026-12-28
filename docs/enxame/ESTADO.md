@@ -8,6 +8,7 @@ Memória entre uma execução e outra do comando `salve-regina`. Atualizar no fi
 - **stp-v37:** saiu o "Passo a passo na página" do Rosário (o dono autorizou); em "Lado a lado", o modo Rezar mostra o latim e, embaixo, o português (antes mostrava só o português).
 - **stp-v38:** busca no app inteiro (`#busca`); Quinta-feira Santa com Lava-pés, trasladação e desnudação dos altares; nome do santo no lugar do "N." em 210 orações; Mandamentos da Igreja e Corpo Místico pelo Catecismo; Secreta de São Agapito corrigida.
 - **stp-v39:** 22 gravuras de santos (Dürer) em 28 datas; São José, Santa Ana e São Joaquim deixam de mostrar a Assunção.
+- **stp-v40:** latim do modo Rezar sem "v" no lugar de "u" (erro do stp-v37 ao stp-v39); intenção por dezena; ladainha em gravuras guarda o lugar; Coroa das Sete Dores (Lisboa, 1858); foco no título ao trocar de aba.
 
 ## Recusado (não propor de novo)
 - Áudio do terço; notificação com o app fechado (exige servidor); login; versão para computador; sequências e contagem de dias perdidos; regras de jejum da CNBB; conteúdo da RCC.
@@ -22,12 +23,13 @@ Memória entre uma execução e outra do comando `salve-regina`. Atualizar no fi
 ## Pendente
 - Gravuras que faltam: Sagrado Coração, São Bento, Santa Teresa, Santo Inácio, Santo Agostinho, Santo André, São Tiago, evangelistas (fonte possível: Baring-Gould, *Lives of the Saints*, 1914). Santa Maria Madalena de Dürer foi recusada (nudez).
 - RM 438b; "N." que ainda resta em Santo Hilarião e Santo Antônio Maria Claret (falta fonte do latim declinado).
-- Intenção por dezena; Sete Dores no modo Rezar; Exercícios de Santo Inácio; Catecismo Romano.
-- Partituras pesadas em celular lento; ladainha não guarda o lugar; foco cai no `<body>` ao trocar de aba.
+- Exercícios de Santo Inácio; Catecismo Romano.
+- Partituras pesadas em celular lento.
 - Missa nova: conferir com o Diretório da CNBB os graus de Dulce, Galvão, Roque González, Pedro de Alcântara e Benedito.
 - Conferir num telefone real (iPhone e Android).
 
 ## Lições
+- Olhar o latim na tela, letra por letra, sempre que marcar `lang="la"`: a fonte muda o desenho e nenhum teste de texto percebe.
 - Cada subagente geral começava com cerca de 93 mil tokens, 48% de toda a entrada. O guia foi dividido em `docs/guia/` e há o agente `pesquisa`: medir se caiu.
 - O limite de uso de 5 horas para os agentes sem religar: soltar em levas e pedir relatório gravado aos poucos.
 - Pedir "até 8 achados, só os que você defenderia", não "8 a 15".

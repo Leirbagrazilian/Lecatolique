@@ -89,7 +89,7 @@ function ligarCoroa(el) {
       <p class="small">Ato de contrição e invocação. Em cada dor: contemplação, um Pai-Nosso, sete Ave-Marias, Glória e oração. No fim, três Ave-Marias em memória das lágrimas, versículo e oração.</p>
       <ol class="coroa-lista">${d.dores.map(x => `<li>${esc(x.titulo)}</li>`).join('')}</ol>
       <div><button type="button" class="btn primario" id="coroaRezar">Rezar</button></div>
-      <p class="small muted">${esc(d.fonte)} <a class="alvo" href="${esc(d.url)}" target="_blank" rel="noopener">Ver a fonte</a></p>
+      <p class="small muted">${esc(d.fonte)} As indulgências citadas no ato de contrição são as daquela época. <a class="alvo" href="${esc(d.url)}" target="_blank" rel="noopener">Ver a fonte</a></p>
     </div>`;
     el.querySelector('#coroaRezar').addEventListener('click', abrirCoroa);
   }).catch(falha);

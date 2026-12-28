@@ -782,7 +782,7 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 .mlin.par>*{min-width:0}
 .ml,.mp{color:var(--text);text-wrap:pretty;hanging-punctuation:first}
 /* lang="la" ativa o locl da EB Garamond, que troca u por v ("Dvm"): o latim fica como está escrito */
-.ml{font-feature-settings:"locl" 0}
+[lang=la],.ml{font-feature-settings:"locl" 0}
 .mlin.par .mp{font-size:16px;color:var(--text-muted);border-left:var(--bw) solid var(--gold);padding-left:12px;margin-left:0}
 .mlin.sem .ml{color:var(--text-muted)}
 .ml-h{font-size:var(--t-md)!important;font-variant-caps:all-small-caps;letter-spacing:.07em;color:var(--text-link)!important;font-weight:500}
@@ -4012,7 +4012,7 @@ let vtAtual = null;
 
 /* Imagem opcional: se existir img/imaculada.jpg (uma pintura em domínio público), ela substitui o emblema no frontispício. */
 const IMG_IMACULADA = 'img/imaculada.jpg';
-const APP_VERSAO = 'stp-v39';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
+const APP_VERSAO = 'stp-v40';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
 let imgImaculadaOk = null;
 /* A sonda gerava um 404 a cada carregamento: o resultado negativo fica em store ('imgImaculada') junto com a versão do app e só é refeito depois de uma atualização. */
 (function () {
