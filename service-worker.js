@@ -3,7 +3,7 @@
    A versão nova só passa a valer quando a pessoa toca em "atualizar", mesmo que o service worker novo já tenha ativado.
    Gravuras: cache próprio, sem número de versão; data/gravuras.json diz quais existem e quais mudaram.
    Ao mudar qualquer arquivo do app, aumente VERSAO para forçar a atualização. */
-const VERSAO = 'stp-v44';   /* manter igual a APP_VERSAO no index.html (tools/testes/precache.js confere) */
+const VERSAO = 'stp-v45';   /* manter igual a APP_VERSAO no index.html (tools/testes/precache.js confere) */
 const CACHE_GRAVURAS = 'stp-gravuras';   /* igual em gravuras.js */
 const CACHE_ESTADO = 'stp-estado';       /* guarda qual versão está em uso */
 const APP = ['./', './index.html', './missal.js', './novus.js', './novus.css', './novus-dados.js', './formacao.js', './biblia.js', './biblia.css', './pregacoes.js', './cartao.js', './cartao.css', './canto.js', './caminhos.js', './completas.js', './caminhos.css', './gravuras.js', './busca.js', './busca.css', './ladainha.js', './coroa.js', './data/coroa.json', './ladainha.css', './manifest.json', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png', './icons/icon-maskable-512.png', './icons/atalho-missa.png', './icons/atalho-rosario.png', './icons/atalho-oracoes.png', './icons/atalho-calendario.png',

@@ -174,6 +174,15 @@ CORRECOES = {('Quad5-0', 'Introitus'): [('ipsa me de duxérunt', 'ipsa me dedux�
              ('09-15', 'Sequentia'): [('Vidit suum dulcem', 'Vidit suum dulcem Natum'), ('Natum Moriéndo', 'Moriéndo')]}
 
 
+# Conversão de São Paulo: o DO remete ao Evangelho de um Comum de confessor (Lc 12, 32-34). O Evangelho do dia é Mt 19, 27-29:
+# é o que o próprio DO lê nas Matinas (horas/Latin/Sancti/01-25.txt) e o que trazem os próprios publicados (newliturgicalmovement.org,
+# "Liturgical notes on the Conversion of St Paul"; churchmusicassociation.org). O texto vem de outra Missa que já o tem.
+EVANGELHO_DE = {'01-25r': '02-07'}
+
+# Santa Maria no sábado (Rubricas gerais de 1960, n. 78): uma Missa por tempo do ano; o Advento só tem férias de 3ª classe ou mais.
+SABADO_MARIA = ('Commune/C10', 'Commune/C10b', 'Commune/C10c', 'Commune/C10Pasc')
+
+
 def corrigir(base, missa):
     for (chave, parte), trocas in CORRECOES.items():
         if chave != base:
@@ -242,10 +251,12 @@ def regra(secs, com_rule='', nome='', domingo=False):
 
 def commune_de(secs):
     r = secs.get('Rule', '') + '\n' + secs.get('Rank', '')
-    m = re.search(r'(?:ex|vide)\s+((?:Commune/)?C\d+[a-z]*|Sancti/[\w-]+|Tempora/[\w-]+)', r)
+    m = re.search(r'(?:ex|vide)\s+((?:Commune/)?C\d+[a-z]*|Sancti/[\w-]+|Tempora/[\w-]+|Epi1-0a)', r)
     if not m:
         return None
     c = m.group(1)
+    if re.match(r'^Epi1-0a', c):       # férias depois da Sagrada Família: Missa "In excélso throno" ("vide Epi1-0a", sem a pasta)
+        c = 'Tempora/' + c
     if re.match(r'^C\d', c):
         c = 'Commune/' + c
     return c
@@ -395,6 +406,7 @@ def gerar(raiz_do):
                   'Sancti/11-02m1', 'Sancti/11-02m2', 'Sancti/11-02m3', 'Sancti/10-DUr'):
         if d.existe(extra):
             alvos.add(extra)
+    alvos.update(SABADO_MARIA)
     for arq in sorted(alvos):
         if not d.existe(arq):
             continue
@@ -416,7 +428,20 @@ def gerar(raiz_do):
         normal['arq'] = arq
         if re.match(r'Sancti/11-02m\d', arq):
             normal['c'] = 1  # as três Missas de Finados são de 1ª classe
+        if arq in SABADO_MARIA:
+            # C10b junta dois Tractos com "_" e "!" que a substituição do DO deixa colados na linha
+            if chave == 'C10b':
+                novas = []
+                for ln in normal['p']['Tractus']:
+                    novas += [ln[:-1], 's|'] if ln.endswith('_') else ['r|Tractus'] if ln == 't|Tractus' else [ln]
+                normal['p']['Tractus'] = novas
+            normal.update(t='Sanctæ Mariæ Sabbato', c=4, g=True, cr=False, pf='Maria', pfs='veneratióne', bmv=True)
         sancti[chave] = normal
+    for chave, de in EVANGELHO_DE.items():
+        novo = sancti[de]['p']['Evangelium']
+        if not any('19:27-29' in ln for ln in novo):
+            raise SystemExit('Evangelho de %s: esperado Mt 19, 27-29 em %s' % (chave, de))
+        sancti[chave]['p']['Evangelium'] = novo
 
     kal_saida = {dia: {'a': v['arquivo'].split('/', 1)[1], 'n': v['nome']} for dia, v in sorted(kal.items())}
 

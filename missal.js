@@ -47,7 +47,9 @@ function chaveTempora(dt) {
     if (same(dt, k.santoNome)) return 'Nat2-0';
     if (same(dt, k.sagradaFamilia)) return 'Epi1-0';   /* inclusive a 13/1 */
     if (d >= 2 && d <= 5) return 'Nat0' + d;
-    if (d >= 7 && d <= 12) return wd === 0 ? 'Epi1-0' : 'Epi1-' + wd;
+    /* 7 a 12/1: antes da Sagrada Família repete-se a Missa da Epifania (Santoral, 01-07 a 01-12); depois dela, a do antigo domingo
+       na oitava, "In excélso throno" (Epi1-1 a Epi1-6; horascommon.pl do Divinum Officium, rubricas de 1960) */
+    if (d >= 7 && d <= 12 && dt > k.sagradaFamilia) return 'Epi1-' + wd;
     return null;
   }
   if (dt < k.septuagesima) {
@@ -66,6 +68,12 @@ function chaveTempora(dt) {
   return 'Pent' + pad2(n) + '-' + wd;
 }
 
+/* Santa Maria no sábado: qual das Missas do Comum (Divinum Officium, C10b, C10c, C10Pasc e C10). No Advento não há: as férias são de 3ª ou 2ª classe. */
+const missaMariaSabado = (dt, k) => {
+  const m = dt.getMonth() + 1, ep = diff(k.pascoa, dt);
+  return (m === 1 || (m === 2 && dt.getDate() < 2)) ? 'C10b' : ep < 0 ? 'C10c' : ep <= 55 ? 'C10Pasc' : 'C10';
+};
+
 /* Retorna { opcoes: [{f, k, rotulo}], i } — f: 'T' (Tempo) ou 'S' (Santos) */
 function missasDoDia(dt) {
   const L = diaLiturgico(dt), mmdd = chaveSanto(dt), LA = MISSAL.la;
@@ -76,6 +84,7 @@ function missasDoDia(dt) {
   if (mmdd === '12-25') return { opcoes: [['12-25m1', 'Da noite'], ['12-25m2', 'Da aurora'], ['12-25m3', 'Do dia']].map(([k, r]) => ({ f: 'S', k, rotulo: r })), i: 2 };
   /* Finados: as três Missas. Em domingo a comemoração passa para a segunda-feira 3/11 e o domingo fica com a sua Missa. */
   if (sk === '11-02' && LA.S['11-02m1']) return { opcoes: [1, 2, 3].map(n => ({ f: 'S', k: '11-02m' + n, rotulo: n + 'ª Missa' })), i: 0 };
+  if (L.mariaSabado) return uma('S', missaMariaSabado(dt, L.k));
   const tk = chaveTempora(dt);
   if (sk && MISSAL.kal[sk] && LA.S[MISSAL.kal[sk].a]) return uma('S', MISSAL.kal[sk].a);
   if (tk && LA.T[tk]) {
@@ -101,7 +110,7 @@ function obterMissa(f, k) {
 /* ---------- Regras que dependem do dia ---------- */
 const PREF_1962 = new Set(['Nat', 'Epi', 'Quad', 'Quad5', 'Pasch', 'Asc', 'Cord', 'Regis', 'Spiritu', 'Trinitate', 'Maria', 'Joseph', 'Apostolis', 'Communis', 'Defunctorum']);
 const PREF_NOME = { Nat: 'do Natal', Epi: 'da Epifania', Quad: 'da Quaresma', Quad5: 'da Santa Cruz', Pasch: 'Pascal', PaschDie: 'Pascal', Asc: 'da Ascensão', Cord: 'do Sagrado Coração', Regis: 'de Cristo Rei', Spiritu: 'do Espírito Santo', Trinitate: 'da Santíssima Trindade', Maria: 'de Nossa Senhora', Joseph: 'de São José', Apostolis: 'dos Apóstolos', Communis: 'Comum', Defunctorum: 'dos Defuntos' };
-const PFS_PT = { 'festivitate': 'Festividade', 'festivitáte': 'Festividade', 'apparitióne': 'Aparição', 'annuntiatióne': 'Anunciação', 'solemnitáte': 'Solenidade', 'visitatióne': 'Visitação', 'commemoratione': 'Comemoração', 'assumptióne': 'Assunção', 'nativitate': 'Natividade', 'transfixióne': 'Transfixão', 'presentatióne': 'Apresentação', 'conceptióne immaculáta': 'Conceição imaculada', 'hodierna die': 'neste dia' };
+const PFS_PT = { 'festivitate': 'Festividade', 'festivitáte': 'Festividade', 'apparitióne': 'Aparição', 'annuntiatióne': 'Anunciação', 'solemnitáte': 'Solenidade', 'visitatióne': 'Visitação', 'commemoratione': 'Comemoração', 'assumptióne': 'Assunção', 'nativitate': 'Natividade', 'transfixióne': 'Transfixão', 'presentatióne': 'Apresentação', 'conceptióne immaculáta': 'Conceição imaculada', 'hodierna die': 'neste dia', 'veneratióne': 'veneração' };
 
 function contexto(dt, m) {
   const k = datas(dt.getFullYear()), ep = diff(k.pascoa, dt), t = diaLiturgico(dt).tempo.id;
@@ -313,7 +322,7 @@ function prefacioHTML(m, c) {
 function condOK(cond, m, c) {
   switch (cond) {
     case undefined: return true;
-    case 'gloria': return !!m.g;
+    case 'gloria': return !!m.g && !(m.f === 'T' && /^Epi1-[1-6]/.test(m.k) && c.dt.getDate() > 13);   /* o Tempo do Natal acaba em 13/1 (RG 72) */
     case 'credo': return !!m.cr;
     case 'judica': return !c.defuntos && !c.paixao;
     case 'defuntos': return c.defuntos;

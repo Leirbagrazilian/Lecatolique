@@ -68,8 +68,8 @@ const t = (a, me, d) => { const v = m.ver(D(a, me, d)); return [v.k, v.L.titulo,
 eq('13/1/2030, domingo: Sagrada Família, sem comemorar o Batismo (Variationes, n. 24)', [t(2030, 1, 13), nomes(2030, 1, 13)], [['T:Epi1-0', 'Sagrada Família (1º Domingo depois da Epifania)', 2, null, null], []]);
 eq('13/1/2027: Batismo do Senhor', t(2027, 1, 13)[0], 'S:01-13');
 for (const a of [2029, 2030]) eq(`2/1/${a}: Santíssimo Nome de Jesus (n. 17a)`, t(a, 1, 2), ['T:Nat2-0', 'Santíssimo Nome de Jesus', 2, null, null]);
-eq('2/1/2027: féria (o domingo é a 3/1)', [t(2027, 1, 2)[0], t(2027, 1, 3)[0]], ['T:Nat02', 'T:Nat2-0']);
-eq('9/8/2031: a vigília de São Lourenço se omite (n. 33)', t(2031, 8, 9), ['T:Pent09-6', 'Féria', 4, null, null]);
+eq('2/1/2027: Santa Maria no sábado (o domingo é a 3/1)', [t(2027, 1, 2)[0], t(2027, 1, 3)[0]], ['S:C10b', 'T:Nat2-0']);
+eq('9/8/2031: a vigília de São Lourenço se omite (n. 33)', t(2031, 8, 9), ['S:C10', 'Santa Maria no sábado', 4, null, null]);
 eq('9/8/2027: vigília de São Lourenço', t(2027, 8, 9)[0], 'S:08-09t');
 eq('23/6/2030, domingo: sem a vigília de São João', t(2030, 6, 23)[3], null);
 eq('6/1/2030 e 25/12/2027: sem segundo título', [t(2030, 1, 6)[4], t(2027, 12, 25)[4]], [null, null]);
@@ -84,5 +84,22 @@ if (process.env.DO_REPO) {
   const MONTADAS = ['05-19o Oratio', '05-31o Oratio', '07-21 Oratio', '07-23cc Oratio', '08-14cc Oratio', '08-29cc Oratio', '08-29cc Secreta', '08-29cc Postcommunio', '11-24o Postcommunio'];
   eq('Latim idêntico ao do Divinum Officium', Object.entries(dados.com.la).flatMap(([k, ps]) => Object.entries(ps).filter(([p, l]) => l.some(x => x[0] === 't' && !linhas.has(chao(comum(k, p, x.slice(2)))))).map(([p]) => k + ' ' + p)).filter(x => !MONTADAS.includes(x)), []);
 }
+/* Santa Maria no sábado (Rubricas gerais de 1960, n. 78) e as férias depois da Epifania */
+{
+  const sab = []; for (let d = D(2027, 1, 1); d.getFullYear() === 2027; d = m.add(d, 1)) if (m.diaLiturgico(d).mariaSabado) sab.push(d.getDate() + '/' + (d.getMonth() + 1) + ' ' + m.ver(d).k.slice(2));
+  eq('2027: os sábados de Santa Maria e a Missa de cada um', sab, ['2/1 C10b', '9/1 C10b', '10/4 C10Pasc', '17/4 C10Pasc', '8/5 C10Pasc', '17/7 C10', '24/7 C10', '4/9 C10', '11/9 C10', '30/10 C10', '6/11 C10', '27/11 C10']);
+  let ruins = [];
+  for (let d = D(2024, 1, 1); d.getFullYear() < 2050; d = m.add(d, 1)) {
+    const L = m.diaLiturgico(d), v = m.ver(d);
+    if (L.mariaSabado !== /^S:C10/.test(v.k) || (L.mariaSabado && (d.getDay() !== 6 || L.classe !== 4 || L.cor !== 'w' || ['advento', 'quaresma', 'paixao', 'semanasanta'].includes(L.tempo.id)))) ruins.push(d.toDateString());
+  }
+  eq('2024 a 2049: o título e a Missa de Santa Maria andam juntos, só em sábado de 4ª classe', ruins, []);
+  const k = (a, me, d) => m.ver(D(a, me, d)).k;
+  eq('7 a 12/1/2027: Epifania antes da Sagrada Família, "In excélso throno" depois', [7, 8, 9, 10, 11, 12].map(d => k(2027, 1, d)), ['S:01-07', 'S:01-08', 'S:C10b', 'T:Epi1-0', 'T:Epi1-1', 'T:Epi1-2']);
+  eq('8/1/2029 (domingo a 7/1): já depois da Sagrada Família', k(2029, 1, 8), 'T:Epi1-1');
+  eq('Intróito de 11/1/2027', /In excélso throno/.test(m.ver(D(2027, 1, 11)).html('Introitus')), true);
+  eq('Evangelho da Conversão de São Paulo: Mt 19, 27-29', /relíquimus ómnia/.test(m.ver(D(2027, 1, 25)).html('Evangelium')), true);
+}
+
 console.log(falhas ? falhas + ' falha(s)' : 'Tudo certo.');
 process.exit(falhas ? 1 : 0);

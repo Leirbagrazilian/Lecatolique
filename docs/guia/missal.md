@@ -65,6 +65,9 @@ Conclusão), mostradas por `ritoQuintaHTML` nos dois modos e no Índice; rubrica
 
 - **Ritos antes da Missa** (`Prelude`; `RITO_ANTES` em `missal.js`): velas (2/2), cinzas e ramos, com título, Índice e tradução de apoio. Uma rubrica avisa que as orações ao pé do altar se omitem; não se escondem, porque a Missa sem a bênção as conserva.
 - **Comemorações** (2ª e 3ª oração): `comemoracoes()` em `missal.js` e `data/missal/comemoracoes.json` (no precache), pelas rubricas de 1960 (RG 106 a 114, RM 442). Gerado por `tools/missal/gerar_comemoracoes.py`, depois de `gerar_missal.py` e `compilar_traducao.py`; português em `traducao/linhas/comemoracoes.tsv`, nomes em `traducao/comemoracoes-nomes.tsv`. Em 25/4 em domingo, as Ladainhas Maiores tomam o lugar de São Marcos.
+- **Santa Maria no sábado** (RG 78): `diaLiturgico` marca `mariaSabado` em todo sábado de 4ª classe; `missaMariaSabado` escolhe a Missa (`S:C10b` até 1º/2, `C10c` até a Quaresma, `C10Pasc` no Tempo Pascal, `C10` no resto). Latim do Divinum Officium (`SABADO_MARIA` no gerador).
+- **7 a 12/1**: antes da Sagrada Família, Missa da Epifania (`S:01-07` a `S:01-12`); depois dela, *In excélso throno* (`T:Epi1-1` a `Epi1-6`).
+- **25/1**: o DO remete a Lc 12, 32-34; o app usa Mt 19, 27-29 (`EVANGELHO_DE` no gerador), que é o que o próprio DO lê nas Matinas e o que trazem folhas de Próprios publicadas. Falta conferir num Missal impresso.
 - Não feito: RM 438b (trocar a oração quando as duas são quase iguais).
 - Testes: `velas.js`, `comemoracoes.js`, `quinta-santa.js`, `nomes.js` (o latim, com `DO_REPO=<pasta do DO>`).
 

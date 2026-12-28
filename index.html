@@ -1703,8 +1703,11 @@ function diaLiturgico(input) {
       santo = 'Comemoração: ' + s.nome;
     }
   }
+  /* Santa Maria no sábado: em todo sábado com Ofício de féria de 4ª classe (Rubricas gerais de 1960, n. 78). O santo de 4ª classe só se comemora. */
+  const mariaSabado = dt.getDay() === 6 && classe === 4 && !santoChave;
+  if (mariaSabado) { titulo = 'Santa Maria no sábado'; cor = 'w'; }
   /* Finados em domingo: o domingo conserva a sua Missa (a comemoração foi para segunda). */
-  return { dt, titulo, classe, cor, tempo: t, santo, secundario, santoChave, transladada, domingo, temporas: temporasDe(dt), vigilia: vigiliaDe(dt), k };
+  return { dt, mariaSabado, titulo, classe, cor, tempo: t, santo, secundario, santoChave, transladada, domingo, temporas: temporasDe(dt), vigilia: vigiliaDe(dt), k };
 }
 
 /* Gravura do dia (frontispício do Hoje). Olha primeiro a festa (diaLiturgico) e depois o tempo (tempo).
@@ -4029,7 +4032,7 @@ let vtAtual = null;
 
 /* Imagem opcional: se existir img/imaculada.jpg (uma pintura em domínio público), ela substitui o emblema no frontispício. */
 const IMG_IMACULADA = 'img/imaculada.jpg';
-const APP_VERSAO = 'stp-v44';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
+const APP_VERSAO = 'stp-v45';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
 let imgImaculadaOk = null;
 /* A sonda gerava um 404 a cada carregamento: o resultado negativo fica em store ('imgImaculada') junto com a versão do app e só é refeito depois de uma atualização. */
 (function () {

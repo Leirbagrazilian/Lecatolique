@@ -13,6 +13,7 @@ Memória entre uma execução e outra do comando `salve-regina`. Atualizar no fi
 - **stp-v42:** partituras desenhadas uma de cada vez, só perto da tela: em celular lento (CPU 4x), entrar trava 0,12 s em vez de 0,54 s, girar 0 em vez de 0,62 s. A página de partituras já não alarga ao girar.
 - **stp-v43:** sílabas das partituras já não se sobrepõem no tablet (uma folha de estilo por tamanho de letra); dia de jejum não sugere outra penitência e o Hoje não repete o jejum; Quaresma numa linha na tela Jejum; Completas depois da Noite; título da Missa nova sem a data de 17 a 24/12; meditação do dia combina com o dia; data da Missa se ajusta ao girar.
 - **stp-v44:** data da confissão grava também depois de abrir a Missa; "Apagar mesmo?" do Caderno já não passa para outra anotação; palavra ou endereço longo não alarga a página; "Todos os textos" das Pregações volta à lista; trilha abre o Catecismo no topo.
+- **stp-v45:** rodada do Juiz sobre 63 dias (28/12/2026 a 28/2/2027): Santa Maria no sábado (12 sábados em 2027), férias de 7 a 12/1 com a Missa certa, Evangelho de 25/1 (Mt 19, 27-29), Ofertório de 2/2 e seis frases da tradução.
 
 ## Recusado (não propor de novo)
 - Áudio do terço; notificação com o app fechado (exige servidor); login; versão para computador; sequências e contagem de dias perdidos; regras de jejum da CNBB; conteúdo da RCC.
@@ -26,6 +27,7 @@ Memória entre uma execução e outra do comando `salve-regina`. Atualizar no fi
 - Desligar plugins e conectores que o app não usa. Testar `codeburn` (medir) e `unslop-anything` (visual), ambos MIT.
 
 ## Pendente
+- Conferir num Missal impresso: Evangelho de 25/1 (Mt 19, 27-29) e prefácio de São Marcelo, 16/1 (dos Apóstolos ou comum).
 - Gravuras que faltam: Santos Inocentes (só achadas com nudez ou com a cena pequena), São Matias, São João Bosco. São Bento (21/3) e Santo Tomás (7/3) ficaram de fora porque a féria da Quaresma quase sempre vence.
 - RM 438b. O "N." de Santo Hilarião (Secreta e Pós-comunhão) e de Santo Antônio Maria Claret (Pós-comunhão) fica: procurado duas vezes em todo o Divinum Officium, a forma com acento não existe lá. Só reabrir com missal impresso.
 - Exercícios de Santo Inácio e Catecismo Romano em português: nenhum texto digital em domínio público achado (o Pinamonti, Coimbra, 1726, parece adaptação). Só reabrir com o arquivo de uma edição antiga em mãos.
