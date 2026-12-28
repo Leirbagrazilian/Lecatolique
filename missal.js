@@ -382,11 +382,23 @@ function ligarPrancha() {
 /* O rito que vem antes da Missa (parte Prelude) */
 const RITO_ANTES = { '02-02': 'Bênção das velas', 'Quadp3-3': 'Bênção das cinzas', 'Quad6-0': 'Bênção dos ramos' };
 
-const PARTES_PROPRIO = [['Introitus', 'Intróito'], ['Oratio', 'Coleta'], ['Lectio', 'Epístola'], ['Graduale', 'Gradual'], ['Evangelium', 'Evangelho'], ['Offertorium', 'Ofertório'], ['Secreta', 'Secreta'], ['_prefacio', 'Prefácio'], ['Communio', 'Comunhão'], ['Postcommunio', 'Pós-Comunhão']];
+/* Quinta-feira Santa: o Lava-pés vem depois do Evangelho (e da homilia), antes do Ofertório; a trasladação do Santíssimo e a
+   desnudação dos altares, depois da Missa (Divinum Officium, Tempora/Quad6-4rm2, seções Maundi e Post Missam). */
+const RITO_QUINTA = { Maundi: ['m-lavapes', 'Lava-pés', 'De lotione pedum'], 'Post Missam': ['m-trasladacao', 'Trasladação do Santíssimo', 'Post Missam'] };
+function ritoQuintaHTML(m, parte) {
+  const l = m.p[parte]; if (!l) return '';
+  const [id, titulo, la] = RITO_QUINTA[parte], pt = ptParte(m, parte), n = l.indexOf('r|Denudatione altaris');
+  const corpo = n < 0 ? linhasHTML(l.slice(1), pt)   /* a primeira linha é o título */
+    : linhasHTML(l.slice(1, n), pt) + `<h3 class="mparte">${MLANG === 'la' ? 'Altarium denudatio' : 'Desnudação dos altares'}</h3>` + linhasHTML(l.slice(n + 1), pt && pt.slice(l.slice(0, n).filter(x => 'htVR'.includes(x[0])).length));
+  return `<section class="folio mbloco" id="${id}"><div class="mcab"><h2>${titulo}</h2><span class="mla">${la}</span></div>${corpo}</section>`;
+}
+
+const PARTES_PROPRIO = [['Introitus', 'Intróito'], ['Oratio', 'Coleta'], ['Lectio', 'Epístola'], ['Graduale', 'Gradual'], ['Evangelium', 'Evangelho'], ['Maundi', 'Lava-pés'], ['Offertorium', 'Ofertório'], ['Secreta', 'Secreta'], ['_prefacio', 'Prefácio'], ['Communio', 'Comunhão'], ['Postcommunio', 'Pós-Comunhão'], ['Post Missam', 'Trasladação do Santíssimo']];
 const LA_PARTE = { Introitus: 'Introitus', Oratio: 'Oratio', Lectio: 'Lectio', Graduale: 'Graduale', Evangelium: 'Evangelium', Offertorium: 'Offertorium', Secreta: 'Secreta', _prefacio: 'Præfatio', Communio: 'Communio', Postcommunio: 'Postcommunio' };
 
 function soProprioHTML(m, c) {
   return PARTES_PROPRIO.map(([p, t]) => {
+    if (RITO_QUINTA[p]) return ritoQuintaHTML(m, p);
     const corpo = p === '_prefacio' ? prefacioHTML(m, c).replace(/^<h3[^>]*>.*?<\/h3>/, '') : proprioHTML(m, c, p);
     if (!corpo.trim()) return '';
     return `<section class="folio mbloco" id="m-p-${p}"><div class="mcab"><h2>${t}</h2><span class="mla">${LA_PARTE[p]}</span></div>${corpo}</section>`;
@@ -475,11 +487,11 @@ function renderMissa() {
   const hoje = HOJE(), proxDom = add(hoje, (7 - hoje.getDay()) % 7);
   const dataLonga = DIAS[dt.getDay()].toLowerCase() + ', ' + (dt.getDate() === 1 ? '1º' : dt.getDate()) + ' de ' + MESES[dt.getMonth()] + (dt.getFullYear() !== hoje.getFullYear() ? ' de ' + dt.getFullYear() : '');
   const tituloRito = m.k === 'Quad6-5' ? 'Ação litúrgica da Paixão' : 'Vigília Pascal';
-  const corpo = c.triduo ? '' : mModo === 'proprio' ? soProprioHTML(m, c) : MISSAL.ordo.blocos.map(b => blocoHTML(b, m, c)).join('');
+  const corpo = c.triduo ? '' : mModo === 'proprio' ? soProprioHTML(m, c) : MISSAL.ordo.blocos.map(b => (b.id === 'ofertorio' ? ritoQuintaHTML(m, 'Maundi') : '') + blocoHTML(b, m, c)).join('') + ritoQuintaHTML(m, 'Post Missam');
   const indice = c.triduo ? [['m-rito', tituloRito]]
     : mModo === 'proprio'
-    ? PARTES_PROPRIO.filter(([p]) => p === '_prefacio' || m.p[p]).map(([p, t]) => [`m-p-${p}`, t])
-    : [['m-introito', 'Intróito'], ['m-gloria', 'Glória'], ['m-coleta', 'Coleta'], ['m-epistola', 'Epístola'], ['m-evangelho', 'Evangelho'], ['m-credo', 'Credo'], ['m-ofertorio', 'Ofertório'], ['m-prefacio', 'Prefácio e Sanctus'], ['m-canon', 'Cânon'], ['m-pater', 'Pai-Nosso'], ['m-agnus', 'Agnus Dei'], ['m-comunhao', 'Comunhão'], ['m-conclusao', 'Conclusão']]
+    ? PARTES_PROPRIO.filter(([p]) => p === '_prefacio' || m.p[p]).map(([p, t]) => [RITO_QUINTA[p] ? RITO_QUINTA[p][0] : `m-p-${p}`, t])
+    : [['m-introito', 'Intróito'], ['m-gloria', 'Glória'], ['m-coleta', 'Coleta'], ['m-epistola', 'Epístola'], ['m-evangelho', 'Evangelho'], ['m-credo', 'Credo'], ['m-lavapes', 'Lava-pés'], ['m-ofertorio', 'Ofertório'], ['m-prefacio', 'Prefácio e Sanctus'], ['m-canon', 'Cânon'], ['m-pater', 'Pai-Nosso'], ['m-agnus', 'Agnus Dei'], ['m-comunhao', 'Comunhão'], ['m-conclusao', 'Conclusão'], ['m-trasladacao', 'Trasladação do Santíssimo']]
       .filter(([id]) => corpo.includes(`id="${id}"`));   /* Glória e Credo só nos dias que os têm */
   if (!c.triduo && m.p.Prelude) indice.unshift(['m-rito', RITO_ANTES[m.k] || 'Antes da Missa']);
   /* A classe é a do dia (motor litúrgico): uma féria da 3ª semana do Advento usa a mesma Missa antes e depois de 17/12,

@@ -20,6 +20,7 @@ Formato de cada Missa:
           h título da leitura · c citação bíblica · r rubrica · t texto
           V versículo · R resposta · k conclusão (chave de Ordo/Prayers) · s separador
     pP  partes que mudam no Tempo Pascal (só no Próprio dos Santos)
+    nm  partes em que o "N." do Comum deu lugar ao nome do santo: parte -> [modelo, nome] (ver nomes.py)
 """
 import html
 import json
@@ -29,6 +30,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from divinum import Contexto, Divinum  # noqa: E402
+from nomes import por_nome  # noqa: E402
 
 RAIZ_APP = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SAIDA = os.path.join(RAIZ_APP, 'data', 'missal')
@@ -37,8 +39,8 @@ ORDEM = ['Prelude', 'Introitus', 'Oratio',
          'LectioL1', 'GradualeL1', 'OratioL1', 'LectioL2', 'GradualeL2', 'OratioL2',
          'LectioL3', 'GradualeL3', 'OratioL3', 'LectioL4', 'GradualeL4', 'OratioL4',
          'LectioL5', 'GradualeL5', 'OratioL5',
-         'Lectio', 'Graduale', 'GradualeP', 'GradualeF', 'Tractus', 'Sequentia', 'Evangelium',
-         'Offertorium', 'Secreta', 'Communio', 'Postcommunio', 'Super populum']
+         'Lectio', 'Graduale', 'GradualeP', 'GradualeF', 'Tractus', 'Sequentia', 'Evangelium', 'Maundi',
+         'Offertorium', 'Secreta', 'Communio', 'Postcommunio', 'Super populum', 'Post Missam']
 PARTES = set(ORDEM)
 
 # Os 15 prefácios do Missal de 1962. Não entram os acrescentados depois (Advento, Santos, Dedicação etc.).
@@ -164,6 +166,8 @@ FERIA_2A_CLASSE = re.compile(r'^(Adv3-[356]|Quad1-[356]|093-[356]|Adv4-[1-6])$')
 # Quad5-0, Intróito: "ipsa me de duxérunt" (Tempora/Quad5-0.txt, linha 17); o mesmo versículo (Sl 42,3) está
 # escrito "me deduxérunt" em Tempora/Quad5-2.txt (linha 36) e no Ordinário (Ordo/Ordo.txt, linha 18).
 CORRECOES = {('Quad5-0', 'Introitus'): [('ipsa me de duxérunt', 'ipsa me deduxérunt')],
+             # ponto a mais no meio da estrofe; o mesmo hino em horas/Latin/Tempora/Pent01-4.txt (linha 36) não o tem
+             ('Quad6-4', 'Post Missam'): [('Sui moras incolátus.', 'Sui moras incolátus')],
              # quebra de verso do DO; divisão conferida na Via crucis de San Polo (archive.org, viacrucisnovella00leon), estação VIII
              ('09-15', 'Sequentia'): [('Vidit suum dulcem', 'Vidit suum dulcem Natum'), ('Natum Moriéndo', 'Moriéndo')]}
 
@@ -245,6 +249,17 @@ def commune_de(secs):
     return c
 
 
+def rito_quinta_santa(linhas):
+    """Lava-pés e trasladação: tira o número dos versículos do salmo ("(21:2) "), passa "Antiphona n" a rubrica e
+    deixa um só filete onde o Divinum Officium põe dois seguidos."""
+    out = []
+    for ln in linhas:
+        ln = re.sub(r'^t\|\(\d+:\d+\)\s*', 't|', re.sub(r'^c\|(?=Antiphona)', 'r|', ln))
+        if ln != 's|' or (out and out[-1] != 's|'):
+            out.append(ln)
+    return out
+
+
 def montar(d, nome, ctx, domingo_fallback=None):
     secs = d.secoes(nome, ctx)
     if secs is None:
@@ -270,7 +285,7 @@ def montar(d, nome, ctx, domingo_fallback=None):
             if (k.startswith('Lectio') or k == 'Evangelium') and linhas and linhas[0].startswith('t|') \
                     and re.match(r'^(L[ée]ctio|Sequ[ée]ntia|In[íi]tium|P[áa]ssio)', linhas[0][2:]):
                 linhas[0] = 'h|' + linhas[0][2:]
-            partes[k] = linhas
+            partes[k] = rito_quinta_santa(linhas) if k in ('Maundi', 'Post Missam') else linhas
     # A Sequência só se diz quando a regra da Missa a pede (ex.: Páscoa, Pentecostes, Corpus Christi).
     # Exceção: o Divinum Officium herda o Lauda Sion no 2º domingo depois de Pentecostes (Comum = Corpus
     # Christi), sobra da oitava de Corpus Christi, abolida em 1955. No Missal de 1962 não se diz.
@@ -389,11 +404,17 @@ def gerar(raiz_do):
             dif = {k: v for k, v in pasc['p'].items() if normal['p'].get(k) != v}
             if dif:
                 normal['pP'] = dif
-        corrigir(arq.split('/', 1)[1], normal)
+        chave = arq.split('/', 1)[1]
+        corrigir(chave, normal)
+        if any(re.search(r'\bN\.', ln) for ls in (normal.get('pP') or {}).values() for ln in ls):
+            raise SystemExit('"N." numa parte do Tempo Pascal: ' + chave)
+        nm = por_nome(d, chave, d.secoes(arq, Contexto(tempus='post Pentecosten')), normal['p'])
+        if nm:
+            normal['nm'] = nm
         normal['arq'] = arq
         if re.match(r'Sancti/11-02m\d', arq):
             normal['c'] = 1  # as três Missas de Finados são de 1ª classe
-        sancti[arq.split('/', 1)[1]] = normal
+        sancti[chave] = normal
 
     kal_saida = {dia: {'a': v['arquivo'].split('/', 1)[1], 'n': v['nome']} for dia, v in sorted(kal.items())}
 
@@ -426,7 +447,7 @@ def gerar(raiz_do):
     oracoes = d.secoes('Ordo/Prayers', Contexto())
     for nome in ('Per Dominum', 'Per Dominum eiusdem', 'Per eundem', 'Per eumdem', 'Qui vivis', 'Qui tecum',
                  'Qui tecum eiusdem', 'Qui cum Patre', 'Gloria', 'Deo gratias', 'Dominus vobiscum',
-                 'Asperges me', 'Vidi aquam', 'Ultima Evangelium', 'Benedicamus Domino'):
+                 'Asperges me', 'Vidi aquam', 'Ultima Evangelium', 'Benedicamus Domino', 'Pater noster'):
         ordo['or:' + nome] = converter(oracoes[nome])
     gravar('la-ordo.json', ordo)
 

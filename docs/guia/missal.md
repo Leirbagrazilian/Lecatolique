@@ -52,12 +52,21 @@ estão em `traducao/*.txt`; as demais vêm da **memória de tradução** (`tradu
 latina se traduz uma só vez e o compilador completa todas as Missas que a repetem. `compilar_traducao.py --faltam` lista o que não tem
 tradução. Se o latim for regenerado, rode-o de novo: linha latina alterada deixa a Missa sem tradução até ser traduzida.
 
+**O nome do santo no lugar do "N."** (`tools/missal/nomes.py`): latim da seção `[Name]` do DO, já declinado; onde ela erra o caso ou falta, `EXCECOES`
+diz a forma e o arquivo do próprio DO em que está escrita (o gerador confere). Português em `traducao/nomes.tsv` (chave, São/Santo/Santa/Santos/Santas, nome), com
+erro de compilação se o gênero não concordar com a frase. Cada Missa guarda em `nm` o que se trocou, porque a memória de tradução trabalha com o texto do Comum
+(com "N."). Continuam com "N.", por falta de fonte segura: 11/1 (Missa que o app não mostra), Santo Hilarião (Secreta e Pós-comunhão), Santo Antônio Maria Claret (Pós-comunhão)
+e a Secreta de São Agapito, que no DO é a de uma virgem mártir.
+
+**Quinta-feira Santa:** partes `Maundi` (Lava-pés, entre o Evangelho e o Ofertório) e `Post Missam` (trasladação do Santíssimo e desnudação dos altares, depois da
+Conclusão), mostradas por `ritoQuintaHTML` nos dois modos e no Índice; rubricas traduzidas em `ordinario.json`, `rubricas`.
+
 ### 3.5 Bênção das velas e comemorações
 
 - **Ritos antes da Missa** (`Prelude`; `RITO_ANTES` em `missal.js`): velas (2/2), cinzas e ramos, com título, Índice e tradução de apoio. Uma rubrica avisa que as orações ao pé do altar se omitem; não se escondem, porque a Missa sem a bênção as conserva.
 - **Comemorações** (2ª e 3ª oração): `comemoracoes()` em `missal.js` e `data/missal/comemoracoes.json` (no precache), pelas rubricas de 1960 (RG 106 a 114, RM 442). Gerado por `tools/missal/gerar_comemoracoes.py`, depois de `gerar_missal.py` e `compilar_traducao.py`; português em `traducao/linhas/comemoracoes.tsv`, nomes em `traducao/comemoracoes-nomes.tsv`. Em 25/4 em domingo, as Ladainhas Maiores tomam o lugar de São Marcos.
-- Não feito: RM 438b (trocar a oração quando as duas são quase iguais) e o "N." no lugar do nome do santo em 89 Missas do Comum.
-- Testes: `velas.js`, `comemoracoes.js`.
+- Não feito: RM 438b (trocar a oração quando as duas são quase iguais).
+- Testes: `velas.js`, `comemoracoes.js`, `quinta-santa.js`, `nomes.js` (o latim, com `DO_REPO=<pasta do DO>`).
 
 ### 3.6 Missa nova (`novus.js`, `novus.css`, `novus-dados.js`)
 

@@ -26,7 +26,8 @@ sim('As cinco orações de bênção', texto.filter(l => /✠/.test(l)).length =
 sim('Cada cruz do latim está na tradução', texto.every((l, i) => (l.match(/✠/g) || []).length === ((pt[i] || '').match(/✠/g) || []).length));
 sim('Cinco vezes a antífona Lumen, mais a repetição final', pt.filter(l => /^Ant\. Luz para iluminar/.test(l)).length === 6);
 sim('Toda rubrica tem tradução', rubs.every(r => dados.o.rubricas[r]));
-sim('Nenhuma tradução de rubrica sobra', Object.keys(dados.o.rubricas).every(r => rubs.includes(r)));
+const quinta = dados.T['Quad6-4'].p, rubsQuinta = [...quinta.Maundi, ...quinta['Post Missam']].filter(l => l[0] === 'r').map(l => l.slice(2));   /* Lava-pés e trasladação: quinta-santa.js */
+sim('Nenhuma tradução de rubrica sobra', Object.keys(dados.o.rubricas).every(r => rubs.includes(r) || rubsQuinta.includes(r)));
 
 for (const [y, nome] of [[2027, 'terça, Septuagésima'], [2028, 'quarta'], [2031, 'domingo']]) {
   const v = m.ver(D(y, 2, 2), 'pt');
