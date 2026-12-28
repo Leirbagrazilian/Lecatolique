@@ -15,6 +15,9 @@ for (const c of caminhos) {
   const arq = path.join(raiz, c === './' ? 'index.html' : c);
   if (!fs.existsSync(arq) || !fs.statSync(arq).isFile()) erros.push('não existe: ' + c);
 }
+/* o service worker não guarda nada em tempo de execução (fora as gravuras): todo arquivo do app tem de estar no APP */
+for (const [dir, re] of [['', /\.(js|css)$/], ['data', /\.json$/], ['data/missal', /\.json$/]])
+  for (const f of fs.readdirSync(path.join(raiz, dir)).filter(f => re.test(f))) { const c = './' + (dir ? dir + '/' : '') + f; if (f !== 'service-worker.js' && !vistos.has(c)) erros.push('fora do precache: ' + c); }
 const v1 = /const VERSAO = '([^']+)'/.exec(sw), v2 = /const APP_VERSAO = '([^']+)'/.exec(idx);
 if (!v1 || !v2 || v1[1] !== v2[1]) erros.push('VERSAO (service-worker.js) e APP_VERSAO (index.html) diferem: ' + (v1 && v1[1]) + ' × ' + (v2 && v2[1]));
 for (const f of fs.readdirSync(path.join(raiz, 'fonts')).filter(f => f.endsWith('.woff2'))) if (!vistos.has('./fonts/' + f)) erros.push('fonte fora do precache: ' + f);
