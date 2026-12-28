@@ -1,0 +1,11 @@
+/* Busca (#busca): só carregado quando a busca é aberta */
+.bgrupo h2.rubrica{display:block;margin-bottom:var(--s2)}
+.bgrupo ul{list-style:none;margin:0;padding:0}
+.bgrupo li+li{border-top:var(--bw) solid var(--border)}
+.bres{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:var(--tap);padding:10px 4px;color:var(--text);text-decoration:none;overflow-wrap:anywhere;transition:background-color var(--dur) var(--ease)}
+.bres b{font-weight:500;font-size:var(--t-md);line-height:1.25}
+.bres-sub,.bres-tr{font-size:var(--t-sm);line-height:1.35;color:var(--text-muted)}
+.bres-tr{color:var(--text)}
+.bres:active{background:var(--surface-pressed)}
+.bres:focus-visible{outline-offset:-2px}
+.bres mark{background:none;color:var(--text-accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}

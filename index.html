@@ -721,6 +721,9 @@ dialog.sheet .mais-lista ul{display:grid;grid-template-columns:minmax(0,1fr);col
 .mais-lista h2{padding-bottom:var(--s2);border-bottom:3px double var(--border);margin-bottom:0}
 dialog.sheet .mais-lista li a{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:14px;align-items:center;align-content:center;height:100%;min-height:58px;padding:8px 6px;border:0;border-bottom:var(--bw) solid var(--border);border-radius:0;background:transparent;font-family:var(--f-display);font-weight:600;font-size:22px;line-height:1.1;transition:background-color var(--dur) var(--ease)}
 dialog.sheet .mais-lista li a svg{grid-row:1/span 2}
+dialog.sheet .mais-lista li.busca-linha{grid-column:1/-1}
+.achado{position:relative;scroll-margin-top:var(--s4)}
+.achado::before{content:"";position:absolute;left:-10px;top:0;bottom:0;width:3px;background:var(--dia-marca)}
 dialog.sheet .mais-lista li a span{grid-column:2;font-family:var(--f-text);font-style:normal;font-weight:400;font-size:15px;line-height:1.25}
 dialog.sheet .mais-lista li a[aria-current="page"]{color:var(--text);background:var(--surface-raised);box-shadow:inset 3px 0 0 var(--dia-marca)}
 @media (min-width:600px){dialog.sheet .mais-lista ul{grid-template-columns:1fr 1fr}}
@@ -902,6 +905,7 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
     <section class="view" id="v-biblia" hidden></section>
     <section class="view" id="v-preferencias" hidden></section>
     <section class="view" id="v-caminho" hidden></section>
+    <section class="view" id="v-busca" hidden></section>
   </main>
 
   <footer><span class="cross" aria-hidden="true">✠</span><span>Sancta Maria, Mater Dei, ora pro nobis.</span></footer>
@@ -918,6 +922,9 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 <dialog class="sheet" id="maisSheet" aria-label="Outras seções">
   <div class="sheet-head"><span class="titsec">Outras seções</span><button type="button" class="linkbtn" id="maisFechar">Fechar</button></div>
   <div class="mais-lista">
+    <ul>
+      <li class="busca-linha"><a href="#busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500l6 6"/></svg>Buscar <span>no app inteiro</span></a></li>
+    </ul>
     <h2>O ano da Igreja</h2>
     <ul class="ano">
       <li><a href="#calendario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h17v15h-17zM3.5 10h17M8 3v4.5M16 3v4.5M12 12v6M9.5 14.2h5"/></svg>Calendário <span>tempos e festas de 1962</span></a></li>
@@ -3823,9 +3830,23 @@ function renderCaderno() {
 let cadernoLigado = false;
 
 /* === 8. ROTEADOR ===================================================== */
-const VIEWS = { hoje: renderHoje, missa: renderMissa, rosario: renderRosario, calendario: renderCalendario, novena: renderNovena, jejum: renderJejum, oracoes: renderOracoes, devocoes: renderDevocoes, consciencia: renderConsciencia, caderno: renderCaderno, formacao: renderFormacao, biblia: renderBiblia, preferencias: renderPreferencias, caminho: renderCaminho };
-const MAIS = ['calendario', 'jejum', 'devocoes', 'consciencia', 'caderno', 'formacao', 'biblia', 'preferencias'];
+const VIEWS = { hoje: renderHoje, missa: renderMissa, rosario: renderRosario, calendario: renderCalendario, novena: renderNovena, jejum: renderJejum, oracoes: renderOracoes, devocoes: renderDevocoes, consciencia: renderConsciencia, caderno: renderCaderno, formacao: renderFormacao, biblia: renderBiblia, preferencias: renderPreferencias, caminho: renderCaminho, busca: renderBusca };
+const MAIS = ['busca', 'calendario', 'jejum', 'devocoes', 'consciencia', 'caderno', 'formacao', 'biblia', 'preferencias'];
 let vistaAtual = null, diaDaTela = null;
+/* A busca (busca.js, busca.css) só é carregada quando a pessoa a abre */
+let buscaCarga = false;
+function renderBusca() {
+  if (window.Busca) return window.Busca.render();
+  const el = $('#v-busca'), falha = () => { el.innerHTML = '<div class="stack"><h1>Buscar</h1><p class="muted" role="status">Não foi possível carregar a busca agora. Abra o app uma vez com internet.</p></div>'; };
+  el.innerHTML = '<div class="stack"><h1>Buscar</h1>' + esqueletoHTML(3) + '</div>';
+  if (buscaCarga) return;
+  buscaCarga = true;
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'busca.css'; document.head.appendChild(css);
+  const js = document.createElement('script'); js.src = 'busca.js';
+  js.onload = () => { if (vistaAtual === 'busca') window.Busca.render(); };
+  js.onerror = () => { buscaCarga = false; js.remove(); css.remove(); falha(); };
+  document.body.appendChild(js);
+}
 function rota() {
   diaDaTela = iso(HOJE());
   const corDia = diaLiturgico(HOJE()).cor;   /* a cor litúrgica de hoje tinge o app inteiro */
