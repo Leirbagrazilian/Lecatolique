@@ -55,8 +55,8 @@ tradução. Se o latim for regenerado, rode-o de novo: linha latina alterada dei
 **O nome do santo no lugar do "N."** (`tools/missal/nomes.py`): latim da seção `[Name]` do DO, já declinado; onde ela erra o caso ou falta, `EXCECOES`
 diz a forma e o arquivo do próprio DO em que está escrita (o gerador confere). Português em `traducao/nomes.tsv` (chave, São/Santo/Santa/Santos/Santas, nome), com
 erro de compilação se o gênero não concordar com a frase. Cada Missa guarda em `nm` o que se trocou, porque a memória de tradução trabalha com o texto do Comum
-(com "N."). Continuam com "N.", por falta de fonte segura: 11/1 (Missa que o app não mostra), Santo Hilarião (Secreta e Pós-comunhão), Santo Antônio Maria Claret (Pós-comunhão)
-e a Secreta de São Agapito, que no DO é a de uma virgem mártir.
+(com "N."). Continuam com "N.", por falta de fonte segura: 11/1 (Missa que o app não mostra), Santo Hilarião (Secreta e Pós-comunhão) e Santo Antônio Maria Claret (Pós-comunhão).
+São Agapito (18/8): o DO remetia à Secreta de uma virgem mártir; corrigida em `CORRECOES` (`gerar_missal.py`).
 
 **Quinta-feira Santa:** partes `Maundi` (Lava-pés, entre o Evangelho e o Ofertório) e `Post Missam` (trasladação do Santíssimo e desnudação dos altares, depois da
 Conclusão), mostradas por `ritoQuintaHTML` nos dois modos e no Índice; rubricas traduzidas em `ordinario.json`, `rubricas`.

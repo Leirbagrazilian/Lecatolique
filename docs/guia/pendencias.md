@@ -9,7 +9,6 @@ Parte do guia do projeto. Os princípios da seção 1 do `CLAUDE.md` mandam aqui
 - **Nossa Senhora Aparecida (10-12, 1ª classe, próprio do Brasil)** está no santoral, mas não há Missa própria nos dados: a aba Missa avisa e mostra a Missa do dia. Não inventar o texto.
 - **Missal:** a tradução de apoio cobre todas as Missas, mas não passou por revisor humano; o texto que vale é o latino.
   A Quinta-feira Santa já tem Cânon próprio (Communicantes, Hanc igitur, Qui pridie), sem bênção final nem Último Evangelho, com o Lava-pés e a trasladação do Santíssimo (`missal.md`, 3.1).
-  A Secreta de São Agapito (18/8) é, no DO, a de uma virgem mártir: falta fonte para o texto certo.
 - **Imitação de Cristo**: o app indica livro e capítulo, mas não traz o texto. Usar tradução em domínio público.
 - **Notificações com o app fechado** exigem um servidor de push, que não existe. Saída atual: Preferências cria um `.ics` (Angelus, jejum, festas, primeiras sextas e sábados) para o calendário do telefone.
 - **Dados ficam no navegador** (`localStorage`). Se limpar os dados do navegador, as anotações somem, a não ser que haja uma cópia guardada (Preferências → Cópia de segurança). A cópia é manual e o arquivo não é cifrado.

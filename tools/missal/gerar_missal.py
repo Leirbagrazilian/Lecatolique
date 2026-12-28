@@ -168,6 +168,8 @@ FERIA_2A_CLASSE = re.compile(r'^(Adv3-[356]|Quad1-[356]|093-[356]|Adv4-[1-6])$')
 CORRECOES = {('Quad5-0', 'Introitus'): [('ipsa me de duxérunt', 'ipsa me deduxérunt')],
              # ponto a mais no meio da estrofe; o mesmo hino em horas/Latin/Tempora/Pent01-4.txt (linha 36) não o tem
              ('Quad6-4', 'Post Missam'): [('Sui moras incolátus.', 'Sui moras incolátus')],
+             # São Agapito: o DO remete à Secreta de uma virgem mártir. Texto de Sancti/12-27.txt; o começo confere com as folhas da Missa de 18/8 (extraordinaryform.org)
+             ('08-18r', 'Secreta'): [('in beátæ N. Vírginis et Mártyris tuæ sollemnitáte deférimus:', 'in ejus tibi sollemnitáte deférimus,')],
              # quebra de verso do DO; divisão conferida na Via crucis de San Polo (archive.org, viacrucisnovella00leon), estação VIII
              ('09-15', 'Sequentia'): [('Vidit suum dulcem', 'Vidit suum dulcem Natum'), ('Natum Moriéndo', 'Moriéndo')]}
 

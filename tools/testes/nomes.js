@@ -10,7 +10,7 @@ let falhas = 0;
 const sim = (nome, v, extra) => { if (!v) falhas++; console.log(v ? 'ok  ' : 'FAIL', nome, v ? '' : extra || ''); };
 
 /* o que ainda tem "N.": sem fonte no caso certo, ou texto do DO que não serve ao santo (ver EXCECOES em nomes.py) */
-const FICAM = ['01-11 Oratio', '08-18r Secreta', '10-21 Postcommunio', '10-21 Secreta', '10-23r Postcommunio'];
+const FICAM = ['01-11 Oratio', '10-21 Postcommunio', '10-21 Secreta', '10-23r Postcommunio'];
 const N = /(?<![\p{L}])N\./u, texto = l => 'htVR'.includes(l[0]);
 const latim = [...Object.keys(S).map(k => [k, { ...S[k].p, ...Object.fromEntries(Object.entries(S[k].pP || {}).map(([p, l]) => ['P:' + p, l])) }, P[k] || {}]), ...Object.keys(C.la).map(k => [k, C.la[k], C.pt[k]])];
 const ficaram = [], desiguais = [];

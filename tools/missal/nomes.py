@@ -37,7 +37,6 @@ EXCECOES = {
     ('12-16', 'Postcommunio'): ('Eusébio', H + 'Sancti/06-14'),             # outro Eusébio, o mesmo nome
     ('12-29r', 'Secreta'): ('Thomæ', H + 'Martyrologium/12-29'),
     ('01-11', 'Oratio'): (None, 'o dia 11/1 não tem nome no DO; o app usa a Missa da féria'),
-    ('08-18r', 'Secreta'): (None, 'erro do DO: a Secreta é a de uma virgem mártir, e o santo é Agapito'),
     ('01-23o', 'Oratio'): ('Emerentiánæ', H + 'Sancti/01-23o'),
     ('02-06o', 'Oratio'): ('Dorótheæ', H + 'Sancti/02-06o'),
     ('07-20o', 'Oratio'): ('Margarítæ', H + 'Sancti/07-20o'),
