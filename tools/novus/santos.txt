@@ -1,0 +1,222 @@
+# MM-DD | grau (s solenidade, F festa do Senhor, f festa, M memória, m facultativa; letra b antes = próprio do Brasil) | cor | chave do LiturgicalCalendarAPI (- = não há) | nome
+# As solenidades e festas que mudam de data, e as próprias do Brasil com transferência, ficam em novus-dados.js.
+01-02|M|w|StsBasilGreg|São Basílio Magno e São Gregório Nazianzeno, bispos e doutores da Igreja
+01-03|m|w|NameJesus|Santíssimo Nome de Jesus
+01-07|m|w|StRayPenyafort|São Raimundo de Penyafort, presbítero
+01-13|m|w|StHilaryPoitiers|Santo Hilário, bispo e doutor da Igreja
+01-17|M|w|StAnthonyEgypt|Santo Antão, abade
+01-20|m|r|StFabianPope|São Fabiano, papa e mártir
+01-20|m|r|StSebastian|São Sebastião, mártir
+01-21|M|r|StAgnes|Santa Inês, virgem e mártir
+01-22|m|r|StVincentDeacon|São Vicente, diácono e mártir
+01-24|M|w|StFrancisDeSales|São Francisco de Sales, bispo e doutor da Igreja
+01-25|f|w|ConversionStPaul|Conversão de São Paulo, Apóstolo
+01-26|M|w|StsTimothyTitus|São Timóteo e São Tito, bispos
+01-27|m|w|StAngelaMerici|Santa Ângela Mérici, virgem
+01-28|M|w|StThomasAquinas|Santo Tomás de Aquino, presbítero e doutor da Igreja
+01-31|M|w|StJohnBosco|São João Bosco, presbítero
+02-02|F|w|Presentation|Apresentação do Senhor
+02-03|m|r|StBlase|São Brás, bispo e mártir
+02-03|m|w|StAnsgar|Santo Oscar, bispo
+02-05|M|r|StAgatha|Santa Águeda, virgem e mártir
+02-06|M|r|StsPaulMiki|São Paulo Miki e companheiros, mártires
+02-08|m|w|StJeromeEmiliani|São Jerônimo Emiliani
+02-08|m|w|StJosephineBakhita|Santa Josefina Bakhita, virgem
+02-10|M|w|StScholastica|Santa Escolástica, virgem
+02-11|m|w|OurLadyOfLourdes|Nossa Senhora de Lourdes
+02-14|M|w|StsCyrilMethodius|São Cirilo, monge, e São Metódio, bispo
+02-17|m|w|SevenHolyFounders|Sete Santos Fundadores dos Servitas
+02-21|m|w|StPeterDamian|São Pedro Damião, bispo e doutor da Igreja
+02-22|f|w|ChairStPeter|Cátedra de São Pedro, Apóstolo
+02-23|M|r|StPolycarp|São Policarpo, bispo e mártir
+02-27|m|w|StGregoryNarek|São Gregório de Narek, abade e doutor da Igreja
+03-04|m|w|StCasimir|São Casimiro
+03-07|M|r|StsPerpetuaFelicity|Santas Perpétua e Felicidade, mártires
+03-08|m|w|StJohnGod|São João de Deus, religioso
+03-09|m|w|StFrancesRome|Santa Francisca Romana, religiosa
+03-17|m|w|StPatrick|São Patrício, bispo
+03-18|m|w|StCyrilJerusalem|São Cirilo de Jerusalém, bispo e doutor da Igreja
+03-23|m|w|StTuribius|São Turíbio de Mogrovejo, bispo
+04-02|m|w|StFrancisPaola|São Francisco de Paula, eremita
+04-04|m|w|StIsidore|Santo Isidoro, bispo e doutor da Igreja
+04-05|m|w|StVincentFerrer|São Vicente Ferrer, presbítero
+04-07|M|w|StJohnBaptistDeLaSalle|São João Batista de La Salle, presbítero
+04-11|M|r|StStanislaus|Santo Estanislau, bispo e mártir
+04-13|m|r|StMartinPope|São Martinho I, papa e mártir
+04-21|m|w|StAnselm|Santo Anselmo, bispo e doutor da Igreja
+04-23|m|r|StGeorge|São Jorge, mártir
+04-23|m|r|StAdalbert|Santo Adalberto, bispo e mártir
+04-24|m|r|StFidelisSigmaringen|São Fidélis de Sigmaringa, presbítero e mártir
+04-25|f|r|StMarkEvangelist|São Marcos, Evangelista
+04-28|m|r|StPeterChanel|São Pedro Chanel, presbítero e mártir
+04-28|m|w|StLouisGrignionMontfort|São Luís Maria Grignion de Montfort, presbítero
+04-29|M|w|StCatherineSiena|Santa Catarina de Sena, virgem e doutora da Igreja
+04-30|m|w|StPiusV|São Pio V, papa
+05-01|m|w|StJosephWorker|São José Operário
+05-02|M|w|StAthanasius|Santo Atanásio, bispo e doutor da Igreja
+05-03|f|r|StsPhilipJames|São Filipe e São Tiago, Apóstolos
+05-10|m|w|StJohnAvila|São João de Ávila, presbítero e doutor da Igreja
+05-12|m|r|StsNereusAchilleus|São Nereu e Santo Aquiles, mártires
+05-12|m|r|StPancras|São Pancrácio, mártir
+05-13|m|w|OurLadyOfFatima|Nossa Senhora de Fátima
+05-14|f|r|StMatthiasAp|São Matias, Apóstolo
+05-18|m|r|StJohnIPope|São João I, papa e mártir
+05-20|m|w|StBernardineSiena|São Bernardino de Sena, presbítero
+05-21|m|r|StChristopherMagallanes|São Cristóvão Magallanes, presbítero, e companheiros, mártires
+05-22|m|w|StRitaCascia|Santa Rita de Cássia, religiosa
+05-25|m|w|StBedeVenerable|São Beda, o Venerável, presbítero e doutor da Igreja
+05-25|m|w|StGregoryVII|São Gregório VII, papa
+05-25|m|w|StMaryMagdalenePazzi|Santa Maria Madalena de Pazzi, virgem
+05-26|M|w|StPhilipNeri|São Filipe Néri, presbítero
+05-27|m|w|StAugustineCanterbury|Santo Agostinho de Cantuária, bispo
+05-29|m|w|StPaulVI|São Paulo VI, papa
+05-31|f|w|Visitation|Visitação de Nossa Senhora
+06-01|M|r|StJustinMartyr|São Justino, mártir
+06-02|m|r|StsMarcellinusPeter|São Marcelino e São Pedro, mártires
+06-03|M|r|StsCharlesLwanga|São Carlos Lwanga e companheiros, mártires
+06-05|M|r|StBoniface|São Bonifácio, bispo e mártir
+06-06|m|w|StNorbert|São Norberto, bispo
+06-08|bm|w|StEphrem|Santo Efrém, diácono e doutor da Igreja
+06-09|bM|w|-|São José de Anchieta, presbítero
+06-11|M|r|StBarnabasAp|São Barnabé, Apóstolo
+06-13|M|w|StAnthonyPadua|Santo Antônio de Pádua (de Lisboa), presbítero e doutor da Igreja
+06-19|m|w|StRomuald|São Romualdo, abade
+06-21|M|w|StAloysiusGonzaga|São Luís Gonzaga, religioso
+06-22|m|w|StPaulinusNola|São Paulino de Nola, bispo
+06-22|m|r|StsJohnFisherThomasMore|São João Fisher, bispo, e São Tomás More, mártires
+06-27|m|w|StCyrilAlexandria|São Cirilo de Alexandria, bispo e doutor da Igreja
+06-28|M|r|StIrenaeus|Santo Irineu, bispo, mártir e doutor da Igreja
+06-30|m|r|FirstMartyrsRome|Santos Protomártires da Igreja de Roma
+07-03|f|r|StThomasAp|São Tomé, Apóstolo
+07-04|m|w|StElizabethPortugal|Santa Isabel de Portugal
+07-05|m|w|StAnthonyZaccaria|Santo Antônio Maria Zaccaria, presbítero
+07-06|m|r|StMariaGoretti|Santa Maria Goretti, virgem e mártir
+07-08|bm|r|StAugustineZhaoRong|Santo Agostinho Zhao Rong, presbítero, e companheiros, mártires
+07-09|bM|w|-|Santa Paulina do Coração Agonizante de Jesus, virgem
+07-11|M|w|StBenedict|São Bento, abade
+07-13|m|w|StHenry|Santo Henrique
+07-14|m|w|StCamillusDeLellis|São Camilo de Lellis, presbítero
+07-15|M|w|StBonaventure|São Boaventura, bispo e doutor da Igreja
+07-16|bf|w|OurLadyOfMountCarmel|Nossa Senhora do Carmo
+07-17|bM|r|-|Bem-aventurado Inácio de Azevedo, presbítero, e companheiros, mártires
+07-20|m|r|StApollinaris|Santo Apolinário, bispo e mártir
+07-21|m|w|StLawrenceBrindisi|São Lourenço de Bríndisi, presbítero e doutor da Igreja
+07-22|f|w|StMaryMagdalene|Santa Maria Madalena
+07-23|m|w|StBridget|Santa Brígida, religiosa
+07-24|m|w|StSharbelMakhluf|São Charbel Makhluf, presbítero
+07-25|f|r|StJamesAp|São Tiago, Apóstolo
+07-26|M|w|StsJoachimAnne|São Joaquim e Sant’Ana, pais de Nossa Senhora
+07-29|M|w|StMartha|Santos Marta, Maria e Lázaro
+07-30|m|w|StPeterChrysologus|São Pedro Crisólogo, bispo e doutor da Igreja
+07-31|M|w|StIgnatiusLoyola|Santo Inácio de Loyola, presbítero
+08-01|M|w|StAlphonsusMariaDeLiguori|Santo Afonso Maria de Ligório, bispo e doutor da Igreja
+08-02|m|w|StEusebius|Santo Eusébio de Vercelli, bispo
+08-02|m|w|StPeterJulianEymard|São Pedro Julião Eymard, presbítero
+08-04|M|w|StJeanVianney|São João Maria Vianney, presbítero
+08-05|m|w|DedicationStMaryMajor|Dedicação da Basílica de Santa Maria Maior
+08-06|F|w|Transfiguration|Transfiguração do Senhor
+08-07|m|r|StSixtusIIPope|São Sisto II, papa, e companheiros, mártires
+08-07|m|w|StCajetan|São Caetano, presbítero
+08-08|M|w|StDominic|São Domingos, presbítero
+08-09|m|r|StEdithStein|Santa Teresa Benedita da Cruz, virgem e mártir
+08-10|f|r|StLawrenceDeacon|São Lourenço, diácono e mártir
+08-11|M|w|StClare|Santa Clara, virgem
+08-12|m|w|StJaneFrancesDeChantal|Santa Joana Francisca de Chantal, religiosa
+08-12|bm|r|StsPontianHippolytus|São Ponciano, papa, e Santo Hipólito, presbítero, mártires
+08-13|bM|w|-|Santa Dulce Lopes Pontes, virgem
+08-14|M|r|StMaximilianKolbe|São Maximiliano Maria Kolbe, presbítero e mártir
+08-16|m|w|StStephenHungary|Santo Estêvão da Hungria
+08-19|m|w|StJohnEudes|São João Eudes, presbítero
+08-20|M|w|StBernardClairvaux|São Bernardo, abade e doutor da Igreja
+08-21|M|w|StPiusX|São Pio X, papa
+08-22|M|w|QueenshipMary|Nossa Senhora Rainha
+08-23|bf|w|StRoseLima|Santa Rosa de Lima, virgem, padroeira da América Latina
+08-24|f|r|StBartholomewAp|São Bartolomeu, Apóstolo
+08-25|m|w|StLouis|São Luís de França
+08-25|m|w|StJosephCalasanz|São José de Calasanz, presbítero
+08-27|M|w|StMonica|Santa Mônica
+08-28|M|w|StAugustineHippo|Santo Agostinho, bispo e doutor da Igreja
+08-29|M|r|BeheadingJohnBaptist|Martírio de São João Batista
+09-03|M|w|StGregoryGreat|São Gregório Magno, papa e doutor da Igreja
+09-05|m|w|StMotherTeresa|Santa Teresa de Calcutá, virgem
+09-08|f|w|NativityVirginMary|Natividade de Nossa Senhora
+09-09|m|w|StPeterClaver|São Pedro Claver, presbítero
+09-12|m|w|HolyNameMary|Santíssimo Nome de Maria
+09-13|M|w|StJohnChrysostom|São João Crisóstomo, bispo e doutor da Igreja
+09-14|F|r|ExaltationCross|Exaltação da Santa Cruz
+09-15|M|w|OurLadyOfSorrows|Nossa Senhora das Dores
+09-16|M|r|StsCorneliusCyprian|São Cornélio, papa, e São Cipriano, bispo, mártires
+09-17|m|w|StRobertBellarmine|São Roberto Belarmino, bispo e doutor da Igreja
+09-17|m|w|StHildegardBingen|Santa Hildegarda de Bingen, virgem e doutora da Igreja
+09-19|m|r|StJanuarius|São Januário, bispo e mártir
+09-20|M|r|StAndrewKimTaegon|Santo André Kim Taegon, presbítero, São Paulo Chong Hasang e companheiros, mártires
+09-21|f|r|StMatthewEvangelist|São Mateus, Apóstolo e Evangelista
+09-23|M|w|StPioPietrelcina|São Pio de Pietrelcina, presbítero
+09-26|m|r|StsCosmasDamian|São Cosme e São Damião, mártires
+09-27|M|w|StVincentDePaul|São Vicente de Paulo, presbítero
+09-28|m|r|StWenceslaus|São Venceslau, mártir
+09-28|m|r|StsLawrenceRuiz|São Lourenço Ruiz e companheiros, mártires
+09-29|f|w|StsArchangels|São Miguel, São Gabriel e São Rafael, Arcanjos
+09-30|M|w|StJerome|São Jerônimo, presbítero e doutor da Igreja
+10-01|M|w|StThereseChildJesus|Santa Teresa do Menino Jesus, virgem e doutora da Igreja
+10-02|M|w|GuardianAngels|Santos Anjos da Guarda
+10-03|bM|r|-|Santos André de Soveral e Ambrósio Francisco Ferro, presbíteros, e companheiros, mártires
+10-04|M|w|StFrancisAssisi|São Francisco de Assis
+10-05|bm|w|-|São Benedito, o Negro, religioso
+10-06|m|w|StBruno|São Bruno, presbítero
+10-06|bm|w|StFaustinaKowalska|Santa Faustina Kowalska, virgem
+10-07|M|w|OurLadyOfTheRosary|Nossa Senhora do Rosário
+10-09|m|r|StDenis|São Dionísio, bispo, e companheiros, mártires
+10-09|m|w|StJohnLeonardi|São João Leonardi, presbítero
+10-09|m|w|StJohnNewman|São João Henrique Newman, presbítero e doutor da Igreja
+10-11|m|w|StJohnXXIII|São João XXIII, papa
+10-14|m|r|StCallistusIPope|São Calisto I, papa e mártir
+10-15|M|w|StTeresaJesus|Santa Teresa de Jesus, virgem e doutora da Igreja
+10-16|m|w|StHedwig|Santa Edwiges, religiosa
+10-16|m|w|StMargaretAlacoque|Santa Margarida Maria Alacoque, virgem
+10-17|M|r|StIgnatiusAntioch|Santo Inácio de Antioquia, bispo e mártir
+10-18|f|r|StLukeEvangelist|São Lucas, Evangelista
+10-19|bm|w|-|São Pedro de Alcântara, presbítero
+10-19|m|r|StsJeanBrebeuf|São João de Brébeuf e Santo Isaac Jogues, presbíteros, e companheiros, mártires
+10-19|m|w|StPaulCross|São Paulo da Cruz, presbítero
+10-22|m|w|StJohnPaulII|São João Paulo II, papa
+10-23|m|w|StJohnCapistrano|São João de Capistrano, presbítero
+10-24|m|w|StAnthonyMaryClaret|Santo Antônio Maria Claret, bispo
+10-25|bM|w|-|Santo Antônio de Sant’Ana Galvão, presbítero
+10-28|f|r|StSimonStJudeAp|São Simão e São Judas Tadeu, Apóstolos
+11-03|m|w|StMartinPorres|São Martinho de Lima (de Porres), religioso
+11-04|M|w|StCharlesBorromeo|São Carlos Borromeu, bispo
+11-09|F|w|DedicationLateran|Dedicação da Basílica do Latrão
+11-10|M|w|StLeoGreat|São Leão Magno, papa e doutor da Igreja
+11-11|M|w|StMartinTours|São Martinho de Tours, bispo
+11-12|M|r|StJosaphat|São Josafá, bispo e mártir
+11-15|m|w|StAlbertGreat|Santo Alberto Magno, bispo e doutor da Igreja
+11-16|m|w|StMargaretScotland|Santa Margarida da Escócia
+11-16|m|w|StGertrudeGreat|Santa Gertrudes, virgem
+11-17|M|w|StElizabethHungary|Santa Isabel da Hungria, religiosa
+11-18|m|w|DedicationStsPeterPaul|Dedicação das Basílicas de São Pedro e São Paulo, Apóstolos
+11-19|bM|r|-|São Roque González, Santo Afonso Rodríguez e São João del Castillo, presbíteros e mártires
+11-21|M|w|PresentationMary|Apresentação de Nossa Senhora
+11-22|M|r|StCecilia|Santa Cecília, virgem e mártir
+11-23|m|r|StClementIPope|São Clemente I, papa e mártir
+11-23|m|w|StColumban|São Columbano, abade
+11-24|M|r|StAndrewDungLac|Santo André Dung-Lac, presbítero, e companheiros, mártires
+11-25|m|r|StCatherineAlexandria|Santa Catarina de Alexandria, virgem e mártir
+11-30|f|r|StAndrewAp|Santo André, Apóstolo
+12-03|M|w|StFrancisXavier|São Francisco Xavier, presbítero
+12-04|m|w|StJohnDamascene|São João Damasceno, presbítero e doutor da Igreja
+12-06|m|w|StNicholas|São Nicolau, bispo
+12-07|M|w|StAmbrose|Santo Ambrósio, bispo e doutor da Igreja
+12-09|m|w|JuanDiego|São João Diego Cuauhtlatoatzin
+12-10|m|w|OurLadyOfLoreto|Nossa Senhora de Loreto
+12-11|m|w|StDamasusIPope|São Dâmaso I, papa
+12-12|bf|w|OurLadyOfGuadalupe|Nossa Senhora de Guadalupe, padroeira da América Latina
+12-13|M|r|StLucySyracuse|Santa Luzia, virgem e mártir
+12-14|M|w|StJohnCross|São João da Cruz, presbítero e doutor da Igreja
+12-21|m|w|StPeterCanisius|São Pedro Canísio, presbítero e doutor da Igreja
+12-23|m|w|StJohnKanty|São João Câncio, presbítero
+12-26|f|r|StStephenProtomartyr|Santo Estêvão, primeiro mártir
+12-27|f|w|StJohnEvangelist|São João, Apóstolo e Evangelista
+12-28|f|r|HolyInnocents|Santos Inocentes, mártires
+12-29|m|r|StThomasBecket|São Tomás Becket, bispo e mártir
+12-31|m|w|StSylvesterIPope|São Silvestre I, papa
