@@ -69,7 +69,7 @@ function gravurasHTML() {
   if (!gravPode()) return '';
   return `<div class="folio stack"><span class="rubrica">Sem internet</span>
     <p class="muted">Os textos já funcionam sem internet. As gravuras ocupam mais e só vêm todas se você pedir.</p>
-    <div class="stack" id="prefGravuras"><p class="small">A conferir…</p></div>
+    <div class="stack" id="prefGravuras"><p class="small">Conferindo…</p></div>
     <p class="sr" role="status" id="prefGravurasAviso"></p></div>`;
 }
 let gravAvisado = '';
@@ -82,7 +82,7 @@ function gravPintar() {
   const completo = atuais.length === lista.length;
   const pediu = store.get('gravurasGuardar', null);   /* null: nunca tocou no botão; false: tocou em Parar */
   const estado = completo ? `Guardadas neste aparelho: ${lista.length} gravuras, ${gravMB(total)}.`
-    : GRAV.baixando ? `A guardar… ${atuais.length} de ${lista.length} · ${gravMB(soma(atuais))} de ${gravMB(total)}`
+    : GRAV.baixando ? `Guardando… ${atuais.length} de ${lista.length} · ${gravMB(soma(atuais))} de ${gravMB(total)}`
     : pediu === null ? (feitas.length ? `Já guardadas as que apareceram na tela: ${feitas.length} de ${lista.length}.` : '')
     : feitas.length ? `Guardadas ${feitas.length} de ${lista.length} (${gravMB(soma(feitas))} de ${gravMB(total)}).` + (feitas.length > atuais.length ? ' Há gravuras novas para baixar.' : '')
     : '';
@@ -98,7 +98,7 @@ function gravPintar() {
     store.set('gravurasGuardar', true); gravBaixar();
   };
   /* leitor de tela: só o começo e o fim, não cada gravura */
-  const aviso = GRAV.erro || (GRAV.baixando ? 'A guardar as gravuras.' : completo ? estado : '');
+  const aviso = GRAV.erro || (GRAV.baixando ? 'Guardando as gravuras.' : completo ? estado : '');
   const sr = document.getElementById('prefGravurasAviso');
   if (sr && aviso !== gravAvisado) sr.textContent = gravAvisado = aviso;
 }
