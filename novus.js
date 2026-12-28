@@ -284,7 +284,7 @@ function renderNovus() {
   if (lugar && !missaDia && lugar.d !== iso(HOJE()) && isoOk(lugar.d)) missaDia = fromIso(lugar.d);
   const dt = missaDia || HOJE(), hoje = HOJE(), proxDom = add(hoje, (7 - hoje.getDay()) % 7);
   const d = nvDia(dt);
-  const cor = d ? d.cor : diaLiturgico(dt).cor, nome = d && d.nome || 'Missa nova';
+  const cor = d ? d.cor : diaLiturgico(dt).cor, nome = (d && d.nome || 'Missa nova').replace(/^[^,]+-feira, \d+º? de dezembro, |^Sábado, \d+º? de dezembro, /, '');   /* 17 a 24/12: a data já está no botão */
   const c = d ? novusContexto(dt, d) : null;
   const dataLonga = DIAS[dt.getDay()].toLowerCase() + ', ' + (dt.getDate() === 1 ? '1º' : dt.getDate()) + ' de ' + MESES[dt.getMonth()] + (dt.getFullYear() !== hoje.getFullYear() ? ' de ' + dt.getFullYear() : '');
   const ciclo = d && [d.cicloDominical && 'Ano ' + d.cicloDominical, d.cicloFerial && dt.getDay() !== 0 && 'ferial ' + d.cicloFerial].filter(Boolean).join(', ');

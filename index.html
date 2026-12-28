@@ -1893,8 +1893,8 @@ function proximoPeriodoNovena(n, ref) {
 /* Uma única linha de aviso por dia, por prioridade (cada função devolve texto ou null). ultConf: data ISO da última confissão. */
 function avisoDoDia(input, ultConf) {
   const dt = noon(input), am = add(dt, 1), k = datas(dt.getFullYear());
-  const ja = jejumTradicional(am);
-  if (ja.jejum) return 'Amanhã é dia de ' + (ja.abst ? 'jejum e abstinência' : 'jejum') + '.';
+  const ja = jejumTradicional(am), jh = jejumTradicional(dt);
+  if (ja.jejum && !(jh.jejum && !!jh.abst === !!ja.abst)) return 'Amanhã é dia de ' + (ja.abst ? 'jejum e abstinência' : 'jejum') + '.';
   const g = diaSantoDeGuarda(am);
   if (g) return 'Amanhã é dia santo de guarda: ' + g + '.';
   const nv = NOVENAS.find(n => same(n.inicio(am.getFullYear()), am));
@@ -2004,6 +2004,13 @@ function temaDoDia(dt) {
   else if (t === 'pascoa') pool = TEMAS.pascoa;
   else if (t === 'pentecostes') pool = TEMAS.pentecostes;
   else if (dt.getMonth() === 10) pool = TEMAS.novembro;
+  /* temas presos a um dia: o domingo, só no sábado e no domingo; a Imaculada, só até a oitava; de 17/12 em diante, a espera do Natal */
+  const w = dt.getDay(), dia = dt.getDate(), fora = [];
+  if (w !== 0 && w !== 6) fora.push('Santificar o domingo');
+  if (t === 'advento' && !(dt.getMonth() === 11 && dia <= 15)) fora.push('A Imaculada Conceição');
+  if (t === 'advento' && dt.getMonth() === 11 && dia >= 17) fora.push('O Juízo Final');
+  if (t === 'advento' && dt.getMonth() === 11 && dia === 24) return pool.find(x => x.t === 'Maria, a Virgem que espera');
+  pool = pool.filter(x => !fora.includes(x.t));
   return pool[diaDoAno(dt) % pool.length];
 }
 /* Imitação de Cristo com lugar próprio: stp:imitacao = { n: último capítulo lido (0 a 113), d: dia em que se marcou, ou '' }.
@@ -2045,12 +2052,10 @@ function avisos(dt) {
   const L = diaLiturgico(dt);
   const dS = diff(dt, sept), dC = diff(dt, cinz), dA = diff(dt, adv);
   if (L.tempo.id === 'quaresma' || L.tempo.id === 'paixao' || L.tempo.id === 'semanasanta') {
-    const k = datas(y);
-    const f = diff(dt, k.pascoa);
-    out.push(['Quaresma', `${f === 1 ? 'Falta 1 dia' : 'Faltam ' + f + ' dias'} para a Páscoa. Guarde o jejum e a abstinência dos dias marcados.`]);
+    /* nada: o topo e a folha do jejum já dizem o que há no dia, e a Páscoa está em "Próximas datas" */
   } else if (L.tempo.id === 'septuagesima') {
     out.push(['A Quaresma está chegando', `A Quarta-feira de Cinzas é ${emDias(dC)} (${dataCurta(cinz)}). Escolha suas penitências e, se puder, combine-as com o confessor.`]);
-  } else if (dS >= 0 && dS <= 35) {
+  } else if (dS >= 0 && dS < 7) {
     out.push(['A Septuagésima se aproxima', `${dataCurta(sept)}, ${emDias(dS)}. Os paramentos ficam roxos e a Igreja começa a preparar a Quaresma; as Cinzas serão em ${dataCurta(cinz)}.`]);
   }
   if (dA >= 0 && dA <= 14) out.push(['O Advento começa ' + emDias(dA), `1º Domingo do Advento: ${dataCurta(adv)}. Bom momento para preparar uma confissão e escolher um propósito.`]);
@@ -2268,8 +2273,9 @@ function renderHoje() {
     <section class="${diaDeJejum ? 'folio principal stack' : 'secao stack'}" aria-labelledby="hPen">
       <span class="rubrica" id="hPen">${diaDeJejum ? 'Jejum e abstinência hoje' : 'Penitência de hoje'}</span>
       ${diaDeJejum ? `<div class="fast"><div class="lbl">Disciplina tradicional (Código de 1917)</div><div class="st on">${statusTxt(jt)}</div><p class="small muted">${esc(jt.nota)}</p></div>` : ''}
-      ${!festivo ? `<p class="small muted">Penitência sugerida: <b>${esc(pen)}</b> Respeite os limites da sua saúde; penitências maiores, combine com o seu confessor.</p>`
-        : diaDeJejum ? '' : `<p class="small muted">${festivo}: hoje não se sugere penitência.</p>`}
+      ${diaDeJejum ? '<p class="small muted">Respeite os limites da sua saúde; penitências maiores, combine com o seu confessor. <a class="alvo" href="#jejum">Como se jejua</a></p>'   /* o dia já tem a sua penitência: não se soma outra */
+        : !festivo ? `<p class="small muted">Penitência sugerida: <b>${esc(pen)}</b> Respeite os limites da sua saúde; penitências maiores, combine com o seu confessor.</p>`
+        : `<p class="small muted">${festivo}: hoje não se sugere penitência.</p>`}
     </section>
 
     <section class="secao stack" aria-labelledby="hMed">
@@ -3092,7 +3098,11 @@ function renderJejum() {
   const hoje = HOJE(), prox = [], hj = jejumTradicional(hoje);
   for (let i = 0; i < 420 && prox.length < 12; i++) {
     const d = add(hoje, i), jt = jejumTradicional(d);
-    if (jt.jejum) prox.push([d, jt, diaLiturgico(d)]);
+    if (!jt.jejum) continue;
+    const k = datas(d.getFullYear());
+    if (d >= k.cinzas && d < k.pascoa) {   /* a Quaresma inteira cabe numa linha */
+      if (!prox.some(x => x.quaresma === k)) prox.push({ quaresma: k, t: 'Quaresma: todos os dias, menos aos domingos', st: 'Jejum. Também abstinência na Quarta-feira de Cinzas, nas Quatro Têmporas, às sextas e aos sábados', q: d > k.cinzas ? 'até ' + dataCurta(add(k.pascoa, -1)) : quando(d, hoje) });
+    } else prox.push({ t: diaLiturgico(d).titulo, st: statusTxt(jt), q: quando(d, hoje) });
   }
   /* A Tentação no deserto só em dia de penitência, na Septuagésima e na Quaresma; nos outros, a gravura do dia ou só a faixa */
   const tentacao = hj.jejum || hj.abst || ['septuagesima', 'quaresma', 'paixao', 'semanasanta'].includes(tempo(hoje).id);
@@ -3117,7 +3127,7 @@ function renderJejum() {
     <div class="grid2" style="align-items:start">
     <div class="secao">
       <span class="rubrica">Próximos dias de jejum</span>
-      <ul class="list datas">${prox.map(([d, jt, L]) => `<li><span><b>${esc(L.titulo)}</b><br><span class="small muted">${statusTxt(jt)}</span></span><span class="when">${quando(d, hoje)}</span></li>`).join('')}</ul>
+      <ul class="list datas">${prox.map(x => `<li><span><b>${esc(x.t)}</b><br><span class="small muted">${esc(x.st)}</span></span><span class="when">${x.q}</span></li>`).join('')}</ul>
     </div>
     <div class="secao stack">
       <span class="rubrica">Penitências para escolher</span>
@@ -3206,12 +3216,12 @@ const JACULATORIAS = ['Jesus, Maria, José.', 'Ó Maria concebida sem pecado, ro
   'Doce Coração de Maria, sede a minha salvação.', 'Jesus, manso e humilde de coração, fazei o meu coração semelhante ao vosso.', 'Meu Deus e meu tudo.', 'São José, rogai por nós.',
   'São Miguel Arcanjo, defendei-nos no combate.', 'Anjo da minha guarda, rogai por mim.'];
 const marianasHTML = (d, lang) => d.marianas.map(m => detHTML('mar-' + m.id, m.t, parHTML(m.rows, lang))).join('');
+const completasFolio = (d, lang) => `<div class="folio stack" id="or-completas"><span class="rubrica">Completas</span>${detHTML('completas', 'Completas de hoje', completasHTML(d, lang))}</div>`;
 function oracoesExtraHTML(d, lang) {
   const lits = d.ladainhas.map(l => detHTML('lit-' + l.id, l.t, (l.id === 'lauretana' ? '<div><button class="btn primario" type="button" data-rezar-ladainha>Rezar a ladainha</button></div>' : '') + parHTML(l.rows, lang))).join('');
   const mesa = d.mesa.map(m => `<h3 class="par-h">${esc(m.t)}</h3>${parHTML(m.rows, lang)}`).join('');
   return `
     <div class="folio stack" id="or-ladainhas"><span class="rubrica">Ladainhas</span>${lits}</div>
-    <div class="folio stack" id="or-completas"><span class="rubrica">Completas</span>${detHTML('completas', 'Completas de hoje', completasHTML(d, lang))}</div>
     <div class="folio stack" id="or-mesa"><span class="rubrica">Bênção da mesa</span>${detHTML('mesa', 'Antes e depois das refeições', mesa)}</div>`;
 }
 function ligarDetalhes(el) {
@@ -3288,7 +3298,7 @@ function renderOracoes() {
   $('#v-oracoes').innerHTML = `
   <div class="stack-lg">
     <div class="stack">${aberturaHTML('oracoes', 'Orações', 'O ritmo do dia')}
-      <nav class="saltos" id="orSaltos" aria-label="Ir para">${[['manha', 'Manhã'], ['angelus', pascal ? 'Regina Caeli' : 'Angelus'], ['noite', 'Noite'], ['completas', 'Completas'], ['ladainhas', 'Ladainhas'], ['mesa', 'Bênção da mesa'], ['jaculatorias', 'Jaculatórias']].map(([v, l]) => `<button type="button" data-ir="${v}">${l}</button>`).join('')}</nav>
+      <nav class="saltos" id="orSaltos" aria-label="Ir para">${[['manha', 'Manhã'], ['angelus', pascal ? 'Regina Caeli' : 'Angelus'], ['noite', 'Noite'], ['completas', 'Completas'], ['jaculatorias', 'Jaculatórias'], ['ladainhas', 'Ladainhas'], ['mesa', 'Bênção da mesa']].map(([v, l]) => `<button type="button" data-ir="${v}">${l}</button>`).join('')}</nav>
       ${segLang('langOr')}<a class="alvo" href="#oracoes/canto">Partituras do canto gregoriano ›</a></div>
     <div class="folio stack-lg" id="or-manha"><span class="rubrica">Manhã</span>${oracaoHTML('sinal')}${sep}${oracaoHTML('adoracao')}${sep}${oracaoHTML('anjo')}${sep}${oracaoHTML('oferecimento')}${sep}${oracaoHTML('subtuum')}
       <div>${comuns('manha')}</div>${terminei('oferecimento')}</div>
@@ -3302,6 +3312,7 @@ function renderOracoes() {
       ${sep}${oracaoHTML('contricao')}${sep}${oracaoHTML('adormecer')}${sep}${oracaoHTML('inmanus')}
       ${terminei('exame')}
     </div>
+    <div id="orCompletas">${esqueletoHTML(1)}</div>
     <div class="folio stack-lg"><span class="rubrica">Marianas</span>${oracaoHTML('salve')}<div id="orMarianas"></div></div>
     <div class="folio stack-lg"><span class="rubrica">Pelos defuntos e pelos sacerdotes</span>${oracaoHTML('requiem')}<div>${detHTML('rol', 'Por quem rezo', '<div id="rolCaixa">' + rolHTML() + '</div>')}</div>${sep}<div id="or-sacerdotes">${oracaoHTML('sacerdotes')}</div></div>
     <div class="folio stack larga" id="or-jaculatorias"><span class="rubrica">Jaculatórias</span><p class="small muted">Orações curtas, para repetir ao longo do dia.</p>
@@ -3324,8 +3335,8 @@ function renderOracoes() {
   const ir = v => { const d = document.querySelector('#or-' + v + ' details'); if (d && /^(completas|mesa)$/.test(v)) d.open = true; if ($('#or-' + v)) irPara('or-' + v); else { pend = v; irPara('oraExtra'); } };
   $('#orSaltos').addEventListener('click', e => { const b = e.target.closest('button[data-ir]'); if (b) ir(b.dataset.ir); });
   if (alvo) { novArg = []; history.replaceState(null, '', '#oracoes'); if (/^(manha|angelus|noite|completas|ladainhas|mesa|jaculatorias|sacerdotes)$/.test(alvo)) requestAnimationFrame(() => ir(alvo)); }
-  carregarOracoes().then(d => { if (extra.isConnected) { extra.innerHTML = oracoesExtraHTML(d, LANG); $('#orMarianas').innerHTML = marianasHTML(d, LANG); if (pend) { const v = pend; pend = null; ir(v); } } })
-    .catch(() => { if (extra.isConnected) extra.innerHTML = '<p class="small muted">Não foi possível carregar essas orações. Abra o app uma vez com internet para guardá-las no aparelho.</p>'; });
+  carregarOracoes().then(d => { if (extra.isConnected) { extra.innerHTML = oracoesExtraHTML(d, LANG); $('#orMarianas').innerHTML = marianasHTML(d, LANG); $('#orCompletas').innerHTML = completasFolio(d, LANG); if (pend) { const v = pend; pend = null; ir(v); } } })
+    .catch(() => { if (extra.isConnected) $('#orCompletas').innerHTML = ''; if (extra.isConnected) extra.innerHTML = '<p class="small muted">Não foi possível carregar essas orações. Abra o app uma vez com internet para guardá-las no aparelho.</p>'; });
 }
 
 function renderDevocoes() {

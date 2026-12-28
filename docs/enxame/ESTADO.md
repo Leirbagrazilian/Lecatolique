@@ -17,6 +17,7 @@ Memória entre uma execução e outra do comando `salve-regina`. Atualizar no fi
 - "Próxima: Angelus às 12h" e faixa de horas (o roteiro já mostra); visita e Missa no roteiro (mais cobrança); ficha de vida de cada santo (textos demais sem revisor); tarefas próprias no roteiro (já há quatro lugares para propósito).
 - Calculadora do jejum eucarístico; batismo, crisma e aniversários (o calendário do telefone faz); evento de confissão no `.ics` (aparece na tela bloqueada); partitura em tela cheia (uso raro).
 - Tirar a galeria do Rosário (o dono gosta de imagem).
+- Tirar o título das gravuras ou o cartão de cada mistério no Rosário; tirar a capitular da tradução no modo "Ambos" (regra do guia visual).
 - Ferramentas: caveman, context-mode, mcptoon, chrome-devtools-mcp, ccusage (tráfego por terceiros, licença ou estatísticas ligadas).
 
 ## Espera um sim do dono
