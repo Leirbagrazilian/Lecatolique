@@ -5,7 +5,7 @@ Uso:  python3 -I tools/missal/gerar_comemoracoes.py <raiz_do>
 Lê o Divinum Officium só como dados (mesmo leitor de gerar_missal.py) e as traduções de apoio de data/missal/traducao/.
 Saída: data/missal/comemoracoes.json
     dia    MM-DD -> chaves dos santos comemorados além do principal (calendário de 1960)
-    la     chave -> {Oratio, Secreta, Postcommunio}: linhas "x|texto", latim sem alterações
+    la     chave -> {Oratio, Secreta, Postcommunio}: linhas "x|texto", latim do DO, só com CORRECOES
     pt     chave -> o mesmo, só as linhas h/t/V/R traduzidas (tradução de apoio, não oficial)
     nome   chave ou MM-DD -> nome em português (traducao/comemoracoes-nomes.tsv)
 Os santos principais de cada dia já estão em la-sancti.json; as férias e os domingos, em la-tempora.json.
@@ -24,6 +24,15 @@ PARTES = ('Oratio', 'Secreta', 'Postcommunio')
 # Seções [Commemoratio ...] da própria festa: Oitava do Natal (26 a 28/12) e Ladainhas Maiores (25/4).
 # A de 7/12 (Vigília da Imaculada) não entra: essa vigília foi suprimida em 1955 (Rubricas gerais de 1960, n. 30 a 32).
 SECOES = {'oitava-natal': 'Sancti/12-26', 'ladainhas': 'Sancti/04-25'}
+
+# erros de digitação do DO, corrigidos com a grafia do próprio DO (Coleta do mesmo dia; versão mais nova do arquivo)
+CORRECOES = {'Martyris tu iet Episcopi Donati': 'Martyris tui et Epíscopi Donáti', 'sanetórum': 'sanctórum'}
+
+
+def corrigir(linhas):
+    for a, b in CORRECOES.items():
+        linhas = [ln.replace(a, b) for ln in linhas]
+    return linhas
 
 
 def memoria():
@@ -55,7 +64,7 @@ def main(raiz):
             cm = commune_de(secs)
             com = (d.secoes(cm, ctx) if cm and d.existe(cm) else None) or {}
             chave = arq.split('/', 1)[1]
-            la[chave] = {p: converter(secs.get(p) or com[p]) for p in PARTES}
+            la[chave] = {p: corrigir(converter(secs.get(p) or com[p])) for p in PARTES}
             dia.setdefault(mmdd, []).append(chave)
     for chave, arq in SECOES.items():
         secs = d.secoes(arq, ctx)

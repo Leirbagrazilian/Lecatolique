@@ -233,8 +233,10 @@ const rub = (s, extra = '') => mRub ? `<p class="mrub${extra}">${fmt(s)}</p>` : 
 /* Linhas no formato "x|texto" + tradução alinhada (só h, t, V, R) */
 function linhasHTML(latinas, ptArr) {
   let i = 0, out = '';
-  for (const ln of latinas || []) {
+  for (const [n, ln] of (latinas || []).entries()) {
     const t = ln[0], s = ln.slice(2);
+    /* São Pedro e São Paulo (25/1, 22/2, 30/6): as duas orações sob uma só conclusão (rubricas de 1960, n. 110b) */
+    if (t === 'k' && /^r\|(Pro S\. Petro|Commemoratio S\. Pauli)/.test(latinas[n + 1] || '')) continue;
     if (t === 's') { out += '<div class="msep"></div>'; continue; }
     if (t === 'c') { out += `<p class="mcit">${esc(MLANG === 'la' ? s : citacaoPT(s))}</p>`; continue; }
     if (t === 'r') { out += mRub ? `<p class="mrub">${fmt(MLANG === 'la' ? s : rubricaPT(s))}</p>` : ''; continue; }
