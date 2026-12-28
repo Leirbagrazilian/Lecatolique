@@ -76,12 +76,13 @@ eq('6/1/2030 e 25/12/2027: sem segundo título', [t(2030, 1, 6)[4], t(2027, 12, 
 
 if (process.env.DO_REPO) {
   const chao = s => s.replace(/\s+/g, ' ').trim();
+  const comum = (k, p, s) => { const t = (dados.com.nm[k] || {})[p]; return t ? s.replace(t[1], t[0]) : s; };   /* o nome do santo volta a "N." */
   const tudo = ['missa/Latin/Sancti', 'missa/Latin/Commune', 'horas/Latin/Sancti', 'horas/Latin/Commune'].map(p => path.join(process.env.DO_REPO, 'web/www', p))
     .flatMap(p => fs.readdirSync(p).filter(f => /\.txt$/.test(f)).map(f => fs.readFileSync(path.join(p, f), 'utf8'))).join('\n');
   const linhas = new Set(tudo.split('\n').map(chao));
   /* orações que o próprio DO monta do Comum com uma troca (@Commune/C5:Oratio:s/N\./Eusébii/): não existem escritas por inteiro */
-  const MONTADAS = ['05-19o Oratio', '05-31o Oratio', '07-21 Oratio', '07-23cc Oratio', '08-14cc Oratio', '08-29cc Oratio', '08-29cc Secreta', '11-24o Postcommunio'];
-  eq('Latim idêntico ao do Divinum Officium', Object.entries(dados.com.la).flatMap(([k, ps]) => Object.entries(ps).filter(([, l]) => l.some(x => x[0] === 't' && !linhas.has(chao(x.slice(2))))).map(([p]) => k + ' ' + p)).filter(x => !MONTADAS.includes(x)), []);
+  const MONTADAS = ['05-19o Oratio', '05-31o Oratio', '07-21 Oratio', '07-23cc Oratio', '08-14cc Oratio', '08-29cc Oratio', '08-29cc Secreta', '08-29cc Postcommunio', '11-24o Postcommunio'];
+  eq('Latim idêntico ao do Divinum Officium', Object.entries(dados.com.la).flatMap(([k, ps]) => Object.entries(ps).filter(([p, l]) => l.some(x => x[0] === 't' && !linhas.has(chao(comum(k, p, x.slice(2)))))).map(([p]) => k + ' ' + p)).filter(x => !MONTADAS.includes(x)), []);
 }
 console.log(falhas ? falhas + ' falha(s)' : 'Tudo certo.');
 process.exit(falhas ? 1 : 0);

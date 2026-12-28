@@ -28,6 +28,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from nomes import ler_nomes, nome_pt, sem_nome  # noqa: E402
+
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 DADOS = os.path.join(RAIZ, 'data', 'missal')
 TRADUZIVEIS = ('h', 't', 'V', 'R')
@@ -46,7 +49,8 @@ def linhas_latinas(missa, parte):
         src = (missa.get('pP') or {}).get(parte[2:], [])
     else:
         src = missa.get('p', {}).get(parte, [])
-    return [ln[2:] for ln in src if ln[0] in TRADUZIVEIS]
+    nm = (missa.get('nm') or {}).get(parte)  # o texto do Comum, com "N.": é ele que está na memória de tradução
+    return [sem_nome(ln[2:], nm) for ln in src if ln[0] in TRADUZIVEIS]
 
 
 def modelo(chave, latim):
@@ -209,6 +213,11 @@ def main():
     if erros:
         print('Há erros: os arquivos pt-*.json NÃO foram alterados.')
         sys.exit(1)
+    nomes = ler_nomes(DADOS)
+    for k, m in latim['S'].items():
+        for p in m.get('nm', {}) if k in saida['S'] else ():
+            lat = linhas_latinas(m, p)
+            saida['S'][k][p] = [nome_pt(t, k, nomes) if re.search(r'\bN\.', la) else t for la, t in zip(lat, saida['S'][k][p])]
     for fonte, nome in (('T', 'pt-tempora.json'), ('S', 'pt-sancti.json')):
         with open(os.path.join(DADOS, nome), 'w', encoding='utf-8') as f:
             json.dump(saida[fonte], f, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
