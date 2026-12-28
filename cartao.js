@@ -347,9 +347,8 @@
   /* ============ 4. BLOCOS NAS TELAS (observador) ============ */
   function injetar() {
     const hoje = document.getElementById('v-hoje');
-    if (hoje && !hoje.hidden && hoje.querySelector('.atalhos') && !document.getElementById('cartaoBtn')) {
-      const at = hoje.querySelector('.atalhos');
-      at.insertAdjacentHTML('afterend', `<div class="cartao-linha"><button type="button" class="btn" id="cartaoBtn">${CARTAO_ICONE}<span>Cartão do dia<small>Uma imagem para compartilhar</small></span></button></div>`);
+    if (hoje && !hoje.hidden && hoje.querySelector('.cred') && !document.getElementById('cartaoBtn')) {
+      hoje.querySelector('.cred').insertAdjacentHTML('beforebegin', `<div class="cartao-linha"><button type="button" class="btn" id="cartaoBtn">${CARTAO_ICONE}<span>Cartão do dia<small>Uma imagem para compartilhar</small></span></button></div>`);
       const b = document.getElementById('cartaoBtn');
       b.addEventListener('click', () => { const dt = HOJE(); mostrar(() => cartaoDoDia(dt), 'sub-tuum-' + iso(dt) + '.jpg', 'Cartão do dia: ' + diaLiturgico(dt).titulo + ', ' + dataLonga(dt), b); });
     }

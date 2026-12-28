@@ -362,6 +362,8 @@ button.estampa{cursor:zoom-in;-webkit-tap-highlight-color:transparent}
 /* Avisos */
 .aviso{border-left:3px solid var(--rubric);padding:2px 0 2px 16px}
 .linha-aviso{border-left:3px solid var(--rubric);padding:2px 0 2px 16px;margin:0}
+#hojeProp{margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:0 var(--s3)}
+#hojeProp a{color:var(--text);text-decoration:underline;min-width:var(--tap)}
 .novlista a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:var(--bw) solid var(--border);color:var(--text);text-decoration:none;min-height:48px;align-items:center}
 .novlista a:last-child{border-bottom:0}
 .novdias{display:flex;flex-wrap:wrap;gap:8px}
@@ -1397,19 +1399,6 @@ const PENITENCIAS = [
   'Calar uma resposta atravessada.'
 ];
 
-const EXAME = [
-  ['1º Mandamento', ['Rezei todos os dias?', 'Duvidei voluntariamente de alguma verdade da fé?', 'Dei crédito a superstições, horóscopo ou espiritismo?', 'Comunguei em pecado mortal?']],
-  ['2º Mandamento', ['Usei o nome de Deus em vão?', 'Jurei sem necessidade ou falsamente?', 'Deixei de cumprir promessa feita a Deus?']],
-  ['3º Mandamento', ['Faltei à Missa no domingo ou dia santo por culpa minha?', 'Cheguei com atraso por descuido?', 'Trabalhei sem necessidade no domingo?']],
-  ['4º Mandamento', ['Faltei com a obediência ou o respeito a pais e superiores?', 'Descuidei dos deveres de família?']],
-  ['5º Mandamento', ['Guardei ódio ou rancor?', 'Desejei mal a alguém?', 'Dei mau exemplo?', 'Prejudiquei minha saúde por excesso?']],
-  ['6º e 9º Mandamentos', ['Consenti em pensamentos ou desejos impuros?', 'Olhei conteúdo impuro?', 'Pratiquei atos contra a castidade?']],
-  ['7º e 10º Mandamentos', ['Roubei ou danifiquei algo alheio?', 'Agi com desonestidade no trabalho?', 'Invejei os bens dos outros?']],
-  ['8º Mandamento', ['Menti?', 'Caluniei ou falei mal dos outros sem necessidade?', 'Julguei temerariamente?']],
-  ['Preceitos da Igreja', ['Guardei o jejum e a abstinência?', 'Confessei-me ao menos uma vez no ano?', 'Comunguei pela Páscoa?']],
-  ['Pecados capitais', ['Algum destes me dominou hoje: soberba, avareza, luxúria, ira, gula, inveja ou preguiça?']]
-];
-
 const DEVOCAO_SEMANA = ['Santíssima Trindade','Espírito Santo e almas do Purgatório','Santos Anjos','São José','Santíssimo Sacramento','Paixão do Senhor e Sagrado Coração','Nossa Senhora'];
 const DEVOCAO_MES = ['Santíssimo Nome de Jesus','Sagrada Família','São José','Santíssimo Sacramento','Nossa Senhora','Sagrado Coração de Jesus','Preciosíssimo Sangue','Imaculado Coração de Maria','Sete Dores de Nossa Senhora','Santo Rosário','Almas do Purgatório','Imaculada Conceição'];
 const INTENCOES = ['Pelo seu pároco e pelos sacerdotes', 'Pelas vocações sacerdotais e religiosas', 'Pela sua família', 'Pelas almas do Purgatório', 'Pela conversão dos pecadores', 'Pelo Reinado Social de Nosso Senhor', 'Pelo Papa e pela Igreja'];
@@ -1978,11 +1967,15 @@ function temaDoDia(dt) {
   else if (dt.getMonth() === 10) pool = TEMAS.novembro;
   return pool[diaDoAno(dt) % pool.length];
 }
-function imitacaoDoDia(dt) {
-  let n = diaDoAno(dt) % IMITACAO.reduce((a, b) => a + b, 0);
-  for (let i = 0; i < IMITACAO.length; i++) { if (n < IMITACAO[i]) return { livro: i + 1, cap: n + 1 }; n -= IMITACAO[i]; }
-  return { livro: 1, cap: 1 };
-}
+/* Imitação de Cristo com lugar próprio: stp:imitacao = { n: último capítulo lido (0 a 113), d: dia em que se marcou, ou '' }.
+   Segue quem lê, não o calendário: sem marcar, o capítulo espera; marcado, só muda no dia seguinte. */
+const IMI_TOTAL = IMITACAO.reduce((a, b) => a + b, 0);
+const imiCap = n => { for (let i = 0; i < IMITACAO.length; i++) { if (n < IMITACAO[i]) return { livro: i + 1, cap: n + 1 }; n -= IMITACAO[i]; } return { livro: 1, cap: 1 }; };
+const imiAtual = (r, dia) => !r ? 0 : r.d === dia ? r.n : (r.n + 1) % IMI_TOTAL;   /* o capítulo que o Hoje mostra */
+const imiMarcar = (r, marcado, dia) => marcado ? { n: imiAtual(r, dia), d: dia } : r && r.d === dia ? { n: (r.n + IMI_TOTAL - 1) % IMI_TOTAL, d: '' } : r;
+const imiEscolher = (livro, cap) => ({ n: (IMITACAO.slice(0, livro - 1).reduce((a, b) => a + b, 0) + cap - 1 + IMI_TOTAL - 1) % IMI_TOTAL, d: '' });
+const imiLer = () => store.get('imitacao', null, v => ehObj(v) && Number.isInteger(v.n) && v.n >= 0 && v.n < IMI_TOTAL && (v.d === '' || isoOk(v.d)));
+const imitacaoDoDia = dt => imiCap(imiAtual(imiLer(), iso(dt)));
 function proximoAngelus(now = new Date()) {
   for (const h of [6, 12, 18]) { const x = new Date(now); x.setHours(h, 0, 0, 0); if (x > now) return x; }
   const x = new Date(now); x.setDate(x.getDate() + 1); x.setHours(6, 0, 0, 0); return x;
@@ -2143,15 +2136,18 @@ function renderHoje() {
   const festivo = semPenitencia(dt, L);
   const pen = PENITENCIAS[diaDoAno(dt) % PENITENCIAS.length];
   const intencao = INTENCOES[dt.getDay()];
+  const rol = store.get('rolHoje', true) !== false ? rolLer() : [], porQuem = rolDoDia(rol, dt), aniv = rolAvisos(rol, dt);
   const ang = proximoAngelus();
   const pascal = L.tempo.id === 'pascoa' || L.tempo.id === 'pentecostes';
   const av = avisos(dt);
   const linhaAviso = avisoDoDia(dt, store.iso('ultimaConfissao')), mom = oracaoDoMomento(new Date(), mist, pascal);
   const guarda = diaSantoDeGuarda(dt), prox = marcos(dt, 5);
   const novs = novenasEm(dt);
-  const roteiro = ROTEIRO.slice(); roteiro.splice(2, 0, ...novs.map(({ n, dia }) => ['nov-' + n.id, n.nome, '<a href="#novena/' + n.id + '">abrir</a>', 'Dia ' + dia + ' de 9']));
+  const oculto = store.arr('roteiroOculto');
+  let roteiro = ROTEIRO.slice(); roteiro.splice(2, 0, ...novs.map(({ n, dia }) => ['nov-' + n.id, n.nome, '<a href="#novena/' + n.id + '">abrir</a>', 'Dia ' + dia + ' de 9']));
   const catN = store.get('catRoteiro', false) ? catDoDia(dt) : null;   /* pergunta do dia do Catecismo, só se o usuário ligou */
   if (catN !== null) roteiro.splice(roteiro.length - 1, 0, ['catecismo', 'Pergunta do dia: Catecismo de São Pio X', '<a href="#formacao/catecismo">abrir</a>', 'nº ' + (catN + 1) + ' de ' + CAT_N + (catDisc1905(catN + 1) ? ' · ' + CAT_DISC_NOTA : '')]);
+  roteiro = roteiro.filter(r => !oculto.includes(r[0]));   /* Preferências: itens escondidos (novena e Catecismo ficam fora) */
   const diaDeJejum = jt.jejum || jt.abst;
   const hh = new Date().getHours(), pAtual = hh < 12 ? 'manha' : hh < 18 ? 'dia' : 'noite';
   const feito = ([id]) => id === 'ang' ? ANGELUS.some(([k]) => marcados[k]) : !!marcados[id];   /* Angelus conta quando alguma das três marcações foi feita */
@@ -2190,8 +2186,10 @@ function renderHoje() {
       <p class="small muted">O Próprio da Missa de 1962, a comunhão espiritual e o terço em família.</p>
       <div class="row"><a class="btn" href="#missa/proprio">Ler o Próprio</a><a class="btn" href="#missa/casa">Abrir Domingo em casa</a></div></section>` : ''}
 
-    ${linhaAviso || av.length ? `<div class="stack">${linhaAviso ? `<p class="linha-aviso" id="linhaAviso">${esc(linhaAviso)}</p>` : ''}
+    ${linhaAviso || av.length || aniv.length ? `<div class="stack">${linhaAviso ? `<p class="linha-aviso" id="linhaAviso">${esc(linhaAviso)}</p>` : ''}
+    ${aniv.map(t => `<p class="linha-aviso aniv">${esc(t)}</p>`).join('')}
     ${av.map(([t, d]) => `<div class="aviso"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}</div>` : ''}
+    ${penitConf() ? '<p class="small muted" id="hojeProp">Há um propósito a cumprir <a class="alvo" href="#consciencia" aria-label="Abrir o propósito">abrir</a></p>' : ''}
 
     <div class="duas"><div class="col">
     <div class="folio principal">
@@ -2203,9 +2201,11 @@ function renderHoje() {
           const feitos = its.filter(feito).length;
           return `<details class="det grupo" data-p="${pid}"${pid === pAtual ? ' open' : ''}><summary><span>${pnome}</span><span class="cont${feitos === its.length ? ' ok' : ''}">${feitos} de ${its.length}</span></summary><div class="check det-corpo">${its.map(linhaRoteiro).join('')}</div></details>`;
         }).join('')}
+        ${roteiro.length ? '' : '<p class="small muted">Nada escolhido para hoje.</p>'}
       </div>
+      <a class="alvo small" href="#preferencias/roteiro" aria-label="Ajustar a lista do que fazer hoje">Ajustar</a>
     </div>
-    <dl class="dados"><dt>Intenção do dia</dt><dd>${esc(intencao)}</dd><dt>Devoção do dia</dt><dd>${DEVOCAO_SEMANA[dt.getDay()]}</dd><dt>Devoção do mês</dt><dd>${DEVOCAO_MES[dt.getMonth()]}</dd></dl>
+    <dl class="dados"><dt>Intenção do dia</dt><dd>${esc(intencao)}${porQuem ? `<span id="hojeRol">. ${esc(porQuem)}</span>` : ''}</dd><dt>Devoção do dia</dt><dd>${DEVOCAO_SEMANA[dt.getDay()]}</dd><dt>Devoção do mês</dt><dd>${DEVOCAO_MES[dt.getMonth()]}</dd></dl>
 
     <section class="${diaDeJejum ? 'folio principal stack' : 'secao stack'}" aria-labelledby="hPen">
       <span class="rubrica" id="hPen">${diaDeJejum ? 'Jejum e abstinência hoje' : 'Penitência de hoje'}</span>
@@ -2247,6 +2247,7 @@ function renderHoje() {
   $('#roteiro').addEventListener('change', e => {
     const id = e.target.dataset.id; if (!id) return;
     const m = store.obj('roteiro:' + iso(dt)); m[id] = e.target.checked; store.set('roteiro:' + iso(dt), m);
+    if (id === 'leitura') { const r = imiMarcar(imiLer(), e.target.checked, iso(dt)); if (r) store.set('imitacao', r); }
     const g = e.target.closest('.grupo'), cont = g && g.querySelector('.cont');   /* atualiza "n de m" do período */
     if (cont) {
       const itens = [...g.querySelectorAll('.check > label, .check > .ang-row')];
@@ -2254,6 +2255,7 @@ function renderHoje() {
       cont.textContent = f + ' de ' + itens.length; cont.classList.toggle('ok', f === itens.length);
     }
   });
+  const prop = $('#hojeProp a'); if (prop) prop.addEventListener('click', () => store.set('consParte', 'confissao'));
   $('#v-hoje .hero').dataset.topo = TOPO_HOJE;
   Promise.all([carregarCreditos(), carregarCredTempos()]).then(() => pintarFronte(dt));
   pregConvite($('#hojePreg'), dt, 1);
@@ -3113,6 +3115,64 @@ function ligarDetalhes(el) {
   el.addEventListener('toggle', e => { const dt = e.target.closest && e.target.closest('details[data-det]'); if (dt) { if (dt.open) DET_ABERTOS.add(dt.dataset.det); else DET_ABERTOS.delete(dt.dataset.det); } }, true);
 }
 
+/* "Por quem rezo": nomes só neste aparelho (stp:rol), lidos pelo mesmo validador da cópia (formacao.js) */
+const rolLer = () => store.arr('rol').map(cpNome).filter(Boolean).slice(0, ROL_MAX);
+/* um vivo e um falecido por dia, em rodízio contado de uma data fixa (não salta no Ano Novo) */
+function rolDoDia(rol, dt) {
+  const n = diff(new Date(2000, 0, 1, 12), dt);
+  const um = f => { const l = rol.filter(x => x.f === f); return l.length ? l[((n % l.length) + l.length) % l.length].n : ''; };
+  const v = um(false), m = um(true);
+  return [v && 'Por ' + v, m && (v ? 'pela' : 'Pela') + ' alma de ' + m].filter(Boolean).join('; ');
+}
+/* aniversário da morte, nos 7 dias antes e no dia; 29/2 vale em 28/2 nos anos comuns */
+function rolAvisos(rol, dt) {
+  return rol.flatMap(x => {
+    if (!x.f || !x.d) return [];
+    const morte = fromIso(x.d), m = morte.getMonth();
+    for (const ano of [dt.getFullYear(), dt.getFullYear() + 1]) {
+      let a = new Date(ano, m, morte.getDate(), 12); if (a.getMonth() !== m) a = new Date(ano, m + 1, 0, 12);
+      const falta = diff(dt, a), anos = ano - morte.getFullYear();
+      if (falta >= 0 && falta <= 7 && anos >= 1) return [dataCurta(a) + ': ' + anos + (anos === 1 ? ' ano' : ' anos') + ' da morte de ' + x.n + '. Se puder, mande celebrar uma Missa.'];
+    }
+    return [];
+  });
+}
+let rolApagar = null;
+function rolHTML() {
+  const rol = rolLer();
+  return `<div class="stack">
+    ${rol.length ? `<ul class="list">${rol.map((x, i) => `<li><span>${esc(x.n)} <span class="small muted">${x.f ? '†' + (x.d ? ' ' + dataCurta(fromIso(x.d)) + ' de ' + fromIso(x.d).getFullYear() : '') : 'vivo'}</span></span><span>${rolApagar === i
+      ? `<button type="button" class="linkbtn" data-rsim="${i}">Sim, apagar</button> · <button type="button" class="linkbtn" data-rnao>Cancelar</button>`
+      : `<button type="button" class="linkbtn" data-rdel="${i}" aria-label="Apagar ${esc(x.n)}">apagar</button>`}</span></li>`).join('')}</ul>` : ''}
+    ${rol.length < ROL_MAX ? `<form class="stack" id="rolForm">
+      <label class="field" for="rolNome"><span>Nome</span><input type="text" id="rolNome" maxlength="60" required autocomplete="off"></label>
+      <label class="field" for="rolSit"><span>Vivo ou Falecido</span><select id="rolSit"><option value="">Vivo</option><option value="f">Falecido</option></select></label>
+      <label class="field" for="rolData" id="rolDataCampo" hidden><span>Data da morte (opcional)</span><input type="date" id="rolData" max="${iso(HOJE())}"></label>
+      <div><button type="submit" class="btn">Acrescentar</button></div></form>` : '<p class="small muted">A lista está cheia (60 nomes).</p>'}
+    <div class="check"><label for="rolHoje"><input type="checkbox" id="rolHoje" ${store.get('rolHoje', true) !== false ? 'checked' : ''}><span class="t">Mostrar no Hoje<span class="sub">O nome fica à vista de quem olhar a tela.</span></span></label></div></div>`;
+}
+function ligarRol() {
+  const box = $('#rolCaixa'); if (!box) return;
+  const redesenhar = foco => { box.innerHTML = rolHTML(); ligarRol(); const f = box.querySelector(foco); if (f) f.focus(); };
+  const form = box.querySelector('#rolForm');
+  if (form) {
+    box.querySelector('#rolSit').addEventListener('change', e => { box.querySelector('#rolDataCampo').hidden = !e.target.value; });
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const n = box.querySelector('#rolNome').value.trim(), f = !!box.querySelector('#rolSit').value, d = f ? box.querySelector('#rolData').value : '';
+      const novo = cpNome({ n, f, d: isoOk(d) ? d : '' }); if (!novo) return;
+      store.set('rol', rolLer().concat(novo)); rolApagar = null; redesenhar('#rolNome');
+    });
+  }
+  box.querySelector('#rolHoje').addEventListener('change', e => store.set('rolHoje', e.target.checked));
+  box.querySelector('.stack').addEventListener('click', e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.rdel != null) { rolApagar = +t.dataset.rdel; redesenhar('[data-rnao]'); }
+    else if (t.dataset.rnao != null) { rolApagar = null; redesenhar('#rolNome'); }
+    else if (t.dataset.rsim != null) { const l = rolLer(); l.splice(+t.dataset.rsim, 1); store.set('rol', l); rolApagar = null; redesenhar('#rolNome'); }
+  });
+}
+
 function renderOracoes() {
   noiteDaTela = iso(noiteDe());   /* antes do canto: senão conferirDia redesenha a página a cada volta */
   if (novArg[0] === 'canto' && typeof cantoPagina === 'function') return cantoPagina($('#v-oracoes'));   /* #oracoes/canto: partituras (canto.js) */
@@ -3131,13 +3191,13 @@ function renderOracoes() {
       <p class="small muted">${pascal ? 'No Tempo Pascal reza-se o Regina Caeli em lugar do Angelus.' : 'Do domingo da Páscoa até o sábado depois de Pentecostes, reza-se o Regina Caeli.'}</p></div>
     <div class="folio stack larga" id="or-noite">
       <span class="rubrica">Noite: exame de consciência</span>
-      <div class="links small"><a href="#consciencia" id="exCompleto">Exame completo</a></div>
+      <div class="links small"><a href="#consciencia" id="exCompleto">Perguntas para o exame: Consciência</a></div>
       <p>Ponha-se na presença de Deus, agradeça o dia, peça luz e recorde com calma o que fez, disse, pensou e deixou de fazer. Depois peça perdão.</p>
-      <div>${detHTML('exame-noite', 'Perguntas para ajudar', EXAME.map(([t, qs]) => `<h3 class="par-h">${esc(t)}</h3><ul style="margin:4px 0 0;padding-left:20px">${qs.map(q => `<li>${esc(q)}</li>`).join('')}</ul>`).join(''))}${comuns('noite')}</div>
+      <div>${comuns('noite')}</div>
       ${sep}${oracaoHTML('contricao')}${sep}${oracaoHTML('adormecer')}${sep}${oracaoHTML('inmanus')}
     </div>
     <div class="folio stack-lg"><span class="rubrica">Marianas</span>${oracaoHTML('salve')}<div id="orMarianas"></div></div>
-    <div class="folio stack-lg"><span class="rubrica">Pelos defuntos e pelos sacerdotes</span>${oracaoHTML('requiem')}${sep}<div id="or-sacerdotes">${oracaoHTML('sacerdotes')}</div></div>
+    <div class="folio stack-lg"><span class="rubrica">Pelos defuntos e pelos sacerdotes</span>${oracaoHTML('requiem')}<div>${detHTML('rol', 'Por quem rezo', '<div id="rolCaixa">' + rolHTML() + '</div>')}</div>${sep}<div id="or-sacerdotes">${oracaoHTML('sacerdotes')}</div></div>
     <div class="folio stack larga" id="or-jaculatorias"><span class="rubrica">Jaculatórias</span><p class="small muted">Orações curtas, para repetir ao longo do dia.</p>
       <ul class="jac">${JACULATORIAS.map(j => `<li>${esc(j)}</li>`).join('')}</ul></div>
     <div id="oraExtra" class="stack-lg">${esqueletoHTML(5)}</div>
@@ -3146,6 +3206,7 @@ function renderOracoes() {
   </div>`;
   $('#exCompleto').addEventListener('click', () => store.set('consParte', 'exame'));
   ligarLang('langOr', renderOracoes);
+  ligarRol();
   const extra = $('#oraExtra'); ligarDetalhes(extra.parentElement);
   /* #oracoes/<parte> (botão do Hoje) e os atalhos do topo: as partes de baixo só existem depois de carregar oracoes.json */
   const alvo = novArg[0]; let pend = null;
@@ -3606,6 +3667,15 @@ const CONF_PASSOS = [
   'Ouça os conselhos e a penitência. Reze o ato de contrição enquanto o padre dá a absolvição.',
   'Agradeça a Deus e cumpra logo a penitência.'
 ];
+/* Depois de confessar: oferta (nunca automática) de apagar do Caderno as anotações para a confissão. confOferta: '', 'perguntar' ou 'apagou' */
+let confOferta = '';
+const notaConf = n => n.tipo === 'Para a confissão';
+const penitConf = () => { const v = store.get('penitConf', ''); return typeof v === 'string' ? v.slice(0, 200) : ''; };   /* só deste aparelho: não vai na cópia */
+function confissaoFeita(data) {
+  store.set('ultimaConfissao', data);
+  confOferta = data && store.notas().some(notaConf) ? 'perguntar' : '';
+  renderConsciencia();
+}
 function confissaoHTML() {
   const ult = store.iso('ultimaConfissao'), dias = ult ? diff(fromIso(ult), HOJE()) : null;
   const quando = dias == null ? '' : dataCurta(fromIso(ult)) + ' de ' + fromIso(ult).getFullYear() + ' · ' + emDias(-dias);
@@ -3615,9 +3685,15 @@ function confissaoHTML() {
     <div class="folio stack"><div class="prayer"><h3>Ato de contrição</h3>
       <div class="ptext">${esc(ORACOES.contricao.pt)}</div></div></div>
     <div class="folio stack"><span class="rubrica">Última confissão</span>
+      <div><button type="button" class="btn" id="confHoje">Confessei-me hoje</button></div>
       <label class="field" for="conf"><span>Data</span><input type="date" id="conf" value="${esc(ult)}"></label>
       ${dias == null ? '' : `<p class="muted">${esc(quando)}</p>`}
-      ${dias != null && dias > 30 ? '<p class="muted">Já faz um tempo desde a última confissão. Quando puder, procure um confessor.</p>' : ''}</div>
+      ${dias != null && dias > 30 ? '<p class="muted">Já faz um tempo desde a última confissão. Quando puder, procure um confessor.</p>' : ''}
+      ${confOferta === 'perguntar' ? `<div class="stack" id="confOferta" role="group" aria-labelledby="confPerg"><p id="confPerg">Apagar do Caderno as anotações para a confissão?</p>
+        <div class="row"><button type="button" class="btn" id="confApagar">Apagar</button><button type="button" class="btn" id="confGuardar">Guardar</button></div></div>`
+        : confOferta === 'apagou' ? '<p class="small muted" role="status" id="confApagou" tabindex="-1">Cópias de segurança antigas ainda podem trazê-las.</p>' : ''}
+      <label class="field" for="confPenit"><span>Penitência a cumprir (opcional, fica só neste aparelho)</span><textarea id="confPenit" rows="2" maxlength="200" style="min-height:0">${esc(penitConf())}</textarea></label>
+      <div id="confCumpriLinha"${penitConf() ? '' : ' hidden'}><button type="button" class="btn" id="confCumpri">Cumpri</button></div></div>
     <div class="folio stack"><span class="rubrica">Preferências</span>
       <div class="check"><label for="veuSw"><input type="checkbox" id="veuSw" ${store.get('veu', true) !== false ? 'checked' : ''}><span class="t">Véu de discrição ao abrir esta aba</span></label></div>
       <p class="small muted">O véu é só discrição diante de quem olha a tela. As anotações ficam neste aparelho, sem senha.</p></div>
@@ -3647,7 +3723,18 @@ function renderConsciencia() {
     ligarPureza();
     const ni = $('#novIni'); if (ni) ni.addEventListener('click', () => { store.set('novJose', iso(HOJE())); renderConsciencia(); });
   } else {
-    $('#conf').addEventListener('change', e => { store.set('ultimaConfissao', e.target.value); renderConsciencia(); });
+    $('#conf').addEventListener('change', e => confissaoFeita(e.target.value));
+    $('#confHoje').addEventListener('click', () => { confissaoFeita(iso(HOJE())); ($('#confGuardar') || $('#confHoje')).focus(); });
+    if (confOferta === 'perguntar') {
+      $('#confGuardar').addEventListener('click', () => { confOferta = ''; renderConsciencia(); $('#confHoje').focus(); });
+      $('#confApagar').addEventListener('click', () => {
+        if (!store.set('notas', store.notas().filter(n => !notaConf(n)))) return;
+        exMarcas.clear(); apagar = null; confOferta = 'apagou'; renderConsciencia(); $('#confApagou').focus();
+      });
+    }
+    const soltar = () => { try { localStorage.removeItem('stp:penitConf'); } catch (e) { /* sem armazenamento */ } };
+    $('#confPenit').addEventListener('input', e => { const v = e.target.value; if (v.trim()) store.set('penitConf', v); else soltar(); $('#confCumpriLinha').hidden = !v.trim(); });
+    $('#confCumpri').addEventListener('click', () => { soltar(); $('#confPenit').value = ''; $('#confCumpriLinha').hidden = true; $('#confPenit').focus(); });
     $('#veuSw').addEventListener('change', e => store.set('veu', e.target.checked));
   }
 }
@@ -3724,7 +3811,7 @@ function rota() {
   if (h === 'mestres') { history.replaceState(null, '', '#formacao'); h = 'formacao'; novArg = ['mestres']; }   /* rota antiga */
   if (h === 'pureza') { store.set('consParte', 'pureza'); history.replaceState(null, '', '#consciencia'); h = 'consciencia'; }   /* rota antiga */
   const v = Object.prototype.hasOwnProperty.call(VIEWS, h) ? h : 'hoje';   /* #constructor, #__proto__ etc. caem em Hoje */
-  if (v !== 'consciencia') { veuAberto = false; exMarcas.clear(); }
+  if (v !== 'consciencia') { veuAberto = false; exMarcas.clear(); confOferta = ''; }
   const mudou = vistaAtual !== null && vistaAtual !== v, args = novArg, antes = vistaAtual;
   if (antes === 'missa' && v !== 'missa') lembrarMissa();
   if (v === 'missa') {   /* missal.js: volta ao lugar da leitura, ou abre onde o Hoje pediu */
