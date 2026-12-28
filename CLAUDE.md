@@ -73,6 +73,10 @@ Leia tudo antes de mexer no código.
    `view-transition-name` (o nome faz do elemento um bloco contenedor de `position:fixed`, então nunca pode ficar na vista inteira); sem suporte ou com `prefers-reduced-motion`, troca direta. **Formação:** título numa linha, seletor de idioma do Catecismo dentro da folha "Pergunta do dia" (`.cab-idioma`), "Sobre esta edição" no fim da parte.
    **Tablet (≥ 768px):** Hoje (`.duas`/`.col`), Orações e Formação em duas colunas por CSS grid (folios `.larga` ocupam a linha toda); novenas e Missa ficam numa coluna. Sem abas no topo.
 
+8. **Modo de trabalho (pedido do Gabriel): agilizar com subagentes.** Em trabalho grande, dividir desde o começo o que for independente entre subagentes
+   em modelos mais baratos, cada um numa cópia própria e sem mexer nos mesmos arquivos, com um revisor em paralelo; quem coordena confere, junta, testa e publica.
+   Não dividir tarefa pequena nem tarefa já no meio: custa mais e atrasa.
+
 ---
 
 ## 2. Tudo o que foi levantado na conversa
