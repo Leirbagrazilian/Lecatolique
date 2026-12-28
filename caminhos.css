@@ -87,15 +87,19 @@
 @media (prefers-reduced-motion:no-preference){.est-zona{scroll-behavior:auto}}
 
 /* ---------- Via Sacra: página (rota #devocoes/viasacra) ---------- */
-.est-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.est-lista li{border-bottom:var(--bw) solid var(--border)}
-.est-lista li:last-child{border-bottom:0}
-.est-item{display:flex;align-items:center;gap:var(--s3);width:100%;min-height:56px;padding:var(--s2) 0;background:none;border:0;color:var(--text);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color var(--dur) var(--ease)}
+/* Folha de estampas: as quatorze gravuras coladas em passe-partout, duas a duas */
+.est-lista{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s5) var(--s3)}
+.est-lista li{display:flex;flex:0 0 calc((100% - var(--s3)) / 2)}
+.est-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:var(--s1);width:100%;min-height:var(--tap);padding:0 0 var(--s2);background:none;border:0;border-radius:var(--radius-control);color:var(--text);font:inherit;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color var(--dur) var(--ease)}
 .est-item:active{background:var(--surface-pressed)}
-.est-item:focus-visible{outline-offset:-2px}
-.est-n{flex:none;width:46px;font-family:var(--f-display);font-weight:600;font-size:var(--t-lg);line-height:1;color:var(--text-accent);text-align:center;font-variant-numeric:lining-nums}
-.est-t{display:flex;flex-direction:column;min-width:0}
-.est-tt{font-size:var(--t-md);line-height:1.25}
+.est-item:focus-visible{outline-offset:2px}
+.est-estampa{display:block;width:100%;aspect-ratio:4/5;box-sizing:border-box;padding:var(--s2);background:var(--mat);border:var(--bw) solid var(--gold);border-radius:var(--radius-control);margin-bottom:var(--s1)}
+.est-estampa img{display:block;width:100%;height:100%;object-fit:contain;filter:var(--img-filter)}
+.est-estampa .est-placa{margin:0 auto;height:100%}
+.est-n{font-family:var(--f-display);font-weight:600;font-size:var(--t-lg);line-height:1;color:var(--text-accent);font-variant-numeric:lining-nums}
+.est-tt{font-size:var(--t-sm);line-height:1.25;text-wrap:balance}
+.est-trad{font-size:var(--t-xs);font-style:italic;color:var(--text-muted);line-height:1.2}
+@media (min-width:600px){.est-lista li{flex-basis:calc((100% - 3 * var(--s3)) / 4)}}
 @media (hover:hover) and (pointer:fine){.est-item:hover{background:var(--surface-raised)}}
 
 /* ---------- Caminhos (rota #caminho) ---------- */

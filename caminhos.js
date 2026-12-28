@@ -204,6 +204,15 @@ function fecharViaSacra(semVoltar) {
 window.addEventListener('popstate', () => { if (VS) fecharViaSacra(true); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') vsPedirWake(); });
 
+/* Troca a placa desenhada pela estampa nas estações listadas em creditos.json */
+function vsEstampas(el) {
+  const pintar = () => el.querySelectorAll('.est-estampa').forEach(s => {
+    const n = +s.dataset.n; if (!VS_CRED || !VS_CRED[String(n)]) return;
+    s.innerHTML = `<img src="img/viasacra/${n}.jpg" width="800" height="970" loading="lazy" alt="">`;
+    s.firstChild.addEventListener('error', () => { s.innerHTML = vsPlacaSVG(n); });
+  });
+  if (VS_CRED) pintar(); else lerCreditos('img/viasacra/creditos.json').then(o => { VS_CRED = o; pintar(); });
+}
 /* Página da Via Sacra (dentro de #v-devocoes, rota #devocoes/viasacra) */
 function renderViaSacra(rezarJa) {
   const el = $('#v-devocoes');
@@ -229,7 +238,7 @@ function renderViaSacra(rezarJa) {
     <div class="folio stack"><span class="rubrica">Oração inicial</span>
       ${vsDuplo([sinal.la], [sinal.pt], 'est-orac')}${d.abertura.map(t => `<p>${esc(t)}</p>`).join('')}</div>
     <div class="folio stack"><span class="rubrica">As quatorze estações</span>
-      <ol class="est-lista">${d.estacoes.map(e => `<li><button type="button" class="est-item" data-i="${e.n}"><span class="est-n" aria-hidden="true">${ROMANO[e.n]}</span><span class="est-t"><span class="est-tt">${esc(e.titulo)}</span>${e.origem === 'tradicao' ? '<span class="small muted">Da tradição piedosa</span>' : ''}<span class="sr">Estação ${ROMANO[e.n]}</span></span></button></li>`).join('')}</ol>
+      <ol class="est-lista">${d.estacoes.map(e => `<li><button type="button" class="est-item" data-i="${e.n}"><span class="est-estampa" data-n="${e.n}" aria-hidden="true">${vsPlacaSVG(e.n)}</span><span class="est-n" aria-hidden="true">${ROMANO[e.n]}</span><span class="sr">Estação ${ROMANO[e.n]}: </span><span class="est-tt">${esc(e.titulo)}</span>${e.origem === 'tradicao' ? '<span class="est-trad">Da tradição piedosa</span>' : ''}</button></li>`).join('')}</ol>
       <p class="small muted">As estações assinaladas “da tradição piedosa” não vêm do Evangelho; a Igreja as conserva como meditação.</p></div>
     <div class="folio stack"><span class="rubrica">Oração final</span>
       ${d.fecho.pt.map(t => `<p>${esc(t)}</p>`).join('')}${vsDuplo(d.fecho.colecta.la, d.fecho.colecta.pt, 'est-orac')}</div>
@@ -239,6 +248,7 @@ function renderViaSacra(rezarJa) {
       <p>Gravuras: Jacopo Leonardis, segundo Giovanni Domenico Tiepolo, do mesmo livro; domínio público, exemplar do Getty Research Institute (archive.org).</p></div></details>
     <p class="cred"></p></div>`;
   ligarLang('vsLang', () => renderViaSacra(false));
+  vsEstampas(el);
   $('#vsIni').addEventListener('click', () => abrirViaSacra(0));
   el.querySelector('.est-lista').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) abrirViaSacra(+b.dataset.i); });
   if (rezarJa) { history.replaceState(null, '', '#devocoes/viasacra'); abrirViaSacra(0); }

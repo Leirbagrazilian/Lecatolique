@@ -217,7 +217,7 @@ function bibProximosHTML(dias, de, n) {
 function renderBiblia() {
   const el = document.getElementById('v-biblia');
   const plano = bibPlanoAtual();
-  const cab = `<div class="stack"><span class="rubrica">Leitura</span><h1>Bíblia em um ano</h1>
+  const cab = `<div class="stack">${aberturaHTML('biblia', 'Leitura', 'Bíblia em um ano')}
     <div class="seg" role="group" aria-label="Plano" id="bibSeg">${BIB_PLANOS.map(([v, l]) => `<button type="button" data-act="bibplano" data-v="${v}" aria-pressed="${plano === v}">${l}</button>`).join('')}</div></div>`;
   if (!BIB.D) {
     el.innerHTML = `<div class="stack-lg">${cab}${BIB.erro ? vazioHTML('Não foi possível abrir o plano', 'O arquivo do plano ainda não chegou. Verifique a conexão e tente de novo.', '<button type="button" class="btn" data-act="bibretry">Tentar de novo</button>') : esqueletoHTML(5)}</div>`;

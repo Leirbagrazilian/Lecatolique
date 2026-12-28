@@ -265,7 +265,7 @@ function fmCatecismoHTML() {
   const lang = store.get('catLang', 'pt') === 'it' ? 'it' : 'pt';
   const topo = `<div class="stack"><h2>Catecismo Maior de São Pio X (1905)</h2>
     <p class="muted">A doutrina cristã em perguntas e respostas.</p></div>`;
-  const sobre = `<div class="folio"><details class="det" data-det="cat-ed"${DET_ABERTOS.has('cat-ed') ? ' open' : ''}><summary>Sobre esta edição</summary><div class="det-corpo"><p class="muted">O texto original é italiano, em domínio público; a tradução para o português é de apoio, feita para este app. O nº é a numeração do app, na ordem do livro, e não a numeração oficial. As normas disciplinares são as de 1905 (jejum de Advento, abstinência também aos sábados, idades do jejum, tempos de núpcias, jejum eucarístico desde a meia-noite). O app segue a disciplina tradicional do Código de 1917, com o jejum eucarístico de Pio XII (1957), explicada na aba Jejum; onde as duas diferem, as perguntas trazem um aviso.</p></div></details></div>`;
+  const sobre = `<div class="folio larga"><details class="det" data-det="cat-ed"${DET_ABERTOS.has('cat-ed') ? ' open' : ''}><summary>Sobre esta edição</summary><div class="det-corpo"><p class="muted">O texto original é italiano, em domínio público; a tradução para o português é de apoio, feita para este app. O nº é a numeração do app, na ordem do livro, e não a numeração oficial. As normas disciplinares são as de 1905 (jejum de Advento, abstinência também aos sábados, idades do jejum, tempos de núpcias, jejum eucarístico desde a meia-noite). O app segue a disciplina tradicional do Código de 1917, com o jejum eucarístico de Pio XII (1957), explicada na aba Jejum; onde as duas diferem, as perguntas trazem um aviso.</p></div></details></div>`;
   const idioma = `<div class="seg" role="group" aria-label="Idioma do Catecismo" id="catLangSeg"><button type="button" data-act="catlang" data-v="pt" aria-pressed="${lang === 'pt'}">Português</button><button type="button" data-act="catlang" data-v="it" aria-pressed="${lang === 'it'}">Italiano</button></div>`;
   if (!CAT) {
     return topo + `<div class="folio stack" id="catCarga">${FM.catErro ? '<p class="muted" role="status">Não foi possível carregar o Catecismo agora (talvez sem conexão).</p>' : esqueletoHTML(5)}${FM.catErro ? '<div><button type="button" class="btn" data-act="catretry">Tentar de novo</button></div>' : ''}</div>` + sobre;
@@ -292,7 +292,7 @@ function fmCatecismoHTML() {
     secAnt = sec;
     return cab + catEntradaHTML(e, false);
   }).join('');
-  const nav = `<div class="folio stack"><span class="rubrica">Por parte e capítulo</span>
+  const nav = `<div class="folio stack larga"><span class="rubrica">Por parte e capítulo</span>
     <label class="field" for="catParte"><span>Parte</span><select id="catParte" data-ch="catparte">${est.map((p, i) => `<option value="${i}"${i === FM.catParte ? ' selected' : ''}>${esc(catRotulo(p.ref, 'parte'))}</option>`).join('')}</select></label>
     ${parte.caps.length > 1 || parte.caps[0].chave ? `<label class="field" for="catCap"><span>Capítulo</span><select id="catCap" data-ch="catcap">${parte.caps.map((c, i) => `<option value="${i}"${i === FM.catCap ? ' selected' : ''}>${esc(c.chave ? catRotulo(c.ref, 'capitolo') : 'Sem capítulo')}</option>`).join('')}</select></label>` : ''}
     <p class="small muted">${cap.itens.length} pergunta${cap.itens.length === 1 ? '' : 's'} neste ${cap.chave ? 'capítulo' : 'trecho'}.</p>
@@ -329,7 +329,7 @@ function fmEstanteHTML() {
         <p class="small" id="novoMsg" role="status">${esc(FM.msg)}</p>
         <div><button type="submit" class="btn">Acrescentar</button></div></form>
       <div><button type="button" class="btn primario" data-act="estfechar">Pronto</button></div></div>` : '';
-  return `<div class="folio stack"><span class="rubrica">A minha estante</span>
+  return `<div class="folio stack larga"><span class="rubrica">A minha estante</span>
     ${est.length ? `<ul class="list estante">${itens}</ul>` : vazioHTML('Estante vazia', 'A sua estante está vazia. Marque os livros que você tem, e as trilhas de leitura passam a sugerir só esses livros.')}
     ${FM.catalogo ? '' : `<div><button type="button" class="btn${est.length ? '' : ' primario'}" data-act="estabrir">${est.length ? 'Editar a minha estante' : 'Montar a minha estante'}</button></div>`}
     ${cat}</div>`;
@@ -384,14 +384,14 @@ const FM_NOTA_BIBLIA = {
   'b-avemaria': 'Na Ave-Maria, a numeração dos Salmos segue a Vulgata, como neste plano.'
 };
 function fmBibliaHTML() {
-  return `<div class="folio stack"><span class="rubrica">Bíblia em um ano</span>
+  return `<div class="folio stack larga"><span class="rubrica">Bíblia em um ano</span>
     <p class="muted">Agora tem tela própria: três leituras por dia (história da salvação, Novo Testamento, Salmos e Sabedoria), com páginas e minutos, e o plano acompanha você, não o calendário. Também estão lá a Ordem da Bíblia e os Evangelhos em 90 dias.</p>
     <div><a class="btn primario" href="#biblia">Abrir a Bíblia em um ano</a></div></div>`;
 }
 function fmLeiturasHTML() {
   const e = estadoDeVida(), sug = e ? FM_SUGESTOES[e] : null;
   return fmEstanteHTML() +
-    (sug ? `<div class="folio stack"><span class="rubrica">Sugestões para o seu estado de vida</span><ul class="list">${sug.map(s => `<li><span>${esc(s)}</span></li>`).join('')}</ul><p class="small muted">Só indicações de leitura; o app não traz o texto dos livros.</p></div>` : '') +
+    (sug ? `<div class="folio stack larga"><span class="rubrica">Sugestões para o seu estado de vida</span><ul class="list">${sug.map(s => `<li><span>${esc(s)}</span></li>`).join('')}</ul><p class="small muted">Só indicações de leitura; o app não traz o texto dos livros.</p></div>` : '') +
     `<div class="fio" aria-hidden="true"><span>❦</span></div><span class="rubrica">Trilhas de leitura</span><p class="muted small">Um capítulo por dia, quando puder. Pode parar e retomar sem culpa.</p>` +
     FM_TRILHAS.map(fmTrilhaHTML).join('') + `<div class="fio" aria-hidden="true"><span>❦</span></div>` + fmBibliaHTML();
 }
@@ -413,7 +413,7 @@ function renderFormacao() {
   if (novArg && novArg[0] && FM_PARTES.some(p => p[0] === novArg[0])) { store.set('fmParte', novArg[0]); if (!PG.id) history.replaceState(null, '', '#formacao'); novArg = []; }   /* um texto aberto conserva o endereço, para o Voltar do telefone */
   let parte = store.get('fmParte', 'catecismo'); if (!FM_PARTES.some(p => p[0] === parte)) parte = 'catecismo';
   const corpo = parte === 'catecismo' ? fmCatecismoHTML() : parte === 'leituras' ? fmLeiturasHTML() : parte === 'mestres' ? fmMestresHTML() : pregacoesHTML();
-  el.innerHTML = `<div class="stack-lg"><div class="stack"><span class="rubrica">Formação</span><h1>Mestres, leituras e catecismo</h1>
+  el.innerHTML = `<div class="stack-lg"><div class="stack">${aberturaHTML('formacao', 'Formação', 'Mestres, leituras e catecismo')}
     <div class="seg" role="group" aria-label="Parte" id="fmSeg">${FM_PARTES.map(([v, l]) => `<button type="button" data-act="parte" data-v="${v}" aria-pressed="${parte === v}">${l}</button>`).join('')}</div></div>${corpo}</div>`;
   if (!FM.ligado) { FM.ligado = true; fmLigar(el); ligarDetalhes(el); }
   if (parte === 'pregacoes') pregDepois();
