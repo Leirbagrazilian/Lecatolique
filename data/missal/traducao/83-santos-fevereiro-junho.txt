@@ -108,6 +108,43 @@ Tu és Pedro, e sobre esta pedra edificarei a minha Igreja. (Aleluia.)
 @S:06-28r
 
 === S:02-02
+// Bênção das velas: tradução de apoio, não oficial. As rubricas em português estão em ordinario.json ("rubricas").
+# Prelude
+O Senhor esteja convosco.
+E com o vosso espírito.
+Oremos. Senhor santo, Pai todo-poderoso, Deus eterno, que do nada criastes todas as coisas e, por vossa ordem, fizestes que este líquido, pelo trabalho das abelhas, chegasse à perfeição da cera; e que no dia de hoje atendestes ao pedido do justo Simeão: nós vos suplicamos humildemente que, pela invocação do vosso santíssimo nome, pela intercessão da bem-aventurada sempre Virgem Maria, cuja festa hoje devotamente se celebra, e pelas preces de todos os vossos Santos, vos digneis aben✠çoar e santi✠ficar estas velas para uso dos homens e para a saúde dos corpos e das almas, em terra ou nas águas. Ouvi, do vosso santo céu e do trono da vossa majestade, as vozes deste vosso povo, que deseja levá-las com honra nas mãos e louvar-vos com o canto; e sede propício a todos os que clamam por vós, a quem remistes com o Sangue precioso do vosso Filho, que convosco vive e reina pelos séculos dos séculos.
+Amém.
+Oremos. Deus eterno e todo-poderoso, que no dia de hoje apresentastes o vosso Unigênito no vosso santo templo, para ser recebido nos braços de São Simeão: nós suplicamos a vossa clemência, para que vos digneis aben✠çoar, santi✠ficar e acender com a luz da bênção celeste estas velas, que nós, vossos servos, recebendo-as para a glória do vosso nome, desejamos levar acesas; a fim de que, oferecendo-as dignamente a vós, Senhor nosso Deus, e inflamados pelo fogo santo da vossa dulcíssima caridade, mereçamos ser apresentados no templo santo da vossa glória. Pelo mesmo Cristo, Nosso Senhor.
+Amém.
+Oremos. Senhor Jesus Cristo, luz verdadeira, que iluminais todo homem que vem a este mundo: derramai a vossa bên✠ção sobre estes círios e santi✠ficai-os com a luz da vossa graça; e concedei, propício, que, assim como estas luzes, acesas com fogo visível, afastam as trevas da noite, assim também os nossos corações, iluminados pelo fogo invisível, isto é, pelo esplendor do Espírito Santo, fiquem livres da cegueira de todos os vícios; para que, purificado o olhar da alma, possamos ver o que vos agrada e é útil à nossa salvação, e, depois das provações sombrias deste mundo, mereçamos chegar à luz que não se apaga. Por vós, Cristo Jesus, Salvador do mundo, que na Trindade perfeita viveis e reinais, Deus, pelos séculos dos séculos.
+Amém.
+Oremos. Deus eterno e todo-poderoso, que, por Moisés, vosso servo, mandastes preparar o mais puro óleo de oliveira para manter as lâmpadas sempre acesas na vossa presença: infundi benigno a graça da vossa bên✠ção sobre estes círios, para que deem por fora a sua luz de tal modo que, por vosso dom, não falte por dentro às nossas almas a luz do vosso Espírito. Por Cristo, Nosso Senhor.
+Amém.
+Oremos. Senhor Jesus Cristo, que, aparecendo entre os homens na substância da nossa carne, fostes no dia de hoje apresentado no templo por vossos pais; e a quem o venerável ancião Simeão, iluminado pela luz do vosso Espírito, reconheceu, recebeu e bendisse: concedei propício que, iluminados e instruídos pela graça do mesmo Espírito Santo, vos conheçamos verdadeiramente e fielmente vos amemos. Vós que, com Deus Pai, na unidade do mesmo Espírito Santo, viveis e reinais, Deus, pelos séculos dos séculos.
+Amém.
+Ant. Luz para iluminar as nações e glória de Israel, vosso povo.
+Agora, Senhor, deixai ir em paz o vosso servo, segundo a vossa palavra.
+=13
+Porque os meus olhos viram a vossa salvação.
+=13
+Que preparastes diante de todos os povos.
+=13
+Glória ao Pai, e ao Filho, e ao Espírito Santo.
+=13
+Assim como era no princípio, agora e sempre, e por todos os séculos dos séculos. Amém.
+=13
+Oremos.
+Ouvi, Senhor, nós vos pedimos, o vosso povo; e concedei-nos alcançar por dentro, com a luz da vossa graça, o que nos dais venerar por fora, cada ano, com esta devoção. Por Cristo, Nosso Senhor.
+Amém.
+Caminhemos em paz.
+Em nome de Cristo. Amém.
+Ant. Ornai, ó Sião, o vosso tálamo e recebei Cristo Rei; abraçai Maria, que é a porta do céu: pois ela traz o Rei da glória, da nova luz. Detém-se a Virgem, apresentando nas mãos o Filho gerado antes da estrela da manhã. Simeão, tomando-o nos braços, anunciou aos povos que ele é o Senhor da vida e da morte e o Salvador do mundo.
+Ant. Simeão recebera do Espírito Santo a revelação de que não veria a morte antes de ver o Cristo do Senhor. E, quando levavam o Menino ao templo, tomou-o nos braços, bendisse a Deus e disse: Agora, Senhor, deixai ir em paz o vosso servo.
+Quando os pais traziam o menino Jesus, para cumprirem a respeito dele o costume da lei, ele tomou-o nos braços.
+Ofereceram por ele ao Senhor um par de rolas ou dois pombinhos: * Conforme está escrito na lei do Senhor.
+Completados os dias da purificação de Maria, segundo a lei de Moisés, levaram Jesus a Jerusalém para o apresentarem ao Senhor, conforme está escrito na lei do Senhor.
+Glória ao Pai, e ao Filho, e ao Espírito Santo.
+Conforme está escrito na lei do Senhor.
 # Introitus
 @T:Pent08-0
 # Oratio
