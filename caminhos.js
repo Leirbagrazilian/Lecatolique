@@ -131,13 +131,28 @@ function vsPintar() {
   box.querySelector('#vsDica').textContent = vsDica ? '' : 'Toque no texto para avançar · deslize para a direita para voltar';
   box.querySelector('#vsLive').textContent = rot + (p.t === 'estacao' ? ': ' + p.e.titulo : '');
 }
-function vsAvancar() {
+function vsLembrar() {
   if (!VS) return;
-  if (!vsDica) { vsDica = true; store.set('vsDica', true); }
-  if (VS.i >= VS.passos.length - 1) { fecharViaSacra(); return; }
-  VS.i++; vsPintar();
+  if (VS.i > 0) store.set('vsLugar', { d: VS.dia, i: VS.i, t: Date.now() });
+  else try { localStorage.removeItem('stp:vsLugar'); } catch (e) {}
 }
-function vsVoltar() { if (VS && VS.i > 0) { VS.i--; vsPintar(); } }
+function oferecerViaSacra() {
+  const l = store.get('vsLugar', null, ehObj);
+  if (!lugarVale(l) || !(l.i > 0 && l.i < VS.passos.length)) return;
+  const p = VS.passos[l.i], onde = p.t === 'estacao' ? 'Estação ' + ROMANO[p.e.n] + ' · ' + p.e.titulo : 'Oração final';
+  VS.oferta = true;
+  folhaContinuar($('#vsBox'), onde, p.t === 'estacao' ? 'Continuar na ' + ROMANO[p.e.n] + ' estação' : 'Continuar', 'Do começo',
+    () => { VS.oferta = false; VS.i = l.i; VS.dia = l.d; vsPintar(); $('#vsBox').focus({ preventScroll: true }); },
+    () => { VS.oferta = false; vsLembrar(); $('#vsBox').focus({ preventScroll: true }); },
+    () => fecharViaSacra());
+}
+function vsAvancar() {
+  if (!VS || VS.oferta) return;
+  if (!vsDica) { vsDica = true; store.set('vsDica', true); }
+  if (VS.i >= VS.passos.length - 1) { try { localStorage.removeItem('stp:vsLugar'); } catch (e) {} fecharViaSacra(); return; }
+  VS.i++; vsLembrar(); vsPintar();
+}
+function vsVoltar() { if (VS && !VS.oferta && VS.i > 0) { VS.i--; vsLembrar(); vsPintar(); } }
 function vsTecla(e) {
   if (!VS) return;
   if (e.key === 'Escape') { e.preventDefault(); fecharViaSacra(); return; }
@@ -157,7 +172,7 @@ function vsSoltarWake() { try { if (vsWake) vsWake.release(); } catch (e) {} vsW
 function abrirViaSacra(i) {
   if (VS || !VS_DADOS) return;
   vsDica = store.get('vsDica', false);
-  VS = { d: VS_DADOS, passos: vsPassos(VS_DADOS), i: Math.max(0, Math.min(15, i | 0)), orac: false };
+  VS = { d: VS_DADOS, passos: vsPassos(VS_DADOS), i: Math.max(0, Math.min(15, i | 0)), orac: false, dia: iso(HOJE()) };
   const box = document.createElement('div');
   box.id = 'vsBox'; box.className = 'viasacra'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Rezar a Via Sacra'); box.tabIndex = -1;
   box.innerHTML = `<div class="est-top"><div class="est-bar"><span class="est-rot" id="vsRot"></span><button class="est-lang" id="vsLangBtn" type="button"></button><button class="est-x" id="vsX" type="button" aria-label="Sair da Via Sacra">✕</button></div>
@@ -186,13 +201,14 @@ function abrirViaSacra(i) {
   document.addEventListener('keydown', vsTecla);
   try { history.pushState({ vs: 1 }, ''); } catch (e) {}
   vsPintar(); box.focus({ preventScroll: true }); vsPedirWake();
+  if (!VS.i) oferecerViaSacra();
   if (!VS_CRED) lerCreditos('img/viasacra/creditos.json').then(o => { VS_CRED = o; if (VS) { const f = $('#vsFig'); if (f) f.dataset.k = ''; vsPintar(); } });
 }
 /* Voltar do Android: abrir empurra uma entrada no histórico (mesmo hash); voltar fecha. Igual ao modo Rezar do terço. */
 function fecharViaSacra(semVoltar) {
   if (!VS) return;
   const voltar = !semVoltar && history.state && history.state.vs;
-  VS = null; vsSoltarWake();
+  VS = null; vsSoltarWake(); setTimeout(conferirDia, 80);
   document.removeEventListener('keydown', vsTecla);
   const box = $('#vsBox'); if (box) box.remove();
   const wrap = document.querySelector('.wrap'); if (wrap) wrap.inert = false;

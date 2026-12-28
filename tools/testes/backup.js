@@ -26,6 +26,8 @@ const V = {
   'estado': 'solteiro', 'minhaBiblia': 'b-matos', 'fmPlano': 'historia', 'bibEd': 'jerusalem', 'bibPag': 2208, 'bibFim': '2027-12-31', 'fmParte': 'leituras', 'catIni': '2026-12-01', 'catRoteiro': true, 'catLang': 'it', 'tema': 'vigilia', 'veu': false,
   'vibrar': true, 'letra': 2, 'lang': 'la', 'clausulas': true, 'rosDica': true, 'medDur': 20, 'missaLang': 'pt', 'missaModo': 'proprio', 'missaRub': false, 'tlm': 'Capela, 10h', 'consParte': 'pureza',
   'exPart': 'paciência', 'montfortInicio': '', 'novJose': '2026-12-02', 'ultimaConfissao': '2026-12-20', 'primeirasSextas': ['4 de dezembro de 2026', null, '6 de março de 2026'], 'primeirosSabados': [null], 'caminhos': ['quaresma'], 'vsDica': true,
+  'tercoLugar': { d: '2026-12-22', set: 'gozosos', i: 21, t: 1766400000000 }, 'vsLugar': { d: '2026-12-22', i: 5, t: 1766400000000 },
+  'missaLugar': { h: '2026-12-22', d: '2026-12-27', id: 'm-evangelho', r: 0.25, modo: 'completa', t: 1766400000000 },
   'trilha:interior': { ini: '2026-12-01', e: 1, c: 3, livre: 'cap. 4', fim: false }, 'biblia:ano': { ini: '2026-12-01', lido: 12 },
   'roteiro:2026-12-22': { 'nov-imaculada': true, terco: false }, 'pureza:2026-12-22': { a: true }, 'domingo:2026-12-27': { a: true }, 'medRes:2026-12-22': 'calar', 'exPartDia:2026-12-22': 'duas vezes'
 };

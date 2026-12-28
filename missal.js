@@ -321,6 +321,50 @@ function soProprioHTML(m, c) {
   }).join('');
 }
 
+/* ---------- O lugar da leitura ---------- */
+/* Guarda a parte visível (e quanto dela já passou) por 3 horas, no mesmo dia: trocar de aba ou recarregar volta ali.
+   É a exceção à regra de que trocar de seção volta ao topo. */
+const M_LUGAR_HORAS = 3 * 36e5;
+let mVoltar = false, mDestino = '', mRelogio = 0;
+const mBlocos = () => [...document.querySelectorAll('#v-missa .mbloco, #m-casa')];
+function lembrarMissa() {
+  clearTimeout(mRelogio); mRelogio = 0;
+  const v = document.getElementById('v-missa');
+  if (mVoltar || !v || v.hidden) return;
+  const todos = mBlocos(); if (!todos.length) return;
+  const el = todos.filter(x => x.getBoundingClientRect().top <= 100).pop();
+  if (!el) { try { localStorage.removeItem('stp:missaLugar'); } catch (e) {} return; }
+  const r = el.getBoundingClientRect();
+  store.set('missaLugar', { h: iso(HOJE()), d: iso(missaDia || HOJE()), id: el.id, r: Math.round(-r.top / r.height * 1000) / 1000, modo: mModo, t: Date.now() });
+}
+if (typeof window !== 'undefined') {   /* os testes em node carregam este arquivo sem navegador */
+  window.addEventListener('scroll', () => {
+    if (vistaAtual !== 'missa' || mVoltar) return;
+    clearTimeout(mRelogio); mRelogio = setTimeout(lembrarMissa, 250);
+  }, { passive: true });
+  /* só grava o que ainda estava por gravar: esconder ou recarregar horas depois não renova a validade */
+  const acabar = () => { if (mRelogio && vistaAtual === 'missa') lembrarMissa(); };
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') acabar(); });
+  window.addEventListener('pagehide', acabar);
+}
+const mLugar = () => { const l = store.get('missaLugar', null, ehObj); return l && l.h === iso(HOJE()) && Date.now() - l.t < M_LUGAR_HORAS ? l : null; };
+/* Chamada pelo roteador. destino: 'proprio' ou 'casa' (botões do Hoje de domingo), senão volta ao lugar guardado. */
+function entrarMissa(chegando, destino) {
+  if (destino === 'proprio' || destino === 'casa') {
+    lerPreferenciasMissa();
+    mDestino = destino; mVoltar = false; missaDia = null;
+    if (destino === 'proprio') mModo = 'proprio';   /* só desta vez: não muda a preferência guardada */
+  } else if (chegando) mVoltar = true;
+}
+function irNaMissa(topo) {
+  let mexeu = false;
+  const parar = () => { mexeu = true; }, evs = ['touchstart', 'wheel', 'keydown', 'pointerdown'];
+  evs.forEach(ev => window.addEventListener(ev, parar, { once: true, passive: true }));
+  const ir = () => { const y = topo(); if (!mexeu && vistaAtual === 'missa' && y != null) window.scrollTo({ top: y, behavior: 'instant' }); };
+  requestAnimationFrame(() => requestAnimationFrame(ir));
+  setTimeout(ir, 450);   /* depois das fontes e do que entra por último na página */
+}
+
 /* ---------- Tela ---------- */
 function renderMissa() {
   lerPreferenciasMissa();
@@ -334,6 +378,11 @@ function renderMissa() {
     if (falhou) $('#mRetry').addEventListener('click', () => { MISSAL.erro = null; renderMissa(); });
     else carregarMissal().then(() => { if (!$('#v-missa').hidden) renderMissa(); }).catch(() => { if (!$('#v-missa').hidden) renderMissa(); });
     return;
+  }
+  const lugar = mVoltar ? mLugar() : null;
+  if (lugar) {   /* depois de recarregar, volta também ao dia e ao modo em que a pessoa lia */
+    if (!missaDia && lugar.d !== iso(HOJE()) && isoOk(lugar.d)) missaDia = fromIso(lugar.d);
+    if (lugar.d === iso(missaDia || HOJE()) && ['completa', 'proprio'].includes(lugar.modo)) mModo = lugar.modo;
   }
   const dt = missaDia || HOJE();
   const L = diaLiturgico(dt);
@@ -470,6 +519,17 @@ function renderMissa() {
   });
   ligarEmCasa(dt);
   ligarPreparacao();
+  if (mDestino) {
+    const casa = mDestino === 'casa'; mDestino = '';
+    if (casa) irNaMissa(() => { const el = $('#m-casa'); return el && el.getBoundingClientRect().top + window.scrollY - 60; });
+  } else if (mVoltar) {
+    mVoltar = false;
+    if (lugar && lugar.d === iso(dt)) irNaMissa(() => {
+      const el = document.getElementById(lugar.id); if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return r.top + window.scrollY + lugar.r * r.height;
+    });
+  }
 }
 
 /* Anúncio do dia novo para leitores de tela (a região fica fora da tela, que é redesenhada) */
@@ -537,7 +597,7 @@ function emCasaHTML(dt) {
   const dias = ultConf ? diff(fromIso(ultConf), HOJE()) : null;
   const domMarc = store.obj('domingo:' + iso(dom));
   return `
-    <div class="folio">
+    <div class="folio" id="m-casa">
       <span class="rubrica">Domingo em casa · ${dataCurta(dom)}</span>
       <div class="stack">
         <p>Participe da Missa da sua paróquia e, em casa, una-se à liturgia tradicional do dia.</p>
