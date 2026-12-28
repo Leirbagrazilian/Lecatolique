@@ -641,9 +641,10 @@ function ajustarData(dt, hoje) {
   const t = document.querySelector('.mdata-txt'); if (!t) return;
   const ano = dt.getFullYear() !== hoje.getFullYear() ? ' de ' + dt.getFullYear() : '', d = dt.getDate() === 1 ? '1º' : dt.getDate();
   const formas = [DIAS[dt.getDay()].toLowerCase() + ', ' + d + ' de ' + MESES[dt.getMonth()] + ano, DIA_ABREV[dt.getDay()] + ', ' + d + ' de ' + MESES[dt.getMonth()] + ano, DIA_ABREV[dt.getDay()] + ', ' + d + ' ' + MESES[dt.getMonth()].slice(0, 3) + '.' + (ano ? ' ' + dt.getFullYear() : '')];
-  const fit = () => { for (const f of formas) { t.textContent = f; if (t.scrollWidth <= t.clientWidth + 1) return; } };
+  /* medir só no quadro seguinte: medir já aqui obrigava o telefone a dispor a Missa inteira uma vez a mais */
+  const fit = () => requestAnimationFrame(() => { if (!t.isConnected) return; for (const f of formas) { t.textContent = f; if (t.scrollWidth <= t.clientWidth + 1) return; } });
   fit();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (t.isConnected) fit(); });
+  if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if (t.isConnected) fit(); });
 }
 /* Linha fina com o nome do dia: aparece quando o topo da Missa sai da tela */
 let mObs = null;
