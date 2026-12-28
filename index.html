@@ -1648,19 +1648,29 @@ function diaLiturgico(input) {
 }
 
 /* Gravura do dia (frontispício do Hoje). Olha primeiro a festa (diaLiturgico) e depois o tempo (tempo).
-   Ids de mistério (gozoso-1 … glorioso-5) apontam para img/misterios/; os demais, para img/tempos/.
-   Os créditos vêm dos dois creditos.json (CRED e CRED_T, carregados por carregarCreditos / carregarCredTempos);
+   Ids de mistério (gozoso-1 … glorioso-5) apontam para img/misterios/; os de GRAV_SANTO, para img/santos/; os demais, para img/tempos/.
+   Os créditos vêm dos creditos.json (CRED, CRED_T e CRED_S, carregados por carregarCreditos / carregarCredTempos);
    se o id não tiver crédito listado, não há imagem (o Hoje mostra o emblema). Retorna { src, cred } ou null. */
 const GRAV_DATA = { '01-06': 'epifania', '02-02': 'gozoso-4', '03-25': 'gozoso-1', '08-15': 'glorioso-4', '11-01': 'todos-santos', '11-02': 'defuntos', '12-08': 'imaculada' };
+/* Santos (img/santos/, Dürer): só quando a festa do santo é o título do dia. Data do santoral → id. */
+const GRAV_SANTO = {
+  '01-15': 'santos-eremitas', '01-17': 'santos-eremitas', '01-20': 'sao-sebastiao', '01-25': 'sao-paulo', '02-22': 'sao-pedro', '03-12': 'estevao-lourenco', '03-19': 'sao-jose',
+  '04-23': 'sao-jorge', '05-01': 'sao-jose', '05-11': 'sao-filipe', '06-24': 'sao-joao-batista', '06-29': 'sao-pedro-sao-paulo', '06-30': 'sao-paulo', '07-26': 'santa-ana',
+  '08-10': 'estevao-lourenco', '08-16': 'sao-joaquim', '08-24': 'sao-bartolomeu', '08-29': 'degolacao-batista', '09-17': 'sao-francisco', '09-29': 'sao-miguel',
+  '09-30': 'sao-jeronimo', '10-04': 'sao-francisco', '10-28': 'sao-simao', '11-25': 'santa-catarina', '12-06': 'sao-nicolau', '12-21': 'sao-tome', '12-26': 'estevao-lourenco', '12-27': 'sao-joao-evangelista'
+};
+const ID_SANTOS = new Set(Object.values(GRAV_SANTO));
 const GRAV_TEMPO = { advento: 'gozoso-1', epifania: 'epifania', septuagesima: 'tentacao', quaresma: 'tentacao', paixao: 'doloroso-5', semanasanta: 'doloroso-5', pascoa: 'glorioso-1', pentecostes: 'glorioso-3', posPentecostes: 'sermao-montanha' };
 function idGravuraDoDia(input) {
   const dt = noon(input), L = diaLiturgico(dt), k = L.k, t = L.tempo.id, key = chave(dt), s = SANTORAL[key];
   if (same(dt, k.cristoRei)) return 'cristo-rei';
   if (same(dt, k.ascensao)) return 'glorioso-2';
   if (same(dt, k.pentecostes)) return 'glorioso-3';
+  const sk = L.santoChave, santo = GRAV_SANTO[sk];      /* inclui festa transferida; sem crédito listado, segue o tempo */
+  if (santo && CRED_S && CRED_S[santo] && SANTORAL[sk].nome === L.titulo) return santo;
   if (s && s.nome === L.titulo) {                       /* a festa do santoral é a que vale hoje */
     if (GRAV_DATA[key]) return GRAV_DATA[key];
-    if (/Virgem Maria|Nossa Senhora/.test(L.titulo) && !/^Vigília/.test(L.titulo)) return 'glorioso-4';   /* festas de Nossa Senhora */
+    if (/Virgem Maria|Nossa Senhora/.test(L.titulo) && !/^(Vigília|São |Santo |Santa |Sant')/.test(L.titulo)) return 'glorioso-4';   /* festas de Nossa Senhora */
   }
   if (t === 'natal') return dt.getMonth() === 0 && dt.getDate() >= 6 ? 'epifania' : 'gozoso-3';
   return GRAV_TEMPO[t] || null;
@@ -1668,8 +1678,8 @@ function idGravuraDoDia(input) {
 function gravuraDoDia(input) {
   const id = idGravuraDoDia(input);
   if (!id || !CRED || !CRED_T) return null;
-  const misterio = /^(gozoso|doloroso|glorioso)-\d$/.test(id), cred = (misterio ? CRED : CRED_T)[id];
-  return cred ? { src: (misterio ? 'img/misterios/' : 'img/tempos/') + id + '.jpg', cred, id } : null;
+  const misterio = /^(gozoso|doloroso|glorioso)-\d$/.test(id), santo = ID_SANTOS.has(id), cred = (misterio ? CRED : santo ? CRED_S : CRED_T)[id];
+  return cred ? { src: (misterio ? 'img/misterios/' : santo ? 'img/santos/' : 'img/tempos/') + id + '.jpg', cred, id } : null;
 }
 
 /* === 4. JEJUM ======================================================== */
@@ -2248,7 +2258,7 @@ const SET_ID_IMG = { gozosos: 'gozoso', dolorosos: 'doloroso', gloriosos: 'glori
 
 /* Gravuras: img/misterios/<id>.jpg (gozoso-1 … glorioso-5). Só as listadas em img/misterios/creditos.json aparecem
    (com a linha de crédito); as demais mostram o emblema. Formato de cada item: { id | arquivo, artista, titulo, data, licenca, url }. */
-let CRED = null, credPromessa = null, CRED_T = null, credTPromessa = null;
+let CRED = null, credPromessa = null, CRED_T = null, CRED_S = null, credTPromessa = null;
 function lerCreditos(url) {
   return fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(lista => {
     const o = {};
@@ -2261,10 +2271,10 @@ function carregarCreditos() {
   credPromessa = lerCreditos('img/misterios/creditos.json').then(o => { CRED = o || {}; if (!o) credPromessa = null; if (rez) pintarRezar(); });
   return credPromessa;
 }
-/* img/tempos/creditos.json: gravuras dos tempos e festas (as dos mistérios reaproveitadas ficam em img/misterios/) */
+/* img/tempos/ e img/santos/creditos.json: gravuras dos tempos, festas e santos (as dos mistérios reaproveitadas ficam em img/misterios/) */
 function carregarCredTempos() {
   if (credTPromessa) return credTPromessa;
-  credTPromessa = lerCreditos('img/tempos/creditos.json').then(o => { CRED_T = o || {}; if (!o) credTPromessa = null; });
+  credTPromessa = Promise.all([lerCreditos('img/tempos/creditos.json'), lerCreditos('img/santos/creditos.json')]).then(([t, s]) => { CRED_T = t || {}; CRED_S = s || {}; if (!t || !s) credTPromessa = null; });
   return credTPromessa;
 }
 /* Miniaturas ao lado de cada mistério, só das gravuras listadas em creditos.json */
