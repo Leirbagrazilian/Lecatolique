@@ -11,6 +11,7 @@ Memória entre uma execução e outra do comando `salve-regina`. Atualizar no fi
 - **stp-v40:** latim do modo Rezar sem "v" no lugar de "u" (erro do stp-v37 ao stp-v39); intenção por dezena; ladainha em gravuras guarda o lugar; Coroa das Sete Dores (Lisboa, 1858); foco no título ao trocar de aba.
 - **stp-v41:** gravuras antigas (acervo aberto do Met) para mais onze festas: Sagrado Coração, Marcos, Lucas, Mateus, André, Tiago, Inácio, Teresa, Agostinho, Domingos e Antônio.
 - **stp-v42:** partituras desenhadas uma de cada vez, só perto da tela: em celular lento (CPU 4x), entrar trava 0,12 s em vez de 0,54 s, girar 0 em vez de 0,62 s. A página de partituras já não alarga ao girar.
+- **stp-v43:** sílabas das partituras já não se sobrepõem no tablet (uma folha de estilo por tamanho de letra); dia de jejum não sugere outra penitência e o Hoje não repete o jejum; Quaresma numa linha na tela Jejum; Completas depois da Noite; título da Missa nova sem a data de 17 a 24/12; meditação do dia combina com o dia; data da Missa se ajusta ao girar.
 
 ## Recusado (não propor de novo)
 - Áudio do terço; notificação com o app fechado (exige servidor); login; versão para computador; sequências e contagem de dias perdidos; regras de jejum da CNBB; conteúdo da RCC.
@@ -28,6 +29,7 @@ Memória entre uma execução e outra do comando `salve-regina`. Atualizar no fi
 - RM 438b. O "N." de Santo Hilarião (Secreta e Pós-comunhão) e de Santo Antônio Maria Claret (Pós-comunhão) fica: procurado duas vezes em todo o Divinum Officium, a forma com acento não existe lá. Só reabrir com missal impresso.
 - Exercícios de Santo Inácio e Catecismo Romano em português: nenhum texto digital em domínio público achado (o Pinamonti, Coimbra, 1726, parece adaptação). Só reabrir com o arquivo de uma edição antiga em mãos.
 - Missa nova: conferir com o Diretório da CNBB os graus de Dulce, Galvão, Roque González, Pedro de Alcântara e Benedito.
+- Imprimir as partituras: a barra de baixo sai por cima e a pauta é cortada entre páginas (uso raro).
 - Conferir num telefone real (iPhone e Android).
 
 ## Lições
