@@ -616,6 +616,8 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 .pref .small{display:block;color:var(--text-muted)}
 .pref label.field{flex-direction:column;align-items:stretch;gap:4px;padding:0;cursor:auto}
 .pref input[type=text]{width:100%;height:auto;min-height:var(--tap);margin:0}
+.rz-vr{display:block;margin-top:var(--s3);white-space:pre-line}
+.coroa-lista{padding-left:1.4em;font-size:var(--t-sm)}
 .rz-int{display:block;margin-top:var(--s3);font-style:italic;color:var(--text-muted)}
 .metodo ul,.metodo ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:var(--s2)}
 .metodo ol.clausulas{gap:2px;margin-top:var(--s1)}
@@ -956,6 +958,7 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 <script src="completas.js"></script>
 <script src="canto.js"></script>
 <script src="ladainha.js"></script>
+<script src="coroa.js"></script>
 <script>
 /* =====================================================================
    SUB TUUM PRAESIDIUM — app pessoal de vida católica tradicional
@@ -2257,7 +2260,7 @@ function renderHoje() {
       </div>
       <a class="alvo small" href="#preferencias/roteiro" aria-label="Ajustar a lista do que fazer hoje">Ajustar</a>
     </div>
-    <dl class="dados"><dt>Intenção do dia</dt><dd>${esc(intencao)}${porQuem ? `<span id="hojeRol">. ${esc(porQuem)}</span>` : ''}</dd><dt>Devoção do dia</dt><dd>${DEVOCAO_SEMANA[dt.getDay()]}</dd><dt>Devoção do mês</dt><dd>${DEVOCAO_MES[dt.getMonth()]}</dd></dl>
+    <dl class="dados"><dt>Intenção do dia</dt><dd>${esc(intencao)}${porQuem ? `<span id="hojeRol">. ${esc(porQuem)}</span>` : ''}</dd><dt>Devoção do dia</dt><dd>${DEVOCAO_SEMANA[dt.getDay()]}${diaDaCoroa(dt) ? ' <a class="alvo" href="#devocoes/coroa">Coroa das Sete Dores</a>' : ''}</dd><dt>Devoção do mês</dt><dd>${DEVOCAO_MES[dt.getMonth()]}</dd></dl>
 
     <section class="${diaDeJejum ? 'folio principal stack' : 'secao stack'}" aria-labelledby="hPen">
       <span class="rubrica" id="hPen">${diaDeJejum ? 'Jejum e abstinência hoje' : 'Penitência de hoje'}</span>
@@ -2413,8 +2416,21 @@ function textoPasso(tipo, m, setId, set) {
   /* "Lado a lado": na tela de oração os dois idiomas ficam um sob o outro, o latim primeiro */
   return LANG === 'ambos' && o.la ? '<span class="rz-la" lang="la">' + rubricas(o.la) + '</span><span class="rz-pt">' + t + '</span>' : t;
 }
+/* A prancha do modo Rezar (terço e Coroa das Dores): sem crédito ou sem arquivo, o emblema */
+function figRezar(id, src, alt, cred) {
+  const fig = $('#rzFig');
+  if (cred) {
+    if (fig.dataset.id !== id) {
+      fig.dataset.id = id;
+      fig.innerHTML = `<div class="rz-img"><img src="${src}" alt="${esc(alt)}, gravura"><button type="button" class="ver-cobre" aria-label="Ver a gravura em tela cheia: ${esc(alt)}"></button></div><figcaption>${creditoMin(cred)}</figcaption>`;
+      fig.querySelector('.ver-cobre').addEventListener('click', e => abrirVisor({ src, titulo: alt, cred, abridor: e.currentTarget }));
+      fig.querySelector('img').addEventListener('error', () => { fig.dataset.id = ''; fig.innerHTML = `<div class="rz-img emb">${EMBLEMA_SVG}</div>`; });
+    }
+  } else if (fig.dataset.id !== 'emblema') { fig.dataset.id = 'emblema'; fig.innerHTML = `<div class="rz-img emb">${EMBLEMA_SVG}</div>`; }
+}
 function pintarRezar() {
   const box = $('#rezar'); if (!box || !rez) return;
+  if (rez.coroa) return pintarCoroa();
   const { setId, set, passos } = rez, [tipo, m, i, tot, intencao] = passos[rez.i];
   const nome = set.nome.replace('Mistérios ', '').toLowerCase().replace(/s$/, '');
   const ref = m != null ? set.itens[m] : null;
@@ -2423,16 +2439,7 @@ function pintarRezar() {
   box.querySelector('#rzRef').textContent = ref ? ref[1] + ' · Fruto: ' + ref[3] : '';
   /* Fora dos mistérios (orações iniciais e finais) a prancha é a Coroação de Nossa Senhora, não o emblema miúdo */
   const id = ref ? idGravura(setId, m) : 'glorioso-5', cred = CRED ? CRED[id] : null;
-  const fig = box.querySelector('#rzFig');
-  if (cred) {
-    if (fig.dataset.id !== id) {
-      fig.dataset.id = id;
-      const alt = ref ? ref[0] : cred.titulo;
-      fig.innerHTML = `<div class="rz-img"><img src="img/misterios/${id}.jpg" alt="${esc(alt)}, gravura"><button type="button" class="ver-cobre" aria-label="Ver a gravura em tela cheia: ${esc(alt)}"></button></div><figcaption>${creditoMin(cred)}</figcaption>`;
-      fig.querySelector('.ver-cobre').addEventListener('click', e => abrirVisor({ src: 'img/misterios/' + id + '.jpg', titulo: alt, cred, abridor: e.currentTarget }));
-      fig.querySelector('img').addEventListener('error', () => { fig.dataset.id = ''; fig.innerHTML = `<div class="rz-img emb">${EMBLEMA_SVG}</div>`; });
-    }
-  } else if (fig.dataset.id !== 'emblema') { fig.dataset.id = 'emblema'; fig.innerHTML = `<div class="rz-img emb">${EMBLEMA_SVG}</div>`; }
+  figRezar(id, 'img/misterios/' + id + '.jpg', ref ? ref[0] : cred && cred.titulo, cred);
   const n = tipo === 'ave' ? i : (tipo === 'gloria' || tipo === 'fatima' ? 10 : 0);
   const cont = tipo === 'ave' && m == null ? 3 : (m != null ? 10 : 0);
   box.querySelector('#rzContas').innerHTML = Array.from({ length: cont }, (_, k) => `<span class="bead ${tipo === 'ave' ? (k + 1 < n ? 'done' : k + 1 === n ? 'cur' : '') : (k < n ? 'done' : '')}"></span>`).join('');
@@ -2472,6 +2479,7 @@ const LUGAR_HORAS = 6 * 36e5;
 const lugarVale = l => !!l && ehObj(l) && (l.d === iso(HOJE()) || Date.now() - l.t < LUGAR_HORAS);
 function lembrarTerco() {
   if (!rez) return;
+  if (rez.coroa) return lembrarCoroa();
   /* outros mistérios no mesmo dia: o lugar guardado só cede quando a primeira dezena começa */
   const l = store.get('tercoLugar', null, ehObj);
   if (l && l.set !== rez.setId && l.d === rez.dia && lugarVale(l) && rez.passos[rez.i][1] == null) return;
@@ -2546,7 +2554,7 @@ function voltarRezar() {
 function pintarFimRezar() {
   const box = $('#rezar'); if (!box || !rez || rez.fim) return;
   rez.fim = true;
-  try { localStorage.removeItem('stp:tercoLugar'); } catch (e) {}
+  try { localStorage.removeItem(rez.coroa ? 'stp:coroaLugar' : 'stp:tercoLugar'); } catch (e) {}
   const o = ORACOES.subtuum, la = LANG !== 'pt' && o.la, pt = LANG !== 'la' || !o.la;
   const f = document.createElement('div');
   f.className = 'rz-fim'; f.id = 'rzFim';
@@ -2556,7 +2564,7 @@ function pintarFimRezar() {
     <button class="btn primario grande" type="button" id="rzHoje">Voltar ao Hoje</button>`;
   box.appendChild(f);
   box.querySelector('.rz-top').inert = true; box.querySelector('#rzZona').inert = true;
-  box.setAttribute('aria-label', 'Fim do terço');
+  box.setAttribute('aria-label', rez.coroa ? 'Fim da Coroa das Sete Dores' : 'Fim do terço');
   let p0 = null;
   f.addEventListener('pointerdown', e => { p0 = { x: e.clientX, y: e.clientY }; });
   f.addEventListener('pointerup', e => { if (!p0) return; const dx = e.clientX - p0.x, dy = e.clientY - p0.y; p0 = null; if (dx > 60 && Math.abs(dx) > Math.abs(dy)) voltarRezar(); });
@@ -2569,7 +2577,7 @@ function desfazerFimRezar() {
   lembrarTerco();
   const f = box.querySelector('#rzFim'); if (f) f.remove();
   box.querySelector('.rz-top').inert = false; box.querySelector('#rzZona').inert = false;
-  box.setAttribute('aria-label', 'Rezar o terço');
+  box.setAttribute('aria-label', rez.coroa ? 'Rezar a Coroa das Sete Dores' : 'Rezar o terço');
   const z = box.querySelector('#rzZona'); if (z) z.focus({ preventScroll: true });
 }
 function teclaRezar(e) {
@@ -2583,10 +2591,10 @@ function teclaRezar(e) {
 }
 function abrirRezar(setId) {
   if (rez) return;
-  const set = MISTERIOS[setId];
-  rez = { setId, set, passos: passosTerco(set), i: 0, dia: iso(HOJE()) };
+  const set = MISTERIOS[setId], coroa = setId === 'dores';
+  rez = { setId, set, coroa, passos: coroa ? passosCoroa() : passosTerco(set), i: 0, dia: iso(HOJE()) };
   const box = document.createElement('div');
-  box.id = 'rezar'; box.className = 'rezar'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Rezar o terço');
+  box.id = 'rezar'; box.className = 'rezar'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', coroa ? 'Rezar a Coroa das Sete Dores' : 'Rezar o terço');
   box.innerHTML = `<div class="rz-top"><div class="rz-bar"><span class="rz-mist" id="rzMist"></span><button class="rz-x" id="rzX" type="button" aria-label="Sair do modo Rezar">✕</button></div>
     <figure class="rz-fig" id="rzFig"></figure></div>
     <div class="rz-zona" id="rzZona" role="button" tabindex="0" aria-label="Próxima conta"><div class="rz-cab"><h2 id="rzTit"></h2><p class="rz-ref" id="rzRef"></p></div><div class="beads" id="rzContas" aria-hidden="true"></div><div class="gstep" id="rzPasso"></div><div class="rz-txt" id="rzTxt"></div><p class="rz-dica" id="rzDica"></p></div>
@@ -2607,19 +2615,19 @@ function abrirRezar(setId) {
   document.addEventListener('keydown', teclaRezar);
   try { history.pushState({ rezar: 1 }, ''); } catch (e) {}
   z.addEventListener('scroll', rolaRezar, { passive: true });
-  pintarRezar(); oferecerTerco(); carregarCreditos(); pedirWakeLock();
+  pintarRezar(); if (coroa) oferecerCoroa(); else oferecerTerco(); carregarCreditos(); pedirWakeLock();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustarRezar);
 }
 /* Voltar do Android: abrir o Rezar empurra uma entrada no histórico (mesmo hash); voltar a fecha. */
 function fecharRezar(semVoltar, depois) {
   if (!rez) return;
-  const voltar = !semVoltar && history.state && history.state.rezar;
+  const voltar = !semVoltar && history.state && history.state.rezar, quem = rez.coroa ? '#coroaRezar' : '#rzIni';
   rez = null; soltarWakeLock(); setTimeout(conferirDia, 80);
   document.removeEventListener('keydown', teclaRezar);
   const box = $('#rezar'); if (box) box.remove();
   const wrap = document.querySelector('.wrap'); if (wrap) wrap.inert = false;
   $('.bottombar').inert = false;
-  const b = $('#rzIni'); if (b && !depois) b.focus({ preventScroll: true });
+  const b = $(quem); if (b && !depois) b.focus({ preventScroll: true });
   if (voltar) {   /* tira a entrada empurrada: nenhuma entrada morta no histórico */
     if (depois) window.addEventListener('popstate', depois, { once: true });
     history.back();
@@ -3319,6 +3327,7 @@ function renderOracoes() {
 
 function renderDevocoes() {
   if (novArg[0] === 'viasacra') return renderViaSacra(novArg[1] === 'rezar');   /* caminhos.js */
+  if (novArg[0] === 'coroa') { novArg = []; DET_ABERTOS.add('coroa'); history.replaceState(null, '', '#devocoes'); requestAnimationFrame(() => irPara('coroaFolio')); }   /* do Hoje e da busca */
   const hoje = HOJE();
   const inicio = store.iso('montfortInicio');
   let montHTML;
@@ -3353,6 +3362,7 @@ function renderDevocoes() {
       <span class="rubrica">Via Sacra e caminhos do ano litúrgico</span>
       <p class="small">As quatorze estações do caminho do Senhor até o sepulcro, e um passo por dia no Advento, na Septuagésima e na Quaresma.</p>
       <div class="row"><a class="btn" href="#devocoes/viasacra">Via Sacra</a><a class="btn" href="#caminho">Caminhos do ano litúrgico</a></div></div>
+    <div class="folio" id="coroaFolio">${detHTML('coroa', 'Coroa das Sete Dores', '<div id="coroaCorpo"></div>')}</div>
     <div class="folio stack"><span class="rubrica">Consagração a Nossa Senhora (São Luís de Montfort)</span>${montHTML}<div id="montOr"></div></div>
     <div class="grid2">
       <div class="folio stack"><span class="rubrica">Nove primeiras sextas-feiras</span>
@@ -3385,6 +3395,7 @@ function renderDevocoes() {
     img.src = 'img/viasacra/12.jpg'; a.hidden = false; $('#devCred').innerHTML = 'Gravura: ' + creditoMin(o['12']);
   });
   ligarDetalhes($('#v-devocoes').firstElementChild);
+  ligarCoroa($('#coroaCorpo'));
   const ops = $('#mOps'); if (ops) ops.addEventListener('click', e => { const b = e.target.closest('button[data-ini]'); if (!b) return; store.set('montfortInicio', b.dataset.ini); renderDevocoes(); });
   const rs = $('#mReset'); if (rs) rs.addEventListener('click', () => { store.set('montfortInicio', ''); renderDevocoes(); });
   const toggle = (key, id) => $('#' + id).addEventListener('click', e => {
@@ -4055,7 +4066,7 @@ function podarChavesDiarias() {
       if (!fica) localStorage.removeItem(k);
     });
     /* lugares guardados (terço, Via Sacra, Missa): passada a validade, saem */
-    [['tercoLugar', 'd'], ['vsLugar', 'd'], ['ladLugar', 'd'], ['missaLugar', 'h']].forEach(([k, campo]) => {
+    [['tercoLugar', 'd'], ['vsLugar', 'd'], ['coroaLugar', 'd'], ['ladLugar', 'd'], ['missaLugar', 'h']].forEach(([k, campo]) => {
       const l = store.get(k, null, ehObj);
       if (l && l[campo] !== hoje && !(Date.now() - l.t < LUGAR_HORAS)) localStorage.removeItem('stp:' + k);
     });

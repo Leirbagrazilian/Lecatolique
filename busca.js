@@ -103,6 +103,7 @@
     /* devoções */
     const dev = (t, x, rub) => item('dev', t, '', x, { hash: '#devocoes', sel: '#v-devocoes .rubrica', rub, pai: '.folio, .secao' });
     item('dev', 'Via Sacra', '', 'As quatorze estações do caminho do Senhor. Stabat Mater.', { hash: '#devocoes/viasacra' });
+    item('dev', 'Coroa das Sete Dores', '', 'Nossa Senhora das Dores: sete dores, sete Ave-Marias em cada uma. Lágrimas, Soledade.', { hash: '#devocoes/coroa' });
     item('dev', 'Caminhos do ano litúrgico', '', 'Um passo por dia no Advento, na Septuagésima e na Quaresma.', { hash: '#caminho' });
     dev('Consagração a Nossa Senhora', 'São Luís de Montfort, 33 dias de preparação.', 'Consagração');
     dev('Nove primeiras sextas-feiras', 'Comunhão em reparação ao Sagrado Coração.', 'primeiras sextas');

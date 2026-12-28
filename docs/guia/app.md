@@ -91,13 +91,14 @@ Cores: `v` violeta, `w` branco, `g` verde, `r` vermelho, `p` rosa, `n` preto.
 - **Manhã e noite** seguem os n. 974, 984 e 985 do Catecismo de São Pio X (`tools/testes/oracoes.js` confere o texto). Santo Anjo: latim da Wikisource, português da fórmula tradicional no Brasil.
 - **Consagração de Montfort:** fases e ato conferidos no *Tratado da Verdadeira Devoção* (edições de 1896, `cihm_06362`, e 1904, `treatiseontruede00grig`, archive.org, domínio público); ato em `oracoes.json` > `montfort`, só em português, aberto no dia da consagração.
   O Tratado não fixa orações para os doze primeiros dias. As ladainhas do Espírito Santo e do Nome de Jesus não estão no app.
-- **Lugar guardado:** `tercoLugar`, `vsLugar`, `ladLugar` (ladainha em gravuras) e `missaLugar` (na cópia de segurança; vencidos somem na poda). O terço, a Via Sacra e a ladainha oferecem continuar no mesmo dia, ou até 6h depois se passou a meia-noite; a virada do dia espera a oração fechar (`conferirDia`).
+- **Lugar guardado:** `tercoLugar`, `vsLugar`, `coroaLugar`, `ladLugar` (ladainha em gravuras) e `missaLugar` (na cópia de segurança; vencidos somem na poda). O terço, a Via Sacra e a ladainha oferecem continuar no mesmo dia, ou até 6h depois se passou a meia-noite; a virada do dia espera a oração fechar (`conferirDia`).
 - **Tela acesa** também na Missa e nas Completas; solta ao sair e após 20 min sem toque. **Penitência sugerida:** nenhuma em domingo, festa de 1ª classe e oitavas.
 
 ### 3.7 Vida diária (stp-v36)
 
 - **Imitação de Cristo:** `imitacao` = `{n, d}` segue quem lê, não o calendário; ponto de partida em Formação > Leituras. Teste `imitacao.js`.
 - **Confissão:** "Confessei-me hoje" oferece apagar as notas "Para a confissão" (nunca automático). "Penitência a cumprir" em `penitConf`, **só do aparelho** (`COPIA_LOCAIS`); no Hoje aparece só "Há um propósito a cumprir".
+- **Coroa das Sete Dores** (`coroa.js`, `data/coroa.json`; Devoções, `#devocoes/coroa`): texto de *Visitas ao Santíssimo Sacramento e a Maria Santíssima* (Lisboa, 1858), só com a ortografia atualizada; a 7ª dor nessa edição é a Soledade. Usa o modo Rezar do terço, com lugar próprio (`coroaLugar`). Gravuras só as que mostram a cena. Link no Hoje em 15/9 e na sexta-feira da semana da Paixão.
 - **Intenção por dezena** (Rosário, “Do seu jeito”): `rosInt`, até cinco textos de 80 letras, opcional; no modo Rezar aparece só no anúncio do mistério. Nomes de “Por quem rezo” só a pedido (toque). Fora do cartão e da busca.
 - **Foco ao trocar de aba:** vai ao primeiro `h1`/`h2` da tela (`focarTitulo`), sem rolar; respeita quem já levou o foco a outro lugar.
 - **Por quem rezo** (Orações, defuntos): `rol` (até 60) e `rolHoje`; um vivo e um falecido por dia dentro da "Intenção do dia"; aviso nos 7 dias antes do aniversário da morte. Sem contagem.
