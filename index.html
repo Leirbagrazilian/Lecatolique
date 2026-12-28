@@ -562,7 +562,6 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 @media (orientation:landscape) and (max-height:520px){.vs-bar{min-height:var(--tap)}.vs-tit{font-size:var(--t-md)}}
 @media (prefers-reduced-motion:reduce){.visor{transition:none}}
 /* Terço guiado */
-.guided{border-radius:var(--radius-panel);padding:var(--s5);background:var(--surface-panel);box-shadow:var(--sombra)}
 .beads{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0}
 .bead{width:9px;height:9px;transform:rotate(45deg);border:var(--bw) solid var(--gold)}
 .bead.big{width:13px;height:13px}
@@ -588,6 +587,7 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 .rz-zona>:first-child{margin-top:auto}.rz-zona>:last-child{margin-bottom:auto}
 .rz-zona .beads{margin:0;justify-content:center;gap:10px;min-height:13px}
 .rz-txt{font-size:21px;line-height:1.42;text-align:center;white-space:pre-line;max-width:30em}
+.rz-la,.rz-pt{display:block}.rz-pt{margin-top:var(--s3);font-size:.82em;color:var(--text-muted)}
 .rz-txt .clausula{font-style:italic;color:var(--text-link)}
 .rz-dica{margin:0;font-size:var(--t-xs);color:var(--text-muted);text-align:center}
 .rz-justo .rz-fig{flex:1 1 0}.rz-justo .rz-img{flex:1 1 0;height:auto}
@@ -2303,7 +2303,7 @@ window.addEventListener('resize', () => { if (innerWidth !== larguraTopo) { larg
 
 /* renderMissa(): está em missal.js (Missal Romano de 1962) */
 
-let rosDia = null, guia = null, rosPref = false, medTema = false;   /* medTema: a meditação foi aberta pelo tema do Hoje */
+let rosDia = null, rosPref = false, medTema = false;   /* medTema: a meditação foi aberta pelo tema do Hoje */
 
 /* === Rosário: gravuras, modo Rezar, métodos e meditação ================ */
 const CLAUSULAS = {
@@ -2351,7 +2351,7 @@ function creditoCurto(c) {
 }
 const EMBLEMA_SVG = '<svg viewBox="0 0 300 470" role="img" aria-label="Emblema da Imaculada: coroa de doze estrelas, monograma de Maria e a lua sob os pés"><use href="#immaculata" width="300" height="470"/></svg>';
 
-/* Modo Rezar: reaproveita passosTerco(set), a mesma sequência de 78 passos do terço guiado. */
+/* Modo Rezar: reaproveita passosTerco(set), a mesma sequência de 78 passos do terço. */
 let rez = null, wakeLock = null;
 const vibrar = ms => { if (store.get('vibrar', false) && navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) {} } };
 let wakePedindo = false;
@@ -2375,7 +2375,8 @@ function textoPasso(tipo, m, setId, set) {
     const c = CLAUSULAS[setId][m].replace(/^Jesus/, '');
     t = t.replace('Jesus.', 'Jesus<span class="clausula">' + esc(c) + '</span>.');
   }
-  return t;
+  /* "Lado a lado": na tela de oração os dois idiomas ficam um sob o outro, o latim primeiro */
+  return LANG === 'ambos' && o.la ? '<span class="rz-la" lang="la">' + rubricas(o.la) + '</span><span class="rz-pt">' + t + '</span>' : t;
 }
 function pintarRezar() {
   const box = $('#rezar'); if (!box || !rez) return;
@@ -2797,27 +2798,6 @@ function renderRosario() {
   const temaMed = medTema ? temaDoDia(HOJE()) : null;
   if (rosDia == null) rosDia = hoje;
   const setId = MISTERIO_DO_DIA[rosDia], set = MISTERIOS[setId];
-  const passos = passosTerco(set);
-  let guiaHTML = '';
-  if (guia != null) {
-    const [tipo, m, i, tot, intencao] = passos[guia];
-    let corpo;
-    if (tipo === 'misterio') {
-      const [t, ref, med, fruto] = set.itens[m];
-      corpo = `<h3>${ord(m + 1)} mistério: ${esc(t)}</h3><p class="small muted">${esc(ref)}</p><p>${esc(med)}</p><p class="fruto">Fruto: ${esc(fruto)}</p>`;
-    } else corpo = oracaoHTML(tipo);
-    const dezena = m != null ? `<div class="beads" aria-hidden="true"><span class="bead big ${tipo === 'pai' ? 'cur' : (tipo !== 'misterio' ? 'done' : '')}"></span>${Array.from({ length: 10 }, (_, k) => {
-      const n = k + 1; let c = '';
-      if (tipo === 'ave') c = n < i ? 'done' : n === i ? 'cur' : '';
-      else if (tipo === 'gloria' || tipo === 'fatima') c = 'done';
-      return `<span class="bead ${c}"></span>`; }).join('')}</div>` : '';
-    guiaHTML = `<div class="guided stack" id="guia">
-      <div class="row" style="justify-content:space-between"><span class="gstep">Passo ${guia + 1} de ${passos.length}${tipo === 'ave' ? ` · Ave-Maria ${i} de ${tot}` : ''}${intencao ? ' · ' + intencao : ''}${m != null ? ` · ${ord(m + 1)} mistério` : ''}</span>
-      <button class="linkbtn" type="button" id="gSair">Encerrar</button></div>
-      ${dezena}${corpo}
-      <div class="row"><button class="btn" type="button" id="gAnt" ${guia === 0 ? 'disabled' : ''}>Anterior</button><button class="btn primario" type="button" id="gProx">${guia === passos.length - 1 ? 'Concluir' : 'Próximo'}</button></div>
-    </div>`;
-  }
   $('#v-rosario').innerHTML = `
   <div class="stack-lg">
     ${heroHTML(diaLiturgico(HOJE()).cor, 'rosFig', `
@@ -2828,7 +2808,6 @@ function renderRosario() {
       <button class="btn primario" type="button" id="rzIni">Rezar o terço</button>
       <div class="seg dias" role="group" aria-label="Dia da semana" id="rosDias">${DIAS.map((d, i) => `<button type="button" data-d="${i}" class="${i === hoje ? 'hoje-d' : ''}" aria-pressed="${i === rosDia}"${i === hoje ? ` aria-label="${d} (hoje)"` : ''}>${d.slice(0, 3)}</button>`).join('')}</div>
     </div>
-    ${guiaHTML}
     <div class="aberto">
       <span class="rubrica">Os cinco mistérios</span>
       <ol class="galeria" id="rosGaleria" aria-label="Gravuras dos cinco mistérios">${set.itens.map(([t], i) => `<li><button type="button" class="gal-i" data-m="${i}"><span class="gal-fig" data-id="${idGravura(setId, i)}" data-t="${esc(t)}"></span><span class="n">${['I','II','III','IV','V'][i]}</span><span class="gt">${esc(t)}</span></button></li>`).join('')}</ol>
@@ -2838,7 +2817,6 @@ function renderRosario() {
     <div class="folio stack">
       <span class="rubrica">Do seu jeito</span>
       ${segLang('langRos')}
-      ${guia == null ? '<div><button class="btn" type="button" id="gIni">Passo a passo na página</button></div>' : ''}
       <details class="pref"${rosPref ? ' open' : ''}><summary>Preferências</summary>
         <label><input type="checkbox" id="prefVibrar" ${store.get('vibrar', false) ? 'checked' : ''}><span>Vibração leve<span class="small">10 ms a cada conta e 30 ms no fim da dezena; também uma vibração ao fim da meditação. No iPhone o navegador não permite vibração.</span></span></label>
         <label><input type="checkbox" id="prefClausulas" ${store.get('clausulas', false) ? 'checked' : ''}><span>Cláusulas de Montfort na Ave-Maria<span class="small">Mostra, depois de “Jesus”, uma breve lembrança do mistério. Só em português.</span></span></label>
@@ -2895,13 +2873,7 @@ function renderRosario() {
   });
   if (rezarJa || parado) abrirRezar(setId);
   if (meditarJa) requestAnimationFrame(() => { const d = $('#v-rosario [data-det="ros-med"]'); if (d) { d.id = 'rosMed'; irPara('rosMed'); } });
-  $('#rosDias').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (!b) return; rosDia = +b.dataset.d; guia = null; renderRosario(); });
-  const ini = $('#gIni'); if (ini) ini.addEventListener('click', () => { guia = 0; renderRosario(); $('#guia').scrollIntoView({ block: 'start' }); });
-  if (guia != null) {
-    $('#gAnt').addEventListener('click', () => { guia = Math.max(0, guia - 1); renderRosario(); });
-    $('#gProx').addEventListener('click', () => { if (guia >= passos.length - 1) guia = null; else guia++; renderRosario(); if (guia != null) $('#gProx').focus(); });
-    $('#gSair').addEventListener('click', () => { guia = null; renderRosario(); });
-  }
+  $('#rosDias').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (!b) return; rosDia = +b.dataset.d; renderRosario(); });
 }
 
 let calMes = null, calSel = null;
@@ -3943,7 +3915,7 @@ let vtAtual = null;
 
 /* Imagem opcional: se existir img/imaculada.jpg (uma pintura em domínio público), ela substitui o emblema no frontispício. */
 const IMG_IMACULADA = 'img/imaculada.jpg';
-const APP_VERSAO = 'stp-v36';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
+const APP_VERSAO = 'stp-v37';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
 let imgImaculadaOk = null;
 /* A sonda gerava um 404 a cada carregamento: o resultado negativo fica em store ('imgImaculada') junto com a versão do app e só é refeito depois de uma atualização. */
 (function () {
@@ -4016,7 +3988,7 @@ document.addEventListener('visibilitychange', () => {
 function conferirDia() {
   const noite = vistaAtual === 'oracoes' && noiteDaTela !== iso(noiteDe());   /* as Completas trocam às 3h, não à meia-noite */
   if (diaDaTela === null || (iso(HOJE()) === diaDaTela && !noite) || rez || vis || (typeof VS !== 'undefined' && VS) || (typeof LAD !== 'undefined' && LAD)) return;
-  calMes = null; calSel = null; rosDia = null; guia = null;
+  calMes = null; calSel = null; rosDia = null;
   rota();
 }
 /* Com o app aberto: o Hoje acompanha o relógio. As outras telas só trocam de dia ao voltar ao app, para não mexer em

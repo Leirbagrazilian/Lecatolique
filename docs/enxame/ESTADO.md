@@ -5,6 +5,7 @@ Memória entre uma execução e outra do comando `salve-regina`. Atualizar no fi
 ## Publicado
 - **stp-v35:** Completas de cada dia; oração da manhã e da noite pelo Catecismo; ato e fases de Montfort; ladainha em 56 gravuras; Hoje com a gravura em moldura; continuar de onde parou; tela acesa; gravuras sem internet.
 - **stp-v36:** Missa nova (calendário, referências, ordem da Missa, arquivo próprio); bênção das velas; comemorações da Missa; Sagrada Família em 13/1/2030 e outros acertos de calendário; Imitação que continua; confissão, "Por quem rezo", roteiro ajustável; Rosário, Jejum, Calendário, Novenas, Caderno e Mais redesenhados; exame repetido fora de Orações; Cartão no pé do Hoje; consertos de giro, idioma, tela acesa e celular estreito.
+- **stp-v37:** saiu o "Passo a passo na página" do Rosário (o dono autorizou); em "Lado a lado", o modo Rezar mostra o latim e, embaixo, o português (antes mostrava só o português).
 
 ## Recusado (não propor de novo)
 - Áudio do terço; notificação com o app fechado (exige servidor); login; versão para computador; sequências e contagem de dias perdidos; regras de jejum da CNBB; conteúdo da RCC.
@@ -15,7 +16,6 @@ Memória entre uma execução e outra do comando `salve-regina`. Atualizar no fi
 
 ## Espera um sim do dono
 - Desligar plugins e conectores que o app não usa. Testar `codeburn` (medir) e `unslop-anything` (visual), ambos MIT.
-- Tirar o "passo a passo na página" do Rosário: o modo Rezar faz o mesmo e guarda o lugar.
 
 ## Pendente
 - Lava-pés e trasladação; "N." no lugar do nome em 89 Missas; RM 438b.
