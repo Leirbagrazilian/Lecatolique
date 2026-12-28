@@ -24,6 +24,7 @@ try { (function () { var l = JSON.parse(localStorage.getItem('stp:letra')); if (
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="preload" href="fonts/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="caminhos.css">
+<link rel="stylesheet" href="ladainha.css">
 <style>
 /* Fontes hospedadas (SIL OFL, ver fonts/OFL-*.txt): fontes variáveis, só latim e latim estendido (æ, ǽ, macrons do latim litúrgico). */
 @font-face{font-family:'EB Garamond';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/eb-garamond-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -838,6 +839,7 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 <script src="pregacoes.js"></script>
 <script src="caminhos.js"></script>
 <script src="canto.js"></script>
+<script src="ladainha.js"></script>
 <script>
 /* =====================================================================
    SUB TUUM PRAESIDIUM — app pessoal de vida católica tradicional
@@ -2739,7 +2741,7 @@ const JACULATORIAS = ['Jesus, Maria, José.', 'Ó Maria concebida sem pecado, ro
   'Doce Coração de Maria, sede a minha salvação.', 'Jesus, manso e humilde de coração, fazei o meu coração semelhante ao vosso.', 'Meu Deus e meu tudo.', 'São José, rogai por nós.',
   'São Miguel Arcanjo, defendei-nos no combate.', 'Anjo da minha guarda, rogai por mim.'];
 function oracoesExtraHTML(d, lang) {
-  const lits = d.ladainhas.map(l => detHTML('lit-' + l.id, l.t, parHTML(l.rows, lang))).join('');
+  const lits = d.ladainhas.map(l => detHTML('lit-' + l.id, l.t, (l.id === 'lauretana' ? '<div><button class="btn primario" type="button" data-rezar-ladainha>Rezar a ladainha</button></div>' : '') + parHTML(l.rows, lang))).join('');
   const mesa = d.mesa.map(m => `<h3 class="par-h">${esc(m.t)}</h3>${parHTML(m.rows, lang)}`).join('');
   return `
     <div class="folio stack" id="or-ladainhas"><span class="rubrica">Ladainhas</span>${lits}</div>
@@ -3318,7 +3320,8 @@ function rota() {
   if (document.documentElement.dataset.cor !== corDia) { document.documentElement.dataset.cor = corDia; aplicarTema(store.get('tema', 'auto'), false); }
   fecharVisor(true); fecharRezar(true);
   { const tp = document.querySelector('.top'); if (tp) tp.removeAttribute('data-cor'); }   /* a Missa de outro dia tinge a faixa só dentro dela */
-  if (typeof fecharViaSacra === 'function') fecharViaSacra(true);   /* caminhos.js */
+  if (typeof fecharViaSacra === 'function') fecharViaSacra(true);
+  if (typeof fecharLadainha === 'function') fecharLadainha(true);   /* caminhos.js */
   let h = (location.hash || '#hoje').slice(1);
   [h, ...novArg] = h.split('/');
   if (h === 'mestres') { history.replaceState(null, '', '#formacao'); h = 'formacao'; novArg = ['mestres']; }   /* rota antiga */
@@ -3392,7 +3395,7 @@ let vtAtual = null;
 
 /* Imagem opcional: se existir img/imaculada.jpg (uma pintura em domínio público), ela substitui o emblema no frontispício. */
 const IMG_IMACULADA = 'img/imaculada.jpg';
-const APP_VERSAO = 'stp-v34';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
+const APP_VERSAO = 'stp-v34-lad';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
 let imgImaculadaOk = null;
 /* A sonda gerava um 404 a cada carregamento: o resultado negativo fica em store ('imgImaculada') junto com a versão do app e só é refeito depois de uma atualização. */
 (function () {

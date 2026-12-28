@@ -1,0 +1,27 @@
+/* Protótipo da ladainha: complementa .viasacra. Só tokens. */
+.ladainha .est-top{flex:0 0 66%}
+.ladainha .est-img{cursor:pointer;touch-action:pan-y}
+.ladainha .est-img img{width:100%;height:100%;mix-blend-mode:multiply}
+.ladainha .est-meio{position:relative}
+.lad-fio{position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--gold);transform-origin:left}
+.ladainha .est-zona{align-items:center;text-align:center;justify-content:safe center;gap:var(--s2);padding-top:var(--s3)}
+.lad-inv{font-size:calc(30px * var(--ls,1));line-height:var(--lh-tight)}
+.lad-inv[lang=la]{font-feature-settings:"locl" 0}
+.lad-trad{font-size:calc(19px * var(--ls,1));color:var(--text-muted);line-height:1.35}
+.lad-resp{font-size:calc(22px * var(--ls,1));font-style:italic;line-height:1.3}
+.lad-resp .vr{font-style:normal}
+.lad-resp-pt{display:block;font-size:var(--t-md);font-style:normal;color:var(--text-muted)}
+.lad-fim{display:flex;flex-direction:column;gap:var(--s3);text-align:left;width:100%;font-size:calc(18px * var(--ls,1))}
+.lad-vao{flex:1}
+.lad-prox{background:var(--acao);border-color:var(--acao);color:var(--sobre-acao)}
+.ladainha .lad-prox:active{background:var(--acao-toque);border-color:var(--acao-toque)}
+@media (max-height:700px) and (orientation:portrait){
+  .ladainha .est-top{flex:0 0 60%}
+  .lad-inv{font-size:calc(25px * var(--ls,1))}
+  .lad-resp{font-size:calc(19px * var(--ls,1))}
+  .ladainha .est-zona{gap:var(--s1);padding-top:var(--s2)}
+}
+@media (orientation:landscape) and (max-height:520px){.ladainha .est-top{flex:0 0 42%}}
+@media (min-width:700px) and (min-height:900px){.ladainha .est-top{flex-basis:68%}.lad-inv{font-size:calc(40px * var(--ls,1))}.lad-resp{font-size:calc(28px * var(--ls,1))}}
+.ladainha .est-top{padding-top:calc(env(safe-area-inset-top,0px) + var(--s2))}
+@media (max-height:600px) and (orientation:portrait){.ladainha .est-top{flex:0 0 54%}.lad-inv{font-size:calc(23px * var(--ls,1))}.lad-trad,.lad-resp{font-size:calc(17px * var(--ls,1))}.lad-resp-pt{font-size:var(--t-sm)}}
