@@ -400,7 +400,8 @@ function renderMissa() {
   const indice = c.triduo ? [['m-rito', tituloRito]]
     : mModo === 'proprio'
     ? PARTES_PROPRIO.filter(([p]) => p === '_prefacio' || m.p[p]).map(([p, t]) => [`m-p-${p}`, t])
-    : [['m-introito', 'Intróito'], ['m-coleta', 'Coleta'], ['m-epistola', 'Epístola'], ['m-evangelho', 'Evangelho'], ['m-ofertorio', 'Ofertório'], ['m-prefacio', 'Prefácio'], ['m-canon', 'Cânon'], ['m-comunhao', 'Comunhão'], ['m-conclusao', 'Conclusão']];
+    : [['m-introito', 'Intróito'], ['m-gloria', 'Glória'], ['m-coleta', 'Coleta'], ['m-epistola', 'Epístola'], ['m-evangelho', 'Evangelho'], ['m-credo', 'Credo'], ['m-ofertorio', 'Ofertório'], ['m-prefacio', 'Prefácio e Sanctus'], ['m-canon', 'Cânon'], ['m-pater', 'Pai-Nosso'], ['m-agnus', 'Agnus Dei'], ['m-comunhao', 'Comunhão'], ['m-conclusao', 'Conclusão']]
+      .filter(([id]) => corpo.includes(`id="${id}"`));   /* Glória e Credo só nos dias que os têm */
   /* A classe é a do dia (motor litúrgico): uma féria da 3ª semana do Advento usa a mesma Missa antes e depois de 17/12,
      mas de 17 a 23/12 é de 2ª classe (Rubricas gerais de 1960, n. 24). */
 
