@@ -14,7 +14,6 @@ Memória entre uma execução e outra do comando `salve-regina`. Atualizar no fi
 - Ferramentas: caveman, context-mode, mcptoon, chrome-devtools-mcp, ccusage (tráfego por terceiros, licença ou estatísticas ligadas).
 
 ## Espera um sim do dono
-- Encurtar o `CLAUDE.md` e criar um agente enxuto para pesquisa: cada subagente começa com cerca de 93 mil tokens, 48% de toda a entrada.
 - Desligar plugins e conectores que o app não usa. Testar `codeburn` (medir) e `unslop-anything` (visual), ambos MIT.
 - Tirar o "passo a passo na página" do Rosário: o modo Rezar faz o mesmo e guarda o lugar.
 
@@ -27,6 +26,7 @@ Memória entre uma execução e outra do comando `salve-regina`. Atualizar no fi
 - Conferir num telefone real (iPhone e Android).
 
 ## Lições
+- Cada subagente geral começava com cerca de 93 mil tokens, 48% de toda a entrada. O guia foi dividido em `docs/guia/` e há o agente `pesquisa`: medir se caiu.
 - O limite de uso de 5 horas para os agentes sem religar: soltar em levas e pedir relatório gravado aos poucos.
 - Pedir "até 8 achados, só os que você defenderia", não "8 a 15".
 - Olhar as telas depois de cada junção: três defeitos da v36 passaram por todos os testes.
