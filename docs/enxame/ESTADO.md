@@ -20,6 +20,7 @@ Memória entre uma execução e outra do comando `salve-regina`. Atualizar no fi
 - **stp-v49:** latim das partes curtas (Introitos, Orações, Graduais, Tratos, prefácios, comemorações e rubricas da Semana Santa): mais de 800 correções, quase todas de acento, na mesma tabela.
 - **stp-v50:** rodada só de aparência (dez agentes): passagens entre telas (`movimento`), movimento de folhas e do Rezar (`toque`), família de ícones (`icones`), vinhetas, motivos do tempo e molduras por grau (`ornamentos`), iniciais filigranadas e fonte das marcas ℣ ℟ (`iniciais`), voltar ao topo, índice da página, contraste, entrelinha e menos movimento (`acesso`), dias fortes e telas pobres (`luz`).
 - **stp-v51** (pedido do dono): arrastar para o lado troca de seção na ordem da barra (`arrasto`); a Missa abre em partes (`aliviarMissa`), com a diagramação da primeira abertura pela metade; regras `::view-transition` presas a `html`.
+- **stp-v52** (o dono achou o arrasto da v51 "bugado"): a página fica parada e a seção vizinha entra por cima, do tamanho da janela; as telas da barra são desenhadas de antemão (`PRONTA`), e a primeira abertura da Missa cai pela metade em aparelho lento.
 
 ## Recusado (não propor de novo)
 - Áudio do terço; notificação com o app fechado (exige servidor); login; versão para computador; sequências e contagem de dias perdidos; regras de jejum da CNBB; conteúdo da RCC.

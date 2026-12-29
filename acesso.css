@@ -72,7 +72,7 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--ta
   .abertura{padding-top:0;gap:0}
   .abertura svg{width:min(100%,100px);margin-bottom:0}
   .view .abertura h1{font-size:26px}
-  .top{margin-bottom:var(--s2)}
+  :root{--folga-top:var(--s2)}
   .hero{min-height:0}
   :is(#v-hoje,#v-rosario,#v-jejum) .hero[data-topo="moldura"] .hero-fig:not(.emblema){height:124px;padding:var(--s1) var(--gutter)}
   :is(#v-hoje,#v-rosario,#v-jejum) .hero[data-topo="moldura"] .hero-fig:not(.emblema) img{padding:4px}

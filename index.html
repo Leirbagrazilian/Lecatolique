@@ -157,7 +157,7 @@ b{font-weight:500}
 /* Título único de cada aba: rótulo + h1 */
 .view .rubrica+h1{margin-top:-6px}
 /* Cabeçalho: faixa de 52px no pano da cor litúrgica do dia, de borda a borda */
-.top{display:flex;align-items:center;justify-content:space-between;min-height:calc(52px + env(safe-area-inset-top,0px));margin:0 calc(50% - 50vw) var(--s5);padding:env(safe-area-inset-top,0px) calc(50vw - 50%) 0;background:var(--dia-fundo,var(--surface-panel));color:var(--dia-tinta,var(--text));transition:background-color .3s var(--ease)}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:calc(52px + env(safe-area-inset-top,0px));margin:0 calc(50% - 50vw) var(--folga-top,var(--s5));padding:env(safe-area-inset-top,0px) calc(50vw - 50%) 0;background:var(--dia-fundo,var(--surface-panel));color:var(--dia-tinta,var(--text));transition:background-color .3s var(--ease)}
 .top :focus-visible,.hero :focus-visible{outline-color:var(--dia-tinta)}
 body:has(#v-hoje:not([hidden]),#v-missa:not([hidden]) .hero,#v-rosario:not([hidden]),#v-jejum:not([hidden])) .top{margin-bottom:0}
 .brand{display:flex;align-items:center;min-height:var(--tap);text-decoration:none;color:inherit;font-family:var(--f-display);font-weight:600;font-size:var(--t-lg);letter-spacing:.01em;white-space:nowrap}
@@ -696,7 +696,8 @@ footer .cross{color:var(--rubric-orn);font-style:normal}
 /* Paisagem baixa: cabeçalho e barra inferior compactos */
 @media (max-height:500px){
   :root{--bar:48px}
-  .top{min-height:calc(var(--tap) + env(safe-area-inset-top,0px));margin-bottom:var(--s3)}
+  :root{--folga-top:var(--s3)}
+  .top{min-height:calc(var(--tap) + env(safe-area-inset-top,0px))}
   :root{--thumb:48px}
   .bottombar a,.bottombar button{flex-direction:row;gap:8px;padding:4px 2px}
   .bottombar svg{width:20px;height:20px}
@@ -1923,7 +1924,8 @@ const ehObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const store = {
   /* ok (opcional): validador do tipo esperado; se o valor guardado não passar, devolve o padrão d. */
   get(k, d, ok) { try { const v = localStorage.getItem('stp:' + k); if (v == null) return d; const x = JSON.parse(v); return ok && !ok(x) ? d : x; } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem('stp:' + k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+  escritas: 0, aoGravar: null,   /* PRONTA: o que estava desenhado de antemão pode ter mudado */
+  set(k, v) { if (k !== 'missaLugar' && k !== 'tema') { this.escritas++; if (this.aoGravar) this.aoGravar(); } try { localStorage.setItem('stp:' + k, JSON.stringify(v)); return true; } catch (e) { return false; } },
   arr(k) { return this.get(k, [], Array.isArray); },              /* sempre uma lista */
   obj(k) { return this.get(k, {}, ehObj); },                       /* sempre um objeto simples */
   iso(k) { return this.get(k, '', isoOk); },                       /* data ISO válida ou '' (nunca "NaN dias") */
@@ -2347,10 +2349,10 @@ function pintarFronte(dt) {
 }
 /* Em dia de nome comprido, jejum ou preceito, a gravura encolhe o que for preciso para o botão da oração caber na primeira tela (telefone em pé) */
 function ajustarTopo() {
-  const fig = $('#fronte'), btn = $('#agoraBtn'); if (!fig || !btn || $('#v-hoje').hidden) return;
+  const fig = $('#fronte'), btn = $('#agoraBtn'), folha = $('#v-hoje').classList.contains('arr-folha'); if (!fig || !btn || ($('#v-hoje').hidden && !folha)) return;
   fig.style.height = '';
   if (fig.classList.contains('emblema') || innerWidth >= 600 || innerHeight < 700) return;
-  const sobra = btn.getBoundingClientRect().bottom + scrollY - (innerHeight - $('.bottombar').offsetHeight - 8);
+  const sobra = btn.getBoundingClientRect().bottom + (folha ? 0 : scrollY) - (innerHeight - $('.bottombar').offsetHeight - 8);
   if (sobra > 0) fig.style.height = Math.max(200, fig.offsetHeight - sobra) + 'px';
 }
 
@@ -3947,6 +3949,51 @@ function renderBusca() {
   js.onerror = () => { buscaCarga = false; js.remove(); css.remove(); falha(); };
   document.body.appendChild(js);
 }
+/* ---------- Telas prontas de antemão ----------
+   Com o app parado, as outras seções da barra são desenhadas enquanto estão escondidas. Ao abrir, a tela já existe: nem o
+   toque na barra nem o arrasto (arrasto.js) esperam por ela. Vale uma vez, por dez minutos, e só se nada foi gravado, o dia
+   não virou e o tamanho da letra é o mesmo; fora disso a tela é desenhada na hora, como sempre. */
+const PRONTA = (function () {
+  const ABAS = ['missa', 'rosario', 'oracoes', 'hoje'], feitas = {}, VALE = 10 * 60e3;
+  let relogio = 0, fazendo = false, dedo = -1e9;
+  const marca = () => [store.escritas, iso(HOJE()), iso(noiteDe()), innerWidth, document.documentElement.dataset.letra || '', document.documentElement.dataset.entre || ''].join('|');
+  const boa = v => { const f = feitas[v]; return !!f && f.m === marca() && Date.now() - f.t < VALE; };
+  const missaServe = () => !!MISSAL.la && !(typeof novusEscolhido === 'function' && novusEscolhido());
+  function fazer(v) {
+    const args = novArg, tp = document.querySelector('.top'), cor = tp.getAttribute('data-cor'); fazendo = true;
+    try {
+      novArg = [];
+      if (v === 'missa') { mOptAberto = false; entrarMissa(true); }
+      VIEWS[v]();
+      if (v !== 'missa' || missaServe()) feitas[v] = { m: marca(), t: Date.now() };
+    } finally { novArg = args; fazendo = false; if (cor == null) tp.removeAttribute('data-cor'); else tp.setAttribute('data-cor', cor); }
+  }
+  const ociosa = f => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 3000 }) : setTimeout(f, 50);
+  function passo() {
+    if (document.visibilityState !== 'visible' || (!MISSAL.la && !MISSAL.erro)) return;   /* o missal vem primeiro; quem o carrega chama agendar() */
+    if (performance.now() - dedo < 900 || document.querySelector('dialog[open],.rezar,.viasacra,.ladainha,.visor,.arr-folha')) { agendar(); return; }   /* uma de cada vez, e nunca com o dedo na tela */
+    const v = ABAS.find(x => x !== vistaAtual && !boa(x) && (x !== 'missa' || missaServe())); if (!v) return;
+    fazer(v); agendar(350);
+  }
+  function agendar(ms) { if (fazendo) return; clearTimeout(relogio); relogio = setTimeout(() => ociosa(passo), ms || 1800); }
+  if (window.addEventListener) for (const ev of ['pointerdown', 'pointermove', 'scroll']) window.addEventListener(ev, () => { dedo = performance.now(); }, { passive: true, capture: true });
+  store.aoGravar = () => agendar(2500);
+  let carimbo = null;   /* a tela em uso: quando foi desenhada, e com quê */
+  return {
+    agendar,
+    carimbar(v, args) { carimbo = { v, m: marca(), t: Date.now(), args: args.length }; },
+    /* a tela de onde se sai continua boa, se nada foi gravado desde que foi desenhada */
+    guardar(v) {
+      const c = carimbo; carimbo = null;
+      if (!c || c.v !== v || c.args || !ABAS.includes(v) || c.m !== marca() || (v === 'rosario' && medTema)) return;
+      if (v === 'missa') { if (mAntes || !missaServe() || !document.querySelector('#v-missa .mcabeca')) return; }
+      feitas[v] = { m: c.m, t: c.t };
+    },
+    /* para a folha do arrasto: a tela tem de existir já */
+    garantir(v) { if (v !== vistaAtual && !boa(v)) fazer(v); },
+    usar(v, args) { const f = feitas[v], sim = !args.length && boa(v); delete feitas[v]; if (sim) carimbo = { v, m: f.m, t: f.t, args: 0 }; return sim; }
+  };
+})();
 function rota() {
   diaDaTela = iso(HOJE());
   const corDia = diaLiturgico(HOJE()).cor;   /* a cor litúrgica de hoje tinge o app inteiro */
@@ -3959,10 +4006,11 @@ function rota() {
   if (h === 'mestres') { history.replaceState(null, '', '#formacao'); h = 'formacao'; novArg = ['mestres']; }   /* rota antiga */
   if (h === 'pureza') { store.set('consParte', 'pureza'); history.replaceState(null, '', '#consciencia'); h = 'consciencia'; }   /* rota antiga */
   const v = Object.prototype.hasOwnProperty.call(VIEWS, h) ? h : 'hoje';   /* #constructor, #__proto__ etc. caem em Hoje */
-  if (v !== 'rosario') medTema = false;
   if (v !== 'consciencia') { veuAberto = false; exMarcas.clear(); confOferta = ''; }
   if (v !== 'caderno') apagar = null;   /* a pergunta "Apagar mesmo?" guarda o número da nota, que muda quando entra outra */
   const mudou = vistaAtual !== null && vistaAtual !== v, args = novArg, antes = vistaAtual;
+  if (mudou) PRONTA.guardar(antes);
+  if (v !== 'rosario') medTema = false;
   if (antes === 'missa' && v !== 'missa') lembrarMissa();
   if (v === 'missa') {   /* missal.js: volta ao lugar da leitura, ou abre onde o Hoje pediu */
     entrarMissa(antes !== 'missa', args[0]);
@@ -3973,13 +4021,17 @@ function rota() {
     document.querySelectorAll('dialog[open]').forEach(f => f.close());   /* o Voltar não deixa folha aberta sobre outra tela */
     { const tp = document.querySelector('.top'); if (tp) tp.removeAttribute('data-cor'); }   /* a Missa de outro dia tinge a faixa só dentro dela */
     document.querySelectorAll('.view').forEach(s => { s.hidden = s.id !== 'v-' + v; });
+    if (antes === 'missa' && v !== 'missa') realiviarMissa();
     document.querySelectorAll('.bottombar a, #maisSheet a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
     $('#maisBtn').setAttribute('aria-current', MAIS.includes(v) ? 'page' : 'false');
     const sheet = $('#maisSheet'); if (sheet.open) sheet.close();
-    VIEWS[v]();
+    const usada = PRONTA.usar(v, args); let lugarM = null;
+    if (!usada) { VIEWS[v](); PRONTA.carimbar(v, args); }
+    else if (v === 'missa') lugarM = mRetomar();
+    else if (v === 'hoje') ajustarTopo();
     /* rolar e focar obrigam o navegador a dispor a página: só depois de ícones, iniciais e ornamentos (MutationObserver) entrarem, para dispor uma vez só */
-    if (mudou) queueMicrotask(() => { if (vistaAtual !== v) return; window.scrollTo(0, 0); focarTitulo($('#v-' + v)); });
-    ajustarTela();
+    if (mudou) queueMicrotask(() => { if (vistaAtual !== v) return; window.scrollTo(0, (lugarM && lugarM()) || 0); focarTitulo($('#v-' + v)); });
+    ajustarTela(); PRONTA.agendar();
   };
   vistaAtual = v;
   /* movimento.js: a passagem entre telas e o lugar da rolagem; sem ele, troca direta */
@@ -4024,7 +4076,7 @@ function rota() {
 
 /* Imagem opcional: se existir img/imaculada.jpg (uma pintura em domínio público), ela substitui o emblema no frontispício. */
 const IMG_IMACULADA = 'img/imaculada.jpg';
-const APP_VERSAO = 'stp-v51';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
+const APP_VERSAO = 'stp-v52';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
 let imgImaculadaOk = null;
 /* A sonda gerava um 404 a cada carregamento: o resultado negativo fica em store ('imgImaculada') junto com a versão do app e só é refeito depois de uma atualização. */
 (function () {

@@ -171,7 +171,7 @@ const ORNA = (() => {
   }
   const FOLGA = 5;   /* do filete de dentro ao de fora */
   function emoldurar(fig) {
-    if (fig.closest('[hidden]')) return;   /* tela guardada: medir refaria a página à toa */
+    if (fig.closest('[hidden]:not(.arr-folha)')) return;   /* tela guardada: medir refaria a página à toa */
     const img = fig.querySelector(':scope > img'); let svg = fig.querySelector(':scope > .orna-moldura');
     const serve = img && !fig.classList.contains('emblema') && fig.parentElement.dataset.topo === 'moldura' && img.naturalWidth && img.offsetWidth > 90 && img.offsetHeight > 90;
     fig.classList.toggle('orna-fig', !!serve);

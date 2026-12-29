@@ -125,7 +125,8 @@ const ACESSO = (() => {
   addEventListener('scroll', () => { if (!pedido) pedido = requestAnimationFrame(aoRolar); }, { passive: true });
   ['touchstart', 'wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { mexeu = true; indoAoTopo = false; }, { passive: true }));
   addEventListener('resize', () => { if (visivel) posicionar(); }, { passive: true });
-  addEventListener('hashchange', () => { mexeu = false; subiu = desceu = 0; esconder(); aplicar(); });
+  const trocouTela = f => ['hashchange', 'arrasto'].forEach(t => addEventListener(t, f));   /* 'arrasto': a seção mudou pelo dedo (arrasto.js) */
+  trocouTela(() => { mexeu = false; subiu = desceu = 0; esconder(); aplicar(); });
   bTopo.addEventListener('click', topo);
 
   /* A linha fina da Missa (nome do dia, fixa no alto) é o outro caminho para o começo: vira botão, com nome */
@@ -145,7 +146,7 @@ const ACESSO = (() => {
     const y = window.scrollY, d = y - yBaixo; if (Math.abs(d) < 8) return; yBaixo = y;
     raiz.classList.toggle('ac-descendo', baixo.matches && d > 0 && y > 120 && y + window.innerHeight < raiz.scrollHeight - 8);
   }, { passive: true });
-  addEventListener('hashchange', () => raiz.classList.remove('ac-descendo'));
+  trocouTela(() => raiz.classList.remove('ac-descendo'));
 
   /* Na Missa, a ação mora na barra do polegar, ao lado de Índice e Opções: não cobre o texto */
   function naBarraDaMissa() {
@@ -251,7 +252,7 @@ const ACESSO = (() => {
   let agenda = 0;
   new MutationObserver(() => { cancelAnimationFrame(agenda); agenda = requestAnimationFrame(botaoNoComeco); }).observe(document.querySelector('main'), { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
   /* mudar o lado nas Preferências vale para a Missa já desenhada */
-  addEventListener('hashchange', naBarraDaMissa);
+  trocouTela(naBarraDaMissa);
   arrumarPreferencias(); botaoNoComeco(); naBarraDaMissa();
 
   return { topo, calmo };

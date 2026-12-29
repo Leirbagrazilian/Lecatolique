@@ -106,8 +106,10 @@ Detalhe do princípio 7, na íntegra. Onde a seção 3.4 disser outra coisa, val
 
 ### 3.10 Arrastar para trocar de seção (`arrasto.js`, `arrasto.css`)
 
-- O dedo para o lado leva à seção vizinha **na ordem da barra de baixo** (Hoje, Missa, Rosário, Orações, Mais). De Orações para a esquerda abre a folha Mais; das telas do Mais para a direita volta a Orações. A barra continua sendo o caminho principal.
-- A página acompanha o dedo, a beirada mostra ícone e nome do destino (vermelho de rubrica quando já dá para soltar) e a marca de ouro anda junto. Troca com 28% da largura (no máximo 120px) ou com um peteleco; menos que isso, volta ao lugar. A passagem é de `movimento.js` (`MOV.arrastar`), com o mesmo clique da barra: histórico, rolagem e foco iguais.
-- **Ficam de fora:** tela cheia (terço, Via Sacra, ladainha, gravura), folhas, campos, a galeria dos mistérios, telas de dentro (Partituras, novena aberta), os 22px da beirada (gesto de voltar do telefone), pinça e texto selecionado. Lista nova que corra para o lado é reconhecida sozinha; outra área pode sair com `data-sem-arrasto`.
-- `touch-action: pan-y` no `.wrap` deixa a rolagem com o navegador. Caixa com `overflow:auto` que não corre de verdade precisa repetir a regra, ou o navegador fica com o gesto (foi o caso de `.cal-scroll`).
+- A ordem é a da barra: Hoje, Missa, Rosário, Orações, Mais. Fica de fora onde o dedo já faz outra coisa: tela cheia, folhas, campos, listas que correm para o lado, telas de dentro e os 22px de cada beirada (gesto de voltar do telefone).
+- **A página que se lê não se mexe.** A vizinha entra por cima (`.arr-folha`, a própria `section.view`, ainda `hidden`), do tamanho da janela, presa ao dedo, já no ponto da rolagem em que vai ficar e com uma cópia da faixa do topo. Assentada, ela é igual à tela que fica: a troca não se vê. Não voltar a deslocar a página inteira (stp-v51): numa página de dezenas de telas o telefone engasga e sobra um vazio ao lado.
+- A rota só muda quando a folha assenta (`trocar`: `pushState`, `MOV.arrastar`, `rota()`, evento `arrasto` no lugar do `hashchange`). Outro toque apressa a chegada, para arrastos emendados; o Voltar do telefone desiste dela.
+- Passa de seção quem anda 26% da largura (até 110px) ou dá um peteleco; voltar o dedo desiste. "Mais" abre a folha de sempre, com aviso na beirada. Com menos movimento, nada desliza: a troca é direta ao soltar.
+- `touch-action: pan-y` no `.wrap` deixa a rolagem com o navegador. Caixa com `overflow:auto` que não corre de verdade precisa repetir a regra (foi o caso de `.cal-scroll`). Área nova pode sair com `data-sem-arrasto`.
 - Regra `::view-transition-*` sempre presa a `html`: sozinha, o navegador a testa em cada elemento da página.
+- Classe nova no `<html>` durante o gesto refaz o estilo da página inteira: pôr na barra. O espaço sob a faixa do topo é `--folga-top`.

@@ -464,6 +464,25 @@ function entrarMissa(chegando, destino) {
     if (destino === 'proprio' && mModo !== 'proprio') { mAntes = mModo; mModo = 'proprio'; }   /* só desta vez: não muda a preferência guardada */
   } else if (chegando) mVoltar = true;
 }
+/* Onde está, na janela, a linha em que a pessoa lia (null se não há lugar guardado para o dia mostrado) */
+function mTopoLugar(l = mLugar()) {
+  if (!l || l.d !== iso(missaDia || HOJE())) return null;
+  const el = document.getElementById(l.id); if (!el) return null;
+  const r = el.getBoundingClientRect(); return r.top + l.r * r.height;
+}
+/* A tela desenhada de antemão (PRONTA) entra em uso: falta só o que depende de estar à vista. Devolve o topo do lugar guardado. */
+let mRetoma = null;
+function mRetomar() {
+  mVoltar = false;
+  if (mRetoma) { mRetoma(); mRetoma = null; }
+  const topo = document.querySelector('.top'), hero = document.querySelector('#v-missa .hero');
+  if (topo && hero && hero.dataset.cor) { topo.style.transition = 'none'; topo.dataset.cor = hero.dataset.cor; requestAnimationFrame(() => requestAnimationFrame(() => { topo.style.transition = ''; })); }
+  if (refazData) refazData();
+  const l = mLugar();   /* lido uma vez: a própria rolagem da volta regrava o lugar */
+  const y = () => { const t = l && mTopoLugar(l); return t == null ? null : t + window.scrollY; };
+  if (l) irNaMissa(y);
+  return y;
+}
 function irNaMissa(topo) {
   let mexeu = false;
   const parar = () => { mexeu = true; }, evs = ['touchstart', 'wheel', 'keydown', 'pointerdown'];
@@ -478,7 +497,7 @@ function irNaMissa(topo) {
    em .m-leve); as outras ficam com a altura guardada da última vez e são dispostas aos poucos, com a tela já parada.
    Sem a altura guardada, só quem abre no começo da página ganha isso: o lugar da leitura tem de cair na linha certa. */
 const M_ALTURAS = new Map();
-let mChaveAltura = '', mSoltar = null;
+let mChaveAltura = '', mChaveTela = '', mSoltar = null;
 const mPartes = () => [...document.querySelectorAll('#v-missa > .stack-lg > *')];
 function guardarAlturas() {
   const ps = mPartes(); if (!mChaveAltura || mSoltar || !ps.length || !ps[0].offsetHeight) return;
@@ -488,6 +507,7 @@ function guardarAlturas() {
 function aliviarMissa(chaveTela, doComeco) {
   if (typeof innerWidth === 'undefined') return;   /* testes em node */
   if (mSoltar) mSoltar();
+  mRetoma = null; mChaveTela = chaveTela;
   mChaveAltura = [chaveTela, innerWidth, document.documentElement.dataset.letra || '', document.documentElement.dataset.entre || ''].join('|');
   if (!('contentVisibility' in document.documentElement.style)) return;
   const ps = mPartes(), h = M_ALTURAS.get(mChaveAltura), certo = !!h && h.length === ps.length;
@@ -499,16 +519,18 @@ function aliviarMissa(chaveTela, doComeco) {
   const fim = mSoltar = () => { clearTimeout(relogio); mSoltar = null; leves.splice(0).forEach(x => { x.classList.remove('m-leve'); x.style.removeProperty('--m-alt'); }); };
   const passo = () => {
     if (mSoltar !== fim) return;
-    if (vistaAtual !== 'missa') return;   /* saiu antes do fim: a próxima abertura refaz a tela */
+    if (vistaAtual !== 'missa') { mRetoma = () => { relogio = setTimeout(passo, 900); }; return; }   /* escondida: continua quando for aberta */
     const x = leves.shift(); if (!x) { mSoltar = null; guardarAlturas(); return; }
     x.classList.remove('m-leve'); x.style.removeProperty('--m-alt'); ociosa(passo);
   };
   relogio = setTimeout(passo, 900);   /* depois da passagem */
 }
+/* Ao sair, a Missa já desenhada fica leve de novo, com as alturas certas: voltar a ela não dispõe a página inteira */
+function realiviarMissa() { if (mChaveTela && !mSoltar && document.querySelector('#v-missa .mcabeca')) aliviarMissa(mChaveTela, false); }
 /* O missal é lido do aparelho com o app parado, antes do primeiro toque em Missa */
 if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('load', () => setTimeout(() => {
-  if (!MISSAL.la && !MISSAL.carregando) carregarMissal().catch(() => { MISSAL.erro = null; });
-}, 2500));
+  if (!MISSAL.la && !MISSAL.carregando) carregarMissal().then(() => PRONTA.agendar(300)).catch(() => { MISSAL.erro = null; });
+}, 1000));
 
 /* ---------- Tela ---------- */
 function renderMissa() {

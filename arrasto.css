@@ -1,13 +1,14 @@
 /* Arrastar para trocar de seção (arrasto.js) */
 .wrap{touch-action:pan-y pinch-zoom}   /* listas que correm para o lado continuam a correr: a regra para no que rola */
-.arr-puxa .mov-marca{transition:none}
-.arr-puxa .view{user-select:none;-webkit-user-select:none}
-.arr-guia{position:fixed;z-index:16;top:50%;width:84px;display:flex;flex-direction:column;align-items:center;gap:var(--s1);margin-top:-32px;color:var(--text-muted);font-size:var(--t-sm);text-align:center;pointer-events:none;opacity:0;transition:color .15s var(--ease)}
+.cal-scroll{touch-action:pan-y pinch-zoom}   /* o mês cabe inteiro até em 320px com a letra máxima; sem isto o navegador fica com o gesto */
+.arr-puxa .mov-marca{transition:translate .2s var(--ease)}
+/* A seção vizinha, por cima da página: do tamanho da janela, opaca, abaixo da barra (que está fora de .wrap) */
+.view.arr-folha[hidden]{display:block!important;position:fixed;z-index:21;top:0;left:0;width:100vw;overflow:hidden;background:var(--surface-page);will-change:translate;contain:layout paint style}
+.arr-folha::after{content:"";position:absolute;z-index:30;inset:0;border-inline:var(--bw) solid var(--border-strong);pointer-events:none}
+.arr-top{position:absolute;top:0;left:0;right:0;margin:0!important;padding-inline:inherit!important}
+.arr-guia{position:fixed;z-index:16;top:50%;width:84px;display:flex;flex-direction:column;align-items:center;gap:var(--s1);margin-top:-32px;padding:var(--s2) 0;background:var(--surface-panel);border-radius:var(--radius-panel);color:var(--text-muted);font-size:var(--t-sm);text-align:center;pointer-events:none;opacity:0;transition:color .15s var(--ease)}
 .arr-guia[hidden]{display:none}
-.arr-guia[data-lado="dir"]{right:env(safe-area-inset-right,0px)}
-.arr-guia[data-lado="esq"]{left:env(safe-area-inset-left,0px)}
+.arr-guia[data-lado="dir"]{right:calc(env(safe-area-inset-right,0px) + 8px)}
+.arr-guia[data-lado="esq"]{left:calc(env(safe-area-inset-left,0px) + 8px)}
 .arr-guia svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.3}
 .arr-guia.arr-vai{color:var(--text-accent)}
-/* Durante o gesto, o que passa da borda é cortado no corpo da página: senão a página "alarga" e as barras fixas saem do lugar */
-html.arr-puxa{overflow-x:clip}
-.cal-scroll{touch-action:pan-y pinch-zoom}   /* o mês cabe inteiro até em 320px com a letra máxima; sem isto o navegador fica com o gesto */

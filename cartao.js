@@ -384,6 +384,6 @@
   let agenda = 0;
   const obs = new MutationObserver(() => { cancelAnimationFrame(agenda); agenda = requestAnimationFrame(injetar); });
   obs.observe(document.querySelector('main'), { childList: true, subtree: true });
-  window.addEventListener('hashchange', () => setTimeout(injetar, 0));
+  ['hashchange', 'arrasto'].forEach(t => window.addEventListener(t, () => setTimeout(injetar, 0)));
   injetar();
 })();
