@@ -859,6 +859,7 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 <link rel="stylesheet" href="icones.css">
 <link rel="stylesheet" href="iniciais.css">
 <link rel="stylesheet" href="acesso.css">
+<link rel="stylesheet" href="luz.css">
 </head>
 <body>
 
@@ -1742,6 +1743,8 @@ const GRAV_TEMPO = { advento: 'gozoso-1', epifania: 'epifania', septuagesima: 't
 function idGravuraDoDia(input) {
   const dt = noon(input), L = diaLiturgico(dt), k = L.k, t = L.tempo.id, key = chave(dt), s = SANTORAL[key];
   if (same(dt, k.cristoRei)) return 'cristo-rei';
+  if (same(dt, k.corpus) || same(dt, k.quintaSanta)) return 'ceia';   /* a instituição da Eucaristia */
+  if (same(dt, k.sabadoSanto)) return 'sepulcro';                      /* a XIV estação: o Senhor no sepulcro */
   if (same(dt, k.ascensao)) return 'glorioso-2';
   if (same(dt, k.pentecostes)) return 'glorioso-3';
   if (same(dt, k.sagradoCoracao) && CRED_S && CRED_S['sagrado-coracao']) return 'sagrado-coracao';
@@ -1757,6 +1760,7 @@ function idGravuraDoDia(input) {
 function gravuraDoDia(input) {
   const id = idGravuraDoDia(input);
   if (!id || !CRED || !CRED_T) return null;
+  if (id === 'sepulcro') return { src: 'img/viasacra/14.jpg', cred: { artista: 'Leonardis, segundo G. D. Tiepolo', titulo: 'Via Crucis, estação XIV', data: 'século XVIII', licenca: 'domínio público' }, id };   /* a mesma da Via Sacra */
   const misterio = /^(gozoso|doloroso|glorioso)-\d$/.test(id), santo = ID_SANTOS.has(id), cred = (misterio ? CRED : santo ? CRED_S : CRED_T)[id];
   return cred ? { src: (misterio ? 'img/misterios/' : santo ? 'img/santos/' : 'img/tempos/') + id + '.jpg', cred, id } : null;
 }
@@ -1790,7 +1794,7 @@ function jejumTradicional(input) {
   }
   return { jejum: false, abst: false, nota: 'Sem jejum nem abstinência.' };
 }
-const statusTxt = j => j.jejum && j.abst ? 'Jejum e abstinência' : j.jejum ? 'Jejum' : j.abst ? 'Abstinência de carne' : 'Dia comum';
+const statusTxt = j => j.jejum && j.abst ? 'Jejum e abstinência' : j.jejum ? 'Jejum' : j.abst ? 'Abstinência de carne' : 'Sem jejum';
 
 /* === 4b. DIAS SANTOS DE GUARDA E NOVENAS ============================== */
 /* Dias santos de guarda: Código de 1917, cân. 1247 (além de todos os domingos). Usado também pelo jejum (cân. 1252 §4). */
@@ -2461,8 +2465,8 @@ function pintarRezar() {
   box.querySelector('#rzMist').textContent = m != null ? ROM[m + 1] + ' mistério ' + nome : set.nome;
   box.querySelector('#rzTit').textContent = ref ? ref[0] : (tipo === 'salve' ? 'Oração final' : 'Orações iniciais');
   box.querySelector('#rzRef').textContent = ref ? ref[1] + ' · Fruto: ' + ref[3] : '';
-  /* Fora dos mistérios (orações iniciais e finais) a prancha é a Coroação de Nossa Senhora, não o emblema miúdo */
-  const id = ref ? idGravura(setId, m) : 'glorioso-5', cred = CRED ? CRED[id] : null;
+  /* Fora dos mistérios (orações iniciais e finais) a prancha é a da série: Anunciação, Crucifixão ou Coroação */
+  const id = ref ? idGravura(setId, m) : { gozosos: 'gozoso-1', dolorosos: 'doloroso-5' }[setId] || 'glorioso-5', cred = CRED ? CRED[id] : null;
   figRezar(id, 'img/misterios/' + id + '.jpg', ref ? ref[0] : cred && cred.titulo, cred);
   const n = tipo === 'ave' ? i : (tipo === 'gloria' || tipo === 'fatima' ? 10 : 0);
   const cont = tipo === 'ave' && m == null ? 3 : (m != null ? 10 : 0);
@@ -3125,6 +3129,7 @@ function renderJejum() {
   <div class="stack-lg">
     ${heroHTML(diaLiturgico(hoje).cor, tentacao || idGravuraDoDia(hoje) ? 'jejFig' : '', `
       <span class="data">Hoje, ${dataCurta(hoje)}</span>
+      ${diaLiturgico(hoje).classe === 1 ? `<span class="jej-festa">${esc(diaLiturgico(hoje).titulo)}</span>` : ''}
       <h1 class="hoje-st">${statusTxt(hj)}</h1>
       <p class="small">${esc(hj.nota)}</p>`)}
     <div class="folio aberto stack">
@@ -4137,5 +4142,6 @@ rota();
 <script src="toque.js"></script>
 <script src="iniciais.js"></script>
 <script src="acesso.js"></script>
+<script src="luz.js"></script>
 </body>
 </html>

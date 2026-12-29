@@ -110,13 +110,17 @@ function vsPintar() {
   box.querySelector('#vsRot').textContent = rot;
   /* gravura (se listada em creditos.json) ou a placa desenhada */
   const fig = box.querySelector('#vsFig'), cred = n && VS_CRED ? VS_CRED[String(n)] : null;
-  const chaveFig = cred ? 'img' + n : 'placa' + n;
+  const abre = n ? '' : p.t === 'fecho' ? 'doloroso-5' : 'doloroso-4', credAbre = abre && CRED ? CRED[abre] : null;   /* abertura e fim: a Cruz às costas e a Crucifixão, de Dürer */
+  const chaveFig = cred ? 'img' + n : credAbre ? abre : !n && !CRED ? 'espera' : 'placa' + n;
   if (fig.dataset.k !== chaveFig) {
     fig.dataset.k = chaveFig;
     if (cred) {
       fig.innerHTML = `<div class="est-img"><img src="img/viasacra/${n}.jpg" alt="${esc(p.e.titulo)}, gravura"></div><figcaption>${creditoMin(cred)}</figcaption>`;
       fig.querySelector('img').addEventListener('error', () => { fig.dataset.k = ''; fig.innerHTML = `<div class="est-img">${vsPlacaSVG(n)}</div>`; });
-    } else fig.innerHTML = `<div class="est-img">${vsPlacaSVG(n)}</div>`;
+    } else if (credAbre) {
+      fig.innerHTML = `<div class="est-img"><img src="img/misterios/${abre}.jpg" alt="${esc(credAbre.titulo)}, gravura"></div><figcaption>${creditoMin(credAbre)}</figcaption>`;
+      fig.querySelector('img').addEventListener('error', () => { fig.dataset.k = ''; fig.innerHTML = `<div class="est-img">${vsPlacaSVG(0)}</div>`; });
+    } else fig.innerHTML = `<div class="est-img">${chaveFig !== 'espera' && (!n || VS_CRED || VS.semCred) ? vsPlacaSVG(n) : ''}</div>`;   /* créditos a caminho: só o papel */
   }
   const z = box.querySelector('#vsZona');
   z.innerHTML = vsCorpo(p, d);
@@ -205,7 +209,8 @@ function abrirViaSacra(i) {
   try { history.pushState({ vs: 1 }, ''); } catch (e) {}
   vsPintar(); box.focus({ preventScroll: true }); vsPedirWake();
   if (!VS.i) oferecerViaSacra();
-  if (!VS_CRED) lerCreditos('img/viasacra/creditos.json').then(o => { VS_CRED = o; if (VS) { const f = $('#vsFig'); if (f) f.dataset.k = ''; vsPintar(); } });
+  if (!CRED) carregarCreditos().then(() => { const f = VS && $('#vsFig'); if (f) { f.dataset.k = ''; vsPintar(); } });
+  if (!VS_CRED) lerCreditos('img/viasacra/creditos.json').then(o => { VS_CRED = o; if (VS) { VS.semCred = !o; const f = $('#vsFig'); if (f) f.dataset.k = ''; vsPintar(); } });
 }
 /* Voltar do Android: abrir empurra uma entrada no histórico (mesmo hash); voltar fecha. Igual ao modo Rezar do terço. */
 function fecharViaSacra(semVoltar) {

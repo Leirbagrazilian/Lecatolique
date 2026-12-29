@@ -1,0 +1,121 @@
+/* Luz, gravuras e telas (luz.js). Carregar depois das outras folhas. Só tokens. */
+
+/* ---------- a gravura surge do papel ---------- */
+.luz-espera{opacity:0}
+
+/* ---------- entrada no silêncio ---------- */
+@media (prefers-reduced-motion:no-preference){
+  /* o papel cobre primeiro; só então surgem a gravura e, logo depois, o texto: nunca duas páginas uma sobre a outra */
+  .rezar,.viasacra{animation:luz-cobre .15s ease-out}   /* fica fora de .luz-entra: tirar a classe não pode recomeçar a entrada */
+  .luz-entra :is(.rz-top,.est-top)>*{animation:luz-cobre .4s ease-out .14s backwards}
+  .luz-entra>:is(.rz-zona,.rz-meio,.est-meio){animation:luz-cobre .2s ease-out .13s backwards}
+  .luz-entra :is(.rz-zona,.est-meio)>*{animation:luz-assenta .36s cubic-bezier(.2,.7,.25,1) .22s backwards}
+  .est-estampa>.est-placa{animation:luz-cobre .3s ease-out .7s backwards}   /* a placa desenhada só se a gravura faltar */
+  @keyframes luz-cobre{from{opacity:0}}
+  @keyframes luz-assenta{from{opacity:0;transform:translateY(10px)}}
+}
+
+/* ---------- dias fortes ----------
+   Solene (1ª classe): a gravura cresce, a folha da oração se recolhe um pouco para lhe dar lugar, e o pano do dia ganha galão. */
+:root{--sobre-ouro:#1A1715}   /* número sobre a conta de ouro, ≥ 4,5:1 nos dois temas */
+[data-grau="solene"] :is(#v-hoje,#v-rosario,#v-jejum) .hero,.hero[data-grau="solene"],.caldia[data-grau="solene"] .cd-topo{border-bottom:3px double var(--gold)}   /* o galão do paramento */
+@media (max-width:599px) and (min-height:700px){
+  [data-grau="solene"] #v-hoje .hero[data-topo="moldura"] .hero-fig:not(.emblema){height:min(47svh,410px)}
+  [data-grau="solene"] #v-hoje .hero[data-topo] .dia{padding-bottom:52px}
+  [data-grau="solene"] #v-hoje .hero+.agora{margin-top:calc(-1 * var(--s5) - 40px);padding-block:14px;gap:var(--s3)}
+}
+@media (min-width:600px) and (min-height:501px){[data-grau="solene"] #v-hoje .hero[data-topo="moldura"] .hero-fig:not(.emblema){height:min(60svh,540px)}}
+
+/* Luto (paramento preto): um só filete, sem ouro. Despojado (Sexta-feira Santa, e o Sábado até a noite): nenhum ouro no app inteiro. */
+:root[data-grau="despojado"]:root{--gold:var(--line-strong);--gold-text:var(--ink-soft);--sombra:none}
+:is([data-grau="despojado"],[data-grau="luto"]) :is(#v-hoje,#v-rosario,#v-jejum) .hero,.caldia:is([data-grau="despojado"],[data-grau="luto"]) .cd-topo{--gold:color-mix(in srgb,var(--dia-tinta) 55%,var(--dia-fundo))}
+:is([data-grau="despojado"],[data-grau="luto"]) :is(#v-hoje,#v-rosario,#v-jejum) .hero .hero-fig img{outline:0!important}
+
+/* ---------- Calendário ---------- */
+.cal .wd{font-family:var(--f-display);font-weight:600;font-size:18px;color:var(--text)}
+.cal .wd:first-child,.cal button.luz-guarda{color:var(--text-accent)}
+.cal button.luz-guarda{font-weight:500}
+/* a cor do dia é o mesmo losango da legenda e do resto do app */
+.cal button{padding-top:3px}
+.cal button .bar{width:8px;height:8px;margin-left:-4px;bottom:5px;border-radius:0;transform:rotate(45deg)}
+.legend .vr{min-width:12px;text-align:center}
+.caldia .cd-topo{align-items:center;padding-block:var(--s5)}
+.caldia .estampa.grande{width:116px;height:152px;padding:6px}
+.caldia .cd-topo h2{font-size:28px;line-height:1.06}
+.caldia .fast{background:none;border-radius:0;padding:var(--s3) 0;border-block:var(--bw) solid var(--border)}
+.caldia .cd-corpo>.fast:first-child{border-top:0;padding-top:0}
+.caldia .fast+.fast{border-top:0;margin-top:calc(-1 * var(--s3))}
+@media (max-width:339px){.caldia .estampa.grande{width:92px;height:122px}.caldia .cd-topo h2{font-size:24px}}
+
+/* ---------- Novenas ---------- */
+.folio.novlista{padding-block:var(--s1)}
+#v-novena .novlista a{gap:var(--s4);padding-block:var(--s4)}
+#v-novena .novlista a b{font-family:var(--f-display);font-weight:600;font-size:22px;line-height:1.12;display:inline-block;margin-bottom:2px}
+#v-novena .novlista a br{display:none}
+#v-novena .novlista a .small{display:block}
+#v-novena .novlista .estampa{width:72px;height:94px}
+/* a primeira da lista (em curso, ou a que vem) abre a folha, maior */
+#v-novena .novlista a:first-child{flex-direction:column;text-align:center;gap:var(--s3);padding-block:var(--s5) var(--s5);border-bottom:3px double var(--border)}
+#v-novena .novlista a:first-child .estampa{width:148px;height:194px;padding:7px;outline:var(--bw) solid var(--gold);outline-offset:4px}
+#v-novena .novlista a:first-child b{font-size:27px;line-height:1.06;text-wrap:balance}
+#v-novena .novlista a:first-child>span:last-child{display:none}
+#v-novena .nov-cabeca{flex-direction:column;text-align:center;gap:var(--s4)}
+#v-novena .nov-cabeca .estampa{width:148px;height:194px;padding:7px}
+#v-novena .nov-cabeca>.stack{gap:var(--s1);align-items:center}
+#v-novena .nov-cabeca~p{text-align:center;margin-inline:auto;text-wrap:balance}
+@media (min-width:600px){
+  #v-novena .novlista a:first-child{flex-direction:row;text-align:left;gap:var(--s5)}
+  #v-novena .nov-cabeca{flex-direction:row;text-align:left;gap:var(--s5)}
+  #v-novena .nov-cabeca>.stack{align-items:flex-start}
+  #v-novena .nov-cabeca~p{text-align:left;margin-inline:0}
+}
+
+/* ---------- Jejum ---------- */
+.jej-festa{font-family:var(--f-display);font-weight:600;font-size:var(--t-lg);line-height:1.15;text-wrap:balance}
+
+/* ---------- Devoções: a moldura no tamanho da gravura, sem caixa dentro de caixa ---------- */
+#v-devocoes .stack-lg>.folio.principal,#v-devocoes #coroaFolio{background:none;box-shadow:none;border-radius:0;padding:0}
+#v-devocoes #coroaFolio{border-block:var(--bw) solid var(--border)}
+.dev-estampa:not([hidden]){width:fit-content;margin-inline:auto;margin-bottom:var(--s1);border-radius:0;outline:var(--bw) solid var(--gold);outline-offset:4px}
+.dev-estampa img{width:auto;max-width:100%;height:min(26svh,260px)}
+#v-devocoes .folio.principal>.rubrica,#v-devocoes .folio.principal>.small{text-align:center;margin-inline:auto}
+#v-devocoes .folio.principal>.row{justify-content:center}
+/* as sextas e os sábados: contas em losango */
+#v-devocoes .slots{gap:var(--s2) 6px}
+#v-devocoes .slot{position:relative;isolation:isolate;border:0;background:none;font-size:17px}
+#v-devocoes .slot::before{content:"";position:absolute;z-index:-1;inset:7px;transform:rotate(45deg);border:var(--bw) solid var(--border-strong)}
+#v-devocoes .slot.on{background:none;color:var(--sobre-ouro)}
+#v-devocoes .slot.on::before{background:var(--gold);border-color:var(--gold)}
+[data-grau="despojado"] #v-devocoes .slot.on{color:var(--surface-page)}
+[data-grau="despojado"] #v-devocoes .slot.on::before{background:var(--text-muted);border-color:var(--text-muted)}
+
+/* ---------- cabeçalho com estampa (Bíblia, Catecismo, Mestres) ---------- */
+.luz-cab{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:var(--s4);align-items:center}
+.luz-cab>.luz-txt{display:flex;flex-direction:column;gap:var(--s3);min-width:0}
+.luz-cab>.estampa.grande{width:116px;height:152px;padding:6px;margin:4px}
+.luz-cab .cred{text-align:left}
+/* texto corrido: a gravura solta na margem, e as linhas a contornam, como num livro */
+.luz-cab.luz-solto{display:flow-root!important}
+.luz-solto>.estampa.grande{float:right;margin:6px 4px var(--s3) var(--s4)}
+.luz-solto>.luz-txt{display:block}
+.luz-solto>.luz-txt>*+*{margin-top:var(--s3)}
+@media (max-width:339px){.luz-cab{gap:var(--s3)}.luz-cab>.estampa.grande{width:92px;height:122px}}
+
+/* ---------- Formação: as fichas dos mestres numa folha só, separadas por filete ---------- */
+#v-formacao .ficha{background:none;box-shadow:none;border-radius:0;border-bottom:var(--bw) solid var(--border);margin-top:calc(-1 * var(--s6))}
+#v-formacao .rubrica+.ficha{border-top:3px double var(--border);margin-top:calc(-1 * var(--s5))}
+#v-formacao .ficha>summary{padding-inline:0 var(--s5)}
+#v-formacao .ficha>summary::after{right:4px}
+#v-formacao .ficha>.stack{padding-inline:0}
+
+/* o último botão da Via Sacra diz "Amém" e não cabia */
+#vsProx{width:auto;min-width:56px;padding-inline:14px}
+
+/* deitado no telefone: a gravura ao lado do texto, para nada ficar abaixo da barra */
+@media (max-height:500px) and (min-width:600px){
+  #v-devocoes .folio.principal{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--s5);row-gap:var(--s2);align-content:center}
+  #v-devocoes .folio.principal>*{grid-column:2}
+  #v-devocoes .folio.principal>.dev-estampa:not([hidden]){grid-column:1;grid-row:1 / span 6;align-self:center;margin:5px}
+  #v-devocoes .folio.principal>.dev-estampa img{height:190px}
+  #v-devocoes .folio.principal>:not(.dev-estampa){text-align:left;margin-inline:0;justify-content:flex-start}
+}
