@@ -19,6 +19,7 @@ Memória entre uma execução e outra do comando `salve-regina`. Atualizar no fi
 - **stp-v48:** Juiz de 1/9 a 31/12/2027 (nenhum erro de calendário: o ano de 2027 está conferido) e comparação das leituras do ano com a Vulgata acentuada: 68 formas de palavra e 1073 acentos (`tools/missal/correcoes.tsv`), versículo do Gradual de 3/10, oito trechos da tradução.
 - **stp-v49:** latim das partes curtas (Introitos, Orações, Graduais, Tratos, prefácios, comemorações e rubricas da Semana Santa): mais de 800 correções, quase todas de acento, na mesma tabela.
 - **stp-v50:** rodada só de aparência (dez agentes): passagens entre telas (`movimento`), movimento de folhas e do Rezar (`toque`), família de ícones (`icones`), vinhetas, motivos do tempo e molduras por grau (`ornamentos`), iniciais filigranadas e fonte das marcas ℣ ℟ (`iniciais`), voltar ao topo, índice da página, contraste, entrelinha e menos movimento (`acesso`), dias fortes e telas pobres (`luz`).
+- **stp-v51** (pedido do dono): arrastar para o lado troca de seção na ordem da barra (`arrasto`); a Missa abre em partes (`aliviarMissa`), com a diagramação da primeira abertura pela metade; regras `::view-transition` presas a `html`.
 
 ## Recusado (não propor de novo)
 - Áudio do terço; notificação com o app fechado (exige servidor); login; versão para computador; sequências e contagem de dias perdidos; regras de jejum da CNBB; conteúdo da RCC.

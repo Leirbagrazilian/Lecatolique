@@ -435,6 +435,7 @@ function lembrarMissa() {
   clearTimeout(mRelogio); mRelogio = 0;
   const v = document.getElementById('v-missa');
   if (mAntes || mVoltar || !v || v.hidden) return;
+  guardarAlturas();
   const todos = mBlocos(); if (!todos.length) return;
   const el = todos.filter(x => x.getBoundingClientRect().top <= 100).pop();
   if (!el) { try { localStorage.removeItem('stp:missaLugar'); } catch (e) {} return; }
@@ -471,6 +472,43 @@ function irNaMissa(topo) {
   requestAnimationFrame(() => requestAnimationFrame(ir));
   setTimeout(ir, 450);   /* depois das fontes e do que entra por último na página */
 }
+
+/* ---------- Abrir depressa ----------
+   A Missa inteira tem dezenas de telas de texto. Ao abrir, o navegador só dispõe as partes à vista (content-visibility,
+   em .m-leve); as outras ficam com a altura guardada da última vez e são dispostas aos poucos, com a tela já parada.
+   Sem a altura guardada, só quem abre no começo da página ganha isso: o lugar da leitura tem de cair na linha certa. */
+const M_ALTURAS = new Map();
+let mChaveAltura = '', mSoltar = null;
+const mPartes = () => [...document.querySelectorAll('#v-missa > .stack-lg > *')];
+function guardarAlturas() {
+  const ps = mPartes(); if (!mChaveAltura || mSoltar || !ps.length || !ps[0].offsetHeight) return;
+  M_ALTURAS.set(mChaveAltura, ps.map(x => x.offsetHeight));
+  if (M_ALTURAS.size > 12) M_ALTURAS.delete(M_ALTURAS.keys().next().value);
+}
+function aliviarMissa(chaveTela, doComeco) {
+  if (typeof innerWidth === 'undefined') return;   /* testes em node */
+  if (mSoltar) mSoltar();
+  mChaveAltura = [chaveTela, innerWidth, document.documentElement.dataset.letra || '', document.documentElement.dataset.entre || ''].join('|');
+  if (!('contentVisibility' in document.documentElement.style)) return;
+  const ps = mPartes(), h = M_ALTURAS.get(mChaveAltura), certo = !!h && h.length === ps.length;
+  if (!certo && !doComeco) return;
+  const leves = ps.slice(certo ? 1 : 4).filter(x => !x.hidden);   /* as primeiras aparecem já; sem altura guardada, com folga */
+  leves.forEach(x => { x.style.setProperty('--m-alt', (certo ? h[ps.indexOf(x)] : 700) + 'px'); x.classList.add('m-leve'); });
+  let relogio = 0;
+  const ociosa = f => { relogio = setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 400 }) : f()), 60); };
+  const fim = mSoltar = () => { clearTimeout(relogio); mSoltar = null; leves.splice(0).forEach(x => { x.classList.remove('m-leve'); x.style.removeProperty('--m-alt'); }); };
+  const passo = () => {
+    if (mSoltar !== fim) return;
+    if (vistaAtual !== 'missa') return;   /* saiu antes do fim: a próxima abertura refaz a tela */
+    const x = leves.shift(); if (!x) { mSoltar = null; guardarAlturas(); return; }
+    x.classList.remove('m-leve'); x.style.removeProperty('--m-alt'); ociosa(passo);
+  };
+  relogio = setTimeout(passo, 900);   /* depois da passagem */
+}
+/* O missal é lido do aparelho com o app parado, antes do primeiro toque em Missa */
+if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('load', () => setTimeout(() => {
+  if (!MISSAL.la && !MISSAL.carregando) carregarMissal().catch(() => { MISSAL.erro = null; });
+}, 2500));
 
 /* ---------- Tela ---------- */
 function renderMissa() {
@@ -571,6 +609,7 @@ function renderMissa() {
     </div>
   </dialog>`;
 
+  aliviarMissa([chaveDia, idx, mModo, MLANG, mRub].join('|'), !mDestino && !lugar);
   pregConvite($('#mPreg'), dt, 60);
   const ir = (d, foco) => {
     missaDia = d; renderMissa(); window.scrollTo(0, 0);
@@ -605,7 +644,7 @@ function renderMissa() {
   if (mOptAberto) fOpts.showModal();
   fIndice.addEventListener('click', e => {
     const a = e.target.closest('a[data-alvo]'); if (!a) return;
-    e.preventDefault(); fIndice.close();
+    e.preventDefault(); if (mSoltar) mSoltar(); fIndice.close();
     const alvo = document.getElementById(a.dataset.alvo);
     if (alvo) alvo.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   });

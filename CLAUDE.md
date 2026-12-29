@@ -55,7 +55,7 @@ App estático (HTML, CSS e JavaScript puro, sem bibliotecas nem compilação), P
 | O que o Gabriel pediu, desde o começo | `docs/guia/historico.md` |
 | O que o enxame já fez, recusou ou deixou pendente | `docs/enxame/ESTADO.md` |
 
-`index.html` tem o app principal (CSS, telas, motor litúrgico, roteador); os outros `.js` da raiz são por área (`missal.js`, `novus.js`, `completas.js`, `formacao.js`, `biblia.js`, `caminhos.js`, `ladainha.js`, `canto.js`, `cartao.js`, `pregacoes.js`, `gravuras.js`) e de aparência (`movimento.js`, `toque.js`, `icones.js`, `ornamentos.js`, `iniciais.js`, `acesso.js`, `luz.js`).
+`index.html` tem o app principal (CSS, telas, motor litúrgico, roteador); os outros `.js` da raiz são por área (`missal.js`, `novus.js`, `completas.js`, `formacao.js`, `biblia.js`, `caminhos.js`, `ladainha.js`, `canto.js`, `cartao.js`, `pregacoes.js`, `gravuras.js`) e de aparência (`movimento.js`, `arrasto.js`, `toque.js`, `icones.js`, `ornamentos.js`, `iniciais.js`, `acesso.js`, `luz.js`).
 As linhas do `index.html` são longas: procure com `grep -n` e corte a saída (`| cut -c1-200`).
 
 ---

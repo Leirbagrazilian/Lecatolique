@@ -752,6 +752,7 @@ dialog.sheet .opt-row{display:flex;flex-direction:column;gap:var(--s3);padding-b
 .mslim{position:fixed;z-index:18;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:calc(env(safe-area-inset-top,0px) + 5px) max(var(--gutter),env(safe-area-inset-right,0px)) 6px max(var(--gutter),env(safe-area-inset-left,0px));background:var(--dia-fundo);color:var(--dia-tinta);font-family:var(--f-display);font-weight:600;font-size:var(--t-md);line-height:1.2;border-bottom:var(--bw) solid color-mix(in srgb,var(--dia-tinta) 22%,transparent);transform:translateY(-100%);opacity:0;pointer-events:none;transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease)}
 .mslim.on{transform:none;opacity:1}
 .mslim span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#v-missa .m-leve{content-visibility:auto;contain-intrinsic-block-size:auto var(--m-alt,700px)}   /* missal.js: aliviarMissa */
 html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + var(--s3))}
 @media (prefers-reduced-motion:reduce){.mslim{transition:none}}
 @media (min-width:600px){.mcabeca{max-width:none}.hero.faixa .mcabeca h1{font-size:42px}.mnav{max-width:440px}.mir{max-width:440px}}
@@ -847,6 +848,7 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 <link rel="stylesheet" href="acesso.css">
 <link rel="stylesheet" href="luz.css">
 <link rel="stylesheet" href="movimento.css">
+<link rel="stylesheet" href="arrasto.css">
 </head>
 <body>
 
@@ -3975,8 +3977,8 @@ function rota() {
     $('#maisBtn').setAttribute('aria-current', MAIS.includes(v) ? 'page' : 'false');
     const sheet = $('#maisSheet'); if (sheet.open) sheet.close();
     VIEWS[v]();
-    if (mudou) window.scrollTo(0, 0);
-    if (mudou) focarTitulo($('#v-' + v));
+    /* rolar e focar obrigam o navegador a dispor a página: só depois de ícones, iniciais e ornamentos (MutationObserver) entrarem, para dispor uma vez só */
+    if (mudou) queueMicrotask(() => { if (vistaAtual !== v) return; window.scrollTo(0, 0); focarTitulo($('#v-' + v)); });
     ajustarTela();
   };
   vistaAtual = v;
@@ -4022,7 +4024,7 @@ function rota() {
 
 /* Imagem opcional: se existir img/imaculada.jpg (uma pintura em domínio público), ela substitui o emblema no frontispício. */
 const IMG_IMACULADA = 'img/imaculada.jpg';
-const APP_VERSAO = 'stp-v50';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
+const APP_VERSAO = 'stp-v51';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
 let imgImaculadaOk = null;
 /* A sonda gerava um 404 a cada carregamento: o resultado negativo fica em store ('imgImaculada') junto com a versão do app e só é refeito depois de uma atualização. */
 (function () {
@@ -4116,5 +4118,6 @@ rota();
 <script src="iniciais.js"></script>
 <script src="acesso.js"></script>
 <script src="luz.js"></script>
+<script src="arrasto.js"></script>
 </body>
 </html>

@@ -103,3 +103,11 @@ Detalhe do princípio 7, na íntegra. Onde a seção 3.4 disser outra coisa, val
 - Gravura do dia: *A Última Ceia* (`ceia`) na Quinta-feira Santa e em Corpus Christi; a XIV estação (`sepulcro`) no Sábado Santo. Via Sacra em tela cheia abre com "Cristo carrega a Cruz" e fecha com a Crucifixão (Dürer); a vinheta só aparece se a gravura faltar.
 - **Calendário:** cor do dia em losango; domingo e dia de guarda em vermelho. **Jejum:** "Sem jejum" no lugar de "Dia comum".
 - **Texto que continua abaixo** no Rezar e na Via Sacra esmaece (`toque.css`): é a única exceção à regra de gradiente só no pé da gravura.
+
+### 3.10 Arrastar para trocar de seção (`arrasto.js`, `arrasto.css`)
+
+- O dedo para o lado leva à seção vizinha **na ordem da barra de baixo** (Hoje, Missa, Rosário, Orações, Mais). De Orações para a esquerda abre a folha Mais; das telas do Mais para a direita volta a Orações. A barra continua sendo o caminho principal.
+- A página acompanha o dedo, a beirada mostra ícone e nome do destino (vermelho de rubrica quando já dá para soltar) e a marca de ouro anda junto. Troca com 28% da largura (no máximo 120px) ou com um peteleco; menos que isso, volta ao lugar. A passagem é de `movimento.js` (`MOV.arrastar`), com o mesmo clique da barra: histórico, rolagem e foco iguais.
+- **Ficam de fora:** tela cheia (terço, Via Sacra, ladainha, gravura), folhas, campos, a galeria dos mistérios, telas de dentro (Partituras, novena aberta), os 22px da beirada (gesto de voltar do telefone), pinça e texto selecionado. Lista nova que corra para o lado é reconhecida sozinha; outra área pode sair com `data-sem-arrasto`.
+- `touch-action: pan-y` no `.wrap` deixa a rolagem com o navegador. Caixa com `overflow:auto` que não corre de verdade precisa repetir a regra, ou o navegador fica com o gesto (foi o caso de `.cal-scroll`).
+- Regra `::view-transition-*` sempre presa a `html`: sozinha, o navegador a testa em cada elemento da página.

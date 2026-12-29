@@ -12,27 +12,27 @@ body:has(.view:not([hidden]) .esqueleto) footer{opacity:0;transition:none}
 .bottombar.com-marca [aria-current="page"]::before{display:none}
 
 /* A camada das fotografias não segura o dedo (o toque nas peças em movimento é entregue por movimento.js). */
-::view-transition{pointer-events:none}
-::view-transition-group(*){animation-duration:.32s;animation-timing-function:cubic-bezier(.22,.7,.2,1);z-index:2}
-::view-transition-group(root){z-index:0}
+html::view-transition{pointer-events:none}
+html::view-transition-group(*){animation-duration:.32s;animation-timing-function:cubic-bezier(.22,.7,.2,1);z-index:2}
+html::view-transition-group(root){z-index:0}
 /* O pano e as folhas mudam de altura sem esticar o que levam: cada fotografia fica do seu tamanho, presa ao alto. */
-::view-transition-group(mov-pano),::view-transition-group(mov-pano-b),::view-transition-group(mov-faixa),::view-transition-group(mov-faixa-b),::view-transition-group(mov-folha),::view-transition-group(mov-dia){z-index:1}
-::view-transition-group(mov-pano){overflow:clip}
-::view-transition-old(mov-pano),::view-transition-new(mov-pano),::view-transition-old(mov-folha),::view-transition-new(mov-folha),::view-transition-old(mov-dia),::view-transition-new(mov-dia){height:auto;width:100%}
-::view-transition-group(mov-comando),::view-transition-group(mov-rito),::view-transition-group(mov-gravura),::view-transition-group(mov-quadro){z-index:3}
-::view-transition-old(mov-gravura),::view-transition-new(mov-gravura){width:100%;height:100%}
-::view-transition-group(mov-data-a),::view-transition-group(mov-data-b){z-index:4}
+html::view-transition-group(mov-pano),html::view-transition-group(mov-pano-b),html::view-transition-group(mov-faixa),html::view-transition-group(mov-faixa-b),html::view-transition-group(mov-folha),html::view-transition-group(mov-dia){z-index:1}
+html::view-transition-group(mov-pano){overflow:clip}
+html::view-transition-old(mov-pano),html::view-transition-new(mov-pano),html::view-transition-old(mov-folha),html::view-transition-new(mov-folha),html::view-transition-old(mov-dia),html::view-transition-new(mov-dia){height:auto;width:100%}
+html::view-transition-group(mov-comando),html::view-transition-group(mov-rito),html::view-transition-group(mov-gravura),html::view-transition-group(mov-quadro){z-index:3}
+html::view-transition-old(mov-gravura),html::view-transition-new(mov-gravura){width:100%;height:100%}
+html::view-transition-group(mov-data-a),html::view-transition-group(mov-data-b){z-index:4}
 /* O botão escolhido leva o fundo claro consigo até o lugar novo. */
-::view-transition-group(mov-pastilha){z-index:4;animation-duration:.24s}
-::view-transition-old(mov-pastilha),::view-transition-new(mov-pastilha){width:100%;height:100%}
+html::view-transition-group(mov-pastilha){z-index:4;animation-duration:.24s}
+html::view-transition-old(mov-pastilha),html::view-transition-new(mov-pastilha){width:100%;height:100%}
 /* Barras fixas: por cima e quietas. A do polegar sobe de trás da barra de baixo quando a Missa abre, e desce quando fecha. */
-::view-transition-group(mov-fina),::view-transition-group(mov-polegar){z-index:5}
-::view-transition-group(mov-barra){z-index:6}
-::view-transition-group(mov-gaveta){z-index:7}
-::view-transition-old(mov-barra){display:none}
-::view-transition-new(mov-barra){animation:none}
-::view-transition-old(mov-polegar):only-child{animation-name:mov-desce}
-::view-transition-new(mov-polegar):only-child{animation-name:mov-sobe}
+html::view-transition-group(mov-fina),html::view-transition-group(mov-polegar){z-index:5}
+html::view-transition-group(mov-barra){z-index:6}
+html::view-transition-group(mov-gaveta){z-index:7}
+html::view-transition-old(mov-barra){display:none}
+html::view-transition-new(mov-barra){animation:none}
+html::view-transition-old(mov-polegar):only-child{animation-name:mov-desce}
+html::view-transition-new(mov-polegar):only-child{animation-name:mov-sobe}
 @keyframes mov-desce{to{transform:translateY(100%)}}
 @keyframes mov-sobe{from{transform:translateY(100%)}}
-@media (prefers-reduced-motion:reduce){.mov-marca,footer{transition:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media (prefers-reduced-motion:reduce){.mov-marca,footer{transition:none}html::view-transition-group(*),html::view-transition-old(*),html::view-transition-new(*){animation:none!important}}

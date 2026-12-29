@@ -111,7 +111,7 @@ const MOV = (function () {
     limparNomes(); parar(); lado0 = 'old ';
     const meu = ++vez;
     if (reduz.matches || o.direto || document.visibilityState !== 'visible') { o.fazer(); return; }
-    if (!TEM_VT) { o.fazer(); o.simples(); return; }
+    if (!TEM_VT) { o.fazer(); queueMicrotask(() => { if (meu === vez) o.simples(); }); return; }
     o.velho(); aplicarNomes();
     const p = pendente = { feito: false, substitui: !!o.substitui, rodar() { if (p.feito) return; p.feito = true; if (pendente === p) pendente = null; if (meu === vez) limparNomes(); o.fazer(); } };
     let t;
@@ -181,19 +181,21 @@ const MOV = (function () {
   /* Pano e faixa dissolvem no lugar; as letras sobre o pano saem e entram. Se o pano vinha rolado, o novo usa outro nome,
      para não despencar pela tela. Dentro da mesma tela, o pano com gravura não muda, e a folha que pousa sobre ele fica quieta. */
   const topos = {};
-  function nomearPano(novo, dentro) {
-    const v = tela(), hero = v && v.querySelector('.hero');
+  function nomearPano(novo, dentro, soFaixa) {
+    const v = tela(), hero = soFaixa ? null : v && v.querySelector('.hero');
     [['mov-faixa', um('.top')], ['mov-pano', dentro && hero && !hero.matches('.faixa') ? null : hero]].forEach(([nome, el]) => {
       const y = aVista(el) ? topoDe(el) : null, antes = topos[nome];
       if (!novo) topos[nome] = y;
       if (y != null) nomear(el, novo && antes != null && Math.abs(y - antes) > 24 ? nome + '-b' : nome);
     });
+    if (soFaixa) return;
     const letra = (hero && hero.querySelector('.dia')) || (v && v.querySelector('.cal-mes > div'));
     if (aVista(letra)) nomear(letra, novo ? 'mov-letra-b' : 'mov-letra-a');
   }
   const moverLetra = () => { sai('mov-letra-a', 'none'); entra('mov-letra-b', 'none'); };
 
   /* ---------- Entre telas ---------- */
+  let arrastado = null;   /* arrasto.js: { d, dx, limpar }; a página já está dx fora do lugar */
   let aqui = null, tocado = null;   /* aqui: a tela de fato desenhada (uma troca atropelada por outro toque não conta) */
   window.addEventListener('click', e => { tocado = e.target.closest ? e.target.closest('a[href^="#"]') : null; }, true);
   const inverso = m => m.d ? { tipo: m.tipo, d: -m.d } : { tipo: m.tipo === 'fundo' ? 'volta' : 'fundo', d: 0 };
@@ -210,10 +212,10 @@ const MOV = (function () {
 
   function irPara(mudou, trocar) {
     if (numero() == null) conferir(false);   /* navegador que não avisa popstate ao seguir um link */
-    const p = passo, de = aqui, para = lugar(), link = tocado, barra = !!(link && link.closest('.bottombar'));
-    passo = tocado = null;
+    const p = passo, de = aqui, para = lugar(), link = tocado, barra = !!(link && link.closest('.bottombar')), ar = arrastado;
+    passo = tocado = arrastado = null;
     para.n = n;
-    if (!de) { aqui = para; trocar(); marcar(); return; }
+    if (!de) { aqui = para; trocar(); marcar(); if (ar) ar.limpar(); return; }
     const mesma = de.chave === para.chave && de.dia === para.dia;
     if (mesma && !mudou) { aqui = para; trocar(); return; }   /* a mesma tela, redesenhada */
     const modo = mesma ? { tipo: 'fica', d: 0 } : passagem(de, para, p), dia = modo.tipo === 'dia', y = scrollY, agora = Date.now();
@@ -233,8 +235,9 @@ const MOV = (function () {
 
     const fazer = () => {
       const nav0 = dia && um('.view:not([hidden]) .novdias'), a0 = topoDe(nav0);
+      if (ar) ar.limpar();
       aqui = para; trocar(); marcar();
-      if (destino != null && (destino > 0 || scrollY)) rolarAte(destino);
+      if (destino != null) queueMicrotask(() => { if (aqui === para && (destino > 0 || scrollY)) rolarAte(destino); });   /* depois da rolagem ao topo, de rota() */
       if (dia) {
         const nav = um('.view:not([hidden]) .novdias'), leitura = um('#v-caminho:not([hidden]) .cam-passo');
         if (nav && nav0) { window.scrollBy(0, topoDe(nav) - a0); const s = nav.querySelector('[aria-current="true"]'); if (s) s.focus({ preventScroll: true }); }
@@ -256,6 +259,7 @@ const MOV = (function () {
         if (folha) { nomear(folha, 'mov-gaveta'); return; }
         nomearFixas();
         if (dia) { const c = doDia(); if (aVista(c)) nomear(c, 'mov-a0'); nomear(um('.view:not([hidden]) .novdias'), 'mov-comando'); return; }
+        if (ar) { nomearPano(false, false, true); nomear(miolo(tela()), 'mov-vista-a'); return; }   /* a folha inteira vai com o dedo */
         nomearPano(false);
         const v = tela(), m = miolo(v); topoVelho = topoDe(m); nomear(m, 'mov-vista-a');
         /* a gravura que segue para a outra tela: a do item tocado ou a do topo */
@@ -267,6 +271,7 @@ const MOV = (function () {
       novo() {
         nomearFixas();
         if (dia) { const c = doDia(); if (aVista(c)) nomear(c, 'mov-b0'); nomear(um('.view:not([hidden]) .novdias'), 'mov-comando'); return; }
+        if (ar) { nomearPano(true, false, true); nomear(miolo(tela()), 'mov-vista-b'); return; }
         if (comFolha) topos['mov-faixa'] = topos['mov-pano'] = null;
         nomearPano(true);
         const v = tela(), m = miolo(v); topoNovo = topoDe(m); nomear(m, 'mov-vista-b');
@@ -277,6 +282,12 @@ const MOV = (function () {
       },
       mover() {
         if (dia) { sai('mov-a0', lado(-10 * modo.d)); entra('mov-b0', lado(18 * modo.d)); return; }
+        if (ar) {   /* as duas folhas lado a lado: uma acaba de sair enquanto a outra chega, do ponto em que o dedo largou */
+          const resto = innerWidth - Math.abs(ar.dx), t = { duration: 170 + 150 * resto / innerWidth };
+          peca('old', 'mov-vista-a', [{ opacity: 1, transform: 'none' }, { opacity: 1, transform: lado(-ar.d * resto) }], t);
+          peca('new', 'mov-vista-b', [{ opacity: 1, transform: lado(ar.d * resto) }, { opacity: 1, transform: 'none' }], t);
+          return;
+        }
         moverLetra(); entra('mov-quadro', 'none');
         if (!fig) sai('mov-gravura', 'none');
         const f = modo.tipo === 'fundo', l = modo.tipo === 'lado';
@@ -413,5 +424,5 @@ const MOV = (function () {
     parte({ ctrl: '.mnav', d: c.value < c.defaultValue ? -1 : 1 }, () => { repondo = true; try { c.dispatchEvent(new Event('change', { bubbles: true })); } finally { repondo = false; } });
   }, true);
 
-  return { tela: irPara };
+  return { tela: irPara, lugar, arrastar: o => { arrastado = o; setTimeout(() => { if (arrastado === o) arrastado = null; }, 700); } };
 })();
