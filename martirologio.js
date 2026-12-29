@@ -2,7 +2,7 @@
    Textos gerados em data/martirologio/ (um arquivo por mês e movel.json, das festas móveis): não editar à mão.
    Fonte: Divinum Officium, licença MIT (aviso em data/martirologio/LICENCA-DivinumOfficium.txt, o mesmo de data/missal). */
 const Martirologio = (() => {
-  const NOTA = 'Martirológio Romano, texto anterior a 1962. Tradução do projeto Divinum Officium (licença MIT).';
+  const NOTA = 'Martirológio Romano, texto anterior a 1962. Tradução do projeto Divinum Officium (licença MIT). O texto conta fatos e tradições antigas; nada nele se deve atribuir ao povo judeu. Retirados dois elogios: um do dia 24 de março, de culto suprimido pela Igreja em 1965, e o da imagem de Beirute, de 9 de novembro.';
   const FECHO = 'E noutros lugares, muitos outros santos Mártires e Confessores, e santas Virgens. ℟. Graças a Deus.';
   const PRIMEIROS = 6;
   const guardado = {};

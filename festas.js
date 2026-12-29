@@ -109,7 +109,7 @@
     ['', 'A Missa é o mesmo sacrifício da Cruz: Jesus Cristo, que se ofereceu no Calvário, oferece-se no altar pelas mãos do sacerdote, sem derramar sangue, e nos aplica os frutos da sua Paixão.', '655-656'],
     ['Ao começar.', 'Una a sua intenção à do sacerdote. Ofereça a Missa pelos quatro fins: honrar a Deus, agradecer-lhe, satisfazer pelos pecados e sufragar as almas do purgatório, e pedir as graças de que precisa.', '659, 667'],
     ['Durante.', 'Acompanhe o sacerdote em cada oração e ação. Pense na Paixão e deteste os pecados que a causaram. Reze também pelos outros: o tempo da Missa é o mais oportuno para rogar pelos vivos e pelos mortos.', '667, 670'],
-    ['Na Comunhão.', 'Comungue, se estiver em estado de graça e em jejum; se não, faça a comunhão espiritual.', '628, 667-668'],
+    ['Na Comunhão.', 'Comungue, se estiver em estado de graça e com o jejum eucarístico (ver a aba Jejum); se não, faça a comunhão espiritual.', '628, 667-668'],
     ['Ao terminar.', 'Agradeça a Deus ter assistido a tão grande sacrifício e peça perdão das distrações.', '671']
   ];
   w.missaComFrutoHTML = function () {

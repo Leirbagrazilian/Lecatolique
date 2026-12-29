@@ -42,5 +42,7 @@ ok('todos os blocos com texto, fonte', ['antes', 'depois'].every(l => c[l].every
 const D = m.Devocionario, mes = n => D.mesLinks(m.D(2027, n, 10));
 ok('maio e outubro: visita a Nossa Senhora; novembro: De profundis; o resto nada', [5, 10].every(n => mes(n).includes('#devocoes/visita/maria')) && mes(11).includes('#oracoes/deprofundis') && [1, 2, 3, 4, 6, 7, 8, 9, 12].every(n => mes(n) === ''));
 ok('só a penitência da visita ganha a ligação', m.PENITENCIAS.filter(p => D.penitencia(p)).length === 1);
+ok('a Nossa Senhora não se diz "adoro-vos"', !/adoro-vos/i.test(JSON.stringify([v.suplica, v.dias.map(d => d.maria)])));
+ok('fora os dois elogios contra os judeus (24/3 e 9/11)', !/Simeão, menino/.test(ler('data/martirologio/03.json')) && !/crucificada pelos Judeus/.test(ler('data/martirologio/11.json')));
 if (falhas) { console.error(falhas + ' falha(s)'); process.exit(1); }
 console.log('devocoes ok');

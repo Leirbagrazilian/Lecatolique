@@ -21,7 +21,7 @@ const h = ler('tools/entender/homilias.json'), indice = {};
 /* decisões do revisor, sobre o que vem nas notas da fonte (as outras notas são só para quem edita) */
 const SEM_BLOCO = ['T:Pasc4-0'];                                                  /* a lição não se entende sozinha */
 const AUTOR = { 'T:Pent01-0': 'atribuído a São Gregório Nazianzeno' };
-const COM_NOTA = ['T:Epi2-0'];                                                    /* aviso que vai junto do texto */
+const COM_NOTA = ['T:Epi2-0', 'S:06-29'];                                                    /* aviso que vai junto do texto */
 const homilias = h.homilias.filter(x => !SEM_BLOCO.includes(x.chave)).map(x => {
   conferir(x.chave);
   const autor = AUTOR[x.chave] || x.autor;

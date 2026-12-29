@@ -352,7 +352,7 @@ function entenderHTML(m, c) {
   if (typeof detHTML !== 'function') return '';   /* testes em node */
   const vr = x => `<span class="vr">${x}</span>`;
   return `<div class="ent-caixa">${detHTML('ent-missa', 'Para entender esta Missa', `
-    ${c.defuntos && m.f === 'S' && /^11-02/.test(m.k) ? '<p>Neste dia cada sacerdote pode celebrar três Missas (Bento XV, 1915), em favor das almas do purgatório.</p>' : ''}
+    ${c.defuntos && m.f === 'S' && /^11-02/.test(m.k) ? '<p>Neste dia cada sacerdote pode celebrar três Missas (Bento XV, 1915).</p>' : ''}
     <div id="entTexto" data-chaves="${esc(entChaves(m).join(' '))}"></div>
     <h3 class="par-h">Quem fala e o que cada parte é</h3>
     <ul class="ent-leg">
