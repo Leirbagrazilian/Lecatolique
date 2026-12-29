@@ -101,7 +101,7 @@ eq('Finados 2026: 3/11 é féria comum', L(2026, 11, 3).transladada, false);
   sim('Terceiro Agnus diz "miserére nobis" (sem "dona nobis pacem")', !/dona nobis pacem/.test(lat.txt) && (lat.txt.match(/Agnus Dei, qui tollis peccáta mundi: miserére nobis/g) || []).length === 3);
   sim('Termina com Benedicámus Dómino, não com Ite, Missa est', /Benedicámus Dómino/.test(lat.txt) && !/Ite, Missa est/.test(lat.txt));
   sim('Communicantes próprio ("diem sacratíssimum celebrántes, quo Dóminus noster Jesus Christus pro nobis est tráditus")', /Communicántes et diem sacratíssimum celebrántes, quo Dóminus noster Jesus Christus pro nobis est tráditus/.test(lat.txt));
-  sim('Com a linha de São José (rubricas de 1960)', /et beati Ioseph, eiusdem Virginis Sponsi/.test(lat.txt));
+  sim('Com a linha de São José (rubricas de 1960)', /et beáti Ioseph, eiúsdem Vírginis Sponsi/.test(lat.txt));
   sim('Hanc igitur próprio ("ob diem, in qua Dóminus noster Jesus Christus trádidit")', /ob diem, in qua Dóminus noster Jesus Christus trádidit discípulis suis Córporis et Sánguinis sui mystéria celebránda/.test(lat.txt));
   sim('Qui prídie próprio ("hoc est hódie")', /Qui prídie, quam pro nostra omniúmque salúte paterétur, hoc est hódie/.test(lat.txt));
   sim('Não repete o Hanc igitur nem o Qui prídie comuns', (lat.txt.match(/Hanc ígitur oblatiónem/g) || []).length === 1 && (lat.txt.match(/Qui prídie/g) || []).length === 1 && !/Qui prídie quam paterétur/.test(lat.txt));

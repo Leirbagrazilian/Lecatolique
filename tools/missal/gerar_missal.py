@@ -98,6 +98,8 @@ def classe_de(rank):
 # Erros de digitação e pontuação do Divinum Officium, corrigidos em todo o latim com a grafia do próprio DO em outro lugar
 # (provas em docs/guia/missal.md, 3.5); avisos e variantes impressas que não se rezam ("(commemoratióne)") saem do texto.
 CORRECOES_TEXTO = [
+    # São Carlos, 4/11: aqui e não na tabela, porque o nome é achado antes dela
+    ('Carólo', 'Cárolo'),
     # São Gabriel, 24/3, cai sempre na Quaresma: é sempre comemoração
     ('festum (commemoratiónem) ejus', 'commemoratiónem ejus'),
     ('suávis estDóminus', 'suávis est Dóminus'),
@@ -139,7 +141,8 @@ def converter(texto):
     texto = re.sub(r'^1\. Tim 4:8-16\.$', '1 Tim 4:8-16', re.sub(r'^!1\. Tim 4:8-16\.$', '!1 Tim 4:8-16', texto, flags=re.M), flags=re.M)
     texto = html.unescape(re.sub(r'~\s*\n\s*', ' ', texto))  # "~": continua na próxima; &#509; -> ǽ
     for ln in texto.split('\n'):
-        ln = ln.rstrip()
+        # Vidi aquam: o DO deixa um "_" (separador de parágrafo) no fim da própria antífona, depois de uma tabulação
+        ln = re.sub(r'\s*\t_$', '', ln.rstrip())
         if not ln.strip():
             continue
         s = ln.strip()
@@ -575,6 +578,9 @@ def gerar(raiz_do):
                  'Qui tecum eiusdem', 'Qui cum Patre', 'Gloria', 'Deo gratias', 'Dominus vobiscum',
                  'Asperges me', 'Vidi aquam', 'Ultima Evangelium', 'Benedicamus Domino', 'Pater noster'):
         ordo['or:' + nome] = converter(oracoes[nome])
+    embrulho = {k: {'p': {'-': v}} for k, v in ordo.items()}
+    corrigir_tabela('la-ordo', embrulho)
+    ordo = {k: v['p']['-'] for k, v in embrulho.items()}
     gravar('la-ordo.json', ordo)
 
     corrigir_tabela('la-tempora', tempora)

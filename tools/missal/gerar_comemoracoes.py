@@ -14,11 +14,12 @@ Os santos principais de cada dia já estão em la-sancti.json; as férias e os d
 import json
 import os
 import sys
+import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from compilar_traducao import TRADUZIVEIS, carregar_latim, compilar, linhas_latinas  # noqa: E402
 from divinum import Contexto, Divinum  # noqa: E402
-from gerar_missal import SAIDA, commune_de, converter  # noqa: E402
+from gerar_missal import SAIDA, commune_de, converter, corrigir_tabela  # noqa: E402
 from nomes import ler_nomes, nome_pt, por_nome  # noqa: E402
 import glob  # noqa: E402
 
@@ -41,6 +42,11 @@ def corrigir(linhas, chave):
     return linhas
 
 
+def chave_mem(texto):
+    """A tradução é achada sem olhar os acentos: a tabela de correções acentua o latim do Próprio, e aqui o texto ainda vem cru do DO."""
+    return ''.join(c for c in unicodedata.normalize('NFD', texto) if not unicodedata.combining(c))
+
+
 def memoria():
     latim = carregar_latim()
     saida, erros = compilar(latim)
@@ -58,7 +64,7 @@ def memoria():
                 la, _, pt = ln.rstrip('\n').partition('\t')
                 if pt:
                     mem.setdefault(la, pt.strip())
-    return mem
+    return {chave_mem(k): v for k, v in reversed(list(mem.items()))}
 
 
 def main(raiz):
@@ -82,14 +88,15 @@ def main(raiz):
         pt[chave] = {}
         for p, linhas in partes.items():
             txt = [ln[2:] for ln in linhas if ln[0] in TRADUZIVEIS]
-            falta += [t for t in txt if t not in mem and t not in falta]
-            pt[chave][p] = [mem.get(t, '') for t in txt]
+            falta += [t for t in txt if chave_mem(t) not in mem and t not in falta]
+            pt[chave][p] = [mem.get(chave_mem(t), '') for t in txt]
         # o nome do santo no lugar do "N.", nas duas línguas (nomes.py), depois de achada a tradução do Comum
         nm = por_nome(d, chave, secoes[chave], partes) if chave in secoes else {}
         if nm:
             trocas[chave] = nm
         for p in nm:
             pt[chave][p] = [nome_pt(t, chave, nomes) if ' N.' in t else t for t in pt[chave][p]]
+    corrigir_tabela('comemoracoes', {k: {'p': v} for k, v in la.items()})
     with open(os.path.join(SAIDA, 'traducao', 'comemoracoes-nomes.tsv'), encoding='utf-8') as f:
         nome = dict(ln.rstrip('\n').split('\t') for ln in f if ln.strip())
     falta += ['nome: ' + k for k in la if k not in nome]

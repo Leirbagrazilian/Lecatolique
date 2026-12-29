@@ -134,7 +134,7 @@ if (process.env.DO_REPO) {
   const g = v(10, 3).html('Graduale'), ptT = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../../data/missal/pt-tempora.json'), 'utf8'));
   eq('20º domingo depois de Pentecostes: o versículo do Gradual em linha própria', [/ V\. Aperis/.test(g), /Aperis tu manum/.test(g), /^Abris a vossa mão/.test(ptT['Pent20-0'].Graduale[1])], [false, true, true]);
   eq('22/9: o pai do menino fala a Jesus por "tu"', /eu te trouxe meu filho/.test(ptT['093-3'].Evangelium[1]), true);
-  const maus = /invénia es|exprobréverint|æstimála|defriménta|multas arguméntis|niitti|sin per illos|Inter dígitum|quóies|substántia\?|dimittibus|verus est Angus|capift|pæsídia|cpmpet|tecérunt|damántes/, achados = [];
+  const maus = /invénia es|exprobréverint|æstimála|defriménta|multas arguméntis|niitti|sin per illos|Inter dígitum|quóies|substántia\?|dimittibus|verus est Angus|capift|pæsídia|cpmpet|tecérunt|damántes|pópulo recreáti|vos fletus|in dic mala|de ducet|fiébant et|Antequant|later ibus|\t_/, achados = [];
   for (const f of ['T', 'S']) for (const [k, x] of Object.entries(dados[f])) for (const [p, ls] of Object.entries({ ...x.p, ...x.pP })) for (const l of ls) if (maus.test(l)) achados.push(k + ' ' + p);
   eq('Latim sem os erros de digitação da tabela correcoes.tsv', achados, []);
 }

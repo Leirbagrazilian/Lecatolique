@@ -44,7 +44,7 @@ for (const y of [2027, 2028]) {
   sim(`${y}: em português não sobra latim`, !/lang="la"/.test(l + t) && !/Orémus|celebrans|Antiphona|Dómin/.test(l + t));
 }
 const lat = m.dia(D(2027, 3, 25), 'la', 'completa'), sem = m.dia(D(2027, 3, 25), 'pt', 'completa', false);
-sim('Em latim: texto e rubricas latinas', /Mandátum novum/.test(lat) && /Pange língua/.test(lat) && /lotionem pedum/.test(lat) && !/Um mandamento novo/.test(lat));
+sim('Em latim: texto e rubricas latinas', /Mandátum novum/.test(lat) && /Pange lingua/.test(lat) && /lotionem pedum/.test(lat) && !/Um mandamento novo/.test(lat));
 sim('Sem rubricas: fica só o texto, com o título da desnudação', !/credência|turíbulos/.test(sem) && /Um mandamento novo/.test(sem) && /Desnudação dos altares/.test(sem));
 for (const [dt, nome] of [[D(2027, 3, 24), 'quarta-feira Santa'], [D(2027, 3, 26), 'Sexta-feira Santa'], [D(2027, 5, 27), 'Corpus Christi']])
   sim(`${nome}: sem Lava-pés nem trasladação`, !/m-lavapes|m-trasladacao/.test(m.dia(dt, 'pt', 'completa')));

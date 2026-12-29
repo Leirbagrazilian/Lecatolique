@@ -1186,3 +1186,895 @@ la-tempora	Quad1-5	Graduale		servum tuum. Deus meus	servum tuum, Deus meus	missa
 la-tempora	Quad2-2	Introitus		vultum tuum. vultum tuum	vultum tuum, vultum tuum	missa/Latin/Tempora/Pasc6-0.txt
 la-sancti	02-27	Evangelium		Ne adúlteris	Ne adúlteres	Mc 10,19
 la-sancti	02-27	Evangelium		Ne furóris	Ne furéris	Mc 10,19
+# Partes curtas (Introitos, Orações, Graduais...), Ordo, comemorações e rubricas
+la-tempora	093-3	GradualeL1	hábitat et humilia réspicit in	humilia	humília	horas/Latin/Sancti/aliquibus locis/04-16-BenedictusJLabre.txt
+la-tempora	093-6	OratioL2	quǽsumus Dómine fámiliam tuam ut	fámiliam	famíliam	horas/Latin/Commune/C6a.txt
+la-tempora	093-6	Secreta	Deus ut oculis tuæ majestátis	oculis	óculis	missa/Latin/Sancti/01-05.txt
+la-tempora	Adv2-0	Graduale	Ex Sion species decóris ejus	species	spécies	horas/Latin/TemporaOP/Adv3-6.txt
+la-tempora	Adv2-0	GradualeF	Ex Sion species decóris ejus	species	spécies	horas/Latin/TemporaOP/Adv3-6.txt
+la-tempora	Adv2-0	Secreta	ubi nulla suppétunt suffrágia meritórum	suppétunt	súppetunt	Pr 24,12
+la-tempora	Adv2-1	Graduale	Ex Sion species decóris ejus	species	spécies	horas/Latin/TemporaOP/Adv3-6.txt
+la-tempora	Adv2-1	Secreta	ubi nulla suppétunt suffrágia meritórum	suppétunt	súppetunt	Pr 24,12
+la-tempora	Adv2-2	Graduale	Ex Sion species decóris ejus	species	spécies	horas/Latin/TemporaOP/Adv3-6.txt
+la-tempora	Adv2-2	Secreta	ubi nulla suppétunt suffrágia meritórum	suppétunt	súppetunt	Pr 24,12
+la-tempora	Adv2-3	Graduale	Ex Sion species decóris ejus	species	spécies	horas/Latin/TemporaOP/Adv3-6.txt
+la-tempora	Adv2-3	Secreta	ubi nulla suppétunt suffrágia meritórum	suppétunt	súppetunt	Pr 24,12
+la-tempora	Adv2-4	Graduale	Ex Sion species decóris ejus	species	spécies	horas/Latin/TemporaOP/Adv3-6.txt
+la-tempora	Adv2-4	Secreta	ubi nulla suppétunt suffrágia meritórum	suppétunt	súppetunt	Pr 24,12
+la-tempora	Adv2-5	Graduale	Ex Sion species decóris ejus	species	spécies	horas/Latin/TemporaOP/Adv3-6.txt
+la-tempora	Adv2-5	Secreta	ubi nulla suppétunt suffrágia meritórum	suppétunt	súppetunt	Pr 24,12
+la-tempora	Adv2-6	Graduale	Ex Sion species decóris ejus	species	spécies	horas/Latin/TemporaOP/Adv3-6.txt
+la-tempora	Adv2-6	Secreta	ubi nulla suppétunt suffrágia meritórum	suppétunt	súppetunt	Pr 24,12
+la-tempora	Adv3-0	Graduale	Excita Dómine potentiam tuam et	potentiam	poténtiam	horas/Latin/TemporaCist/Adv1-0.txt
+la-tempora	Adv3-0	Offertorium	Jacob remisísti iniquitatem plebis tuæ	iniquitatem	iniquitátem	Ps 84,3
+la-tempora	Adv3-1	Graduale	Excita Dómine potentiam tuam et	potentiam	poténtiam	horas/Latin/TemporaCist/Adv1-0.txt
+la-tempora	Adv3-1	Offertorium	Jacob remisísti iniquitatem plebis tuæ	iniquitatem	iniquitátem	Ps 84,3
+la-tempora	Adv3-2	Graduale	Excita Dómine potentiam tuam et	potentiam	poténtiam	horas/Latin/TemporaCist/Adv1-0.txt
+la-tempora	Adv3-2	Offertorium	Jacob remisísti iniquitatem plebis tuæ	iniquitatem	iniquitátem	Ps 84,3
+la-tempora	Adv3-3	GradualeL1	Tóllite portas principes vestras et	principes	príncipes	horas/Latin/Commune/C10a.txt
+la-tempora	Adv3-3	Offertorium	et jam nolite timére ecce	nolite	nolíte	Lc 2,10
+la-tempora	Adv3-3	Postcommunio	tui Dómine munere satiáti súpplices	munere	múnere	missa/Latin/Sancti/06-18t.txt
+la-tempora	Adv3-3	Secreta	et ad sempiterna promíssa perdúcant	sempiterna	sempitérna	missa/Latin/Tempora/093-5.txt
+la-tempora	Adv3-4	Graduale	Excita Dómine potentiam tuam et	potentiam	poténtiam	horas/Latin/TemporaCist/Adv1-0.txt
+la-tempora	Adv3-4	Offertorium	Jacob remisísti iniquitatem plebis tuæ	iniquitatem	iniquitátem	Ps 84,3
+la-tempora	Adv3-5	Introitus	Beati immaculáti in	Beati	Beáti	Ps 118,1
+la-tempora	Adv3-5	Secreta	Munéribus nostris quaesumus Dómine precibúsque	quaesumus	quǽsumus	horas/Latin/Commune/C2a.txt
+la-tempora	Adv3-5	Secreta	suscéptis et caeléstibus nos munda	caeléstibus	cæléstibus	missa/Latin/Sancti/08-09cc.txt
+la-tempora	Adv3-6	GradualeL1	Dei et opera mánuum ejus	opera	ópera	Ps 18,2
+la-tempora	Adv3-6	OratioL3	Prǽsta quǽsumus omnípotens	Prǽsta	Præsta	horas/Latin/SanctiCist/08-11C.txt
+la-tempora	Adv4-0	Offertorium	Ave María gratia plena Dóminus	gratia	grátia	horas/Latin/SanctiCist/03-25.txt
+la-tempora	Adv4-1	Offertorium	Ave María gratia plena Dóminus	gratia	grátia	horas/Latin/SanctiCist/03-25.txt
+la-tempora	Adv4-2	Offertorium	Ave María gratia plena Dóminus	gratia	grátia	horas/Latin/SanctiCist/03-25.txt
+la-tempora	Adv4-3	Offertorium	Ave María gratia plena Dóminus	gratia	grátia	horas/Latin/SanctiCist/03-25.txt
+la-tempora	Adv4-4	Offertorium	Ave María gratia plena Dóminus	gratia	grátia	horas/Latin/SanctiCist/03-25.txt
+la-tempora	Adv4-5	Offertorium	Ave María gratia plena Dóminus	gratia	grátia	horas/Latin/SanctiCist/03-25.txt
+la-tempora	Epi1-0	Secreta	Placatiónis hostiam offérimus tibi	hostiam	hóstiam	missa/Latin/Sancti/07-20.txt
+la-tempora	Epi2-0	Communio	Dicit Dóminus Implete hýdrias aqua	Implete	Impléte	Jo 2,7
+la-tempora	Epi2-0	Postcommunio	tuæ virtútis operatio ut divínis	operatio	operátio	missa/Latin/Tempora/Pent15-0.txt
+la-tempora	Epi2-0	Secreta	Oblata Dómine múnera	Oblata	Obláta	missa/Latin/Sancti/12-25m3.txt
+la-tempora	Epi3-0	Offertorium	Dómini fecit virtutem déxtera Dómini	virtutem	virtútem	Ps 117,16
+la-tempora	Epi3-0	Oratio	sempitérne Deus infirmitatem nostram propítius	infirmitatem	infirmitátem	horas/Latin/Tempora/Epi3-0.txt
+la-tempora	Epi4-0	Offertorium	Dómini fecit virtutem déxtera Dómini	virtutem	virtútem	Ps 117,16
+la-tempora	Epi4-0	Postcommunio	a delectatiónibus terrenis expédiant et	terrenis	terrénis	horas/Latin/SanctiCist/02-27C.txt
+la-tempora	Epi5-0	Offertorium	Dómini fecit virtutem déxtera Dómini	virtutem	virtútem	Ps 117,16
+la-tempora	Epi6-0	Offertorium	Dómini fecit virtutem déxtera Dómini	virtutem	virtútem	Ps 117,16
+la-tempora	Epi6-0	Postcommunio	veráciter vívimus appétimus	appétimus	appetámus	missa/Latin/Sancti/05-26.txt
+la-tempora	Nat02	Graduale	fines terræ salutare Dei nostri	salutare	salutáre	Is 52,10
+la-tempora	Nat02	Graduale	Notum fecit Dominus salutare suum	Dominus	Dóminus	Ps 97,2
+la-tempora	Nat02	Graduale	fecit Dóminus salutare suum ante	salutare	salutáre	Ps 97,2
+la-tempora	Nat02	Graduale	géntium revelávit justitiam suam	justitiam	justítiam	missa/Latin/Tempora/Pasc4-0.txt
+la-tempora	Nat02	Oratio	fecúnda humáno generi præmia præstitísti	generi	géneri	horas/Latin/Psalterium/Mariaant.txt
+la-tempora	Nat02	Oratio	humáno géneri præmia præstitísti tríbue	præmia	prǽmia	horas/Latin/Psalterium/Mariaant.txt
+la-tempora	Nat03	Graduale	fines terræ salutare Dei nostri	salutare	salutáre	Is 52,10
+la-tempora	Nat03	Graduale	Notum fecit Dominus salutare suum	Dominus	Dóminus	Ps 97,2
+la-tempora	Nat03	Graduale	fecit Dóminus salutare suum ante	salutare	salutáre	Ps 97,2
+la-tempora	Nat03	Graduale	géntium revelávit justitiam suam	justitiam	justítiam	missa/Latin/Tempora/Pasc4-0.txt
+la-tempora	Nat03	Oratio	fecúnda humáno generi præmia præstitísti	generi	géneri	horas/Latin/Psalterium/Mariaant.txt
+la-tempora	Nat03	Oratio	humáno géneri præmia præstitísti tríbue	præmia	prǽmia	horas/Latin/Psalterium/Mariaant.txt
+la-tempora	Nat04	Graduale	fines terræ salutare Dei nostri	salutare	salutáre	Is 52,10
+la-tempora	Nat04	Graduale	Notum fecit Dominus salutare suum	Dominus	Dóminus	Ps 97,2
+la-tempora	Nat04	Graduale	fecit Dóminus salutare suum ante	salutare	salutáre	Ps 97,2
+la-tempora	Nat04	Graduale	géntium revelávit justitiam suam	justitiam	justítiam	missa/Latin/Tempora/Pasc4-0.txt
+la-tempora	Nat04	Oratio	fecúnda humáno generi præmia præstitísti	generi	géneri	horas/Latin/Psalterium/Mariaant.txt
+la-tempora	Nat04	Oratio	humáno géneri præmia præstitísti tríbue	præmia	prǽmia	horas/Latin/Psalterium/Mariaant.txt
+la-tempora	Nat05	Graduale	fines terræ salutare Dei nostri	salutare	salutáre	Is 52,10
+la-tempora	Nat05	Graduale	Notum fecit Dominus salutare suum	Dominus	Dóminus	Ps 97,2
+la-tempora	Nat05	Graduale	fecit Dóminus salutare suum ante	salutare	salutáre	Ps 97,2
+la-tempora	Nat05	Graduale	géntium revelávit justitiam suam	justitiam	justítiam	missa/Latin/Tempora/Pasc4-0.txt
+la-tempora	Nat05	Oratio	fecúnda humáno generi præmia præstitísti	generi	géneri	horas/Latin/Psalterium/Mariaant.txt
+la-tempora	Nat05	Oratio	humáno géneri præmia præstitísti tríbue	præmia	prǽmia	horas/Latin/Psalterium/Mariaant.txt
+la-tempora	Nat1-0	Introitus	médium iter háberet omnípotens Sermo	háberet	habéret	Sap 18,14
+la-tempora	Nat1-0	Postcommunio	mystérii et vitia nostra purgéntur	vitia	vítia	missa/Latin/Sancti/01-05.txt
+la-tempora	Nat1-0	Secreta	piæ devotiónis obtineat et efféctum	obtineat	obtíneat	missa/Latin/Sancti/01-05.txt
+la-tempora	Nat2-0	Postcommunio	ætérnæ prædestinatiónis titulo gaudeámus nómina	titulo	título	horas/Latin/Martyrologium/12-10.txt
+la-tempora	Nat2-0	Tractus	tuum Jesu ideo adolescéntulæ dilexérunt	ideo	ídeo	Ct 1,2
+la-tempora	Nat29	Graduale	fines terræ salutare Dei nostri	salutare	salutáre	Is 52,10
+la-tempora	Nat29	Graduale	Notum fecit Dominus salutare suum	Dominus	Dóminus	Ps 97,2
+la-tempora	Nat29	Graduale	fecit Dóminus salutare suum ante	salutare	salutáre	Ps 97,2
+la-tempora	Nat29	Graduale	géntium revelávit justitiam suam Allelúja	justitiam	justítiam	missa/Latin/Tempora/Pasc4-0.txt
+la-tempora	Nat30	Graduale	fines terræ salutare Dei nostri	salutare	salutáre	Is 52,10
+la-tempora	Nat30	Graduale	Notum fecit Dominus salutare suum	Dominus	Dóminus	Ps 97,2
+la-tempora	Nat30	Graduale	fecit Dóminus salutare suum ante	salutare	salutáre	Ps 97,2
+la-tempora	Nat30	Graduale	géntium revelávit justitiam suam Allelúja	justitiam	justítiam	missa/Latin/Tempora/Pasc4-0.txt
+la-tempora	Nat31	Graduale	fines terræ salutare Dei nostri	salutare	salutáre	Is 52,10
+la-tempora	Nat31	Graduale	Notum fecit Dominus salutare suum	Dominus	Dóminus	Ps 97,2
+la-tempora	Nat31	Graduale	fecit Dóminus salutare suum ante	salutare	salutáre	Ps 97,2
+la-tempora	Nat31	Graduale	géntium revelávit justitiam suam Allelúja	justitiam	justítiam	missa/Latin/Tempora/Pasc4-0.txt
+la-tempora	Pasc0-0	Communio	Christus allelúja itaque epulémur in	itaque	ítaque	horas/Latin/Tempora/Pent01-4.txt
+la-tempora	Pasc0-0	Postcommunio	fácias pietáte concordes	concordes	concórdes	horas/Latin/TemporaOP/Pasc0-0.txt
+la-tempora	Pasc0-0	Sequentia	Agnus rédemit oves Christus	rédemit	redémit	Dt 7,8
+la-tempora	Pasc0-1	Oratio	perféctam libertátem consequi mereátur et	consequi	cónsequi	horas/Latin/Tempora/Pasc0-1.txt
+la-tempora	Pasc0-1	Sequentia	Agnus rédemit oves Christus	rédemit	redémit	Dt 7,8
+la-tempora	Pasc0-2	Graduale	Surrexit Dóminus de	Surrexit	Surréxit	horas/Latin/Psalterium/Psalmi/Psalmi matutinum.txt
+la-tempora	Pasc0-2	Sequentia	Agnus rédemit oves Christus	rédemit	redémit	Dt 7,8
+la-tempora	Pasc0-3	Sequentia	Agnus rédemit oves Christus	rédemit	redémit	Dt 7,8
+la-tempora	Pasc0-4	Sequentia	Agnus rédemit oves Christus	rédemit	redémit	Dt 7,8
+la-tempora	Pasc0-5	Sequentia	Agnus rédemit oves Christus	rédemit	redémit	Dt 7,8
+la-tempora	Pasc0-6	Sequentia	Agnus rédemit oves Christus	rédemit	redémit	Dt 7,8
+la-tempora	Pasc5-0	Graduale	nobis quos rédemit sánguine suo	rédemit	redémit	horas/Latin/TemporaOP/Pasc0-1.txt
+la-tempora	Pasc5-3	Graduale	nobis quos rédemit sánguine suo	rédemit	redémit	horas/Latin/TemporaOP/Pasc0-1.txt
+la-tempora	Pasc5-3	Oratio	te gubernánte eadem faciámus	eadem	éadem	missa/Latin/Tempora/Pasc5-0t.txt
+la-tempora	Pasc6-6	Graduale	in sǽculum misericordia ejus	misericordia	misericórdia	2 Par 7,3
+la-tempora	Pasc6-6	Oratio	Deus ut claritatis tuæ super	claritatis	claritátis	horas/Latin/TemporaOP/Pasc6-6.txt
+la-tempora	Pasc7-1	Graduale	Veni Sancte Spiritus reple tuorum	Spiritus	Spíritus	horas/Latin/TemporaOP/Pasc7-0.txt
+la-tempora	Pasc7-1	Graduale	Spíritus reple tuorum corda fidélium	tuorum	tuórum	horas/Latin/TemporaOP/Pasc7-0.txt
+la-tempora	Pasc7-2	Offertorium	Portas cœli aperuit Dóminus et	aperuit	apéruit	missa/Latin/Tempora/Pasc0-3t.txt
+la-tempora	Pasc7-3	GradualeL1		Alleluia	Allelúia	Tb 13,22
+la-tempora	Pasc7-4	Secreta	quǽsumus Dómine oblata sanctífica et	oblata	obláta	missa/Latin/Ordo/Suffragium.txt
+la-tempora	Pasc7-6	Introitus	Benedic anima mea	Benedic	Bénedic	Ps 102,1
+la-tempora	Pasc7-6	Introitus	Bénedic anima mea Dómino	anima	ánima	Ps 102,1
+la-tempora	Pent01-1	Introitus	in finem usquequo avértis fáciem	usquequo	úsquequo	Ps 12,1
+la-tempora	Pent01-1	Offertorium	Inténde voci orationis meæ Rex	orationis	oratiónis	Ps 5,3
+la-tempora	Pent01-1	Secreta	Hostias nostras quǽsumus	Hostias	Hóstias	missa/Latin/Tempora/Pent01-0r.txt
+la-tempora	Pent01-1	Secreta	et ad perpetuum nobis tríbue	perpetuum	perpétuum	horas/Latin/Commune/C6-1.txt
+la-tempora	Pent01-2	Introitus	in finem usquequo avértis fáciem	usquequo	úsquequo	Ps 12,1
+la-tempora	Pent01-2	Offertorium	Inténde voci orationis meæ Rex	orationis	oratiónis	Ps 5,3
+la-tempora	Pent01-2	Secreta	Hostias nostras quǽsumus	Hostias	Hóstias	missa/Latin/Tempora/Pent01-0r.txt
+la-tempora	Pent01-2	Secreta	et ad perpetuum nobis tríbue	perpetuum	perpétuum	horas/Latin/Commune/C6-1.txt
+la-tempora	Pent01-3	Introitus	in finem usquequo avértis fáciem	usquequo	úsquequo	Ps 12,1
+la-tempora	Pent01-3	Offertorium	Inténde voci orationis meæ Rex	orationis	oratiónis	Ps 5,3
+la-tempora	Pent01-3	Secreta	Hostias nostras quǽsumus	Hostias	Hóstias	missa/Latin/Tempora/Pent01-0r.txt
+la-tempora	Pent01-3	Secreta	et ad perpetuum nobis tríbue	perpetuum	perpétuum	horas/Latin/Commune/C6-1.txt
+la-tempora	Pent01-4	Communio	donec véniat itaque quicúmque manducáverit	itaque	ítaque	Gn 11,31
+la-tempora	Pent01-4	Communio	vel bíberit calicem Dómini indígne	calicem	cálicem	1 Co 11,27
+la-tempora	Pent01-4	Graduale	in eo Alleluia	Alleluia	Allelúia	horas/Latin/Sancti/05-01r.txt
+la-tempora	Pent01-4	Offertorium	Deo et ideo sancti erunt	ideo	ídeo	Lev 21,6
+la-tempora	Pent01-4	Postcommunio	quam pretiósi Corporis et Sanguinis	Corporis	Córporis	missa/Latin/Tempora/Pent02-0.txt
+la-tempora	Pent01-4	Postcommunio	Córporis et Sanguinis tui temporalis	Sanguinis	Sánguinis	missa/Latin/Tempora/Pent02-0.txt
+la-tempora	Pent01-4	Postcommunio	Sánguinis tui temporalis percéptio præfigúrat	temporalis	temporális	missa/Latin/Tempora/Pent02-0.txt
+la-tempora	Pent01-4	Sequentia	enim sollémnis agitur	agitur	ágitur	Ex 5,16
+la-tempora	Pent01-4	Sequentia	animósa fírmat fides	fírmat	firmat	Si 3,11
+la-tempora	Pent01-5	Introitus	in finem usquequo avértis fáciem	usquequo	úsquequo	Ps 12,1
+la-tempora	Pent01-5	Offertorium	Inténde voci orationis meæ Rex	orationis	oratiónis	Ps 5,3
+la-tempora	Pent01-5	Secreta	Hostias nostras quǽsumus	Hostias	Hóstias	missa/Latin/Tempora/Pent01-0r.txt
+la-tempora	Pent01-5	Secreta	et ad perpetuum nobis tríbue	perpetuum	perpétuum	horas/Latin/Commune/C6-1.txt
+la-tempora	Pent01-6	Introitus	in finem usquequo avértis fáciem	usquequo	úsquequo	Ps 12,1
+la-tempora	Pent01-6	Offertorium	Inténde voci orationis meæ Rex	orationis	oratiónis	Ps 5,3
+la-tempora	Pent01-6	Secreta	Hostias nostras quǽsumus	Hostias	Hóstias	missa/Latin/Tempora/Pent01-0r.txt
+la-tempora	Pent01-6	Secreta	et ad perpetuum nobis tríbue	perpetuum	perpétuum	horas/Latin/Commune/C6-1.txt
+la-tempora	Pent02-0	Graduale	Dómine libera ánimam meam	libera	líbera	Ps 119,2
+la-tempora	Pent02-5	Graduale	Díriget mansúetos in judício	mansúetos	mansuétos	Ps 24,9
+la-tempora	Pent02-5	Introitus	in fame Alleluia alleluia	Alleluia	Allelúia	missa/Latin/Tempora/Pent02-5.txt
+la-tempora	Pent02-5	Introitus	fame Allelúia alleluia	alleluia	allelúia	missa/Latin/Tempora/Pent02-5.txt
+la-tempora	Pent04-0	Introitus	mea quem timebo Dóminus defensor	timebo	timébo	Ps 26,1
+la-tempora	Pent04-0	Introitus	timébo Dóminus defensor vitæ meæ	defensor	defénsor	horas/Latin/Psalterium/Psalmi/Psalmi matutinum.txt
+la-tempora	Pent06-0	Introitus	Dóminus fortitudo plebis suæ	fortitudo	fortitúdo	Ps 27,8
+la-tempora	Pent06-0	Introitus	Dómine et benedic hereditáti tuæ	benedic	bénedic	Ps 27,9
+la-tempora	Pent07-0	Secreta	differéntiam hostiárum unius sacrifícii perfectione	unius	uníus	Gn 11,1
+la-tempora	Pent07-0	Secreta	uníus sacrifícii perfectione sanxísti accipe	perfectione	perfectióne	horas/Latin/SanctiCist/01-17.txt
+la-tempora	Pent07-0	Secreta	perfectióne sanxísti accipe sacrifícium a	accipe	áccipe	2 Ma 1,26
+la-tempora	Pent09-0	Graduale	tuum in universa terra	universa	univérsa	Ps 8,2
+la-tempora	Pent09-0	Introitus	Ecce Deus adjuvat me et	adjuvat	ádjuvat	Ps 53,6
+la-tempora	Pent09-0	Introitus	virtúte tua libera me	libera	líbera	missa/Latin/Tempora/Quad5-1.txt
+la-tempora	Pent10-0	Secreta	tribuísti ut eadem remédia fíeri	eadem	éadem	horas/Latin/SanctiM/01-15cc.txt
+la-tempora	Pent11-0	Communio	Hónora Dóminum de	Hónora	Honóra	Pr 3,9
+la-tempora	Pent11-0	Communio	et de prímitiis frugum tuárum	prímitiis	primítiis	Pr 3,9
+la-tempora	Pent11-0	Secreta	nostræ fragilitátis subsidium	subsidium	subsídium	horas/Latin/SanctiCist/05-08.txt
+la-tempora	Pent12-0	Offertorium	Precátus est Moyses in conspéctu	Moyses	Móyses	missa/Latin/Tempora/Quad2-4.txt
+la-tempora	Pent12-0	Postcommunio	tríbuat et múnimen	múnimen	munímen	1 Ma 10,23
+la-tempora	Pent13-0	Oratio	ut mereámur asséqui quod promíttis	asséqui	ássequi	horas/Latin/Tempora/Pent13-0.txt
+la-tempora	Pent13-0	Secreta	et postuláta concedas	concedas	concédas	Dt 2,28
+la-tempora	Pent14-0	Graduale	Bonum est confidére in Dómino	confidére	confídere	Ps 117,8
+la-tempora	Pent14-0	Graduale	Dómino quam confidére in hómine	confidére	confídere	Ps 117,8
+la-tempora	Pent15-0	Secreta	nos Dómine sacramenta custodiant et	sacramenta	sacraménta	missa/Latin/Sancti/09-15cc.txt
+la-tempora	Pent15-0	Secreta	Dómine sacraménta custodiant et contra	custodiant	custódiant	horas/Latin/Psalterium/Common/Prayers.txt
+la-tempora	Pent17-0	Introitus	et rectum judicium tuum fac	judicium	judícium	missa/Latin/Tempora/Pent17-0.txt
+la-tempora	Pent17-0	Secreta	prætéritis nos delictis éxuant et	delictis	delíctis	Ps 67,22
+la-tempora	Pent19-0	Graduale	Elevatio mánuum meárum	Elevatio	Elevátio	Ps 140,2
+la-tempora	Pent19-0	Introitus	Attendite pópule meus	Attendite	Atténdite	Ps 77,1
+la-tempora	Pent21-0	Introitus	ámbitu continéntur Dominus universórum tu	Dominus	Dóminus	Gn 2,4
+la-tempora	Pent21-0	Secreta	Suscipe Dómine propítius	Suscipe	Súscipe	horas/Latin/Commune/C9.txt
+la-tempora	Pent24-0	Postcommunio	vitiósum est ipsorum medicatiónis dono	ipsorum	ipsórum	Ex 29,46
+la-tempora	Pent24-0	Secreta	ut a terrenis cupiditátibus liberáti	terrenis	terrénis	horas/Latin/SanctiCist/02-27C.txt
+la-tempora	PentEpi3-0	Oratio	sempitérne Deus infirmitatem nostram propítius	infirmitatem	infirmitátem	horas/Latin/Tempora/Epi3-0.txt
+la-tempora	PentEpi4-0	Postcommunio	a delectatiónibus terrenis expédiant et	terrenis	terrénis	horas/Latin/SanctiCist/02-27C.txt
+la-tempora	PentEpi6-0	Postcommunio	veráciter vívimus appétimus	appétimus	appetámus	missa/Latin/Sancti/05-26.txt
+la-tempora	Quad1-0	Secreta	carnálium a noxiis quoque voluptátibus	noxiis	nóxiis	horas/Latin/Tempora/Quad2-3.txt
+la-tempora	Quad2-0	Introitus	Reminíscere miseratiónum tuarum Dómine et	tuarum	tuárum	missa/Latin/Tempora/Quad1-3.txt
+la-tempora	Quad2-2	Super populum	semper benedictióne lætámur	lætámur	lætémur	horas/Latin/Tempora/Quad2-2.txt
+la-tempora	Quad2-5	Introitus	Exáudi Dómine justitiam meam inténde	justitiam	justítiam	Ps 16,1
+la-tempora	Quad3-0	Graduale	períbunt a facie tua	facie	fácie	Ps 9,4
+la-tempora	Quad3-1	Introitus	sperábo non timebo quid fáciat	timebo	timébo	Ps 55,5
+la-tempora	Quad3-4	Offertorium	iram inimicórum meorum exténdes manum	meorum	meórum	missa/Latin/Tempora/Pent19-0.txt
+la-tempora	Quad3-4	Secreta	In tuorum Dómine pretiósa	tuorum	tuórum	Is 26,8
+la-tempora	Quad3-5	Introitus	qui me oderunt et confundántur	oderunt	odérunt	Pr 8,36
+la-tempora	Quad3-5	Postcommunio	mundet a crimine et ad	crimine	crímine	missa/Latin/Tempora/Quad4-2.txt
+la-tempora	Quad3-6	Communio	te condemnávit mulier Nemo Dómine	mulier	múlier	horas/Latin/Tempora/Quad4-0.txt
+la-tempora	Quad4-3	Oratio	conféssio indulgéntiam valeat percípere delictórum	valeat	váleat	horas/Latin/Tempora/Quad4-3.txt
+la-tempora	Quad4-5	Postcommunio	et a propriis reátibus indesinénter	propriis	própriis	missa/Latin/Tempora/Pent22-0.txt
+la-tempora	Quad4-5	Secreta	te nobis jugiter fáciant esse	jugiter	júgiter	horas/Latin/Psalterium/Benedictions.txt
+la-tempora	Quad5-2	Introitus	mea quem timebo	timebo	timébo	Ps 26,1
+la-tempora	Quad5-4	Postcommunio	et de munere temporáli fiat	munere	múnere	missa/Latin/Ordo/OrdoN.txt
+la-tempora	Quad5-5	Postcommunio	sacrifícii Dómine perpetua nos tuítio	perpetua	perpétua	horas/Latin/Psalterium/Special/Major Special.txt
+la-tempora	Quad6-0	Postcommunio	mystérii et vitia nostra purgéntur	vitia	vítia	missa/Latin/Sancti/01-05.txt
+la-tempora	Quad6-0	Prelude	Per Christum Dominum nostrum	Dominum	Dóminum	horas/Latin/Psalterium/Common/Prayers.txt
+la-tempora	Quad6-0	Prelude	dicéntes Hosánna filio David benedíctus	filio	fílio	Mt 21,9
+la-tempora	Quad6-0	Prelude	sub pédibus nóstris	nóstris	nostris	Ps 46,4
+la-tempora	Quad6-0	Prelude	Elegit nobis hereditátem	Elegit	Elégit	Ps 46,5
+la-tempora	Quad6-0	Prelude	terræ veheménter elevati sunt	elevati	eleváti	Ps 46,10
+la-tempora	Quad6-0	Prelude	ore gentes prædicant et in	prædicant	prǽdicant	horas/Latin/TemporaOP/Quad6-0.txt
+la-tempora	Quad6-0	Prelude	te laudat cælicus omnis Et	cælicus	cǽlicus	horas/Latin/SanctiOP/08-04.txt
+la-tempora	Quad6-0	Prelude		Oremus	Orémus	Rm 8,26
+la-tempora	Quad6-3	Introitus	autem crucis ideo Dóminus Jesus	ideo	ídeo	horas/Latin/Tempora/Brasilia/Pent03-4-EucharisticiCordisDNJC.txt
+la-tempora	Quad6-3	OratioL1	Crucis patíbulum subire voluísti ut	subire	subíre	horas/Latin/Psalterium/Special/Major Special.txt
+la-tempora	Quad6-3	OratioL1	nobis expélleres potestatem concéde nobis	potestatem	potestátem	horas/Latin/Psalterium/Special/Major Special.txt
+la-tempora	Quad6-4	Communio	et Magíster Exemplum dedi vobis	Exemplum	Exémplum	missa/Latin/Tempora/Quad6-4.txt
+la-tempora	Quad6-4	Maundi	hoc exémplum réliquit eis	réliquit	relíquit	Gn 39,15
+la-tempora	Quad6-4	Post Missam	Pange língua gloriósi	língua	lingua	horas/Latin/Psalterium/Special/Matutinum Special.txt
+la-tempora	Quad6-4	Post Missam	Novo cedat ritui	ritui	rítui	missa/Latin/Tempora/Quad6-4.txt
+la-tempora	Quad6-4	Post Missam	Præstet fides supplémentum	supplémentum	suppleméntum	horas/Latin/Tempora/Pent01-4.txt
+la-tempora	Quad6-4	Post Missam	lingua mea adhæsit fáucibus meis	adhæsit	adhǽsit	Ps 21,16
+la-tempora	Quad6-5	Prelude	eius et láudis eius plena	láudis	laudis	missa/Latin/Tempora/Quad6-5.txt
+la-tempora	Quad6-5	Prelude	Dominus sit in córdibus	Dominus	Dóminus	missa/Latin/Tempora/Quad6-0r.txt
+la-tempora	Quad6-5	Prelude	noster adapériat áures præcordiórum ipsórum	áures	aures	missa/Latin/Tempora/Quad6-5.txt
+la-tempora	Quad6-5	Prelude	prole fœcúndas áuge fidem et	áuge	auge	missa/Latin/Tempora/Quad6-5.txt
+la-tempora	Quad6-5	Prelude	ánimas diabólica fráude decéptas ut	fráude	fraude	missa/Latin/Tempora/Quad6-5.txt
+la-tempora	Quad6-5	Prelude	sanctæ ad láudem et glóriam	láudem	laudem	missa/Latin/Tempora/Quad6-5.txt
+la-tempora	Quad6-5	Prelude	Fráude Factor cóndolens	Fráude	Fraude	horas/Latin/Psalterium/Special/Matutinum Special.txt
+la-tempora	Quad6-5	Prelude	Láudet univérsitas	Láudet	Laudet	horas/Latin/Psalterium/Special/Matutinum Special.txt
+la-tempora	Quad6-5	Prelude	es in coelis sanctificetur nomen	coelis	cœlis	missa/Latin/Tempora/Quad6-6r.txt
+la-tempora	Quad6-5	Prelude	in cœlis sanctificetur nomen tuum	sanctificetur	sanctificétur	missa/Latin/Tempora/Quad6-6r.txt
+la-tempora	Quad6-5	Prelude	nomen tuum Adveniat regnum tuum	Adveniat	Advéniat	horas/Latin/Psalterium/Common/Prayers.txt
+la-tempora	Quad6-5	Prelude	tuum Fiat voluntas tua sicut	voluntas	volúntas	Mt 6,10
+la-tempora	Quad6-5	Prelude	sicut in coelo et in	coelo	cœlo	missa/Latin/Tempora/Quad6-6r.txt
+la-tempora	Quad6-5	Prelude	Panem nostrum cotidianum da nobis	cotidianum	cotidiánum	horas/Latin/Psalterium/Common/Prayers.txt
+la-tempora	Quad6-5	Prelude	da nobis hodie et dimitte	hodie	hódie	horas/Latin/Psalterium/Common/Prayers.txt
+la-tempora	Quad6-5	Prelude	hódie et dimitte nobis debita	dimitte	dimítte	horas/Latin/Psalterium/Common/Prayers.txt
+la-tempora	Quad6-5	Prelude	dimítte nobis debita nostra sicut	debita	débita	Mt 6,12
+la-tempora	Quad6-5	Prelude	nos dimíttimus debitoribus nostris Et	debitoribus	debitóribus	missa/Latin/Ordo/Prayers.txt
+la-tempora	Quad6-5	Prelude	ne nos inducas in tentationem	inducas	indúcas	Mt 6,13
+la-tempora	Quad6-5	Prelude	indúcas in tentationem sed libera	tentationem	tentatiónem	Mt 6,13
+la-tempora	Quad6-5	Prelude	tentatiónem sed libera nos a	libera	líbera	Mt 6,13
+la-tempora	Quad6-6	Prelude		magnam. quam	magnam quam	Ex 14,31
+la-tempora	Quad6-6	Prelude	ergo scripsit Moses verba legis	Moses	Móyses	Deut 31,24
+la-tempora	Quad6-6	Prelude	Omnes sancte Patriárchæ et	sancte	sancti	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	absístat Nihil hoc loci hábeat	hoc	hic	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	Christi mortem ei sepultúram eum	ei	et	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	esse peccáto vivéntis áutem Deo	vivéntis	vivéntes	Rom 6,11
+la-tempora	Quad6-6	Prelude	sed in hoc potíssimum nocte	hoc	hac	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	potíssimum nocte gloriósis prædicáre cum	gloriósis	gloriósius	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	Dominatiónibus cumque ómnia mílita cœléstis	ómnia	omni	missa/Latin/Ordo/Prefationes.txt
+la-tempora	Quad6-6	Prelude	cumque omni mílita cœléstis exércitus	mílita	milítia	missa/Latin/Ordo/Prefationes.txt
+la-tempora	Quad6-6	Prelude	Ipsi gloria et imperium	gloria	glória	1 Pe 5,11
+la-tempora	Quad6-6	Prelude	glória et imperium incidit tertium	imperium	impérium	1 Pe 5,11
+la-tempora	Quad6-6	Prelude	per universa æternitátis sǽcula	universa	univérsa	horas/Latin/Sancti/06-29.txt
+la-tempora	Quad6-6	Prelude	sanctificatiónis mystério aliquid fúerit deportátum	aliquid	áliquid	Dt 1,17
+la-tempora	Quad6-6	Prelude	Angélica turba coelórum exsúltent divína	coelórum	cœlórum	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	Levitárum númerum dignatus est aggregáre	dignatus	dignátus	horas/Latin/SanctiCist/08-11C.txt
+la-tempora	Quad6-6	Prelude	perfíciat Per Dominum nostrum Jesum	Dominum	Dóminum	Rm 5,1
+la-tempora	Quad6-6	Prelude	Deus Per omnia sǽcula sæculórum	omnia	ómnia	horas/Latin/Psalterium/Common/Prayers.txt
+la-tempora	Quad6-6	Prelude	iustum est invísibilem Deum Patrem	invísibilem	invisíbilem	horas/Latin/Sancti/05-08.txt
+la-tempora	Quad6-6	Prelude	eius unigénitum Dominum nostrum Iesum	Dominum	Dóminum	Ac 20,21
+la-tempora	Quad6-6	Prelude	sánguine postes fidelium consecrántur Hæc	fidelium	fidélium	1 Ma 3,13
+la-tempora	Quad6-6	Prelude	ut servum redimeres Fílium tradidísti	redimeres	redímeres	horas/Latin/Psalterium/Special/Matutinum Special.txt
+la-tempora	Quad6-6	Prelude	mea in deliciis meis Huius	deliciis	delíciis	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	et conserváre digneris Réspice étiam	digneris	dignéris	horas/Latin/Psalterium/Special/Preces.txt
+la-tempora	Quad6-6	Prelude	cum omni populo tuo Per	populo	pópulo	Num 21,33
+la-tempora	Quad6-6	Prelude	circúmdedit et circumfodit et plantávit	circumfodit	circumfódit	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	nostra diréctio excíta in omnem	excíta	éxcita	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	Pater de cǽlis Deus R	cǽlis	cælis	horas/Latin/Psalterium/Special/Preces.txt
+la-tempora	Quad6-6	Prelude	tibi fons baptismátis párturit spíritum	baptismátis	baptísmatis	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	æquum et salutare nos tibi	salutare	salutáre	missa/Latin/Ordo/Prefationes.txt
+la-tempora	Quad6-6	Prelude	semper et ubique gratias agere	ubique	ubíque	missa/Latin/Ordo/OrdoN.txt
+la-tempora	Quad6-6	Prelude	et ubíque gratias agere Domine	gratias	grátias	missa/Latin/Ordo/OrdoN.txt
+la-tempora	Quad6-6	Prelude	ubíque grátias agere Domine sancte	agere	ágere	missa/Latin/Ordo/OrdoN.txt
+la-tempora	Quad6-6	Prelude	grátias ágere Domine sancte Pater	Domine	Dómine	missa/Latin/Ordo/OrdoN.txt
+la-tempora	Quad6-6	Prelude	sancte Pater omnipotens æterne Deus	omnipotens	omnípotens	missa/Latin/Ordo/Post.txt
+la-tempora	Quad6-6	Prelude	Pater omnípotens æterne Deus qui	æterne	ætérne	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	Deus qui invisibili potentia sacramentorum	invisibili	invisíbili	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	qui invisíbili potentia sacramentorum tuorum	potentia	poténtia	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	invisíbili poténtia sacramentorum tuorum mirabiliter	sacramentorum	sacramentórum	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	poténtia sacramentórum tuorum mirabiliter operaris	tuorum	tuórum	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	sacramentórum tuórum mirabiliter operaris effectum	mirabiliter	mirabíliter	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	tuórum mirabíliter operaris effectum et	operaris	operáris	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	mirabíliter operáris effectum et licet	effectum	efféctum	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	nos tantis mysteriis exsequendis simus	mysteriis	mystériis	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	tantis mystériis exsequendis simus indigni	exsequendis	exsequéndis	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	exsequéndis simus indigni tu tamen	indigni	indígni	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	tu tamen gratiæ tuæ dona	gratiæ	grátiæ	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	dona non deserens etiam ad	deserens	déserens	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	non déserens etiam ad nostras	etiam	étiam	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	aures tuæ pietatis inclinas Deus	pietatis	pietátis	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	tuæ pietátis inclinas Deus cuius	inclinas	inclínas	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	Deus cuius Spiritus super aquas	Spiritus	Spíritus	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	ipsa mundi primordia ferebatur ut	primordia	primórdia	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	mundi primórdia ferebatur ut iam	ferebatur	ferebátur	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	iam tunc virtutem sanctificationis aquarum	virtutem	virtútem	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	tunc virtútem sanctificationis aquarum natura	sanctificationis	sanctificatiónis	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	virtútem sanctificatiónis aquarum natura conciperet	aquarum	aquárum	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	sanctificatiónis aquárum natura conciperet Deus	natura	natúra	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	aquárum natúra conciperet Deus qui	conciperet	concíperet	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	Deus qui nocentis mundi crimina	nocentis	nocéntis	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	nocéntis mundi crimina per aquas	crimina	crímina	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	per aquas abluens regenerationis speciem	abluens	ábluens	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	aquas ábluens regenerationis speciem in	regenerationis	regeneratiónis	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	ábluens regeneratiónis speciem in ipsa	speciem	spéciem	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	in ipsa diluvii effusione signasti	diluvii	dilúvii	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	ipsa dilúvii effusione signasti ut	effusione	effusióne	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	dilúvii effusióne signasti ut unius	signasti	signásti	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	signásti ut unius eiusdemque elementi	unius	uníus	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	ut uníus eiusdemque elementi mysterio	eiusdemque	eiusdémque	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	uníus eiusdémque elementi mysterio et	elementi	eleménti	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	eiusdémque eleménti mysterio et finis	mysterio	mystério	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	finis esset vitiis et origo	vitiis	vítiis	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	vítiis et origo virtutibus Respice	origo	orígo	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	et orígo virtutibus Respice Domine	virtutibus	virtútibus	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	orígo virtútibus Respice Domine in	Respice	Réspice	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	virtútibus Réspice Domine in faciem	Domine	Dómine	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	Dómine in faciem Ecclesiæ tuæ	faciem	fáciem	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	in fáciem Ecclesiæ tuæ et	Ecclesiæ	Ecclésiæ	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	tuæ et multiplica in ea	multiplica	multíplica	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	in ea regenerationes tuas qui	regenerationes	regeneratiónes	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	tuas qui gratiæ tuæ affluentis	gratiæ	grátiæ	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	grátiæ tuæ affluentis impetu lætificas	affluentis	affluéntis	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	tuæ affluéntis impetu lætificas civitatem	impetu	ímpetu	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	affluéntis ímpetu lætificas civitatem tuam	lætificas	lætíficas	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	ímpetu lætíficas civitatem tuam fontemque	civitatem	civitátem	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	civitátem tuam fontemque baptismatis aperis	fontemque	fontémque	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	tuam fontémque baptismatis aperis toto	baptismatis	baptísmatis	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	fontémque baptísmatis aperis toto orbe	aperis	áperis	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	toto orbe terrarum gentibus innovandis	terrarum	terrárum	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	orbe terrárum gentibus innovandis ut	gentibus	géntibus	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	terrárum géntibus innovandis ut tuæ	innovandis	innovándis	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	ut tuæ maiestatis imperio sumat	maiestatis	maiestátis	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	tuæ maiestátis imperio sumat Unigeniti	imperio	império	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	império sumat Unigeniti tui gratiam	Unigeniti	Unigéniti	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	Unigéniti tui gratiam de Spiritu	gratiam	grátiam	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	grátiam de Spiritu Sancto	Spiritu	Spíritu	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	nequítia diabólicæ fráudis absístat Nihil	fráudis	fraudis	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	in Cana Galilææ signo admirábili	Galilææ	Galilǽæ	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	resurrectiónem lætabúnda gáudet	gáudet	gaudet	Si 19,5
+la-tempora	Quad6-6	Prelude	peccáto vivéntes áutem Deo in	áutem	autem	Rm 6,11
+la-tempora	Quad6-6	Prelude	Nunc áutem una simul	áutem	autem	Jos 9,25
+la-tempora	Quad6-6	Prelude	esto R Exaudi nos Dómine	Exaudi	Exáudi	horas/Latin/Psalterium/Special/Preces.txt
+la-tempora	Quad6-6	Prelude	mundi R Exaudi nos Dómine	Exaudi	Exáudi	horas/Latin/Psalterium/Special/Preces.txt
+la-tempora	Quad6-6	Prelude	in cujus honore cremáberis Amen	honore	honóre	missa/Latin/Ordo/Ordo.txt
+la-tempora	Quad6-6	Prelude	Glória in excelsis Deo Et	excelsis	excélsis	horas/Latin/TemporaCist/Nat1-0.txt
+la-tempora	Quad6-6	Prelude	Deus Rex coeléstis Deus Pater	coeléstis	cœléstis	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	sacratíssimam noctem gloria domínicæ Resurrectiónis	gloria	glória	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	Lectio Epistolæ beati Pauli	Epistolæ	Epístolæ	horas/Latin/Sancti/aliquibus locis/04-16-BenedictusJLabre.txt
+la-tempora	Quad6-6	Prelude	Lectio Epístolæ beati Pauli apostoli	beati	beáti	horas/Latin/Sancti/aliquibus locis/04-16-BenedictusJLabre.txt
+la-tempora	Quad6-6	Prelude	beáti Pauli apostoli ad Colossenses	apostoli	apóstoli	missa/Latin/Sancti/05-01r.txt
+la-tempora	Quad6-6	Prelude	apóstoli ad Colossenses	Colossenses	Colossénses	horas/Latin/Sancti/10-DU.txt
+la-tempora	Quad6-6	Prelude	Laudáte Dominum omnes gentes	Dominum	Dóminum	horas/Latin/TemporaOP/093-3.txt
+la-tempora	Quad6-6	Prelude	meum ac labia mea omnípotens	labia	lábia	missa/Latin/Ordo/OrdoN.txt
+la-tempora	Quad6-6	Prelude	Deus qui labia Isaíæ Prophétæ	labia	lábia	missa/Latin/Ordo/Ordo.txt
+la-tempora	Quad6-6	Prelude	Jube domne benedicere	benedicere	benedícere	horas/Latin/Psalterium/Common/Prayers.txt
+la-tempora	Quad6-6	Prelude	totíus mundi salute cum odóre	salute	salúte	missa/Latin/Ordo/Ordo.txt
+la-tempora	Quad6-6	Prelude	Pleni sunt coeli et terra	coeli	cœli	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	famulórum famularúmque tuarum N et	tuarum	tuárum	missa/Latin/Ordo/OrdoN.txt
+la-tempora	Quad6-6	Prelude	eiúsdem Vírginis Spónsi et beatórum	Spónsi	Sponsi	missa/Latin/Ordo/OrdoN.txt
+la-tempora	Quad6-6	Prelude	omni benedictióne coelésti et grátia	coelésti	cœlésti	missa/Latin/Tempora/Quad6-6.txt
+la-tempora	Quad6-6	Prelude	Per omnia sǽcula sæculórum	omnia	ómnia	horas/Latin/Psalterium/Common/Prayers.txt
+la-tempora	Quad6-6	Prelude	et divína institutione formati audemus	institutione	institutióne	missa/Latin/Ordo/OrdoN.txt
+la-tempora	Quad6-6	Prelude	divína institutióne formati audemus dicere	formati	formáti	missa/Latin/Ordo/OrdoN.txt
+la-tempora	Quad6-6	Prelude	institutióne formáti audemus dicere	audemus	audémus	missa/Latin/Ordo/OrdoN.txt
+la-tempora	Quad6-6	Prelude	formáti audémus dicere	dicere	dícere	missa/Latin/Ordo/OrdoN.txt
+la-tempora	Quad6-6	Prelude	in cælis Sanctificetur nomen tuum	Sanctificetur	Sanctificétur	horas/Latin/Psalterium/Common/Prayers.txt
+la-tempora	Quad6-6	Prelude	nomen tuum Adveniat regnum tuum	Adveniat	Advéniat	horas/Latin/Psalterium/Common/Prayers.txt
+la-tempora	Quad6-6	Prelude	tuum Fiat voluntas tua sicut	voluntas	volúntas	Mt 6,10
+la-tempora	Quad6-6	Prelude	sicut in coelo et in	coelo	cœlo	missa/Latin/Tempora/Quad6-6r.txt
+la-tempora	Quad6-6	Prelude	Panem nostrum quotidianum da nobis	quotidianum	quotidiánum	missa/Latin/Ordo/Post.txt
+la-tempora	Quad6-6	Prelude	da nobis hodie Et dimitte	hodie	hódie	missa/Latin/Ordo/Post.txt
+la-tempora	Quad6-6	Prelude	hódie Et dimitte nobis debita	dimitte	dimítte	horas/Latin/Psalterium/Common/Prayers.txt
+la-tempora	Quad6-6	Prelude	dimítte nobis debita nostra sicut	debita	débita	Mt 6,12
+la-tempora	Quad6-6	Prelude	et nos dimittimus debitoribus nostris	dimittimus	dimíttimus	missa/Latin/Ordo/Prayers.txt
+la-tempora	Quad6-6	Prelude	nos dimíttimus debitoribus nostris Et	debitoribus	debitóribus	missa/Latin/Ordo/Prayers.txt
+la-tempora	Quad6-6	Prelude	ne nos inducas in tentationem	inducas	indúcas	Mt 6,13
+la-tempora	Quad6-6	Prelude	indúcas in tentationem	tentationem	tentatiónem	Mt 6,13
+la-tempora	Quad6-6	Prelude	Sed libera nos a	libera	líbera	Mt 6,13
+la-tempora	Quad6-6	Prelude	Pax Domini sit semper	Domini	Dómini	missa/Latin/Ordo/OrdoN.txt
+la-tempora	Quad6-6	Prelude	sit semper vobiscum	vobiscum	vobíscum	missa/Latin/Ordo/OrdoN.txt
+la-tempora	Quad6-6	Prelude	Et cum spiritu tuo	spiritu	spíritu	horas/Latin/Commune/C8.txt
+la-tempora	Quadp1-0	Postcommunio	firméntur ut eadem et percipiéndo	eadem	éadem	missa/Latin/Tempora/Quadp3-6.txt
+la-tempora	Quadp1-1	Postcommunio	firméntur ut eadem et percipiéndo	eadem	éadem	missa/Latin/Tempora/Quadp3-6.txt
+la-tempora	Quadp1-2	Postcommunio	firméntur ut eadem et percipiéndo	eadem	éadem	missa/Latin/Tempora/Quadp3-6.txt
+la-tempora	Quadp1-3	Postcommunio	firméntur ut eadem et percipiéndo	eadem	éadem	missa/Latin/Tempora/Quadp3-6.txt
+la-tempora	Quadp1-4	Postcommunio	firméntur ut eadem et percipiéndo	eadem	éadem	missa/Latin/Tempora/Quadp3-6.txt
+la-tempora	Quadp1-5	Postcommunio	firméntur ut eadem et percipiéndo	eadem	éadem	missa/Latin/Tempora/Quadp3-6.txt
+la-tempora	Quadp1-6	Postcommunio	firméntur ut eadem et percipiéndo	eadem	éadem	missa/Latin/Tempora/Quadp3-6.txt
+la-tempora	Quadp2-0	Introitus	tribulatiónem nostram adhæsit in terra	adhæsit	adhǽsit	Gn 34,8
+la-tempora	Quadp2-1	Introitus	tribulatiónem nostram adhæsit in terra	adhæsit	adhǽsit	Gn 34,8
+la-tempora	Quadp2-2	Introitus	tribulatiónem nostram adhæsit in terra	adhæsit	adhǽsit	Gn 34,8
+la-tempora	Quadp2-3	Introitus	tribulatiónem nostram adhæsit in terra	adhæsit	adhǽsit	Gn 34,8
+la-tempora	Quadp2-4	Introitus	tribulatiónem nostram adhæsit in terra	adhæsit	adhǽsit	Gn 34,8
+la-tempora	Quadp2-5	Introitus	tribulatiónem nostram adhæsit in terra	adhæsit	adhǽsit	Gn 34,8
+la-tempora	Quadp2-6	Introitus	tribulatiónem nostram adhæsit in terra	adhæsit	adhǽsit	Gn 34,8
+la-tempora	Quadp3-0	Postcommunio	ut qui coeléstia aliménta percépimus	coeléstia	cœléstia	horas/Latin/Commune/C5-1.txt
+la-tempora	Quadp3-0	Postcommunio	contra ómnia adversa muniámur	adversa	advérsa	horas/Latin/Commune/C5-1.txt
+la-tempora	Quadp3-1	Postcommunio	ut qui coeléstia aliménta percépimus	coeléstia	cœléstia	horas/Latin/Commune/C5-1.txt
+la-tempora	Quadp3-1	Postcommunio	contra ómnia adversa muniámur	adversa	advérsa	horas/Latin/Commune/C5-1.txt
+la-tempora	Quadp3-2	Postcommunio	ut qui coeléstia aliménta percépimus	coeléstia	cœléstia	horas/Latin/Commune/C5-1.txt
+la-tempora	Quadp3-2	Postcommunio	contra ómnia adversa muniámur	adversa	advérsa	horas/Latin/Commune/C5-1.txt
+la-tempora	Quadp3-3	Graduale	Misit de coelo et liberávit	coelo	cœlo	horas/Latin/TemporaCist/Epi1-1.txt
+la-tempora	Quadp3-3	Graduale	memíneris iniquitátum nostrarum antiquarum cito	nostrarum	nostrárum	Ps 78,8
+la-tempora	Quadp3-3	Graduale	iniquitátum nostrárum antiquarum cito antícipent	antiquarum	antiquárum	Ps 78,8
+la-tempora	Quadp3-3	Graduale	tui Dómine libera nos et	libera	líbera	Ps 78,9
+la-tempora	Quadp3-3	Prelude	tuum de coelis qui bene	coelis	cœlis	horas/Latin/Commune/Votiva/V6.txt
+la-tempora	Quadp3-3	Prelude	sanctum tuum humilíter implorántibus ac	humilíter	humíliter	Ps 130,2
+la-tempora	Quadp3-3	Prelude	véniam et præmia pæniténtibus repromíssa	præmia	prǽmia	horas/Latin/SanctiOP/09-06OP.txt
+la-tempora	Quadp3-3	Prelude	imitémur hábitu quaténus véniæ prosequámur	quaténus	quátenus	horas/Latin/SanctiCist/03-19.txt
+la-tempora	Quadp3-3	Prelude	Immutémur habitu in cínere	habitu	hábitu	horas/Latin/Sancti/05-29.txt
+la-tempora	Quadp3-3	Prelude	peccávimus ne subito præoccupáti die	subito	súbito	horas/Latin/Tempora/Quad1-0.txt
+la-tempora	Quadp3-3	Super populum	sunt refécti coeléstibus semper nutriántur	coeléstibus	cœléstibus	missa/Latin/Tempora/Epi4-0.txt
+la-tempora	Quadp3-4	Super populum	Dómine parce populo tuo ut	populo	pópulo	horas/Latin/Tempora/Quadp3-4.txt
+la-tempora	Quadp3-5	Communio	Servite Dómino in	Servite	Servíte	Ps 2,11
+la-tempora	Quadp3-5	Graduale	memíneris iniquitátum nostrarum antiquarum cito	nostrarum	nostrárum	Ps 78,8
+la-tempora	Quadp3-5	Graduale	iniquitátum nostrárum antiquarum cito antícipent	antiquarum	antiquárum	Ps 78,8
+la-tempora	Quadp3-5	Graduale	tui Dómine libera nos et	libera	líbera	Ps 78,9
+la-tempora	Quadp3-5	Oratio	Dómine benígno favore proséquere ut	favore	favóre	horas/Latin/Tempora/Quadp3-5.txt
+la-tempora	Quadp3-6	Communio	Servite Dómino in	Servite	Servíte	Ps 2,11
+la-sancti	01-00	Postcommunio	ætérnæ prædestinatiónis titulo gaudeámus nómina	titulo	título	horas/Latin/Martyrologium/12-10.txt
+la-sancti	01-00	Tractus	tuum Jesu ideo adolescéntulæ dilexérunt	ideo	ídeo	Ct 1,2
+la-sancti	01-01	Graduale	fines terræ salutare Dei nostri	salutare	salutáre	Is 52,10
+la-sancti	01-01	Graduale	Notum fecit Dominus salutare suum	Dominus	Dóminus	Ps 97,2
+la-sancti	01-01	Graduale	fecit Dóminus salutare suum ante	salutare	salutáre	Ps 97,2
+la-sancti	01-01	Graduale	géntium revelávit justitiam suam	justitiam	justítiam	missa/Latin/Tempora/Pasc4-0.txt
+la-sancti	01-01	Oratio	fecúnda humáno generi præmia præstitísti	generi	géneri	horas/Latin/Psalterium/Mariaant.txt
+la-sancti	01-01	Oratio	humáno géneri præmia præstitísti tríbue	præmia	prǽmia	horas/Latin/Psalterium/Mariaant.txt
+la-sancti	01-06	Postcommunio	sollémni celebrámus officio purificátæ mentis	officio	offício	missa/Latin/Sancti/08-06.txt
+la-sancti	01-06	Secreta	dona propítius intuere quibus non	intuere	intuére	Jdt 6,15
+la-sancti	01-06	Secreta	et myrrha profertur sed quod	profertur	profértur	Qo 8,11
+la-sancti	01-06	Secreta	sed quod eisdem munéribus declarátur	eisdem	eísdem	Gn 26,18
+la-sancti	01-07	Postcommunio	sollémni celebrámus officio purificátæ mentis	officio	offício	missa/Latin/Sancti/08-06.txt
+la-sancti	01-07	Secreta	dona propítius intuere quibus non	intuere	intuére	Jdt 6,15
+la-sancti	01-07	Secreta	et myrrha profertur sed quod	profertur	profértur	Qo 8,11
+la-sancti	01-07	Secreta	sed quod eisdem munéribus declarátur	eisdem	eísdem	Gn 26,18
+la-sancti	01-08	Postcommunio	sollémni celebrámus officio purificátæ mentis	officio	offício	missa/Latin/Sancti/08-06.txt
+la-sancti	01-08	Secreta	dona propítius intuere quibus non	intuere	intuére	Jdt 6,15
+la-sancti	01-08	Secreta	et myrrha profertur sed quod	profertur	profértur	Qo 8,11
+la-sancti	01-08	Secreta	sed quod eisdem munéribus declarátur	eisdem	eísdem	Gn 26,18
+la-sancti	01-09	Postcommunio	sollémni celebrámus officio purificátæ mentis	officio	offício	missa/Latin/Sancti/08-06.txt
+la-sancti	01-09	Secreta	dona propítius intuere quibus non	intuere	intuére	Jdt 6,15
+la-sancti	01-09	Secreta	et myrrha profertur sed quod	profertur	profértur	Qo 8,11
+la-sancti	01-09	Secreta	sed quod eisdem munéribus declarátur	eisdem	eísdem	Gn 26,18
+la-sancti	01-10	Postcommunio	sollémni celebrámus officio purificátæ mentis	officio	offício	missa/Latin/Sancti/08-06.txt
+la-sancti	01-10	Secreta	dona propítius intuere quibus non	intuere	intuére	Jdt 6,15
+la-sancti	01-10	Secreta	et myrrha profertur sed quod	profertur	profértur	Qo 8,11
+la-sancti	01-10	Secreta	sed quod eisdem munéribus declarátur	eisdem	eísdem	Gn 26,18
+la-sancti	01-12	Postcommunio	sollémni celebrámus officio purificátæ mentis	officio	offício	missa/Latin/Sancti/08-06.txt
+la-sancti	01-12	Secreta	dona propítius intuere quibus non	intuere	intuére	Jdt 6,15
+la-sancti	01-12	Secreta	et myrrha profertur sed quod	profertur	profértur	Qo 8,11
+la-sancti	01-12	Secreta	sed quod eisdem munéribus declarátur	eisdem	eísdem	Gn 26,18
+la-sancti	01-13	Postcommunio	ubíque nos præveni ut mystérium	præveni	prǽveni	Ps 16,13
+la-sancti	01-13	Postcommunio	digno percipiámus affectu	affectu	afféctu	Ez 25,6
+la-sancti	01-19	Tractus	ibant et flébant mitténtes sémina	flébant	flebant	Ps 125,6
+la-sancti	01-20	Tractus	ibant et flébant mitténtes sémina	flébant	flebant	Ps 125,6
+la-sancti	01-21	Tractus		de ducet	dedúcet	Ps 44,5
+la-sancti	01-21	Tractus	grátia in labiis tuis proptérea	labiis	lábiis	Ps 44,3
+la-sancti	01-21	Tractus	Christi áccipe coronam quam tibi	coronam	corónam	horas/Latin/Commune/C6-1.txt
+la-sancti	01-21	Tractus	Deus tuus oleo lætítiæ præ	oleo	óleo	Ps 44,8
+la-sancti	01-24	Communio	testis in coelo fidélis Allelúja	coelo	cœlo	horas/Latin/TemporaCist/Nat2-0.txt
+la-sancti	01-25r	Graduale	operátus est ei mihi inter	ei	et	Gal 2,8
+la-sancti	01-25r	Graduale	thronum duodécimum possídere Allelúja	possídere	possidére	horas/Latin/SanctiCist/06-30.txt
+la-sancti	01-25r	GradualeP		ejus. et mirabília	ejus, et mirabília	missa/Latin/Commune/Coronatio.txt
+la-sancti	01-25r	Tractus	operátus est ei mihi inter	ei	et	Gal 2,8
+la-sancti	01-31	Oratio	Confessórem tuum adolescentium patrem et	adolescentium	adolescéntium	horas/Latin/Sancti/01-31.txt
+la-sancti	01-31	Oratio	succénsi ánimas quærere tibíque soli	quærere	quǽrere	horas/Latin/Sancti/01-31.txt
+la-sancti	02-01	GradualeP	Posuísti Domine super caput	Domine	Dómine	horas/Latin/Commune/C2.txt
+la-sancti	02-01	Offertorium	Glória et honore coronásti eum	honore	honóre	He 2,7
+la-sancti	02-01	Tractus	Quoniam prævenísti eum	Quoniam	Quóniam	Ps 20,4
+la-sancti	02-01	Tractus	in benedictiónibus dulcedinis	dulcedinis	dulcédinis	Ps 20,4
+la-sancti	02-01	Tractus	cápite ejus coronam de lápide	coronam	corónam	Ps 20,4
+la-sancti	02-02	Prelude	Orémus Domine sancte Pater	Domine	Dómine	missa/Latin/Ordo/Prayers.txt
+la-sancti	02-02	Prelude	apum hunc liquorem ad perfectionem	liquorem	liquórem	missa/Latin/Sancti/02-02.txt
+la-sancti	02-02	Prelude	liquórem ad perfectionem cérei veníre	perfectionem	perfectiónem	Num 6,21
+la-sancti	02-02	Prelude	mánibus desíderat portare teque cantando	portare	portáre	Gn 40,17
+la-sancti	02-02	Prelude	teque cantando laudare exáudias voces	laudare	laudáre	2 Par 5,13
+la-sancti	02-02	Prelude	accéndere dignéris quaténus eas tibi	quaténus	quátenus	horas/Latin/SanctiCist/03-19.txt
+la-sancti	02-02	Prelude	mereámur Per eundem Christum Dominum	eundem	eúndem	missa/Latin/Ordo/Post.txt
+la-sancti	02-02	Prelude	eúndem Christum Dominum nostrum	Dominum	Dóminum	missa/Latin/Ordo/Post.txt
+la-sancti	02-02	Prelude	salúti utília quaténus post hujus	quaténus	quátenus	horas/Latin/SanctiCist/03-19.txt
+la-sancti	02-02	Prelude	benígnus infúnde quaténus sic adminístrent	quaténus	quátenus	horas/Latin/Tempora/093-5.txt
+la-sancti	02-02	Prelude	Per Christum Dominum nostrum	Dominum	Dóminum	horas/Latin/Psalterium/Common/Prayers.txt
+la-sancti	02-02	Prelude	fáciem ómnium populorum	populorum	populórum	Lc 2,31
+la-sancti	02-02	Prelude	et quæ extrinsécus ánnua tríbuis	extrinsécus	extrínsecus	2 Co 11,28
+la-sancti	02-02	Prelude	venerári intérius asséqui grátiæ tuæ	asséqui	ássequi	horas/Latin/Sancti/01-03.txt
+la-sancti	02-02	Prelude	púerum Jesum parentes ejus ut	parentes	paréntes	Lc 2,27
+la-sancti	02-02	Prelude	secúndum legem Moysi tulérunt Jesum	Moysi	Móysi	horas/Latin/Sancti/02-02.txt
+la-sancti	02-03	Communio	testis in coelo fidélis Allelúja	coelo	cœlo	horas/Latin/TemporaCist/Nat2-0.txt
+la-sancti	02-05	Graduale	Flúminis impetus lætíficat civitátem	impetus	ímpetus	Ps 45,5
+la-sancti	02-05	Introitus	Vírginis et Martyris de cujus	Martyris	Mártyris	horas/Latin/Martyrologium/02-05.txt
+la-sancti	02-05	Tractus	ibant et fiébant mitténtes semina	fiébant	flebant	Ps 125,6
+la-sancti	02-05	Tractus	Flúminis impetus lætíficat civitátem	impetus	ímpetus	Ps 45,5
+la-sancti	02-05	Tractus	flebant mitténtes semina sua	semina	sémina	Ps 125,6
+la-sancti	02-09	Oratio	crédimus matérna eíusdem protectióne salvémur	eíusdem	eiúsdem	horas/Latin/Sancti/02-09.txt
+la-sancti	02-11	Oratio	Conceptiónem dignum Filio tuo habitáculum	Filio	Fílio	horas/Latin/Sancti/02-11.txt
+la-sancti	02-11	Postcommunio	satiásti súblevet dextera Genetrícis tuæ	dextera	déxtera	Ex 15,6
+la-sancti	02-12	Graduale	Córpora ipsorum in pace	ipsorum	ipsórum	Si 44,14
+la-sancti	02-12	Graduale	Sapiéntiam ipsorum narrent pópuli	ipsorum	ipsórum	Si 44,15
+la-sancti	02-12	Oratio	Patres nova Servorum ejus família	Servorum	Servórum	horas/Latin/Sancti/02-12.txt
+la-sancti	02-12	Secreta	Sanctis tuis libera tibi mente	libera	líbera	missa/Latin/Sancti/09-30.txt
+la-sancti	02-12	Tractus	ibant et fiébant mitténtes sémina	fiébant	flebant	Ps 125,6
+la-sancti	02-12	Tractus	Córpora ipsorum in pace	ipsorum	ipsórum	Si 44,14
+la-sancti	02-14	Secreta	et beáti Valentini Mártyris tui	Valentini	Valentíni	horas/Latin/Sancti/02-14.txt
+la-sancti	02-15	Graduale	in lætítia Alleluja	Alleluja	Allelúja	horas/Latin/Sancti/aliquibus locis/11-05-Reliquiae.txt
+la-sancti	02-15	Introitus	Sanctórum narrent populi et laudes	populi	pópuli	horas/Latin/SanctiM/02-14b.txt
+la-sancti	02-18	Communio	testis in coelo fidélis Allelúja	coelo	cœlo	horas/Latin/TemporaCist/Nat2-0.txt
+la-sancti	02-22	GradualeP	Confitéantur Dómino misericórdiæ	Confitéantur	Confiteántur	Ps 106,8
+la-sancti	02-27	Communio	si quis audiérit vocem meam	audiérit	audíerit	Ap 3,20
+la-sancti	02-27	GradualeP	Alleluia alleluia	Alleluia	Allelúia	horas/Latin/TemporaCist/Pasc7-3.txt
+la-sancti	02-27	GradualeP	Allelúia alleluia	alleluia	allelúia	horas/Latin/TemporaCist/Pasc7-3.txt
+la-sancti	02-27	GradualeP	mercédem justi féstinat et in	féstinat	festínat	Si 11,24
+la-sancti	03-08	Oratio	caritátis tuæ vitia nostra curéntur	vitia	vítia	horas/Latin/Sancti/03-08.txt
+la-sancti	03-09	Graduale	grátia in labiis tuis proptérea	labiis	lábiis	Ps 44,3
+la-sancti	03-09	Tractus		de ducet	dedúcet	Ps 44,5
+la-sancti	03-09	Tractus	grátia in labiis tuis proptérea	labiis	lábiis	Ps 44,3
+la-sancti	03-09	Tractus	Christi áccipe coronam quam tibi	coronam	corónam	horas/Latin/Commune/C6-1.txt
+la-sancti	03-09	Tractus	Deus tuus oleo lætítiæ præ	oleo	óleo	Ps 44,8
+la-sancti	03-10	Graduale	ibant et fiébant mitténtes sémina	fiébant	flebant	Ps 125,6
+la-sancti	03-24	Graduale	Benedicite Dómino omnes	Benedicite	Benedícite	Ps 102,21
+la-sancti	03-24	Graduale	virtútes ejus ministri ejus qui	ministri	minístri	Ps 102,21
+la-sancti	03-24	Offertorium	ascéndit fumus aromátum in conspéctu	aromátum	arómatum	missa/Latin/Sancti/05-08.txt
+la-sancti	03-24	Postcommunio	ita ipso adjuvante incarnationis ejúsdem	adjuvante	adjuvánte	horas/Latin/Tempora/Pasc6-5.txt
+la-sancti	03-24	Postcommunio	ipso adjuvánte incarnationis ejúsdem benefícia	incarnationis	incarnatiónis	horas/Latin/Psalterium/Special/Preces.txt
+la-sancti	03-24	Tractus	Benedic ánima mea	Benedic	Bénedic	missa/Latin/Sancti/03-24.txt
+la-sancti	03-27	Graduale	ut arcum æreum bráchia mea	æreum	ǽreum	Ps 17,35
+la-sancti	03-27	Oratio	quorum cólimus imagines virtútes imitémur	imagines	imágines	horas/Latin/Sancti/03-27.txt
+la-sancti	03-27	Tractus	ut arcum æreum bráchia mea	æreum	ǽreum	Ps 17,35
+la-sancti	03-27	Tractus	illos nec poterunt stare cadent	poterunt	póterunt	Ps 17,39
+la-sancti	03-28	Graduale	Timeat eum omne	Timeat	Tímeat	Ps 21,25
+la-sancti	03-28	Postcommunio	et spirituáli pópulo recreáti quǽsumus	pópulo	póculo	missa/Latin/Sancti/05-03.txt
+la-sancti	04-02	Oratio	promíssa humílibus præmia felíciter consequámur	præmia	prǽmia	horas/Latin/Sancti/04-02.txt
+la-sancti	04-14	Communio	justus judex Alleluia	Alleluia	Allelúia	Tb 13,22
+la-sancti	04-14	Graduale	sapiéntium et prudentiam prudéntium reprobábo	prudentiam	prudéntiam	1 Co 1,19
+la-sancti	04-14	Graduale	Alleluja alleluja	Alleluja	Allelúja	horas/Latin/TemporaCist/Pasc7-3.txt
+la-sancti	04-14	Graduale	Allelúja alleluja	alleluja	allelúja	horas/Latin/TemporaCist/Pasc7-3.txt
+la-sancti	04-14	Graduale	vanæ sunt alleluia	alleluia	allelúia	horas/Latin/TemporaCist/Pasc4-0.txt
+la-sancti	04-14	Introitus	non confundébar Alleluia alleluia	Alleluia	Allelúia	missa/Latin/Sancti/02-05.txt
+la-sancti	04-14	Introitus	confundébar Allelúia alleluia	alleluia	allelúia	horas/Latin/TemporaCist/Pasc7-3.txt
+la-sancti	04-14	Offertorium	hunc crucifíxum Alleluia	Alleluia	Allelúia	missa/Latin/Sancti/04-28.txt
+la-sancti	04-28	Introitus	me allelúja alleluja	alleluja	allelúja	horas/Latin/SanctiOP/12-25.txt
+la-sancti	04-28	Introitus	fide vivo Filii Dei qui	Filii	Fílii	Ga 2,20
+la-sancti	04-30	Oratio	ánnua solemnitáte lætámur et tantæ	lætámur	lætémur	missa/Latin/Sancti/01-18r.txt
+la-sancti	05-01r	Oratio	perficiámus quæ præcipis et præmia	præcipis	prǽcipis	horas/Latin/Sancti/05-01r.txt
+la-sancti	05-01r	Oratio	prǽcipis et præmia consequámur quæ	præmia	prǽmia	horas/Latin/Sancti/05-01r.txt
+la-sancti	05-03r	Secreta	nobis cleménter operátur et de	operátur	operétur	horas/Latin/Sancti/Neerlandia/06-05-Bonifatius.txt
+la-sancti	05-04	Graduale	grátia in labiis tuis proptérea	labiis	lábiis	Ps 44,3
+la-sancti	05-04	Tractus		de ducet	dedúcet	Ps 44,5
+la-sancti	05-04	Tractus	grátia in labiis tuis proptérea	labiis	lábiis	Ps 44,3
+la-sancti	05-04	Tractus	Christi áccipe coronam quam tibi	coronam	corónam	horas/Latin/Commune/C6-1.txt
+la-sancti	05-04	Tractus	Deus tuus oleo lætítiæ præ	oleo	óleo	Ps 44,8
+la-sancti	05-07	Communio	testis in coelo fidélis Allelúja	coelo	cœlo	horas/Latin/TemporaCist/Nat2-0.txt
+la-sancti	05-11r	Graduale	tua Dómine etenim veritátem tuam	etenim	étenim	Ps 88,6
+la-sancti	05-11r	Secreta	Apostolórum tuórum Philippi et Jacóbi	Philippi	Philíppi	missa/Latin/Sancti/05-01.txt
+la-sancti	05-12	Secreta	Sanctórum Martyrum tuórum quǽsumus	Martyrum	Mártyrum	horas/Latin/Commune/C3a-1.txt
+la-sancti	05-17	Oratio	ex hoc divino convívio spíritus	divino	divíno	horas/Latin/Sancti/05-17.txt
+la-sancti	05-18	Postcommunio	sacraménta te humiliter deprecántes ut	humiliter	humíliter	horas/Latin/Sancti/Urbis/07-17.txt
+la-sancti	05-18	Secreta	ut ipsíus subsidiis adjuti glóriæ	subsidiis	subsídiis	horas/Latin/Commune/C11.txt
+la-sancti	05-18	Secreta	ipsíus subsídiis adjuti glóriæ ejus	adjuti	adjúti	horas/Latin/SanctiCist/07-04AV.txt
+la-sancti	05-18	Secreta	glóriæ ejus consortes efficiámur	consortes	consórtes	horas/Latin/SanctiCist/03-08C.txt
+la-sancti	05-19	Oratio	promíssa humílibus præmia perveníre felíciter	præmia	prǽmia	horas/Latin/Sancti/05-19.txt
+la-sancti	05-26	Introitus	Benedic ánima mea	Benedic	Bénedic	Ps 102,1
+la-sancti	05-26	Postcommunio	ut beáti Philippi Confessóris tui	Philippi	Philíppi	horas/Latin/Martyrologium/06-06.txt
+la-sancti	05-26	Postcommunio	imitatióne semper eadem per quæ	eadem	éadem	missa/Latin/Tempora/Epi6-0.txt
+la-sancti	05-26	Secreta	Dómine inténde placatus et præsta	placatus	placátus	missa/Latin/Sancti/07-10.txt
+la-sancti	05-26	Secreta	quo beáti Phílippi cor mirabíliter	Phílippi	Philíppi	horas/Latin/Martyrologium/06-06.txt
+la-sancti	05-28	Graduale	et non poenitébit eum Tu	poenitébit	pœnitébit	Ps 109,4
+la-sancti	05-28	Postcommunio	exorámus ut eadem beáti Augustíni	eadem	éadem	horas/Latin/SanctiM/01-15cc.txt
+la-sancti	05-28	Secreta	ad unum ovile revérsæ hoc	ovile	ovíle	Jo 10,16
+la-sancti	05-31	GradualeP	Alleluia alleluia	Alleluia	Allelúia	horas/Latin/TemporaCist/Pasc7-3.txt
+la-sancti	05-31	GradualeP	Allelúia alleluia	alleluia	allelúia	horas/Latin/TemporaCist/Pasc7-3.txt
+la-sancti	05-31	Introitus	Fílium Dei Alleluia alleluia	Alleluia	Allelúia	horas/Latin/Sancti/Bavaria/05-SPr.txt
+la-sancti	05-31	Introitus	Dei Allelúia alleluia	alleluia	allelúia	horas/Latin/Sancti/05-08.txt
+la-sancti	06-01	Oratio	Angelam sacrárum Virginum collégium in	Virginum	Vírginum	horas/Latin/Sancti/06-01.txt
+la-sancti	06-02	Graduale	húmiles spíritu salvabit Allelúja allelúja	salvabit	salvábit	horas/Latin/Commune/C3a-1.txt
+la-sancti	06-02	GradualeP	Allelúja alleluja	alleluja	allelúja	horas/Latin/TemporaCist/Pasc7-3.txt
+la-sancti	06-02	Secreta	quam sanctórum Martyrum tuórum natalítia	Martyrum	Mártyrum	missa/Latin/Sancti/04-14t.txt
+la-sancti	06-05	Introitus	eo ultra vos fletus et	vos	vox	Is 65,19
+la-sancti	06-09	Graduale	tua Dómine etenim veritátem tuam	etenim	étenim	Ps 88,6
+la-sancti	06-09	Introitus	Sanctórum narrent populi et laudes	populi	pópuli	horas/Latin/SanctiM/02-14b.txt
+la-sancti	06-09	Oratio	Dómine sanctórum Martyrum tuórum Primi	Martyrum	Mártyrum	horas/Latin/Sancti/06-09.txt
+la-sancti	06-10	Graduale	grátia in labiis tuis proptérea	labiis	lábiis	Ps 44,3
+la-sancti	06-10	Tractus		de ducet	dedúcet	Ps 44,5
+la-sancti	06-10	Tractus	grátia in labiis tuis proptérea	labiis	lábiis	Ps 44,3
+la-sancti	06-10	Tractus	Christi áccipe coronam quam tibi	coronam	corónam	horas/Latin/Commune/C6-1.txt
+la-sancti	06-10	Tractus	Deus tuus oleo lætítiæ præ	oleo	óleo	Ps 44,8
+la-sancti	06-11	Secreta	beáto Bárnaba Apostolo tuo nos	Apostolo	Apóstolo	missa/Latin/Sancti/06-11.txt
+la-sancti	06-13	Oratio	Doctóris sollémnitas votiva lætíficet ut	votiva	votíva	horas/Latin/Sancti/06-13.txt
+la-sancti	06-15	Oratio	recta sunt libera exérceat caritáte	libera	líbera	horas/Latin/Sancti/06-15.txt
+la-sancti	06-18	Oratio	tui et Doctoris mira eruditióne	Doctoris	Doctóris	horas/Latin/Sancti/06-18.txt
+la-sancti	06-23	Offertorium	Glória et honore coronásti eum	honore	honóre	He 2,7
+la-sancti	06-23	Secreta	beáto Joánne Baptista nos per	Baptista	Baptísta	Mt 11,11
+la-sancti	06-24	Communio	Tu puer Propheta Altíssimi vocaberis	Propheta	Prophéta	Lc 1,76
+la-sancti	06-24	Communio	Prophéta Altíssimi vocaberis præíbis enim	vocaberis	vocáberis	Lc 1,76
+la-sancti	06-24	Graduale	Priusquam te formárem	Priusquam	Priúsquam	Jer 1,5
+la-sancti	06-24	GradualeP	Tu puer Propheta Altíssimi vocáberis	Propheta	Prophéta	Lc 1,76
+la-sancti	06-24	Oratio	fidélium mentes dirige in viam	dirige	dírige	horas/Latin/Sancti/06-24.txt
+la-sancti	06-24	Secreta	et adésse monstravit Dóminum nostrum	monstravit	monstrávit	4 Reg 6,6
+la-sancti	06-26	Oratio	procédit quos eadem fides et	eadem	éadem	horas/Latin/Sancti/06-26.txt
+la-sancti	06-26	Postcommunio	Dómine sanctórum Martyrum tuórum Joánnis	Martyrum	Mártyrum	missa/Latin/Sancti/11-12pl.txt
+la-sancti	06-26	Secreta	Dómine sanctórum Martyrum tuórum Joánnis	Martyrum	Mártyrum	missa/Latin/Sancti/11-12pl.txt
+la-sancti	06-30	GradualeP		ejus. et mirabília	ejus, et mirabília	missa/Latin/Commune/Coronatio.txt
+la-sancti	07-03r	GradualeP	Dei possis audire Allelúja	audire	audíre	missa/Latin/Sancti/06-28.txt
+la-sancti	07-03r	Offertorium		ante lucánum	antelucánum	Eccli 24,44
+la-sancti	07-03r	Postcommunio	confídimus beáti Irenæi Mártyris tui	Irenæi	Irenǽi	horas/Latin/Commune/C10.txt
+la-sancti	07-03r	Postcommunio	Pontíficis intercessióne nullius hostilitátis arma	nullius	nullíus	Lev 25,19
+la-sancti	07-05	Graduale		quo modo	quómodo	Phil 1,8
+la-sancti	07-07	Secreta	et nobis conferant tuæ propitiatiónis	conferant	cónferant	missa/Latin/Sancti/01-19.txt
+la-sancti	07-08	Graduale	grátia in labiis tuis proptérea	labiis	lábiis	Ps 44,3
+la-sancti	07-08	Oratio	qui beátam Elisabeth regínam inter	Elisabeth	Elísabeth	horas/Latin/Sancti/07-08.txt
+la-sancti	07-08	Tractus		de ducet	dedúcet	Ps 44,5
+la-sancti	07-08	Tractus	grátia in labiis tuis proptérea	labiis	lábiis	Ps 44,3
+la-sancti	07-08	Tractus	Christi áccipe coronam quam tibi	coronam	corónam	horas/Latin/Commune/C6-1.txt
+la-sancti	07-08	Tractus	Deus tuus oleo lætítiæ præ	oleo	óleo	Ps 44,8
+la-sancti	07-10	Graduale	crímina Christum secuta est ínclita	secuta	secúta	missa/Latin/Sancti/05-12.txt
+la-sancti	07-10	GradualeP	crímina Christum secuta est ínclita	secuta	secúta	missa/Latin/Sancti/05-12.txt
+la-sancti	07-16	Introitus	Gaudeamus omnes in	Gaudeamus	Gaudeámus	horas/Latin/Sancti/Brasilia/08-30.txt
+la-sancti	07-16	Introitus	omnes in Domino diem festum	Domino	Dómino	horas/Latin/Sancti/Brasilia/08-30.txt
+la-sancti	07-16	Introitus	diem festum celebrantes sub honore	celebrantes	celebrántes	horas/Latin/Sancti/Brasilia/08-30.txt
+la-sancti	07-16	Introitus	celebrántes sub honore beatae Mariæ	honore	honóre	horas/Latin/Sancti/Brasilia/08-30.txt
+la-sancti	07-16	Introitus	sub honóre beatae Mariæ Virginis	beatae	beátæ	missa/Latin/Sancti/05-03pl.txt
+la-sancti	07-16	Introitus	honóre beátæ Mariæ Virginis de	Mariæ	Maríæ	missa/Latin/Sancti/05-03pl.txt
+la-sancti	07-16	Introitus	beátæ Maríæ Virginis de cujus	Virginis	Vírginis	missa/Latin/Sancti/05-03pl.txt
+la-sancti	07-16	Introitus	de cujus assumptione gaudent angeli	assumptione	assumptióne	horas/Latin/SanctiCist/08-20C.txt
+la-sancti	07-16	Introitus	assumptióne gaudent angeli et collaudant	angeli	ángeli	Jb 41,16
+la-sancti	07-16	Introitus	ángeli et collaudant Filium Dei	collaudant	colláudant	horas/Latin/Sancti/Brasilia/08-30.txt
+la-sancti	07-16	Introitus	et colláudant Filium Dei	Filium	Fílium	horas/Latin/Sancti/Brasilia/08-30.txt
+la-sancti	07-18	Communio	frátribus meis minimis mihi fecístis	minimis	mínimis	Mt 25,40
+la-sancti	07-18	Introitus	páuperem in dic mala liberábit	dic	die	Ps 40,2
+la-sancti	07-18	Secreta	córporis et animæ infirmitates salutáre	animæ	ánimæ	horas/Latin/SanctiOP/09-14.txt
+la-sancti	07-18	Secreta	et ánimæ infirmitates salutáre remedium	infirmitates	infirmitátes	Dt 7,15
+la-sancti	07-18	Secreta	infirmitátes salutáre remedium et in	remedium	remédium	Tb 6,7
+la-sancti	07-20	Graduale	aquas tuas divide	divide	dívide	Pr 5,16
+la-sancti	07-20	Introitus	Laudáte pueri Dóminum laudáte	pueri	púeri	Ps 112,1
+la-sancti	07-20	Oratio	intercessiónem beáti Hieronymi quem órphanis	Hieronymi	Hierónymi	horas/Latin/Sancti/07-20.txt
+la-sancti	07-20	Oratio	quem órphanis adjutorem et patrem	adjutorem	adjutórem	horas/Latin/Sancti/07-20.txt
+la-sancti	07-20	Postcommunio	regno tuo præmium obtinére valeámus	præmium	prǽmium	2 Reg 5,8
+la-sancti	07-20	Secreta	qui véteri homine consúmpto novum	homine	hómine	Gn 6,3
+la-sancti	07-23	Secreta	Sacerdótis et Martyris tui Apollináris	Martyris	Mártyris	horas/Latin/Sancti/08-29.txt
+la-sancti	07-25	Graduale	Ego vos elegi de mundo	elegi	elégi	horas/Latin/Sancti/Neerlandia/11-07-Willibrordus.txt
+la-sancti	07-26	Oratio	grátiam conférre dignatus es ut	dignatus	dignátus	horas/Latin/Sancti/07-26.txt
+la-sancti	07-26	Oratio	tui mater effici mererétur concéde	effici	éffici	horas/Latin/SanctiCist/07-26C.txt
+la-sancti	07-26	Secreta	quǽsumus Dómine placatus inténde ut	placatus	placátus	missa/Latin/Tempora/Adv3-6.txt
+la-sancti	07-26	Tractus		de ducet	dedúcet	Ps 44,5
+la-sancti	07-26	Tractus	grátia in labiis tuis proptérea	labiis	lábiis	Ps 44,3
+la-sancti	07-26	Tractus	Christi áccipe coronam quam tibi	coronam	corónam	horas/Latin/Commune/C6-1.txt
+la-sancti	07-26	Tractus	Deus tuus oleo lætítiæ præ	oleo	óleo	Ps 44,8
+la-sancti	07-28	Secreta	sanctórum tuórum Nazarii Celsi Victóris	Nazarii	Nazárii	missa/Latin/Sancti/07-28.txt
+la-sancti	07-30	Graduale	Gloriosus Deus in	Gloriosus	Gloriósus	horas/Latin/CommuneCist/C3.txt
+la-sancti	07-30	Oratio	mereántur adversitátibus liberáti	liberáti	liberári	horas/Latin/Sancti/07-30.txt
+la-sancti	07-30	Oratio	fámulis tuis suorum véniam peccatórum	suorum	suórum	horas/Latin/Sancti/07-30.txt
+la-sancti	07-30	Postcommunio	hujus Dómine operationem mystérii et	operationem	operatiónem	missa/Latin/Sancti/01-05.txt
+la-sancti	07-30	Postcommunio	mystérii et vitia nostra purgéntur	vitia	vítia	missa/Latin/Sancti/01-05.txt
+la-sancti	07-30	Postcommunio	intercedéntibus sanctis Martyribus tuis Abdon	Martyribus	Martýribus	horas/Latin/Commune/C3a-1.txt
+la-sancti	07-30	Secreta	nostræ pravitátis absolvat et tuæ	absolvat	absólvat	missa/Latin/Sancti/04-14t.txt
+la-sancti	07-31	Postcommunio	Ignátio grátias agentes obtúlimus ad	agentes	agéntes	2 Ma 12,31
+la-sancti	07-31	Postcommunio	ejus intercessióne pérducat	pérducat	perdúcat	horas/Latin/Psalterium/Benedictions.txt
+la-sancti	08-01r	Oratio	fídei nostræ præbeat increménta virtútum	præbeat	prǽbeat	horas/Latin/Sancti/09-01cc.txt
+la-sancti	08-02	Offertorium	Hónora Dóminum de	Hónora	Honóra	Pr 3,9
+la-sancti	08-02	Postcommunio	atque Pontíficem fidelem divíni mystérii	fidelem	fidélem	horas/Latin/SanctiCist/10-25C.txt
+la-sancti	08-04	Oratio	ejus intercessióne temporalibus non destituátur	temporalibus	temporálibus	horas/Latin/Sancti/08-04.txt
+la-sancti	08-06	Postcommunio	celebrámus offício purificáta mentis intellegéntia	purificáta	purificátæ	missa/Latin/Sancti/01-06.txt
+la-sancti	08-06	Postcommunio	mystéria quæ sollemni celebrámus offício	sollemni	sollémni	missa/Latin/Sancti/01-06.txt
+la-sancti	08-09t	Graduale	Dispersit dedit paupéribus	Dispersit	Dispérsit	Ps 111,9
+la-sancti	08-09t	Oratio	tui cujus prævénimus festivitátem perpétuam	prævénimus	prævenímus	horas/Latin/Sancti/08-09t.txt
+la-sancti	08-10	Communio	Qui mihi mínistrat me sequátur	mínistrat	minístrat	horas/Latin/Commune/C2.txt
+la-sancti	08-10	Oratio	Deus vitiórum nostrorum flammas exstínguere	nostrorum	nostrórum	horas/Latin/Sancti/08-10.txt
+la-sancti	08-11	Graduale	in lætítia Alleluja	Alleluja	Allelúja	horas/Latin/Sancti/aliquibus locis/11-05-Reliquiae.txt
+la-sancti	08-11	Introitus	Sanctórum narrent populi et laudes	populi	pópuli	horas/Latin/SanctiM/02-14b.txt
+la-sancti	08-11	Oratio	Sanctórum Martyrum tuórum Tiburtii	Martyrum	Mártyrum	horas/Latin/Sancti/08-11.txt
+la-sancti	08-11	Oratio	Mártyrum tuórum Tiburtii et Susánnæ	Tiburtii	Tibúrtii	horas/Latin/Sancti/08-11.txt
+la-sancti	08-13	Graduale	in lætítia Alleluja	Alleluja	Allelúja	horas/Latin/Sancti/aliquibus locis/11-05-Reliquiae.txt
+la-sancti	08-13	Introitus	Sanctórum narrent populi et laudes	populi	pópuli	horas/Latin/SanctiM/02-14b.txt
+la-sancti	08-13	Oratio	Mártyrum tuórum Hippolýti et Cassiáni	Hippolýti	Hippólyti	horas/Latin/Sancti/08-13.txt
+la-sancti	08-14	Oratio	nos defensióne munitos jucúndos fácias	munitos	munítos	horas/Latin/Commune/C12.txt
+la-sancti	08-15	Graduale	Assumpta est María	Assumpta	Assúmpta	horas/Latin/Commune/C12.txt
+la-sancti	08-15	Introitus	cœlo múlier amicta sole et	amicta	amícta	horas/Latin/Sancti/Bavaria/05-SPr.txt
+la-sancti	08-15	Oratio	ut ad superna semper inténti	superna	supérna	horas/Latin/Sancti/08-15.txt
+la-sancti	08-15	Secreta	in cœlum assumpta intercedénte corda	assumpta	assúmpta	Num 23,18
+la-sancti	08-15	Secreta	te júgiter ádspirent	ádspirent	adspírent	missa/Latin/Sancti/03-04.txt
+la-sancti	08-16	GradualeP	O Ioachim sanctæ conjux	Ioachim	Ióachim	missa/Latin/Sancti/08-16.txt
+la-sancti	08-16	Secreta	honórem sancti Patriarchæ Jóachim patris	Patriarchæ	Patriárchæ	horas/Latin/Psalterium/Special/Preces.txt
+la-sancti	08-21	Graduale	grátia in labiis tuis proptérea	labiis	lábiis	Ps 44,3
+la-sancti	08-21	Postcommunio	beáta Joánna Francisca intercedénte fácias	Francisca	Francísca	horas/Latin/Sancti/08-21.txt
+la-sancti	08-21	Secreta	quo beátæ Joannæ Francíscæ cor	Joannæ	Joánnæ	horas/Latin/SanctiOP/08-08OP.txt
+la-sancti	08-21	Tractus		de ducet	dedúcet	Ps 44,5
+la-sancti	08-21	Tractus	grátia in labiis tuis proptérea	labiis	lábiis	Ps 44,3
+la-sancti	08-21	Tractus	Christi áccipe coronam quam tibi	coronam	corónam	horas/Latin/Commune/C6-1.txt
+la-sancti	08-21	Tractus	Deus tuus oleo lætítiæ præ	oleo	óleo	Ps 44,8
+la-sancti	08-22	Communio	fílius tuus deinde dixit discípulo	deinde	deínde	horas/Latin/Tempora/Quad5-5.txt
+la-sancti	08-23	Oratio	per beátum Philippum Confessórem tuum	Philippum	Philíppum	horas/Latin/Sancti/08-23.txt
+la-sancti	08-24	Graduale	Pro patribus tuis nati	patribus	pátribus	Ps 44,17
+la-sancti	08-24	Oratio	qui hujus diei venerándam sanctámque	diei	diéi	horas/Latin/Sancti/08-24.txt
+la-sancti	08-27	Oratio	docére ut præmia consequámur ætérna	præmia	prǽmia	horas/Latin/Sancti/08-27.txt
+la-sancti	08-27	Secreta	Dómine munéribus cumulamus oblatis ut	cumulamus	cumulámus	missa/Latin/Sancti/10-31.txt
+la-sancti	08-27	Secreta	munéribus cumulámus oblatis ut ejus	oblatis	oblátis	missa/Latin/Sancti/10-31.txt
+la-sancti	08-27	Secreta	nobis fiant supplicatione propitia cujus	supplicatione	supplicatióne	2 Ma 3,18
+la-sancti	08-27	Secreta	fiant supplicatióne propitia cujus nos	propitia	propítia	horas/Latin/Sancti/09-12.txt
+la-sancti	08-27	Secreta	cujus nos donasti patrocínio adjuvári	donasti	donásti	missa/Latin/Sancti/06-05.txt
+la-sancti	08-29	Oratio	Præcursóris et Martyris tui quǽsumus	Martyris	Mártyris	horas/Latin/Sancti/08-29.txt
+la-sancti	08-29	Secreta	pro sancti Martyris tui Joánnis	Martyris	Mártyris	horas/Latin/Sancti/Brasilia/02-04-JoannisdeBritto.txt
+la-sancti	09-02	Postcommunio	ut beáti Stephani Confessóris tui	Stephani	Stéphani	horas/Latin/Sancti/Bavaria/Passaviensis/08-11-Valentinus.txt
+la-sancti	09-02	Secreta	qui passiónis Dominicæ mystéria celebrámus	Dominicæ	Domínicæ	horas/Latin/Martyrologium/04-22.txt
+la-sancti	09-03	GradualeP	Alleluia alleluia	Alleluia	Allelúia	horas/Latin/TemporaCist/Pasc7-3.txt
+la-sancti	09-03	GradualeP	Allelúia alleluia	alleluia	allelúia	horas/Latin/TemporaCist/Pasc7-3.txt
+la-sancti	09-03	Oratio	exémpla sectántes præmia consequámur ætérna	præmia	prǽmia	horas/Latin/Sancti/09-03.txt
+la-sancti	09-11	Graduale	in lætítia Alleluja	Alleluja	Allelúja	horas/Latin/Sancti/aliquibus locis/11-05-Reliquiae.txt
+la-sancti	09-11	Introitus	Sanctórum narrent populi et laudes	populi	pópuli	horas/Latin/SanctiM/02-14b.txt
+la-sancti	09-11	Postcommunio	Hyacínthi quǽsumus ímploret orátio	ímploret	implóret	horas/Latin/SanctiCist/02-19C.txt
+la-sancti	09-14	Oratio	ejus redemptiónis præmia in cœlo	præmia	prǽmia	horas/Latin/Sancti/09-14.txt
+la-sancti	09-15	Communio	Felices sensus beátæ	Felices	Felíces	2 Ma 9,19
+la-sancti	09-15	Oratio	Maríæ dolóris gladius pertransívit concéde	gladius	gládius	horas/Latin/Sancti/09-15.txt
+la-sancti	09-15	Sequentia	Crucifixi fige plagas	Crucifixi	Crucifíxi	horas/Latin/Tempora/Quad5-5.txt
+la-sancti	09-17	Secreta	tibi Dómine dicata sanctífica et	dicata	dicáta	horas/Latin/Commune/C2-1.txt
+la-sancti	09-18	Communio	Dei cum cantico et magnificábo	cantico	cántico	Ps 68,31
+la-sancti	09-18	Graduale	tribuísti ei longitudinem dierum in	longitudinem	longitúdinem	Ps 20,5
+la-sancti	09-18	Graduale	ei longitúdinem dierum in sǽculum	dierum	diérum	Ps 20,5
+la-sancti	09-19	Graduale	in lætítia Alleluja	Alleluja	Allelúja	horas/Latin/Sancti/aliquibus locis/11-05-Reliquiae.txt
+la-sancti	09-19	Introitus	Sanctórum narrent populi et laudes	populi	pópuli	horas/Latin/SanctiM/02-14b.txt
+la-sancti	09-20	Graduale	in lætítia Alleluja	Alleluja	Allelúja	horas/Latin/Sancti/aliquibus locis/11-05-Reliquiae.txt
+la-sancti	09-20	Introitus	Sanctórum narrent populi et laudes	populi	pópuli	horas/Latin/SanctiM/02-14b.txt
+la-sancti	09-21	Graduale	Te gloriosus Apostolórum chorus	gloriosus	gloriósus	missa/Latin/Sancti/08-24.txt
+la-sancti	09-21	Postcommunio	sacraméntis beáto Matthæo Apóstolo tuo	Matthæo	Matthǽo	horas/Latin/Martyrologium/09-21.txt
+la-sancti	09-21	Secreta	Supplicatiónibus beáti Matthæi Apóstoli et	Matthæi	Matthǽi	horas/Latin/Martyrologium/09-21.txt
+la-sancti	09-21	Secreta	magníficis prædicatiónibus erúditur	erúditur	erudítur	horas/Latin/SanctiCist/05-19.txt
+la-sancti	09-24	Oratio	Matrem ad liberandos Christi fidéles	liberandos	liberándos	horas/Latin/Sancti/09-24.txt
+la-sancti	09-24	Oratio	et captivitáte dæmonis liberémur	dæmonis	dǽmonis	horas/Latin/Sancti/09-24.txt
+la-sancti	09-26	Graduale	in lætítia Alleluja	Alleluja	Allelúja	horas/Latin/Sancti/aliquibus locis/11-05-Reliquiae.txt
+la-sancti	09-26	Introitus	Sanctórum narrent populi et laudes	populi	pópuli	horas/Latin/SanctiM/02-14b.txt
+la-sancti	09-27	Graduale	húmiles spíritu salvabit Allelúja allelúja	salvabit	salvábit	horas/Latin/Commune/C3a-1.txt
+la-sancti	09-27	Graduale	crímina Christum secuta est ínclita	secuta	secúta	missa/Latin/Sancti/05-12.txt
+la-sancti	09-27	Introitus	Sanctórum narrent populi et laudes	populi	pópuli	horas/Latin/SanctiM/02-14b.txt
+la-sancti	09-29	Graduale	Benedic ánima mea	Benedic	Bénedic	missa/Latin/Sancti/03-24.txt
+la-sancti	09-29	Introitus	Benedic ánima mea	Benedic	Bénedic	Ps 102,1
+la-sancti	09-29	Oratio	qui miro ordine Angelórum ministéria	ordine	órdine	horas/Latin/Sancti/05-08.txt
+la-sancti	09-30	Postcommunio	Repleti alimónia cœlésti	Repleti	Repléti	missa/Latin/Sancti/03-28.txt
+la-sancti	10-02	Introitus	Benedic ánima mea	Benedic	Bénedic	Ps 102,1
+la-sancti	10-02	Tractus	virtútes ejus ministri ejus qui	ministri	minístri	Ps 102,21
+la-sancti	10-03	Communio	sui Sicut aquila expándit alas	aquila	áquila	Dt 32,11
+la-sancti	10-03	Graduale	rivos aquárum fructificate quasi Libanus	fructificate	fructificáte	horas/Latin/SanctiCist/10-DP.txt
+la-sancti	10-03	Graduale	fructificáte quasi Libanus odórem suavitátis	Libanus	Líbanus	horas/Latin/SanctiCist/10-DP.txt
+la-sancti	10-03	Graduale	odórem suavitátis habete florete flores	habete	habéte	horas/Latin/Sancti/Brasilia/08-30.txt
+la-sancti	10-03	Graduale	suavitátis habéte florete flores quasi	florete	floréte	horas/Latin/Sancti/Brasilia/08-30.txt
+la-sancti	10-03	Graduale	odórem et frondete in grátiam	frondete	frondéte	Si 39,19
+la-sancti	10-03	Graduale	grátiam et collaudate cánticum et	collaudate	collaudáte	Si 39,19
+la-sancti	10-03	Graduale	cánticum et benedicite Dóminum in	benedicite	benedícite	Si 39,19
+la-sancti	10-03	GradualeP	fructificáte quasi Libánus odórem suavitátis	Libánus	Líbanus	horas/Latin/SanctiCist/10-DP.txt
+la-sancti	10-03	Oratio	ita sanctæ Teresiæ Vírginis in	Teresiæ	Terésiæ	horas/Latin/Sancti/10-03.txt
+la-sancti	10-03	Oratio	sectári ut præmia consequámur ætérna	præmia	prǽmia	horas/Latin/Sancti/10-03.txt
+la-sancti	10-03	Postcommunio	quo sancta Teresia Virgo tua	Teresia	Terésia	horas/Latin/Sancti/10-19.txt
+la-sancti	10-04	Oratio	tuam beáti Francisci méritis fœtu	Francisci	Francísci	horas/Latin/Sancti/10-04.txt
+la-sancti	10-04	Secreta	tibi Dómine dicata sanctífica et	dicata	dicáta	horas/Latin/Commune/C2-1.txt
+la-sancti	10-05	Graduale	in lætítia Alleluja	Alleluja	Allelúja	horas/Latin/Sancti/aliquibus locis/11-05-Reliquiae.txt
+la-sancti	10-05	Introitus	Sanctórum narrent populi et laudes	populi	pópuli	horas/Latin/SanctiM/02-14b.txt
+la-sancti	10-07	Oratio	salútis ætérnæ præmia comparávit concéde	præmia	prǽmia	horas/Latin/Sancti/10-07.txt
+la-sancti	10-08	Graduale	grátia in labiis tuis proptérea	labiis	lábiis	Ps 44,3
+la-sancti	10-08	Oratio	in revelatióne sempitérna glóriæ tuæ	sempitérna	sempitérnæ	horas/Latin/Sancti/10-08.txt
+la-sancti	10-08	Oratio	tuum unigénitum secreta cœléstia revelásti	secreta	secréta	horas/Latin/Sancti/10-08.txt
+la-sancti	10-08	Tractus		de ducet	dedúcet	Ps 44,5
+la-sancti	10-08	Tractus	grátia in labiis tuis proptérea	labiis	lábiis	Ps 44,3
+la-sancti	10-08	Tractus	Christi áccipe coronam quam tibi	coronam	corónam	horas/Latin/Commune/C6-1.txt
+la-sancti	10-08	Tractus	Deus tuus oleo lætítiæ præ	oleo	óleo	Ps 44,8
+la-sancti	10-09	Graduale	quasi gládium acutum in umbra	acutum	acútum	Is 49,2
+la-sancti	10-09	GradualeP	domo Dei speravi in misericórdia	speravi	sperávi	Ps 51,10
+la-sancti	10-09	Secreta	Confessóre tuo úbique géntium júgiter	úbique	ubíque	3 Reg 8,42
+la-sancti	10-11	Graduale	virga de rádice Jesse et	rádice	radíce	Is 11,1
+la-sancti	10-11	Graduale	flos de rádice ejus ascéndet	rádice	radíce	Is 11,1
+la-sancti	10-16	Graduale	grátia in labiis tuis proptérea	labiis	lábiis	Ps 44,3
+la-sancti	10-16	Tractus		de ducet	dedúcet	Ps 44,5
+la-sancti	10-16	Tractus	grátia in labiis tuis proptérea	labiis	lábiis	Ps 44,3
+la-sancti	10-16	Tractus	Christi áccipe coronam quam tibi	coronam	corónam	horas/Latin/Commune/C6-1.txt
+la-sancti	10-16	Tractus	Deus tuus oleo lætítiæ præ	oleo	óleo	Ps 44,8
+la-sancti	10-17	Graduale	ad me conversio ejus Allelúja	conversio	convérsio	Ct 7,10
+la-sancti	10-17	Secreta	Fílii tui emisso beáta Margaríta	emisso	emísso	horas/Latin/Sancti/aliquibus locis/Quad1-5-LanceaDNJC.txt
+la-sancti	10-18	Oratio	tuus Lucas Evangélista qui crucis	Evangélista	Evangelísta	horas/Latin/Sancti/10-18.txt
+la-sancti	10-20	Graduale	ánimam esuriéntem satiavit bonis Allelúja	satiavit	satiávit	Ps 106,9
+la-sancti	10-20	Postcommunio	súpplices deprecámur clementiam ut sancti	clementiam	cleméntiam	missa/Latin/Sancti/02-02.txt
+la-sancti	10-24	Graduale	Angelus Dómini Raphaël apprehéndit et	Raphaël	Ráphaël	horas/Latin/Psalterium/Special/Preces.txt
+la-sancti	10-24	GradualeP	Benedic ánima mea	Benedic	Bénedic	missa/Latin/Sancti/03-24.txt
+la-sancti	10-24	GradualeP	Deo ad Tobiam et salutávit	Tobiam	Tobíam	Neh 6,17
+la-sancti	10-24	Offertorium	ascéndit fumus aromátum in conspéctu	aromátum	arómatum	missa/Latin/Sancti/05-08.txt
+la-sancti	10-24	Postcommunio	Dirigere dignáre Dómine	Dirigere	Dirígere	Pr 16,9
+la-sancti	10-28	Secreta	sacris mystériis expiati dígnius celebrémus	expiati	expiáti	missa/Latin/Tempora/Quad3-2.txt
+la-sancti	10-DUr	Oratio	disgregátæ ejus suavissímo subdántur império	suavissímo	suavíssimo	horas/Latin/Sancti/10-DU.txt
+la-sancti	11-01	Communio	pacífici quóniam filii Dei vocabúntur	filii	fílii	horas/Latin/Sancti/Neerlandia/04-14-Liduina.txt
+la-sancti	11-02	Communio	Requiem ætérnam dona	Requiem	Réquiem	horas/Latin/Psalterium/Common/Prayers.txt
+la-sancti	11-02m1	Communio	Requiem ætérnam dona	Requiem	Réquiem	horas/Latin/Psalterium/Common/Prayers.txt
+la-sancti	11-02m2	Communio	Requiem ætérnam dona	Requiem	Réquiem	horas/Latin/Psalterium/Common/Prayers.txt
+la-sancti	11-02m3	Communio	Requiem ætérnam dona	Requiem	Réquiem	horas/Latin/Psalterium/Common/Prayers.txt
+la-sancti	11-04	Oratio	Dómine sancti Caróli Confessóris tui	Caróli	Cároli	horas/Latin/Sancti/11-04.txt
+la-sancti	11-09	Communio	qui quærit invénit et pulsánti	invénit	ínvenit	Mt 7,8
+la-sancti	11-09	Postcommunio	vivis et electis lapídibus ætérnum	electis	eléctis	Ex 18,25
+la-sancti	11-09	Secreta	ad ætérna præmia te adjuvánte	præmia	prǽmia	horas/Latin/Commune/C8.txt
+la-sancti	11-10	Oratio	grátiæ partícipes fieri ut perfectióra	fieri	fíeri	horas/Latin/Sancti/11-10.txt
+la-sancti	11-11	Graduale	requiévit quem suscéperunt Angeli atque	suscéperunt	suscepérunt	horas/Latin/Sancti/09-10.txt
+la-sancti	11-11	GradualeP	vir sanctus Martinus urbis Turónis	Martinus	Martínus	missa/Latin/Sancti/11-11.txt
+la-sancti	11-11	GradualeP	requiévit quem suscéperunt Angeli atque	suscéperunt	suscepérunt	horas/Latin/Sancti/09-10.txt
+la-sancti	11-14	Secreta	tua benedictióne perfunde et nos	perfunde	perfúnde	horas/Latin/Commune/C8.txt
+la-sancti	11-15	Secreta	gérimus beáti Alberti intercessióne et	Alberti	Albérti	horas/Latin/SanctiCist/07-09C.txt
+la-sancti	11-16	Oratio	corde beátæ Gertrudis Vírginis jucúndam	Gertrudis	Gertrúdis	horas/Latin/Sancti/11-16.txt
+la-sancti	11-16	Oratio	jucúndam tibi mansionem præparásti ipsíus	mansionem	mansiónem	horas/Latin/Sancti/11-16.txt
+la-sancti	11-18r	Communio	qui quærit invénit et pulsánti	invénit	ínvenit	Mt 7,8
+la-sancti	11-18r	Postcommunio	vivis et electis lapídibus ætérnum	electis	eléctis	Ex 18,25
+la-sancti	11-19	Graduale	grátia in labiis tuis proptérea	labiis	lábiis	Ps 44,3
+la-sancti	11-19	Oratio	et beátæ Elisabeth précibus gloriósis	Elisabeth	Elísabeth	horas/Latin/Sancti/11-19.txt
+la-sancti	11-19	Tractus		de ducet	dedúcet	Ps 44,5
+la-sancti	11-19	Tractus	grátia in labiis tuis proptérea	labiis	lábiis	Ps 44,3
+la-sancti	11-19	Tractus	Christi áccipe coronam quam tibi	coronam	corónam	horas/Latin/Commune/C6-1.txt
+la-sancti	11-19	Tractus	Deus tuus oleo lætítiæ præ	oleo	óleo	Ps 44,8
+la-sancti	11-24	Oratio	tuum atque Doctorem perféctæ sui	Doctorem	Doctórem	horas/Latin/Sancti/11-24.txt
+la-sancti	11-30	Secreta	Sacrificium nostrum tibi	Sacrificium	Sacrifícium	missa/Latin/Sancti/10-03.txt
+la-sancti	12-06	Communio	testis in coelo fidélis Allelúja	coelo	cœlo	horas/Latin/TemporaCist/Nat2-0.txt
+la-sancti	12-06	Secreta	et próspera úbique dirigátur	úbique	ubíque	missa/Latin/Sancti/11-11.txt
+la-sancti	12-07	Communio	testis in coelo fidélis Allelúja	coelo	cœlo	horas/Latin/TemporaCist/Nat2-0.txt
+la-sancti	12-08	Oratio	morte ejúsdem Filii tui prævísa	Filii	Fílii	horas/Latin/Sancti/12-08.txt
+la-sancti	12-16	Communio	testis in coelo fidélis Allelúja	coelo	cœlo	horas/Latin/TemporaCist/Nat2-0.txt
+la-sancti	12-24	Offertorium	Tóllite portas principes vestras et	principes	príncipes	horas/Latin/Commune/C10a.txt
+la-sancti	12-25m1	Secreta	ut tua gratia largiénte per	gratia	grátia	horas/Latin/Sancti/aliquibus locis/05-31-BMVMediatrix.txt
+la-sancti	12-25m3	Graduale	fines terræ salutare Dei nostri	salutare	salutáre	Is 52,10
+la-sancti	12-25m3	Graduale	Notum fecit Dominus salutare suum	Dominus	Dóminus	Ps 97,2
+la-sancti	12-25m3	Graduale	fecit Dóminus salutare suum ante	salutare	salutáre	Ps 97,2
+la-sancti	12-25m3	Graduale	géntium revelávit justitiam suam Allelúja	justitiam	justítiam	missa/Latin/Tempora/Pasc4-0.txt
+la-sancti	12-26	Communio	Dómine Jesu accipe spíritum meum	accipe	áccipe	horas/Latin/SanctiCist/12-26.txt
+la-sancti	12-26	Introitus	Beati immaculáti in	Beati	Beáti	Ps 118,1
+la-sancti	12-26	Offertorium	quem lapidavérunt Judæi orántem et	Judæi	Judǽi	Esd 4,12
+la-sancti	12-28r	Introitus	laudem propter inimicos tuos	inimicos	inimícos	Ps 8,3
+la-sancti	12-28r	Oratio	Deus cujus hodierna die præcónium	hodierna	hodiérna	horas/Latin/Sancti/12-28.txt
+la-sancti	12-28r	Tractus	aquam in circuitu Jerúsalem	circuitu	circúitu	horas/Latin/Sancti/12-28.txt
+la-sancti	12-29r	Communio	testis in coelo fidélis Allelúja	coelo	cœlo	horas/Latin/TemporaCist/Nat2-0.txt
+la-sancti	C10b	Oratio	fecúnda humáno generi præmia præstitísti	generi	géneri	horas/Latin/Psalterium/Mariaant.txt
+la-sancti	C10b	Oratio	humáno géneri præmia præstitísti tríbue	præmia	prǽmia	horas/Latin/Psalterium/Mariaant.txt
+comemoracoes	01-14cc	Oratio	Concede quǽsumus omnípotens	Concede	Concéde	horas/Latin/SanctiCist/11-13C.txt
+comemoracoes	01-14cc	Postcommunio	ut beáti Félicis Mártyris tui	Félicis	Felícis	horas/Latin/Martyrologium/11-15.txt
+comemoracoes	01-14cc	Secreta	Dómine beáti Félicis Mártyris tui	Félicis	Felícis	horas/Latin/Martyrologium/11-15.txt
+comemoracoes	01-28t	Oratio	ánnua beátæ Agnetis Vírginis et	Agnetis	Agnétis	horas/Latin/Sancti/01-28t.txt
+comemoracoes	01-28t	Oratio	Vírginis et Martyris tuæ sollemnitáte	Martyris	Mártyris	missa/Latin/Sancti/11-22.txt
+comemoracoes	01-28t	Oratio	quam venerámur officio étiam piæ	officio	offício	horas/Latin/Sancti/01-28t.txt
+comemoracoes	01-28t	Postcommunio	celebritátis ánnuæ votiva sacraménta præsta	votiva	votíva	missa/Latin/Sancti/07-02.txt
+comemoracoes	05-10o	Secreta	Dómine beatórum Martyrum tuórum Gordiáni	Martyrum	Mártyrum	missa/Latin/Sancti/05-10o.txt
+comemoracoes	07-12o	Oratio	nos sanctórum Martyrum tuórum Nabóris	Martyrum	Mártyrum	horas/Latin/Sancti/07-12o.txt
+comemoracoes	07-12o	Oratio	celebránda non desérunt ita júgiter	desérunt	déserunt	horas/Latin/Sancti/07-12o.txt
+comemoracoes	07-12o	Secreta	tuo nómini offeruntur ipsorum digna	offeruntur	offerúntur	Lev 9,17
+comemoracoes	07-12o	Secreta	nómini offerúntur ipsorum digna perficiantur	ipsorum	ipsórum	Ex 29,46
+comemoracoes	07-12o	Secreta	ipsórum digna perficiantur et méritis	perficiantur	perficiántur	sem prova direta: acento pela regra
+comemoracoes	07-29cc	Postcommunio	ut sanctórum Martyrum tuórum Felícis	Martyrum	Mártyrum	horas/Latin/Sancti/09-22o.txt
+comemoracoes	07-29cc	Postcommunio	Beatrícis cœléstibus mýsteriis celebráta sollémnitas	mýsteriis	mystériis	missa/Latin/Sancti/06-09.txt
+comemoracoes	08-07o	Oratio	ut sancti Martyris tui et	Martyris	Mártyris	horas/Latin/SanctiCist/05-04AV.txt
+comemoracoes	08-07o	Secreta	ut sancti Martyris tui et	Martyris	Mártyris	horas/Latin/SanctiCist/05-04AV.txt
+comemoracoes	08-09cc	Postcommunio	ut qui cœlestia aliménta percépimus	cœlestia	cœléstia	horas/Latin/Commune/C5-1.txt
+comemoracoes	08-22cc	Oratio	quǽsumus placátus impende et intercedéntibus	impende	impénde	missa/Latin/Sancti/05-16.txt
+comemoracoes	08-22cc	Oratio	tuis Timótheo Hippolýto et Symphoriáno	Hippolýto	Hippólyto	horas/Latin/Sancti/08-22cc.txt
+comemoracoes	08-22cc	Postcommunio	tuis Timótheo Hippolýto et Symphoriáno	Hippolýto	Hippólyto	horas/Latin/Sancti/08-22cc.txt
+comemoracoes	08-28cc	Postcommunio	Repleti Dómine benedictióne	Repleti	Repléti	missa/Latin/Sancti/06-15.txt
+comemoracoes	09-01cc	Oratio	fídei nostræ præbeat increménta virtútum	præbeat	prǽbeat	horas/Latin/Sancti/09-01cc.txt
+comemoracoes	09-01cc	Secreta	pro sanctórum Martyrum tuórum commemoratióne	Martyrum	Mártyrum	missa/Latin/Sancti/08-01r.txt
+comemoracoes	09-15cc	Postcommunio	cunctis effíciant vitiis absolútos	vitiis	vítiis	Jb 20,11
+comemoracoes	09-22o	Oratio	ut sanctórum Martyrum tuórum Maurítii	Martyrum	Mártyrum	horas/Latin/Sancti/09-22o.txt
+comemoracoes	10-07cc	Oratio	Sanctórum Martyrum tuórum nos	Martyrum	Mártyrum	horas/Latin/Sancti/10-07cc.txt
+comemoracoes	10-09t	Oratio	Pontíficem virtúte constantiæ in passióne	constantiæ	constántiæ	horas/Latin/SanctiOP/01-20.txt
+comemoracoes	10-09t	Postcommunio	redemptiónis ætérnæ proficiamus augméntum	proficiamus	proficiámus	horas/Latin/Sancti/aliquibus locis/05-31-BMVMediatrix.txt
+comemoracoes	11-04cc	Postcommunio	et Agrícola coeléstis remédii fáciat	coeléstis	cœléstis	horas/Latin/Commune/C10b.txt
+comemoracoes	11-23cc	Oratio	beátæ Felicitátis Martyris tuæ sollémnia	Martyris	Mártyris	horas/Latin/Sancti/11-23cc.txt
+la-ordo	C-Quad6-4	-	et beati Ioseph eiusdem	beati	beáti	missa/Latin/Ordo/OrdoN.txt
+la-ordo	C-Quad6-4	-	beáti Ioseph eiusdem Virginis Sponsi	eiusdem	eiúsdem	missa/Latin/Ordo/OrdoN.txt
+la-ordo	C-Quad6-4	-	Ioseph eiúsdem Virginis Sponsi	Virginis	Vírginis	missa/Latin/Ordo/OrdoN.txt
+la-ordo	C-Quad6-4	-	Jacóbi Philíppi Bartholomæi Matthæi Simónis	Bartholomæi	Bartholomǽi	missa/Latin/Ordo/Ordo.txt
+la-ordo	C-Quad6-4	-	Philíppi Bartholomǽi Matthæi Simónis et	Matthæi	Matthǽi	missa/Latin/Ordo/Ordo.txt
+la-ordo	H-Pent	-	quos regeneráre dignatus es ex	dignatus	dignátus	missa/Latin/Tempora/Quad6-6r.txt
+la-ordo	H-Pent	-	eis remissiónem omnium peccatórum	omnium	ómnium	missa/Latin/Tempora/Quad6-6r.txt
+la-ordo	or:Qui cum Patre	-	Qui cum Pátre et Spíritu	Pátre	Patre	horas/Latin/Psalterium/Benedictions.txt
+la-ordo	or:Vidi aquam	-	Confitémini Dómino quoniam bonus quoniam	quoniam	quóniam	Ps 117,29
+la-ordo	or:Vidi aquam	-	quóniam bonus quoniam in sǽculum	quoniam	quóniam	Ps 105,1
+la-ordo	pf:Communis	-	ut admítti jubeas deprecámur súpplici	jubeas	júbeas	missa/Latin/Ordo/Prefationes.txt
+la-ordo	pf:Communis	-	deprecámur súpplici confessione dicéntes	confessione	confessióne	missa/Latin/Ordo/Prefationes.txt
+la-ordo	pf:Cord	-	et pœniténtibus pateret salútis refúgium	pateret	patéret	horas/Latin/Sancti/09-17.txt
+la-ordo	pf:Joseph	-	obumbratióne concéptum paterna vice custodíret	paterna	patérna	Dt 18,8
+la-ordo	pf:Maria	-	ut admítti jubeas deprecámur súpplici	jubeas	júbeas	missa/Latin/Ordo/Prefationes.txt
+la-ordo	pf:Nat	-	in invisibílium amorem rapiámur Et	amorem	amórem	Gn 29,30
+la-tempora	Quad6-5	Prelude		Antequant incipiaty	Antequam incipiat	sentido (rubrica com erro de leitura óptica)
+la-tempora	Quad6-5	Prelude		Tune, fact a altari	Tunc, facta altari	sentido (rubrica com erro de leitura óptica)
+la-tempora	Quad6-5	Prelude		Tune	Tunc	sentido (rubrica com erro de leitura óptica)
+la-tempora	Quad6-5	Prelude		orationis dominicse	orationis dominicæ	sentido (rubrica com erro de leitura óptica)
+la-tempora	Quad6-5	Prelude		sanctse	sanctæ	sentido (rubrica com erro de leitura óptica)
+la-tempora	Quad6-5	Prelude		later ibus	lateribus	sentido (rubrica com erro de leitura óptica)
+la-tempora	Quad6-5	Prelude		saltern	saltem	sentido (rubrica com erro de leitura óptica)
+la-tempora	Quad6-5	Prelude		super nu dum	super nudum	sentido (rubrica com erro de leitura óptica)
+la-tempora	Quad6-5	Prelude		Sempiteina	Sempiterna	sentido (rubrica com erro de leitura óptica)
+la-tempora	Quad6-5	Prelude		LITURGICE	LITURGICAE	sentido (rubrica com erro de leitura óptica)
+la-tempora	Quad6-0	Prelude		a ccedens	accedens	sentido (rubrica com erro de leitura óptica)
+la-tempora	Quad6-6	Prelude		super earn litteram	super eam litteram	sentido (rubrica com erro de leitura óptica)
+la-tempora	Quad6-6	Prelude		ministranttiun	ministrantium	sentido (rubrica com erro de leitura óptica)
+la-tempora	Quad6-6	Prelude		prater	præter	sentido (rubrica com erro de leitura óptica)
+la-tempora	Quad6-6	Prelude		infundií	infundit	sentido (rubrica com erro de leitura óptica)
+la-tempora	Quad6-6	Prelude		emítte ;	emítte;	sentido (rubrica com erro de leitura óptica)
