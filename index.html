@@ -458,6 +458,8 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 @media (max-width:359px){.seg:not(.dias) button{padding-inline:.1em;font-size:14.5px}}
 /* 320px: sete botões de 44px só cabem sangrando 14px para dentro das margens */
 @media (max-width:339px){.seg.dias{width:calc(100% + 28px);max-width:none;margin-inline:-14px;padding-inline:0;border-radius:0}}
+@media (max-width:339px){#v-rosario .seg.dias{border-radius:var(--radius-control)}#v-rosario .seg.dias button{font-size:15px}}
+.seg.dois>button:last-child:nth-child(odd){grid-column:1/-1}   /* o que sobra sozinho ocupa a linha toda */
 @media (max-width:560px){
   .seg.dois{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row}
 }

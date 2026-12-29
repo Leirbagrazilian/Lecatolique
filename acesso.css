@@ -93,3 +93,10 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--ta
 .ac-flutua.esq button::before{inset:6px 18px 6px 0;border-right:var(--bw) solid var(--border-strong);border-left:0;border-radius:0 var(--radius-control) var(--radius-control) 0}
 .ac-flutua svg{width:18px;height:18px;transform:translateX(9px)}
 .ac-flutua.esq svg{transform:translateX(-9px)}
+/* Missa: o botão da barra do polegar já leva ao topo; a linha fina continua tocável, sem repetir a seta */
+body:has(#mThumb .ac-mtopo) .mslim svg{display:none}
+/* o Índice da página é auxiliar: no centro, sem cara de link de site */
+.ac-comeco{justify-content:center}
+.ac-comeco .linkbtn{text-decoration:none;color:var(--text-muted)}
+/* tela muito estreita: lingueta mais fina, para ficar na margem do texto */
+@media (max-width:359px){.ac-flutua button::before{left:26px}.ac-flutua.esq button::before{left:0;right:26px}.ac-flutua svg{width:14px;height:14px;transform:translateX(13px)}.ac-flutua.esq svg{transform:translateX(-13px)}}

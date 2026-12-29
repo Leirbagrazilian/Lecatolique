@@ -71,7 +71,7 @@ Detalhe do princípio 7, na íntegra. Onde a seção 3.4 disser outra coisa, val
 
 ### 3.6 Iniciais filigranadas e grafia (`iniciais.js`, `iniciais.css`)
 
-- **Inicial iluminada** (`.ini` dentro de `.ini-on`): letra Cormorant em `--text-accent` sobre volutas de pena em `--gold`, num quadro; às vezes um traço desce pela margem. Só em Intróito, Evangelho, Prefácio e Cânon, na primeira oração de cada parte de Orações, na meditação e na página final do Rezar. Nas outras partes fica a `.capitular` simples: não espalhar a inicial, ou a hierarquia some.
+- **Inicial iluminada** (`.ini` dentro de `.ini-on`): letra Cormorant em `--text-accent` sobre volutas de pena em `--gold`, num quadro. O resto da palavra fica em letra comum (em versaletes, "M" + "EU Deus" se lia como erro). Só em Intróito, Evangelho, Prefácio e Cânon, na primeira oração de cada parte de Orações, na meditação e na página final do Rezar. Nas outras partes fica a `.capitular` simples: não espalhar a inicial, ou a hierarquia some.
 - O desenho é um `<i aria-hidden>` **sem texto**; a primeira letra verdadeira continua no texto com corpo zero (`::first-letter`). Leitor de tela, cópia e busca recebem a palavra inteira. Desenho gerado: `python3 -I tools/iniciais/gerar.py` (não editar à mão o bloco `gerado:`).
 - `iniciais.js` observa as telas (`MutationObserver`) e age antes da pintura; quem redesenha por `innerHTML` não precisa chamar nada.
 - **℣ ℟ ❦** vêm de `fonts/eb-garamond-marcas.woff2` (`tools/iniciais/marcas.py`). Linha que abre com ℣ ou ℟ leva `.ln-vr` (recuo pendente).

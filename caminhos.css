@@ -71,6 +71,8 @@
 }
 /* Paisagem baixa: a gravura à esquerda, texto e botões à direita */
 @media (orientation:landscape) and (max-height:520px){
+  .est-dica{display:none}
+  .est-fig figcaption{white-space:normal}
   .viasacra{flex-direction:row}
   .est-top{flex:0 0 36%}
   .est-meio{border-top:0;border-left:var(--bw) solid var(--border)}

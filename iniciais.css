@@ -6,15 +6,14 @@
 .ini-on{--ini-l:4;--ini-lh:1.55em;display:flow-root}
 @supports (height:1lh){.ini-on{--ini-lh:1lh}}
 .ini{float:left;width:calc((var(--ini-l) - 1) * var(--ini-lh) + .74em);height:calc((var(--ini-l) - 1) * var(--ini-lh) + .74em);
-  margin:calc((var(--ini-lh) - 1.305em) / 2 + .3em) .5em 0 0;pointer-events:none;user-select:none;-webkit-user-select:none}
+  margin:calc((var(--ini-lh) - 1.305em) / 2 + .3em) .4em 0 0;pointer-events:none;user-select:none;-webkit-user-select:none}
 .ini svg{display:block;width:100%;height:100%;overflow:visible;fill:none}
 .ini-pena{stroke:var(--gold);stroke-width:.85;stroke-linecap:round;stroke-linejoin:round}
 .ini-quadro{stroke:var(--text-accent);stroke-width:1.2}
 .ini-letra{fill:var(--text-accent);stroke:var(--ini-fundo,var(--surface-page));stroke-width:5;stroke-linejoin:round;paint-order:stroke}
 /* a letra verdadeira continua no texto (leitura em voz alta, cópia, busca); só não ocupa lugar */
 .ini-on::first-letter{font-size:0;letter-spacing:0}
-/* versalete sintetizado sai a ~0,7 do corpo e sumia ao lado da inicial: um pouco maior, sem mexer na entrelinha */
-.ini-p{font-variant-caps:all-small-caps;font-size:1.18em;line-height:0;letter-spacing:.045em}
+/* o resto da primeira palavra vai em letra comum: em versaletes, "M" + "EU Deus" se lia como erro */
 /* tela estreita com letra grande: três linhas, para sobrar texto ao lado */
 @media (max-width:359px){:root:is([data-letra="2"],[data-letra="3"]) .ini-on{--ini-l:3!important}}
 @media (max-width:430px){:root[data-letra="3"] .ini-on{--ini-l:3!important}}

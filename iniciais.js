@@ -9,7 +9,6 @@
   /* gerado: tools/iniciais/gerar.py */
   const CAMPO = 'M50 7.5c-1.9 0-7.7 0-11.5 0c-3.8 0-7.8-0.6-11.3 0c-3.5 0.6-6.9 1.6-9.6 3.4c-2.6 1.8-5 4.6-6.3 7.4c-1.4 2.8-1.9 6.3-1.7 9.3c0.3 2.9 1.5 6.2 3.2 8.5c1.6 2.3 4.2 4.4 6.8 5.5c2.5 1.1 5.6 1.6 8.3 1.3c2.6-0.3 5.4-1.5 7.5-3c2-1.6 3.8-3.9 4.7-6.2c1-2.3 1.3-5.1 0.9-7.4c-0.3-2.3-1.4-4.8-2.8-6.6c-1.4-1.7-3.5-3.2-5.5-4c-2.1-0.7-4.5-0.9-6.5-0.6c-2.1 0.4-4.2 1.4-5.7 2.7c-1.5 1.3-2.7 3.2-3.3 4.9c-0.6 1.8-0.7 3.9-0.3 5.6c0.3 1.7 1.3 3.5 2.4 4.7c1.1 1.3 2.8 2.2 4.3 2.7c1.5 0.5 3.3 0.5 4.7 0.1c1.5-0.4 2.9-1.2 3.9-2.2c1-1 1.7-2.4 2-3.6c0.3-1.2 0.2-2.7-0.1-3.9c-0.3-1.1-1.1-2.2-1.9-3c-0.8-0.7-2-1.2-2.9-1.4c-1-0.2-2.2-0.1-3 0.2c-0.9 0.4-1.7 1-2.2 1.7c-0.5 0.6-0.8 1.5-0.9 2.2c-0.1 0.7 0.1 1.5 0.4 2.1c0.3 0.6 0.8 1.1 1.2 1.4c0.5 0.3 1.3 0.3 1.6 0.4M25.6 27.2a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0M12.1 34.1c0.2 0.5 0.6 2.5 1.3 3c0.6 0.5 2.4 0.5 2.6 0.1c0.2-0.4-0.7-1.9-1.4-2.4c-0.6-0.5-2.1-0.6-2.5-0.7M34 40.4c0.5-0.2 2.3-0.7 2.7-1.3c0.5-0.6 0.4-2.3 0-2.4c-0.3-0.2-1.7 0.7-2.2 1.3c-0.4 0.6-0.4 2-0.5 2.4M39 21.6c-0.2-0.4-0.7-2.1-1.3-2.5c-0.6-0.4-2.1-0.3-2.3 0.1c-0.1 0.3 0.7 1.6 1.3 2c0.6 0.4 1.9 0.3 2.3 0.4M21.9 17.2c-0.4 0.2-1.9 0.7-2.3 1.2c-0.3 0.6-0.2 2 0.1 2.1c0.3 0.2 1.5-0.7 1.9-1.2c0.3-0.6 0.2-1.8 0.3-2.1M18.9 32.1c0.2 0.4 0.7 1.7 1.2 2.1c0.5 0.3 1.8 0.1 1.9-0.2c0.1-0.3-0.7-1.3-1.2-1.6c-0.5-0.4-1.6-0.2-1.9-0.3M31.6 33.9c0.3-0.2 1.5-0.7 1.8-1.2c0.3-0.4 0-1.6-0.2-1.7c-0.3-0.1-1.2 0.7-1.5 1.2c-0.2 0.5-0.1 1.4-0.1 1.7M7.3 9.3a2 2 0 1 0 4 0a2 2 0 1 0-4 0M13.8 7.3a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0M6.1 15a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0M50 8c-0.5 1-2.8 4.2-2.9 6.1c-0.1 1.8 1.5 5 2.2 4.9c0.8-0.1 2.2-3.7 2.3-5.5c0.1-1.8-1.3-4.6-1.6-5.5M50 8c0.4 0.7 1.3 3.4 2.3 4.3c1.1 0.8 3.6 1.3 3.9 0.8c0.3-0.5-1.3-2.8-2.3-3.7c-1-0.8-3.2-1.2-3.9-1.4M50 8c-0.8 0.2-3.7 0.2-4.8 0.9c-1.1 0.7-2.3 3-2 3.4c0.4 0.4 3.1-0.3 4.2-1c1.2-0.7 2.2-2.8 2.6-3.3';
   const FLORAO = 'M48.4 50a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0M52.4 50c0.7 0.4 2.9 2.2 4.1 2.2c1.3 0.1 3.5-1.2 3.4-1.8c-0.1-0.5-2.5-1.6-3.8-1.6c-1.2-0.1-3.1 1-3.7 1.2M50 52.4c-0.4 0.7-2.2 2.9-2.2 4.1c-0.1 1.3 1.2 3.5 1.8 3.4c0.5-0.1 1.6-2.5 1.6-3.8c0.1-1.2-1-3.1-1.2-3.7M47.6 50c-0.7-0.4-2.9-2.2-4.1-2.2c-1.3-0.1-3.5 1.2-3.4 1.8c0.1 0.5 2.5 1.6 3.8 1.6c1.2 0.1 3.1-1 3.7-1.2M50 47.6c0.4-0.7 2.2-2.9 2.2-4.1c0.1-1.3-1.2-3.5-1.8-3.4c-0.5 0.1-1.6 2.5-1.6 3.8c-0.1 1.2 1 3.1 1.2 3.7';
-  const CAUDA = 'M1 88c-0.7 0.7-3 2.2-4 4c-1 1.8-1.6 4-2 7c-0.4 3-0.4 6.8-0.4 11c0 4.2 0.3 9.5 0.2 14c-0.1 4.5-0.3 9.3-1 13c-0.7 3.7-2 7.4-3.2 9c-1.2 1.6-3 1.1-3.8 0.5c-0.8-0.6-1.2-3-0.8-3.9c0.4-0.9 2.3-1.5 3-1.4c0.7 0.1 1.2 1.8 1.4 2.2M1 96c-0.4 0.8-2 2.7-2.6 5c-0.6 2.3-0.7 5.7-0.8 9c-0.1 3.3 0.1 7.7 0 11c-0.1 3.3-0.7 7.5-0.8 9M-4.8 132.4a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M-5.3 113c-0.6 0.3-2.9 0.7-3.6 1.5c-0.6 0.8-0.6 2.9-0.1 3.2c0.4 0.3 2.3-0.8 2.9-1.6c0.6-0.8 0.7-2.6 0.8-3.1M-5.2 122c-0.5 0.2-2.5 0.6-3 1.3c-0.5 0.6-0.5 2.4-0.1 2.6c0.4 0.2 1.9-0.7 2.4-1.3c0.6-0.7 0.6-2.2 0.7-2.6M-5.8 131c-0.4 0.2-2 0.5-2.4 1c-0.4 0.5-0.4 2-0.1 2.1c0.3 0.2 1.6-0.5 2-1c0.4-0.6 0.4-1.8 0.5-2.1';
   const LETRA = {
     A: 'M31.5 57.6l1.4-2.7l29.5 0l0.7 2.7zM87.5 82.1q0.5 0 0.5 0.7q0 0.6-0.5 0.6q-3.1 0-6.4-0.2q-3.4-0.2-6.4-0.2q-3.5 0-6.1 0.2q-2.6 0.2-5.7 0.2q-0.4 0-0.4-0.6q0-0.7 0.4-0.7q4.7 0 5.7-1.7q0.9-1.7-1.6-6.6l-22-44.7l4.3-7.1l-20.8 47q-2.8 6.3-0.2 9.7q2.6 3.4 8.8 3.4q0.6 0 0.6 0.7q0 0.6-0.6 0.6q-3.1 0-5.8-0.2q-2.6-0.2-6.6-0.2q-4 0-6.4 0.2q-2.4 0.2-5.9 0.2q-0.4 0-0.4-0.6q0-0.7 0.4-0.7q2.9 0 4.9-1.1q2.1-1.2 4.1-4.3q2-3.1 4.5-8.7l22.6-51q0.1-0.3 0.9-0.4q0.7 0 0.8 0.4l25.8 52q2.5 5 4.4 7.9q1.8 2.9 3.5 4.1q1.7 1.1 3.6 1.1z',
     B: 'M52 47.3l1.2-1.7q7.1 0 12.3 2.4q5.2 2.3 8.1 6.5q2.9 4.1 2.9 9.5q0 5.6-3.1 10.2q-3.1 4.5-8.5 7.2q-5.4 2.6-12.1 2.6q-3.1 0-7.5-0.3q-4.4-0.3-8.1-0.3q-3.8 0-7.2 0.1q-3.4 0.1-6.2 0.1q-0.3 0-0.3-0.7q0-0.6 0.3-0.6q3.3 0 5.1-0.6q1.8-0.5 2.5-2.1q0.7-1.6 0.7-4.7l0-49.9q0-3.1-0.6-4.6q-0.7-1.6-2.4-2.2q-1.8-0.6-5.1-0.6q-0.3 0-0.3-0.6q0-0.7 0.3-0.7q2.7 0 6.1 0.2q3.3 0.1 7.1 0.1q3 0 6.4-0.3q3.5-0.3 6.6-0.3q6.5 0 10.8 1.7q4.4 1.7 6.7 4.8q2.2 3.1 2.2 7.5q0 6-4.6 10.7q-4.6 4.7-13.3 6.6zM48.4 18.1q-2.2 0-3.6 0.6q-1.3 0.5-1.8 2q-0.6 1.5-0.6 4.6l0 21l-3.8-0.7q3.6 0.1 5.8 0.1q2.3 0.1 2.5 0.1q6.7 0 9.8-4.3q3.1-4.4 3.1-10.6q0-4-1.2-6.8q-1.3-2.9-3.8-4.5q-2.6-1.5-6.4-1.5zM51 81.6q7.7 0 11.1-4q3.5-3.9 3.5-11q0-8-4.1-13.1q-4.1-5-12.6-5q-1.6-0.1-4.3 0q-2.6 0.1-5.6 0.6l3.4-1.3l0 27.1q0 2.3 0.6 3.8q0.6 1.5 2.4 2.2q1.9 0.7 5.6 0.7z',
@@ -46,16 +45,16 @@
   /* fim gerado */
   const REDONDAS = /[OQDCGUÓÔÚ]/;
 
-  function desenho(letra, cauda) {
+  function desenho(letra) {
     const i = document.createElement('i');
     i.className = 'ini'; i.setAttribute('aria-hidden', 'true');
     const quarto = [0, 90, 180, 270].map(g => `<path d="${CAMPO}"${g ? ` transform="rotate(${g} 50 50)"` : ''}/>`).join('');
-    i.innerHTML = `<svg viewBox="0 0 100 100" focusable="false"><g class="ini-pena">${quarto}${REDONDAS.test(letra) ? `<path d="${FLORAO}"/>` : ''}${cauda ? `<path d="${CAUDA}"/>` : ''}<path d="M3.8 3.8h92.4v92.4h-92.4z"/></g>` +
+    i.innerHTML = `<svg viewBox="0 0 100 100" focusable="false"><g class="ini-pena">${quarto}${REDONDAS.test(letra) ? `<path d="${FLORAO}"/>` : ''}<path d="M3.8 3.8h92.4v92.4h-92.4z"/></g>` +
       `<path class="ini-quadro" d="M1 1h98v98h-98z"/><path class="ini-letra" d="${LETRA[letra]}"/></svg>`;
     return i;
   }
 
-  /* o = { linhas, cauda }: linhas que a letra ocupa; traço que desce pela margem */
+  /* o = { linhas }: linhas que a letra ocupa */
   function iluminar(el, o = {}) {
     if (!el || el.classList.contains('ini-on')) return false;
     let no = el.firstChild;
@@ -65,11 +64,11 @@
     if (!m || !LETRA[m[1][0]]) return false;
     no.data = no.data.replace(/^\s+/, '');
     no.splitText(m[1].length);
-    const p = document.createElement('span'); p.className = 'ini-p';          /* a primeira palavra em versaletes, inteira num só elemento */
+    const p = document.createElement('span'); p.className = 'ini-p';          /* a primeira palavra inteira num só elemento */
     el.replaceChild(p, no); p.appendChild(no);
     el.classList.remove('capitular', 'grande'); el.classList.add('ini-on');
     if (o.linhas) el.style.setProperty('--ini-l', o.linhas);
-    el.insertBefore(desenho(m[1][0], o.cauda !== false), p);
+    el.insertBefore(desenho(m[1][0]), p);
     return true;
   }
 
@@ -80,7 +79,7 @@
   function missa() {
     NOBRES.forEach(id => {
       const sec = document.getElementById('m-' + id), c = sec && sec.querySelector('.capitular'), lin = c && c.closest('.mlin');
-      if (lin && !lin.querySelector('.ini-on')) iluminar(c, { cauda: c.textContent.length > LONGA + 60 });
+      if (lin && !lin.querySelector('.ini-on')) iluminar(c);
     });
   }
   /* Orações: a primeira de cada parte leva a inicial de pena; as outras, a capitular simples */
@@ -89,7 +88,7 @@
       o.dataset.ini = '';
       const textos = [...o.querySelectorAll('.ptext')], t = textos[0], parte = o.closest('.stack-lg>.folio');
       if (!abreComLetra(t)) return;
-      if (parte && !o.closest('details') && !parte.querySelector('.ini-on') && iluminar(t, { linhas: 3, cauda: t.textContent.length > LONGA })) return;
+      if (parte && !o.closest('details') && !parte.querySelector('.ini-on') && iluminar(t, { linhas: 3 })) return;
       if (t.textContent.length > 90) textos.filter(abreComLetra).forEach(x => x.classList.add('capitular'));
     });
   }
@@ -102,11 +101,11 @@
       const longa = !med && abreComLetra(alvo) && alvo.textContent.length > LONGA;
       txt.classList.remove('ini-on', 'capitular'); txt.classList.toggle('ini-livro', med || longa);
       if (longa) alvo.classList.add('capitular');
-      if ((longa || (med && iluminar(alvo, { linhas: 3, cauda: false }))) && typeof ajustarRezar === 'function') ajustarRezar();
+      if ((longa || (med && iluminar(alvo, { linhas: 3 }))) && typeof ajustarRezar === 'function') ajustarRezar();
       visto = txt.firstChild;
     }
     const fim = box.querySelector('#rzFim .rz-fim-txt');
-    if (fim && !fim.classList.contains('ini-livro')) { fim.classList.add('ini-livro'); iluminar(fim.querySelector('p'), { linhas: 3, cauda: false }); }
+    if (fim && !fim.classList.contains('ini-livro')) { fim.classList.add('ini-livro'); iluminar(fim.querySelector('p'), { linhas: 3 }); }
   }
   const varrer = () => { missa(); oracoes(); rezar(); };
   /* As telas são redesenhadas por innerHTML: o observador roda antes da pintura, então a inicial nunca aparece depois do texto. */

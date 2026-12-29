@@ -98,13 +98,6 @@ def florao():
         folha(50 + 2.4 * math.cos(math.radians(a)), 50 + 2.4 * math.sin(math.radians(a)), math.radians(a), 7.5, .3) for a in (0, 90, 180, 270))
 
 
-def cauda():
-    """Traços de pena que descem pela margem, a partir do canto do quadro."""
-    fio = [(1, 88), (-3, 92), (-5, 99), (-5.4, 110), (-5.2, 124), (-6.2, 137), (-9.4, 146), (-13.2, 146.5), (-14, 142.6), (-11, 141.2), (-9.6, 143.4)]
-    eco = [(1, 96), (-1.6, 101), (-2.4, 110), (-2.4, 121), (-3.2, 130)]
-    return ''.join([curva(fio), curva(eco), bola(-3.3, 132.4, 1.5), folha(-5.3, 113, math.radians(125), 6), folha(-5.2, 122, math.radians(125), 5), folha(-5.8, 131, math.radians(125), 4)])
-
-
 def relativo(ops):
     """Contornos da fonte -> caminho SVG relativo, com uma casa decimal."""
     d, x, y = '', 0, 0
@@ -153,8 +146,8 @@ if __name__ == '__main__':
     c, ls = campo(), letras()
     arq = os.path.join(RAIZ, 'iniciais.js')
     s = open(arq, encoding='utf-8').read()
-    novo = "/* gerado: tools/iniciais/gerar.py */\n  const CAMPO = '%s';\n  const FLORAO = '%s';\n  const CAUDA = '%s';\n  const LETRA = {\n%s\n  };\n  /* fim gerado */" % (
-        c, florao(), cauda(), ',\n'.join("    %s: '%s'" % (k, v) for k, v in ls.items()))
+    novo = "/* gerado: tools/iniciais/gerar.py */\n  const CAMPO = '%s';\n  const FLORAO = '%s';\n  const LETRA = {\n%s\n  };\n  /* fim gerado */" % (
+        c, florao(), ',\n'.join("    %s: '%s'" % (k, v) for k, v in ls.items()))
     s, q = re.subn(r"/\* gerado: .*?/\* fim gerado \*/", lambda m: novo, s, flags=re.S)
     assert q == 1
     open(arq, 'w', encoding='utf-8').write(s)
