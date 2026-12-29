@@ -110,3 +110,4 @@ dialog.sheet::before{content:"";display:block;width:36px;height:2px;margin:-8px 
     details.tq-abre[open]>.det-corpo{animation:none}
   }
 }
+#vsZona.tq-segue{-webkit-mask-image:linear-gradient(black calc(100% - 48px),transparent);mask-image:linear-gradient(black calc(100% - 48px),transparent)}

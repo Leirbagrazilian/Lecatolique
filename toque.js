@@ -197,10 +197,18 @@
   envolver('vsPintar', (orig, a) => {
     const box = document.getElementById('vsBox');
     if (!box || !VS) return orig(...a);
-    if (!box.dataset.tq) { box.dataset.tq = 1; gesto(box.querySelector('#vsFig'), () => vsAvancar(), () => vsVoltar()); }
+    if (!box.dataset.tq) {
+      box.dataset.tq = 1; gesto(box.querySelector('#vsFig'), () => vsAvancar(), () => vsVoltar());
+      /* o texto que continua abaixo esmaece, como no terço, em vez de acabar em corte seco */
+      const z = box.querySelector('#vsZona'), ver = () => z.classList.toggle('tq-segue', z.scrollHeight - z.clientHeight - z.scrollTop > 2);
+      z.addEventListener('scroll', ver, { passive: true });
+      if (window.ResizeObserver) new ResizeObserver(ver).observe(z);
+      box.tqVer = ver;
+    }
     const fig = box.querySelector('#vsFig').dataset.k;
     const r = orig(...a);
     box.querySelector('#vsProx').classList.toggle('tq-amem', VS.i >= VS.passos.length - 1);
+    if (box.tqVer) box.tqVer();
     const d = sentido(VS);
     if (!d) return r;
     entra(box.querySelector('#vsZona'), d, 300);
