@@ -18,6 +18,7 @@ Memória entre uma execução e outra do comando `salve-regina`. Atualizar no fi
 - **stp-v47:** Juiz de 1/6 a 31/8/2027 e leitura integral das férias da Quaresma e das Paixões: férias da semana de Corpus Christi, Credo de São Lourenço, prefácio de duas vigílias, cerca de 25 erros de latim herdados do DO e cerca de 20 frases da tradução.
 - **stp-v48:** Juiz de 1/9 a 31/12/2027 (nenhum erro de calendário: o ano de 2027 está conferido) e comparação das leituras do ano com a Vulgata acentuada: 68 formas de palavra e 1073 acentos (`tools/missal/correcoes.tsv`), versículo do Gradual de 3/10, oito trechos da tradução.
 - **stp-v49:** latim das partes curtas (Introitos, Orações, Graduais, Tratos, prefácios, comemorações e rubricas da Semana Santa): mais de 800 correções, quase todas de acento, na mesma tabela.
+- **stp-v50:** rodada só de aparência (dez agentes): passagens entre telas (`movimento`), movimento de folhas e do Rezar (`toque`), família de ícones (`icones`), vinhetas, motivos do tempo e molduras por grau (`ornamentos`), iniciais filigranadas e fonte das marcas ℣ ℟ (`iniciais`), voltar ao topo, índice da página, contraste, entrelinha e menos movimento (`acesso`), dias fortes e telas pobres (`luz`).
 
 ## Recusado (não propor de novo)
 - Áudio do terço; notificação com o app fechado (exige servidor); login; versão para computador; sequências e contagem de dias perdidos; regras de jejum da CNBB; conteúdo da RCC.
@@ -25,6 +26,7 @@ Memória entre uma execução e outra do comando `salve-regina`. Atualizar no fi
 - Calculadora do jejum eucarístico; batismo, crisma e aniversários (o calendário do telefone faz); evento de confissão no `.ics` (aparece na tela bloqueada); partitura em tela cheia (uso raro).
 - Tirar a galeria do Rosário (o dono gosta de imagem).
 - Tirar o título das gravuras ou o cartão de cada mistério no Rosário; tirar a capitular da tradução no modo "Ambos" (regra do guia visual).
+- Fundo de ouro nas festas de 1ª classe (contraria "ouro só em ornamentos"; só com um sim do dono); luz da hora no pano (falseava a cor litúrgica).
 - Ferramentas: caveman, context-mode, mcptoon, chrome-devtools-mcp, ccusage (tráfego por terceiros, licença ou estatísticas ligadas).
 
 ## Espera um sim do dono
@@ -47,3 +49,5 @@ Memória entre uma execução e outra do comando `salve-regina`. Atualizar no fi
 - O limite de uso de 5 horas para os agentes sem religar: soltar em levas e pedir relatório gravado aos poucos.
 - Pedir "até 8 achados, só os que você defenderia", não "8 a 15".
 - Olhar as telas depois de cada junção: três defeitos da v36 passaram por todos os testes.
+- `git merge-file --union` com cada agente numa cópia da mesma base junta sete frentes em minutos; só a lista do precache precisa de um passo próprio.
+- Quem embrulha uma função do navegador (`startViewTransition`, `matchMedia`) engana a ferramenta de medir de outro agente: conferir antes de achar que quebrou.

@@ -94,3 +94,12 @@ Detalhe do princípio 7, na íntegra. Onde a seção 3.4 disser outra coisa, val
 - **Menos movimento:** `html[data-calmo="1"]`. O CSS zera animações e view transitions; `matchMedia('(prefers-reduced-motion: …)')` passa a responder pela preferência. Código novo só precisa consultar o `matchMedia` como sempre.
 - **Preferências > Leitura e acessibilidade:** `calmo`, `contraste` (`data-contraste`), `entrelinha` (`data-entre`), `topoBotao` (`d`, `e`, `nao`), mais letra e tema.
 - **Deitado (altura ≤ 500px):** ao descer saem as abas e a linha fina (`html.ac-descendo`).
+
+### 3.9 Luz, gravuras e dias fortes (`luz.js`, `luz.css`; folha e script por último)
+
+- `data-grau` no `<html>`: **solene** (1ª classe em branco ou vermelho: gravura maior e galão, filete duplo no pé do pano), **luto** (paramento preto: moldura sem ouro) e **despojado** (Sexta-feira Santa e Sábado Santo até as 18h: nenhum ouro no app inteiro).
+- **Recusado:** pano de ouro como fundo nas festas (princípio 7: ouro só em ornamento) e "luz da hora" no pano (falseava a cor litúrgica).
+- Gravuras surgem por opacidade só quando demoram mais de 90 ms; se falham, nada fica preso. A entrada do terço e da Via Sacra é em ordem: papel, gravura, texto; o primeiro toque termina a entrada.
+- Gravura do dia: *A Última Ceia* (`ceia`) na Quinta-feira Santa e em Corpus Christi; a XIV estação (`sepulcro`) no Sábado Santo. Via Sacra em tela cheia abre com "Cristo carrega a Cruz" e fecha com a Crucifixão (Dürer); a vinheta só aparece se a gravura faltar.
+- **Calendário:** cor do dia em losango; domingo e dia de guarda em vermelho. **Jejum:** "Sem jejum" no lugar de "Dia comum".
+- **Texto que continua abaixo** no Rezar e na Via Sacra esmaece (`toque.css`): é a única exceção à regra de gradiente só no pé da gravura.
