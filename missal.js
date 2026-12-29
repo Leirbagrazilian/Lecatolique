@@ -224,6 +224,7 @@ function fmt(s) {
   return esc(s)
     .replace(/\*/g, '')
     .replace(/✠/g, '<span class="vr">✠</span>')
+    .replace(/^(Ant|Ps)\. /, '<span class="vr">$1.</span> ')   /* Asperges e Vidi aquam: "Ant." e "Ps." são rubrica, vão em vermelho */
     .replace(/\(([^)]{2,160})\)/g, '<span class="rub-i">($1)</span>');
 }
 const MARCA = { V: '℣.', R: '℟.', S: 'S.', M: 'M.' };
@@ -231,7 +232,7 @@ const MARCA = { V: '℣.', R: '℟.', S: 'S.', M: 'M.' };
 /* Uma linha (latim e português) conforme o idioma escolhido */
 function linha(tipo, la, pt, sufixo = '') {
   const marca = MARCA[tipo] ? `<span class="vr">${MARCA[tipo]}</span> ` : '';
-  const cls = tipo === 'h' ? ' ml-h' : tipo === 'C' ? ' ml-c' : '';
+  const cls = tipo === 'h' ? ' ml-h' : tipo === 'C' ? ' ml-c' : tipo === 'V' || tipo === 'R' ? ' ln-vr' : '';   /* ln-vr: recuo pendente depois de ℣ e ℟ (iniciais.css) */
   const L = `<div class="ml${cls}" lang="la">${marca}${fmt(la)}${sufixo}</div>`;
   const P = pt ? `<div class="mp${cls}">${marca}${fmt(pt)}${sufixo}</div>` : '';
   if (MLANG === 'la' || !pt) return `<div class="mlin${!pt && MLANG === 'pt' ? ' sem' : ''}">${L}</div>`;

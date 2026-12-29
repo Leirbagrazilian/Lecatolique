@@ -1,0 +1,44 @@
+/* Ícones litúrgicos (icones.js): grade 24, traço 1,5, ponta quadrada, sem preenchimento.
+   --ic = cor do traço, --ic-a = cor do realce (a chama, a cruz, a hóstia); sem elas, tudo na cor do texto. */
+svg.ic{flex:none;width:24px;height:24px;fill:none;stroke:var(--ic,currentColor);stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:3}
+svg.ic .ic-a{stroke:var(--ic-a,var(--ic,currentColor))}
+/* contas do Rosário: pontos do próprio traço */
+svg.ic[data-ic="contas"] path:first-child{stroke-width:2.3;stroke-linecap:round}
+
+/* Barra de baixo: um só tom; a aba ativa toma a cor do dia */
+.bottombar svg.ic{stroke:var(--ic,currentColor);stroke-width:1.4}
+.bottombar [aria-current="page"] svg.ic{--ic:var(--dia-marca);stroke-width:1.6}
+
+/* Folhas e atalhos: traço em tinta, realce na cor litúrgica do dia (28px pedem traço um pouco mais fino) */
+.atalho svg.ic,.mais-lista svg.ic{--ic:var(--text);--ic-a:var(--dia-marca);width:28px;height:28px;stroke:var(--ic);stroke-width:1.3}
+.atalho svg.ic[data-ic="contas"] path:first-child,.mais-lista svg.ic[data-ic="contas"] path:first-child{stroke-width:2.2}
+
+/* Partes da oração */
+.saltos :is(button,a).com-ic{display:inline-flex;align-items:center;gap:8px;padding:0 14px 0 11px}
+.saltos svg.ic{--ic-a:var(--text-accent);width:22px;height:22px}
+
+/* Índice da Missa */
+dialog.sheet#mIndice li a.com-ic{grid-template-columns:28px minmax(0,1fr);column-gap:14px}
+#mIndice svg.ic{--ic-a:var(--text-accent);width:28px;height:28px;stroke-width:1.3}
+
+/* Títulos com ícone */
+.rubrica.com-ic,#v-jejum .regras dt.com-ic{display:flex;align-items:center;gap:10px}
+#v-devocoes .rubrica>svg.ic,#v-devocoes summary>svg.ic,#v-jejum dt>svg.ic{--ic:var(--text);--ic-a:var(--text-accent);width:28px;height:28px;stroke-width:1.3}
+#v-devocoes .det>summary.com-ic{justify-content:flex-start;gap:10px}
+#v-devocoes .det>summary.com-ic::after{margin-left:auto}
+#v-devocoes .btn.com-ic{gap:8px;padding-left:.8em}
+#v-devocoes .btn svg.ic{--ic-a:var(--text-accent);width:22px;height:22px;stroke-width:1.5}
+
+#v-jejum .regras dt.com-ic{align-self:start}
+@media (min-width:768px){#v-jejum .regras dt>svg.ic{margin-block:-2px}}
+
+/* Calendário: sinais miúdos e legenda curta */
+svg.ic-s{flex:none;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.15;stroke-linecap:square;stroke-linejoin:miter}
+.cal button .mk{display:flex;justify-content:center;gap:1px;height:13px;letter-spacing:0}
+.cal-sinais{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin:var(--s3) 0 0;padding:var(--s3) 8px 0;border-top:var(--bw) solid var(--border);font-size:var(--t-xs);line-height:1.4;color:var(--text-muted)}
+.cal-sinais span{display:inline-flex;align-items:center;gap:6px}
+.cal-sinais svg,.legend b.vr svg{width:15px;height:15px;color:var(--text-accent)}
+.legend b.vr{display:inline-flex}
+#v-calendario a.com-ic{display:inline-flex;align-items:center;gap:8px}
+#v-calendario a.com-ic svg.ic{--ic-a:var(--text-accent)}
+@media (max-width:339px){.cal button .mk svg{width:12px;height:12px}}

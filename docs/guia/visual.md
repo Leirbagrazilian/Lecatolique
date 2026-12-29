@@ -61,3 +61,35 @@ Detalhe do princípio 7, na íntegra. Onde a seção 3.4 disser outra coisa, val
 - **Aberturas** (`aberturaHTML`): vinhetas de traço originais em Orações, Formação, Bíblia e Devoções. **Via Sacra:** folha de estampas. **Riscado** só em tarefa feita. Em Devoções, a Via Sacra vem primeiro.
 - **Rezar a ladainha** (`ladainha.js`, `ladainha.css`, `img/ladainha/00..56.jpg`): as 56 gravuras dos irmãos Klauber (1758, domínio público, https://archive.org/details/wotb_8129823), uma por invocação (`LAD_MAPA`); cinco invocações que o livro não traz usam o frontispício. `img/tempos/imaculada.jpg` é a prancha *Mater inviolata* da mesma série; a legenda diz o título real.
 - Gravura nova ou trocada: `node tools/gravuras/montar.js` (refaz `data/gravuras.json`) e aumentar `VERSAO`.
+
+### 3.5 Ícones (`icones.js`, `icones.css`)
+
+- **Uma só família**, original: grade 24x24, traço 1,5 (1,3 a 28px), ponta quadrada, sem preenchimento; cada ícone tem traço e um **realce** (a chama, a cruz, a hóstia) em `--ic-a`. Vale sobre o que a seção 1 diz dos ícones da barra ("Mais" agora são quatro losangos em cruz; o terço é um laço de contas em gota, para não parecer ♀; o cálice tem a hóstia radiante, para não parecer um boneco).
+- `ICONE('nome')` devolve o SVG; `ICONE.sinal('J')` os sinais miúdos do Calendário (grade 12, 13px: escudela = jejum, espiga = Têmporas, vela = vigília, cruz = guarda, chama = novena). O nome por extenso continua no `aria-label` do dia; a legenda curta sob a grade mostra só os sinais do mês.
+- Os ícones entram por um `MutationObserver` em `main` (função `telas()`), antes da pintura: para pôr um ícone novo, acrescentar a linha lá, sem mexer nos modelos das telas. Sempre ao lado do texto e com `aria-hidden`; nunca dentro do texto de oração.
+
+### 3.6 Iniciais filigranadas e grafia (`iniciais.js`, `iniciais.css`)
+
+- **Inicial iluminada** (`.ini` dentro de `.ini-on`): letra Cormorant em `--text-accent` sobre volutas de pena em `--gold`, num quadro; às vezes um traço desce pela margem. Só em Intróito, Evangelho, Prefácio e Cânon, na primeira oração de cada parte de Orações, na meditação e na página final do Rezar. Nas outras partes fica a `.capitular` simples: não espalhar a inicial, ou a hierarquia some.
+- O desenho é um `<i aria-hidden>` **sem texto**; a primeira letra verdadeira continua no texto com corpo zero (`::first-letter`). Leitor de tela, cópia e busca recebem a palavra inteira. Desenho gerado: `python3 -I tools/iniciais/gerar.py` (não editar à mão o bloco `gerado:`).
+- `iniciais.js` observa as telas (`MutationObserver`) e age antes da pintura; quem redesenha por `innerHTML` não precisa chamar nada.
+- **℣ ℟ ❦** vêm de `fonts/eb-garamond-marcas.woff2` (`tools/iniciais/marcas.py`). Linha que abre com ℣ ou ℟ leva `.ln-vr` (recuo pendente).
+- **Orações:** filete duplo de ouro e título de 36px só no começo de cada parte; entre as orações, espaço e capitular, sem ✠. **Catecismo:** número na margem, sem caixa.
+
+### 3.7 Ornamentos (`ornamentos.js`, `ornamentos.css`; nome exposto `ORNA`)
+
+- Um observador veste as telas depois de desenhadas e antes da pintura: não muda texto, ordem nem foco. Carrega **antes** do script principal. Se falhar, a tela fica como era. Tudo `aria-hidden`.
+- **Aberturas** (`VIN`, 240x72): Calendário (roda do ano, sol e lua), Novenas (Espírito Santo com nove raios, At 1,14), Via Sacra (Cruz, lança e cana da esponja), Consciência (chaves, Mt 16,19; só depois do véu), Preferências (oratório de casa), Caminhos (vieira e bordões), Busca (candeia, Lc 15,8), Coroa das Sete Dores (Lc 2,35), Partituras. As antigas continuam em `VINHETA`/`aberturaHTML`.
+- **Motivo do tempo** (`MOT`, 96x48; `motivoDe(L)`): no divisor do Hoje, no fim da Manhã e da Noite e no fecho de página. Advento, vara de Jessé; Natal, presépio; Epifania, estrela; Septuagésima e Quaresma, espinhos (Gn 3,18); Paixão, coroa de espinhos e cravos; Ramos, palmas; Páscoa, círio; Pentecostes, sete línguas de fogo; depois de Pentecostes, videira e espigas. A festa que dá nome ao dia vem antes: Nossa Senhora, lírio; mártires, palmas e coroa; defuntos, monograma de Cristo com alfa e ômega; Cristo Rei; Sagrado Coração. No máximo dois por tela.
+- **Moldura do topo** (`moldura(w,h,grau)`): 3ª e 4ª classe, filetes cruzados; 2ª classe e domingos, losango; 1ª classe, flor-de-lis e cruz. No roxo não há flor-de-lis e no preto fica a mais simples (`grauDe`). Fica fora do passe-partout e acompanha `ajustarTopo()`.
+- **Fechos:** ❦ da fonte virou florão desenhado; o fim do terço e da Coroa traz o monograma de Maria entre lírios. Entre duas orações, só um filete curto (sem ✠). O véu da Consciência é a capa de um livro, sem nada que diga o que há dentro.
+- **Índice de Orações** (`#orSaltos`): duas colunas com filetes (quatro a partir de 600px), linhas de 44px; as Partituras são a oitava linha.
+- Cor de fundo que uma peça precisa cobrir: `--orna-papel` (folha, estado vazio).
+
+### 3.8 Acessibilidade e navegação (`acesso.js`, `acesso.css`)
+
+- **Voltar ao topo:** na Missa, botão na barra do polegar (`.ac-mtopo`) e a linha fina `#mSlim`, que é botão com nome. Nas outras telas, flutuante um quadrado só com o ícone (alvo 44px, desenho 36px), só em página de 4 alturas ou mais, depois de ~2 telas, ao subir, e some em 2,5 s. Tocar na aba ativa ou na faixa do alto também sobe.
+- **Índice das páginas longas:** link "Índice desta página", à esquerda no começo (Preferências, Devoções, Jejum, Formação); folha como a da Missa; as partes são as `.folio`/`.secao` com título.
+- **Menos movimento:** `html[data-calmo="1"]`. O CSS zera animações e view transitions; `matchMedia('(prefers-reduced-motion: …)')` passa a responder pela preferência. Código novo só precisa consultar o `matchMedia` como sempre.
+- **Preferências > Leitura e acessibilidade:** `calmo`, `contraste` (`data-contraste`), `entrelinha` (`data-entre`), `topoBotao` (`d`, `e`, `nao`), mais letra e tema.
+- **Deitado (altura ≤ 500px):** ao descer saem as abas e a linha fina (`html.ac-descendo`).

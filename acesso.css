@@ -1,0 +1,95 @@
+/* Acessibilidade e navegação fácil (acesso.js). Só tokens. */
+
+/* ---- Voltar ao topo: um quadrado pequeno, opaco, com filete. O alvo do toque tem 44px; o desenho, 36 ---- */
+.ac-flutua{position:fixed;z-index:17;right:max(2px,env(safe-area-inset-right,0px));bottom:calc(var(--bar) + env(safe-area-inset-bottom,0px) + 4px);
+  color:var(--text);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s var(--ease),transform .2s var(--ease),visibility 0s .2s}
+.ac-flutua.esq{right:auto;left:max(2px,env(safe-area-inset-left,0px))}
+.ac-flutua.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.ac-flutua button{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;width:var(--tap);height:var(--tap);padding:0;background:none;border:0;color:inherit;cursor:pointer;border-radius:var(--radius-control);-webkit-tap-highlight-color:transparent}
+.ac-flutua button::before{content:"";position:absolute;inset:4px;z-index:-1;background:var(--surface-panel);border:var(--bw) solid var(--border-strong);border-radius:var(--radius-control)}
+.ac-flutua button:active::before{background:var(--surface-pressed)}
+.ac-flutua button:focus-visible{outline-offset:-2px}
+.ac-flutua svg{width:20px;height:20px}
+.ac-flutua svg,.ac-comeco svg,.ac-mtopo svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:square;stroke-linejoin:miter}
+.ac-comeco svg,.ac-mtopo svg{width:22px;height:22px}
+/* a faixa do alto e a linha fina da Missa sobem ao começo */
+.top{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mslim{min-height:var(--tap);align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mslim:not(.on){visibility:hidden}
+.mslim.on{pointer-events:auto}
+.mslim:focus-visible{outline-color:var(--dia-tinta);outline-offset:-4px}
+.mslim svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:square;stroke-linejoin:miter}
+html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--tap) + var(--s3))}
+
+/* ---- Na barra do polegar da Missa ---- */
+.thumb-in .btn.ac-mtopo{display:flex;align-items:center;justify-content:center;min-width:var(--tap);width:var(--tap);min-height:var(--tap);padding:0}
+
+/* ---- Índice das páginas longas: o mesmo desenho do Índice da Missa ---- */
+.ac-comeco{display:flex;justify-content:flex-start}
+.view>.stack-lg>.ac-comeco{margin-block:calc(var(--s2) - var(--s6))}
+.ac-comeco .linkbtn{display:inline-flex;align-items:center;gap:var(--s2);min-height:var(--tap)}
+/* ---- Pular para o conteúdo: só aparece com o foco do teclado ---- */
+.ac-pular{position:fixed;z-index:50;left:var(--s2);top:calc(env(safe-area-inset-top,0px) + var(--s2));min-height:var(--tap);padding:0 var(--s4);background:var(--surface-panel);color:var(--text);border:var(--bw) solid var(--border-strong);border-radius:var(--radius-control);font:inherit;font-size:var(--t-sm);transform:translateY(-200%);opacity:0}
+.ac-pular:focus-visible{transform:none;opacity:1}
+
+/* ---- Preferências: Leitura e acessibilidade ---- */
+.ac-grupo{display:flex;flex-direction:column;gap:var(--s3);border-top:var(--bw) solid var(--border);padding-top:var(--s4)}
+.ac-grupo h3{font-size:var(--t-lg)}
+.ac-amostra{margin:0;padding:0 0 0 var(--s4);border-left:var(--bw) solid var(--gold);display:flex;flex-direction:column;gap:var(--s1)}
+.ac-amostra .letra-amostra{line-height:var(--lh-text)}
+
+/* ---- Mais espaço entre as linhas ---- */
+:root[data-entre]{--lh-text:1.9}
+:root[data-entre] body,:root[data-entre] :is(main p,main li,.ptext,.mlin,.ml,.mp,.rz-txt,.par>div,.jac li,dd,.letra-amostra){line-height:1.9}
+:root[data-entre] .letra-nome{line-height:1.2}
+
+/* ---- Contraste reforçado ---- */
+:root[data-contraste]{--ink:#000000;--ink-soft:#322C25;--rubric:#74141A;--rubric-orn:#74141A;--gold-text:#503908;--line:#8C7F66;--line-strong:#4A4030;--gold-mat:#503908}
+@media (prefers-color-scheme:dark){
+  :root[data-contraste]:not([data-theme="light"]){--ink:#FFFBF2;--ink-soft:#DDD5C4;--rubric:#F08C91;--rubric-orn:#E06A70;--gold-text:#E3C27C;--line:#7F7462;--line-strong:#C3B79F;--acao:#A52F37;--acao-toque:#8B252C}
+}
+:root[data-contraste][data-theme="dark"]{--ink:#FFFBF2;--ink-soft:#DDD5C4;--rubric:#F08C91;--rubric-orn:#E06A70;--gold-text:#E3C27C;--line:#7F7462;--line-strong:#C3B79F;--acao:#A52F37;--acao-toque:#8B252C}
+:root[data-contraste] :focus-visible{outline-width:3px}
+:root[data-contraste] :is(.btn:not(.primario),.seg,.saltos button){box-shadow:inset 0 0 0 var(--bw) var(--border-strong)}
+:root[data-contraste] .seg button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--text)}
+:root[data-contraste] .folio{box-shadow:0 0 0 var(--bw) var(--border)}
+:root[data-contraste] main a{text-decoration-thickness:2px}
+
+/* ---- Menos movimento (mesmo que o sistema não peça) ---- */
+:root[data-calmo="1"] *,:root[data-calmo="1"] *::before,:root[data-calmo="1"] *::after,:root[data-calmo="1"] ::backdrop{
+  animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:0s!important;transition-delay:0s!important;scroll-behavior:auto!important}
+:root[data-calmo="1"]::view-transition-group(*),:root[data-calmo="1"]::view-transition-old(*),:root[data-calmo="1"]::view-transition-new(*){animation:none!important}
+@media (prefers-reduced-motion:reduce){.ac-flutua,.ac-flutua.on{transition:none;transform:none}}
+@media (max-width:479px){.thumb-in:has(.ac-mtopo){gap:5px}.thumb-in:has(.ac-mtopo) .seg{grid-auto-columns:auto}.thumb-in:has(.ac-mtopo) .btn:not(.ac-mtopo){padding-inline:.5em}}
+@media (max-width:359px){.thumbbar:has(.ac-mtopo){padding-inline:max(4px,env(safe-area-inset-left,0px)) max(4px,env(safe-area-inset-right,0px))}.thumb-in:has(.ac-mtopo){gap:3px}.thumb-in:has(.ac-mtopo) .seg button{min-width:var(--tap)}.thumb-in:has(.ac-mtopo) .btn:not(.ac-mtopo){padding-inline:.3em;min-width:var(--tap)}}
+.ac-grupo .seg{width:100%;max-width:26em}
+
+/* ---- Deitado: a tela é do texto ---- */
+@media (max-height:500px){
+  .bottombar{transition:transform .2s var(--ease)}
+  html.ac-descendo .bottombar:not(:focus-within){transform:translateY(100%)}
+  html.ac-descendo .mslim.on:not(:focus-visible){transform:translateY(-100%);opacity:0;pointer-events:none}
+  .abertura{padding-top:0;gap:0}
+  .abertura svg{width:min(100%,100px);margin-bottom:0}
+  .view .abertura h1{font-size:26px}
+  .top{margin-bottom:var(--s2)}
+  .hero{min-height:0}
+  :is(#v-hoje,#v-rosario,#v-jejum) .hero[data-topo="moldura"] .hero-fig:not(.emblema){height:124px;padding:var(--s1) var(--gutter)}
+  :is(#v-hoje,#v-rosario,#v-jejum) .hero[data-topo="moldura"] .hero-fig:not(.emblema) img{padding:4px}
+  #v-jejum .hero[data-topo] .hero-fig:not(.emblema)+.dia{padding-block:var(--s1) var(--s2);gap:0}
+  #v-jejum .dia h1{font-size:28px}
+  #v-devocoes .dev-estampa img{max-height:34vh;width:auto;margin-inline:auto}
+  .hero.faixa .mcabeca h1{font-size:27px}
+  .hero.faixa .mlatim,.hero.faixa .mmeta{margin-block:0;font-size:var(--t-xs)}
+}
+/* ---- 320px: os sete dias do terço com respiro, na folha de borda a borda ---- */
+@media (max-width:339px){.agora.col:has(.seg.dias){margin-inline:-20px;border-radius:0}.agora.col .seg.dias{width:auto;margin-inline:-12px}}
+/* o idioma nunca encolhe abaixo do texto: "Português" não se corta */
+.thumb-in:has(.ac-mtopo) .seg{min-width:max-content}
+/* na margem: uma lingueta estreita encostada na borda, para não pisar no texto (a margem tem 20px) */
+.ac-flutua{right:env(safe-area-inset-right,0px)}
+.ac-flutua.esq{right:auto;left:env(safe-area-inset-left,0px)}
+.ac-flutua button::before{inset:6px 0 6px 18px;border-right:0;border-radius:var(--radius-control) 0 0 var(--radius-control)}
+.ac-flutua.esq button::before{inset:6px 18px 6px 0;border-right:var(--bw) solid var(--border-strong);border-left:0;border-radius:0 var(--radius-control) var(--radius-control) 0}
+.ac-flutua svg{width:18px;height:18px;transform:translateX(9px)}
+.ac-flutua.esq svg{transform:translateX(-9px)}

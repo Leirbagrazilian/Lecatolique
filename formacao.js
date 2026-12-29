@@ -230,7 +230,7 @@ const catDisc1905 = n => CAT_DISC_1905.indexOf(n) >= 0;
 function catEntradaHTML(e, ctx) {
   const lang = store.get('catLang', 'pt') === 'it' ? 'it' : 'pt', pt = catTemPt(e), usaPt = lang === 'pt' && pt;
   const q = usaPt ? e.pergunta : e.domanda, r = usaPt ? e.resposta : e.risposta;
-  return `<div class="cat-q"><div class="meta"><span class="rubrica">nº ${e.n}</span>${lang === 'pt' && !pt ? '<span class="small muted">tradução em preparo</span>' : ''}</div>
+  return `<div class="cat-q"><div class="meta"><span class="rubrica cat-n"><span class="sr">nº </span>${e.n}</span>${lang === 'pt' && !pt ? '<span class="small muted">tradução em preparo</span>' : ''}</div>
     ${ctx ? `<p class="small muted">${esc(catRotulo(e, 'parte') + (e.capitolo ? ' · ' + catRotulo(e, 'capitolo') : ''))}</p>` : ''}
     <p${usaPt ? '' : ' lang="it"'}><b>${esc(q)}</b></p><p class="ptext"${usaPt ? '' : ' lang="it"'}>${esc(r)}</p>${catDisc1905(e.n) ? `<p class="small muted"><i>${esc(CAT_DISC_NOTA)}</i></p>` : ''}</div>`;
 }
@@ -542,6 +542,7 @@ const COPIA_CHAVES = {
   'fmParte': cpUm(() => FM_PARTES.map(p => p[0])),
   'catIni': cpData, 'catRoteiro': cpBool, 'catLang': cpUm(() => ['pt', 'it']),
   'tema': cpUm(() => Object.keys(TEMAS_UI)), 'veu': cpBool, 'vibrar': cpBool,
+  'calmo': cpBool, 'contraste': cpBool, 'entrelinha': cpBool, 'topoBotao': cpUm(() => ['d', 'e', 'nao']),   /* acesso.js */
   'lang': cpUm(() => ['la', 'pt', 'ambos']), 'letra': cpUm(() => [0, 1, 2, 3]), 'clausulas': cpBool, 'rosDica': cpBool, 'medDur': cpUm(() => [10, 15, 20]),
   'missaRito': cpUm(() => ['1962', 'nova']), 'missaLang': cpUm(() => ['la', 'pt', 'ambos']), 'missaModo': cpUm(() => ['completa', 'proprio']), 'missaRub': cpBool, 'tlm': cpTexto(20000),
   'consParte': cpUm(() => CONS_PARTES.map(p => p[0])), 'exPart': cpTexto(200),

@@ -16,6 +16,12 @@ try { var t = JSON.parse(localStorage.getItem('stp:tema')); if (t === 'dia') doc
 /* Tamanho do texto de leitura antes da primeira pintura (stp:letra, 0 a 3; ver cartao.js / cartao.css). */
 try { (function () { var l = JSON.parse(localStorage.getItem('stp:letra')); if (l === 1 || l === 2 || l === 3) document.documentElement.setAttribute('data-letra', String(l)); })(); } catch (e) {}
 </script>
+<script>
+/* Acessibilidade antes da primeira pintura (acesso.js): menos movimento, contraste reforçado, espaço entre linhas. */
+try { (function () { var r = document.documentElement, j = function (k) { return JSON.parse(localStorage.getItem('stp:' + k)); }, c = j('contraste');
+  if (j('calmo') === true) r.setAttribute('data-calmo', '1'); if (j('entrelinha') === true) r.setAttribute('data-entre', '1');
+  if (c === true || (c === null && matchMedia('(prefers-contrast: more)').matches)) r.setAttribute('data-contraste', '1'); })(); } catch (e) {}
+</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Sub Tuum">
@@ -25,6 +31,7 @@ try { (function () { var l = JSON.parse(localStorage.getItem('stp:letra')); if (
 <link rel="preload" href="fonts/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="caminhos.css">
 <link rel="stylesheet" href="ladainha.css">
+<link rel="stylesheet" href="ornamentos.css">
 <style>
 /* Fontes hospedadas (SIL OFL, ver fonts/OFL-*.txt): fontes variáveis, só latim e latim estendido (æ, ǽ, macrons do latim litúrgico). */
 @font-face{font-family:'EB Garamond';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/eb-garamond-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -848,6 +855,10 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 <link rel="stylesheet" href="cartao.css">
 <link rel="stylesheet" href="novus.css">
 <link rel="stylesheet" href="biblia.css">
+<link rel="stylesheet" href="toque.css">
+<link rel="stylesheet" href="icones.css">
+<link rel="stylesheet" href="iniciais.css">
+<link rel="stylesheet" href="acesso.css">
 </head>
 <body>
 
@@ -948,6 +959,7 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
   </div>
 </dialog>
 
+<script src="icones.js"></script>
 <script src="missal.js"></script>
 <script src="novus-dados.js"></script>
 <script src="novus.js"></script>
@@ -960,6 +972,7 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 <script src="canto.js"></script>
 <script src="ladainha.js"></script>
 <script src="coroa.js"></script>
+<script src="ornamentos.js"></script>
 <script>
 /* =====================================================================
    SUB TUUM PRAESIDIUM — app pessoal de vida católica tradicional
@@ -1226,14 +1239,14 @@ SANTORAL_TXT.trim().split('\n').forEach(l => {
 /* Mistérios do Rosário: título, passagem, meditação, fruto */
 const MISTERIOS = {
   gozosos: { nome: 'Mistérios Gozosos', la: 'Mysteria Gaudiosa', itens: [
-    ['A Anunciação do Anjo a Nossa Senhora', 'Lc 1,26-38', 'O Anjo Gabriel anuncia a Maria que ela será a Mãe do Salvador. Ela responde: "Eis aqui a serva do Senhor." Peça a graça de dizer sim a Deus mesmo quando não entende tudo.', 'Humildade'],
+    ['A Anunciação do Anjo a Nossa Senhora', 'Lc 1,26-38', 'O Anjo Gabriel anuncia a Maria que ela será a Mãe do Salvador. Ela responde: “Eis aqui a serva do Senhor.” Peça a graça de dizer sim a Deus mesmo quando não entende tudo.', 'Humildade'],
     ['A Visitação de Nossa Senhora a Santa Isabel', 'Lc 1,39-56', 'Maria vai às pressas servir a prima. Leva Cristo consigo, e João estremece no seio da mãe. Quem traz Deus na alma se põe a serviço do próximo.', 'Caridade para com o próximo'],
     ['O Nascimento de Nosso Senhor em Belém', 'Lc 2,1-20', 'O Filho de Deus nasce pobre numa gruta. Os primeiros a adorá-lo são pastores simples. Belém ensina que o coração apegado às coisas não tem lugar para Deus.', 'Desapego dos bens do mundo'],
     ['A Apresentação do Menino Jesus no Templo', 'Lc 2,22-38', 'Maria e José cumprem a Lei e oferecem o Menino a Deus. Simeão anuncia a espada que traspassará a alma de Maria. Obedecer é oferecer-se inteiro.', 'Obediência e pureza'],
     ['O Encontro do Menino Jesus no Templo', 'Lc 2,41-52', 'Depois de três dias de angústia, Maria e José encontram Jesus entre os doutores. Quando a alma perde Jesus pelo pecado, deve buscá-lo sem descanso.', 'Buscar Jesus em todas as coisas']
   ]},
   dolorosos: { nome: 'Mistérios Dolorosos', la: 'Mysteria Dolorosa', itens: [
-    ['A Agonia de Nosso Senhor no Horto', 'Mt 26,36-46', 'Jesus sua sangue diante do peso dos pecados do mundo e diz: "Não se faça a minha vontade, mas a vossa." Peça dor sincera dos próprios pecados.', 'Contrição e conformidade com a vontade de Deus'],
+    ['A Agonia de Nosso Senhor no Horto', 'Mt 26,36-46', 'Jesus sua sangue diante do peso dos pecados do mundo e diz: “Não se faça a minha vontade, mas a vossa.” Peça dor sincera dos próprios pecados.', 'Contrição e conformidade com a vontade de Deus'],
     ['A Flagelação de Nosso Senhor', 'Jo 19,1', 'Jesus é açoitado preso à coluna, em reparação dos pecados da carne. Cada golpe pede de nós a guarda dos sentidos.', 'Mortificação dos sentidos e pureza'],
     ['A Coroação de Espinhos', 'Mt 27,27-31', 'O Rei dos reis é coroado de espinhos e escarnecido como rei de brincadeira. Ele repara o nosso orgulho e a vaidade dos nossos pensamentos.', 'Humildade de coração'],
     ['Jesus carrega a Cruz até o Calvário', 'Lc 23,26-32', 'Jesus cai e se levanta. Encontra sua Mãe no caminho, e Simão o ajuda. Cada um tem a sua cruz e deve levá-la atrás d\'Ele, sem reclamar.', 'Paciência nas cruzes'],
@@ -1244,7 +1257,7 @@ const MISTERIOS = {
     ['A Ascensão de Nosso Senhor ao Céu', 'At 1,6-11', 'Jesus sobe ao Céu diante dos Apóstolos para nos preparar um lugar. A nossa pátria verdadeira não é este mundo.', 'Esperança e desejo do Céu'],
     ['A Vinda do Espírito Santo', 'At 2,1-13', 'O Espírito Santo desce sobre Maria e os Apóstolos reunidos no Cenáculo. Os que tinham medo saem a pregar com coragem.', 'Os dons do Espírito Santo e o zelo pelas almas'],
     ['A Assunção de Nossa Senhora ao Céu', 'Ct 2,10-12', 'Terminada a vida terrena, Maria é levada ao Céu em corpo e alma (dogma definido por Pio XII em 1950). Ela nos espera e intercede por nós.', 'A graça de uma boa morte'],
-    ['A Coroação de Nossa Senhora como Rainha do Céu e da Terra', 'Ap 12,1', '"Uma mulher vestida de sol, com a lua sob os pés e na cabeça uma coroa de doze estrelas." Maria é Rainha e Mãe. Confie a ela a sua perseverança.', 'Perseverança final e confiança em Maria']
+    ['A Coroação de Nossa Senhora como Rainha do Céu e da Terra', 'Ap 12,1', '“Uma mulher vestida de sol, com a lua sob os pés e na cabeça uma coroa de doze estrelas.” Maria é Rainha e Mãe. Confie a ela a sua perseverança.', 'Perseverança final e confiança em Maria']
   ]}
 };
 /* Mistérios por dia (costume tradicional): 0 = domingo */
@@ -1351,7 +1364,7 @@ const TEMAS = {
   advento: [
     { t: 'As vindas de Cristo', d: 'Ele veio em Belém, vem à alma pela graça e virá no fim dos tempos para julgar. O Advento prepara as três.', ref: 'Evangelho do 1º Domingo do Advento (Lc 21)' },
     { t: 'A esperança cristã', d: 'Esperar de Deus a vida eterna e os meios para alcançá-la. O Advento é o tempo da esperança.', ref: 'Catecismo de São Pio X, Da esperança' },
-    { t: 'São João Batista, o Precursor', d: '"Preparai o caminho do Senhor." Penitência, humildade e testemunho da verdade.', ref: 'Evangelhos do 2º e 3º Domingos do Advento' },
+    { t: 'São João Batista, o Precursor', d: '“Preparai o caminho do Senhor.” Penitência, humildade e testemunho da verdade.', ref: 'Evangelhos do 2º e 3º Domingos do Advento' },
     { t: 'A Imaculada Conceição', d: 'Maria foi preservada do pecado original desde o primeiro instante, em previsão dos méritos de Cristo (Pio IX, 1854).', ref: 'Pio IX, Ineffabilis Deus' },
     { t: 'Maria, a Virgem que espera', d: 'Ninguém esperou o Natal como Nossa Senhora. Viva o Advento com ela, em recolhimento.', ref: 'Lc 1' },
     { t: 'O Juízo Final', d: 'Cristo voltará em glória para julgar vivos e mortos. A Igreja abre o ano litúrgico com essa lembrança.', ref: 'Catecismo de São Pio X, Credo, 7º artigo' }
@@ -1383,7 +1396,7 @@ const TEMAS = {
     { t: 'O valor do sofrimento', d: 'Unido a Cristo, o sofrimento repara, purifica e salva almas.', ref: 'Cl 1,24' }
   ],
   pascoa: [
-    { t: 'A Ressurreição, fundamento da fé', d: '"Se Cristo não ressuscitou, vã é a nossa fé." A Páscoa é a festa das festas.', ref: '1Cor 15' },
+    { t: 'A Ressurreição, fundamento da fé', d: '“Se Cristo não ressuscitou, vã é a nossa fé.” A Páscoa é a festa das festas.', ref: '1Cor 15' },
     { t: 'O Bom Pastor', d: 'Cristo conhece as suas ovelhas e dá a vida por elas. Reze pelos pastores da Igreja.', ref: 'Evangelho do 2º Domingo depois da Páscoa (Jo 10)' },
     { t: 'A Ascensão e o desejo do Céu', d: 'Onde está a Cabeça, ali também devem estar os membros.', ref: 'At 1,1-11' },
     { t: 'A vida nova da graça', d: 'Ressuscitados com Cristo, buscai as coisas do alto.', ref: 'Cl 3,1-4' }
@@ -1439,7 +1452,7 @@ const MONTFORT_FASES = [
   [1, 12, 'Desapego do espírito do mundo', 'Doze dias para esvaziar-se do espírito do mundo, contrário ao de Jesus Cristo. O Tratado não fixa orações; é costume rezar o Veni Creator, a Ave, maris stella e o Magnificat.'],
   [13, 19, 'Conhecimento de si mesmo', 'Primeira semana: pedir o conhecimento de si e a contrição dos pecados. Todos os dias, a Ave, maris stella e a ladainha do Espírito Santo ou a de Nossa Senhora.'],
   [20, 26, 'Conhecimento da Santíssima Virgem', 'Segunda semana: pedir ao Espírito Santo o conhecimento de Maria. Todos os dias, a ladainha do Espírito Santo, a Ave, maris stella e o Rosário, ou ao menos o terço.'],
-  [27, 33, 'Conhecimento de Jesus Cristo', 'Terceira semana: "Senhor, que eu vos conheça!" Todos os dias, a ladainha do Espírito Santo, a Ave, maris stella e a ladainha do Santíssimo Nome de Jesus.']
+  [27, 33, 'Conhecimento de Jesus Cristo', 'Terceira semana: “Senhor, que eu vos conheça!” Todos os dias, a ladainha do Espírito Santo, a Ave, maris stella e a ladainha do Santíssimo Nome de Jesus.']
 ];
 
 /* === 2. DATAS ======================================================== */
@@ -1961,7 +1974,8 @@ function aplicarTema(t, aviso) {
 /* === 6. UTILIDADES =================================================== */
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const rubricas = s => esc(s).replace(/℣\./g, '<span class="vr">℣.</span>').replace(/℟\./g, '<span class="vr">℟.</span>');
+/* linha que abre com ℣ ou ℟: bloco próprio, com recuo pendente (.ln-vr em iniciais.css); a quebra de linha passa a ser a do bloco */
+const rubricas = s => esc(s).replace(/(?:^|\n)([℣℟]\. [^\n]*)(?:\n(?![℣℟]))?/g, '<span class="ln-vr">$1</span>').replace(/℣\./g, '<span class="vr">℣.</span>').replace(/℟\./g, '<span class="vr">℟.</span>');
 const dataLonga = dt => DIAS[dt.getDay()] + ', ' + dt.getDate() + ' de ' + MESES[dt.getMonth()] + ' de ' + dt.getFullYear();
 const dataCurta = dt => dt.getDate() + ' de ' + MESES[dt.getMonth()];
 const emDias = n => n === 0 ? 'hoje' : n === 1 ? 'amanhã' : n === -1 ? 'ontem' : n < 0 ? 'há ' + (-n) + ' dias' : 'em ' + n + ' dias';
@@ -2139,9 +2153,6 @@ function oracaoDoMomento(now, mist, pascal) {
   if (h >= 14 && h < 21) return [h < 18 ? 'Para esta tarde' : 'Para esta noite', 'Santo Terço', mist.nome, '#rosario/rezar', 'Rezar o terço'];
   return ['Antes de dormir', 'Completas', 'A oração da noite', '#oracoes/completas', 'Rezar as Completas'];
 }
-const ICONE = {
-  missa: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2"/><path d="M6.5 8.5h11c0 4-2.5 6.5-5.5 6.5s-5.5-2.5-5.5-6.5zM12 15v4.5M8 21h8M9.5 19.5h5"/></svg>'
-};
 /* Rola até um bloco e leva o foco junto (atalhos de Orações) */
 function irPara(id) {
   const el = document.getElementById(id); if (!el) return;
@@ -3012,7 +3023,7 @@ function renderCalendario() {
       </div>
     </div>
     </div>
-    <div class="secao" id="calLeg">${detHTML('cal-leg', 'Cores e letras do calendário', `<div class="legend">
+    <div class="secao" id="calLeg">${detHTML('cal-leg', 'Cores e sinais do calendário', `<div class="legend">
         <span>${swatch('v')} violeta</span><span>${swatch('w')} branco</span><span>${swatch('g')} verde</span><span>${swatch('r')} vermelho</span><span>${swatch('p')} rosa</span><span>${swatch('n')} preto</span>
         <span><b class="vr">J</b> jejum</span><span><b class="vr">T</b> Têmporas</span><span><b class="vr">V</b> vigília</span><span><b class="vr">G</b> dia santo de guarda</span><span><b class="vr">N</b> novena</span>
         <span><i class="lg-hoje" aria-hidden="true"></i> hoje</span><span><i class="lg-sel" aria-hidden="true"></i> selecionado</span>
@@ -3179,11 +3190,12 @@ function parHTML(rows, lang, ctx) {
     if (k === 'h') return `<h3 class="par-h">${esc(pt)}</h3>`;
     if (k === 'r') return `<p class="par-r">${esc(pt)}</p>`;
     const mk = MARC[k] ? `<span class="vr">${MARC[k]}</span> ` : '';
-    const cel = (t, resp) => mk + esc(t) + (resp ? ' <span class="resp">' + esc(resp) + '</span>' : '');
+    const cv = k === 'V' || k === 'R' ? ' class="ln-vr"' : '';   /* recuo pendente (iniciais.css) */
+    const cel = (t, resp) => mk + esc(t).replace(/✠/g, '<span class="vr">✠</span>').replace(/ ([*†‡])/g, '\u00a0$1') + (resp ? ' <span class="resp">' + esc(resp) + '</span>' : '');
     const temLa = !!(la || lr);
-    if (!temLa || lang === 'pt') return `<div class="par um"><div>${cel(pt, pr)}</div></div>`;
-    if (lang === 'la') return `<div class="par um"><div>${cel(la, lr)}</div></div>`;
-    return `<div class="par dois"><div>${cel(la, lr)}</div><div>${cel(pt, pr)}</div></div>`;
+    if (!temLa || lang === 'pt') return `<div class="par um"><div${cv}>${cel(pt, pr)}</div></div>`;
+    if (lang === 'la') return `<div class="par um"><div${cv}>${cel(la, lr)}</div></div>`;
+    return `<div class="par dois"><div${cv}>${cel(la, lr)}</div><div${cv}>${cel(pt, pr)}</div></div>`;
   }).join('');
 }
 /* Antífona mariana final das Completas, pelo tempo litúrgico (1962): Alma Redemptoris do Advento até a Noa e as Vésperas
@@ -3481,7 +3493,7 @@ function purezaHTML() {
       <p><b>Na dúvida sobre ter consentido plenamente, não presuma pecado mortal.</b> Não decida por conta própria nos escrúpulos: apresente a dúvida ao confessor e siga o que ele disser.</p>
       <ul class="list">
         <li><span><b>Não se esconda de Deus.</b> Faça logo um ato de contrição perfeita, por amor a Deus, com o propósito de se confessar: ela já reconcilia a alma com Ele.</span></li>
-        <li><span><b>Confesse-se em breve</b>, sem esperar "melhorar primeiro". A confissão é remédio, não prêmio.</span></li>
+        <li><span><b>Confesse-se em breve</b>, sem esperar “melhorar primeiro”. A confissão é remédio, não prêmio.</span></li>
         <li><span><b>Sobre a Comunhão:</b> quem tem certeza de ter cometido pecado grave não comunga antes de se confessar. Só em necessidade grave, sem confessor ao alcance, a Igreja admite comungar depois de uma contrição perfeita e com o propósito de se confessar logo. Enquanto isso, faça a <b>comunhão espiritual</b> com desejo e continue indo à Missa. Se houver dúvida real, pergunte ao confessor.</span></li>
         <li><span>Procure ver <b>o que levou à queda</b> (hora, lugar, cansaço, solidão, tédio) e anote no <a href="#caderno">Caderno</a>, para o confessor.</span></li>
         <li><span><b>Retome o combate no mesmo dia.</b> Uma queda não apaga o caminho feito.</span></li>
@@ -3538,7 +3550,7 @@ function purezaHTML() {
     <div class="folio stack">
       <span class="rubrica">Leituras</span>
       <ul class="list">
-        <li><span><i>Imitação de Cristo</i>, livro I, cap. 13: "Da resistência às tentações".</span></li>
+        <li><span><i>Imitação de Cristo</i>, livro I, cap. 13: “Da resistência às tentações”.</span></li>
         <li><span>São Francisco de Sales, <i>Filoteia</i> (Introdução à vida devota), parte III, caps. 12 e 13: sobre a castidade.</span></li>
         <li><span>Lourenço Scupoli, <i>O Combate Espiritual</i>: o capítulo sobre o combate à impureza.</span></li>
         <li><span>Escritura: 1Cor 10,13 · Mt 5,8 · Sl 50(51),12 · 1Cor 6,19-20 · Mt 26,41 · 2Cor 12,9.</span></li>
@@ -3790,9 +3802,9 @@ function novenaHTML() {
 /* Confissão */
 const CONF_PASSOS = [
   'Faça o exame e desperte a contrição (dor de ter ofendido a Deus) e o propósito de não pecar mais.',
-  'Ajoelhe-se e faça o sinal da cruz. Diga: "Abençoai-me, padre, porque pequei. A minha última confissão foi há… (tempo)."',
+  'Ajoelhe-se e faça o sinal da cruz. Diga: “Abençoai-me, padre, porque pequei. A minha última confissão foi há… (tempo).”',
   'Diga os pecados com sinceridade: <b>os mortais com a espécie e o número</b>, ao menos aproximado, e os veniais que quiser.',
-  'Termine: "Destes pecados e de todos os da minha vida passada, peço perdão a Deus e a vós, padre, penitência e absolvição."',
+  'Termine: “Destes pecados e de todos os da minha vida passada, peço perdão a Deus e a vós, padre, penitência e absolvição.”',
   'Ouça os conselhos e a penitência. Reze o ato de contrição enquanto o padre dá a absolvição.',
   'Agradeça a Deus e cumpra logo a penitência.'
 ];
@@ -4122,5 +4134,8 @@ setInterval(atualizarHora, 30000);
 rota();
 </script>
 <script src="cartao.js"></script>
+<script src="toque.js"></script>
+<script src="iniciais.js"></script>
+<script src="acesso.js"></script>
 </body>
 </html>

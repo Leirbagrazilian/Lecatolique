@@ -1,0 +1,83 @@
+/* Sub Tuum Praesidium — iniciais filigranadas (iniciais.js) e acertos de grafia. Só tokens; nada de cor solta. */
+
+/* ---- Inicial iluminada ----
+   Quadrado que vai da altura das maiúsculas da 1ª linha até a linha de base da última (--ini-l linhas).
+   Medidas da EB Garamond: ascendente 1.007em, descendente .298em, maiúscula .65em. */
+.ini-on{--ini-l:4;--ini-lh:1.55em;display:flow-root}
+@supports (height:1lh){.ini-on{--ini-lh:1lh}}
+.ini{float:left;width:calc((var(--ini-l) - 1) * var(--ini-lh) + .74em);height:calc((var(--ini-l) - 1) * var(--ini-lh) + .74em);
+  margin:calc((var(--ini-lh) - 1.305em) / 2 + .3em) .5em 0 0;pointer-events:none;user-select:none;-webkit-user-select:none}
+.ini svg{display:block;width:100%;height:100%;overflow:visible;fill:none}
+.ini-pena{stroke:var(--gold);stroke-width:.85;stroke-linecap:round;stroke-linejoin:round}
+.ini-quadro{stroke:var(--text-accent);stroke-width:1.2}
+.ini-letra{fill:var(--text-accent);stroke:var(--ini-fundo,var(--surface-page));stroke-width:5;stroke-linejoin:round;paint-order:stroke}
+/* a letra verdadeira continua no texto (leitura em voz alta, cópia, busca); só não ocupa lugar */
+.ini-on::first-letter{font-size:0;letter-spacing:0}
+/* versalete sintetizado sai a ~0,7 do corpo e sumia ao lado da inicial: um pouco maior, sem mexer na entrelinha */
+.ini-p{font-variant-caps:all-small-caps;font-size:1.18em;line-height:0;letter-spacing:.045em}
+/* tela estreita com letra grande: três linhas, para sobrar texto ao lado */
+@media (max-width:359px){:root:is([data-letra="2"],[data-letra="3"]) .ini-on{--ini-l:3!important}}
+@media (max-width:430px){:root[data-letra="3"] .ini-on{--ini-l:3!important}}
+/* página de livro dentro do Rezar: com inicial, o texto encosta à esquerda (capitular em texto centrado não se sustenta) */
+.rz-txt.ini-livro{text-align:left;text-wrap:pretty}
+.rz-zona .ini{--ini-fundo:var(--surface-panel)}
+.rz-fim-txt.ini-livro{text-align:left}
+.rz-fim-txt.ini-livro p{text-wrap:pretty}
+.rz-fim-txt.ini-livro .la{font-style:normal;color:var(--text)}
+.rz-fim-txt.ini-livro .la+p{font-size:var(--t-sm);color:var(--text-muted)}
+
+/* A capitular simples: a tradução sob o latim leva a menor (duas linhas), com ar entre a letra e o texto */
+.capitular::first-letter{margin-right:.22em}
+@media (max-width:699px){
+  @supports (initial-letter:2) or (-webkit-initial-letter:2){.mlin.par .mp.capitular.grande::first-letter{initial-letter:2;-webkit-initial-letter:2}}
+}
+
+/* ---- Marcas ----
+   ℣ ℟ ❦ da própria EB Garamond (recorte de 2 KB da fonte completa, OFL): antes vinham da fonte do aparelho, cada um a sua. */
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/eb-garamond-marcas.woff2) format('woff2');unicode-range:U+211F,U+2123,U+2766-2767}
+
+/* ---- Missa: ritmo entre rubrica, citação, latim e tradução ---- */
+.mcit{margin:var(--s3) 0 -6px}
+@media (max-width:699px){.mlin.par{gap:6px;margin-block:4px}}
+/* a tradução nunca colada no latim, também em Orações e Completas */
+@media (max-width:699px){.pcols.two{row-gap:8px}}
+/* ℣ e ℟ com recuo pendente: a marca fica na margem e o texto alinha depois dela, também na segunda linha */
+.ln-vr{display:block;padding-left:1.5em;text-indent:-1.5em}
+.ln-vr>.vr:first-child{display:inline-block;width:1.25em;text-indent:0}
+.mlin.par .mp.ln-vr{padding-left:calc(12px + 1.5em)}
+@media (min-width:700px){.mlin.par .mp.ln-vr{padding-left:calc(var(--s4) + 1.5em)}}
+.ln-vr::first-letter{text-indent:0}
+/* Completas, ladainhas e ação de graças (.par): a mesma regra */
+.par.dois>*+.ln-vr{padding-left:calc(var(--s4) + 1.5em)}
+@media (max-width:620px){.par.dois{row-gap:4px;padding-block:6px}.par.dois>*+.ln-vr{padding-left:calc(12px + 1.5em)}}
+
+/* ---- Orações: cada parte abre como um capítulo ----
+   Filete duplo de ouro e título maior no começo da parte; entre as orações, só espaço e capitular (o ✠ repetido perdia o sentido). */
+#v-oracoes :is(.stack-lg,#orCompletas)>.folio{background:none;box-shadow:none;border-radius:0;padding-inline:0;padding-bottom:0;border-top:3px double var(--gold);padding-top:var(--s6)}
+#v-oracoes :is(.stack-lg,#orCompletas)>.folio>.rubrica{font-size:calc(36px * var(--ls,1));line-height:1.05}
+#v-oracoes :is(.folio,details .stack-lg)>.fio{display:none}
+#v-oracoes .folio.stack>.fio+.prayer{margin-top:var(--s4)}
+#v-oracoes .prayer{gap:var(--s2)}
+/* tradução empilhada sob o latim: sem capitular própria, para a do latim mandar */
+#v-oracoes .folio:not(.larga) .pcols.two>*+*.capitular::first-letter{font:inherit;color:inherit;float:none;margin:0;padding:0;initial-letter:normal;-webkit-initial-letter:normal}
+@media (max-width:620px){#v-oracoes .pcols.two>*+*.capitular::first-letter{font:inherit;color:inherit;float:none;margin:0;padding:0;initial-letter:normal;-webkit-initial-letter:normal}}
+
+/* ---- Catecismo: página de livro, com o número na margem ---- */
+#v-formacao .folio:has(>#catLista){background:none;box-shadow:none;border-radius:0;padding:var(--s6) 0 0;border-top:3px double var(--gold)}
+.cat-q{display:grid;grid-template-columns:2.5em minmax(0,1fr);column-gap:0;row-gap:var(--s1);border-top:0;padding-top:var(--s2)}
+.cat-q>*{grid-column:2}
+.cat-q>.meta{display:contents}
+.cat-q .cat-n{grid-column:1;grid-row:1 / span 2;font-family:var(--f-display);font-weight:600;font-size:var(--t-lg);line-height:calc(var(--t-md) * var(--lh-text));font-variant-numeric:oldstyle-nums}
+.cat-q>.meta>.small{grid-column:2}
+.cat-q>p:has(>b){text-wrap:balance}
+.cat-sec{font-size:var(--t-lg);color:var(--text-accent);margin-top:var(--s5)}
+
+/* ---- Títulos: sem palavra órfã na última linha ---- */
+summary,.mcom,.mparte,.par-h,.cat-sec{text-wrap:balance}
+/* parágrafo sem viúva: a última linha não fica com uma palavra só (peso mínimo: quem pede "balance" continua com ele) */
+:where(.view) p{text-wrap:pretty}
+.myst p,.view .small.muted{text-wrap:pretty}
+/* link solto no começo da linha alinha pela letra, não pela almofada do toque */
+#v-biblia .folio .linkbtn:first-child{margin-left:-6px}
+/* Via Sacra: latim e tradução em par já têm o filete de ouro; os quatro filetes soltos em volta saem */
+.pcols>.est-orac{border-block:0}
