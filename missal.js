@@ -853,7 +853,7 @@ function ligarPreparacao() {
   carregarOracoes().then(d => {
     if (!corpo.isConnected) return;
     const acao = d.acao.map(a => `<h3 class="par-h">${esc(a.t)}</h3>${a.sub ? `<p class="par-r">${esc(a.sub)}</p>` : ''}${parHTML(a.rows, MLANG)}`).join('');
-    corpo.innerHTML = `<h3 class="par-h">Preparação</h3>${parHTML(d.preparacao, MLANG)}<div data-atos="antes"></div>
+    corpo.innerHTML = `${missaComFrutoHTML()}<h3 class="par-h">Preparação</h3>${parHTML(d.preparacao, MLANG)}<div data-atos="antes"></div>
       <h3 class="par-h">Ação de graças</h3><p class="par-r">Depois da Comunhão, em silêncio e sem pressa. A comunhão espiritual está logo abaixo, em "Domingo em casa".</p>${acao}<div data-atos="depois"></div>`;
     Devocionario.comunhao(corpo);
   }).catch(() => { if (corpo.isConnected) corpo.innerHTML = '<p class="small muted">Não foi possível carregar essas orações. Abra o app uma vez com internet para guardá-las no aparelho.</p>'; });

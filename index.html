@@ -498,6 +498,8 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 .det-corpo{padding:0 0 var(--s4)}
 /* blocos "para entender" (Hoje e Missa) */
 .ent-caixa>.det{border-top:var(--bw) solid var(--border);border-bottom:var(--bw) solid var(--border)}
+#hojeSobre .det{border:0;border-top:var(--bw) solid var(--border)}
+#hojeSobre{border-bottom:var(--bw) solid var(--border)}
 #v-missa .ent-caixa>.det{border-bottom:0}
 .ent-caixa .det-corpo>p,.ent-caixa [data-chaves] p{margin:0 0 var(--s3)}
 .ent-leg{list-style:none;margin:0;padding:0}
@@ -976,6 +978,7 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 <script src="coroa.js"></script>
 <script src="martirologio.js"></script>
 <script src="devocionario.js"></script>
+<script src="festas.js"></script>
 <script src="ornamentos.js"></script>
 <script src="vida.js"></script>
 <script>
@@ -2152,7 +2155,7 @@ function santoImpedido(dt, L) {
 function queDiaHTML(dt, L) {
   const santo = santoImpedido(dt, L), ep = diff(L.k.pascoa, dt);
   const nota = ([t, x]) => `<p class="small"><b>${esc(t)}.</b> ${esc(x)}</p>`;
-  return `<div class="ent-caixa" id="hojeDia">${detHTML('hoje-dia', 'O que quer dizer este dia', `<div class="stack">
+  return `<div id="hojeDia">${detHTML('hoje-dia', 'O que quer dizer este dia', `<div class="stack">
     <p class="small"><b>${CLASSES[L.classe]}.</b> O Missal de 1962 ordena os dias em quatro classes, e quando duas celebrações caem juntas vence a mais alta. A ${L.classe}ª ${DIA_CLASSE[L.classe]}.</p>
     <p class="small"><b>${CORES[L.cor]}.</b> A cor dos paramentos: ${DIA_COR[L.cor]}.</p>
     ${santo ? `<p class="small"><b>${esc(santo.nome)}.</b> <span id="hojeSanto">${santo.texto}</span></p>` : ''}
@@ -2348,8 +2351,7 @@ function renderHoje() {
       <a class="atalho" href="#missa">${ICONE.missa}<span><b>Missa de hoje</b><span>${typeof novusEscolhido === 'function' && novusEscolhido() ? 'Missa nova' : 'Missal de 1962'}</span></span></a>
       <a class="atalho" id="atTerco" href="${at[0]}"${mom[3].startsWith('#rosario/') ? ' hidden' : ''}>${document.querySelector('.bottombar a[href="#rosario"] svg').outerHTML}<span><b>${at[1]}</b><span>${at[2]}</span></span></a>
     </nav>
-    ${queDiaHTML(dt, L)}
-    ${Martirologio.html(dt, 'mart-hoje', 'Martirológio de hoje')}
+    <div class="ent-caixa" id="hojeSobre">${queDiaHTML(dt, L)}<div id="hojeFesta" hidden></div>${Martirologio.html(dt, 'mart-hoje', 'Martirológio de hoje')}</div>
 
     ${dt.getDay() === 0 ? `<section class="folio stack" id="hojeCasa" aria-labelledby="hCasa">
       <span class="rubrica" id="hCasa">Domingo em casa</span>
@@ -2435,6 +2437,7 @@ function renderHoje() {
   Promise.all([carregarCreditos(), carregarCredTempos()]).then(() => pintarFronte(dt));
   pregConvite($('#hojePreg'), dt, 1);
   caminhoConvite($('#hojeCaminho'), dt);   /* caminhos.js */
+  FESTAS.festasHoje($('#hojeFesta'), dt);   /* festas.js */
   bibHoje($('#v-hoje'));
 }
 /* Topo do Hoje: a gravura do dia; sem gravura (ou se falhar), o emblema. */

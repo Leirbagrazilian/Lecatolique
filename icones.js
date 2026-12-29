@@ -106,6 +106,7 @@ const ICONE = (() => {
     /* Devoções */
     todos('#v-devocoes .row a.btn', a => por(a, a.hash === '#caminho' ? 'concha' : 'calvario'));
     por(document.querySelector('#coroaFolio summary'), 'espada');
+    por(document.querySelector('#visitaFolio summary'), 'hostia');
     const v = document.getElementById('v-devocoes');
     if (v) for (const [id, n] of [['montOr', 'monograma'], ['sSextas', 'coracao'], ['sSabados', 'lirio']]) {
       const e = v.querySelector('#' + id), f = e && e.closest('.folio'); if (f) por(f.querySelector('.rubrica'), n);

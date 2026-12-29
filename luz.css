@@ -74,8 +74,8 @@
 .jej-festa{font-family:var(--f-display);font-weight:600;font-size:var(--t-lg);line-height:1.15;text-wrap:balance}
 
 /* ---------- Devoções: a moldura no tamanho da gravura, sem caixa dentro de caixa ---------- */
-#v-devocoes .stack-lg>.folio.principal,#v-devocoes #coroaFolio{background:none;box-shadow:none;border-radius:0;padding:0}
-#v-devocoes #coroaFolio{border-block:var(--bw) solid var(--border)}
+#v-devocoes .stack-lg>.folio.principal,#v-devocoes #coroaFolio,#v-devocoes #visitaFolio{background:none;box-shadow:none;border-radius:0;padding:0}
+#v-devocoes #coroaFolio,#v-devocoes #visitaFolio{border-block:var(--bw) solid var(--border)}
 .dev-estampa:not([hidden]){width:fit-content;margin-inline:auto;margin-bottom:var(--s1);border-radius:0;outline:var(--bw) solid var(--gold);outline-offset:4px}
 .dev-estampa img{width:auto;max-width:100%;height:min(26svh,260px)}
 #v-devocoes .folio.principal>.rubrica,#v-devocoes .folio.principal>.small{text-align:center;margin-inline:auto}
