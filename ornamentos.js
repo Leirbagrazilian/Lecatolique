@@ -171,6 +171,7 @@ const ORNA = (() => {
   }
   const FOLGA = 5;   /* do filete de dentro ao de fora */
   function emoldurar(fig) {
+    if (fig.closest('[hidden]')) return;   /* tela guardada: medir refaria a página à toa */
     const img = fig.querySelector(':scope > img'); let svg = fig.querySelector(':scope > .orna-moldura');
     const serve = img && !fig.classList.contains('emblema') && fig.parentElement.dataset.topo === 'moldura' && img.naturalWidth && img.offsetWidth > 90 && img.offsetHeight > 90;
     fig.classList.toggle('orna-fig', !!serve);
@@ -179,7 +180,7 @@ const ORNA = (() => {
     const chave = [n(w), n(h), n(b.left - a.left), n(b.top - a.top), g].join();
     if (svg && svg.dataset.k === chave) return;
     if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'orna-moldura'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false'); img.after(svg); }
-    svg.dataset.k = chave;
+    svg.dataset.k = chave; svg.dataset.g = g;
     svg.style.cssText = `left:${n(b.left - a.left - FOLGA)}px;top:${n(b.top - a.top - FOLGA)}px;width:${n(w)}px;height:${n(h)}px`;
     svg.innerHTML = moldura(w, h, g);
   }
@@ -228,9 +229,10 @@ const ORNA = (() => {
     const pe = document.querySelector('.wrap > footer > .cross');
     if (pe && pe.dataset.orna !== H.id) { pe.dataset.orna = H.id; pe.innerHTML = motivo(H.id); pe.parentElement.classList.add('orna-pe'); }
     document.querySelectorAll('.hero[data-topo="moldura"] > .hero-fig').forEach(fig => {
-      const img = fig.querySelector(':scope > img');
-      if (img && !medidos.has(img)) { medir(img, () => emoldurar(fig)); img.addEventListener('load', () => emoldurar(fig)); }
-      emoldurar(fig);
+      /* medir obriga o navegador a refazer a página: só na primeira vez ou se o grau do dia mudou; o tamanho quem avisa é o medidor, antes da pintura */
+      const img = fig.querySelector(':scope > img'), svg = fig.querySelector(':scope > .orna-moldura');
+      if (img && !medidos.has(img)) { const f = () => emoldurar(fig); medir(img, f); medir(fig, f); img.addEventListener('load', f); if (!medidor) f(); }
+      else if (!img || !medidor || (svg && svg.dataset.g !== String(H.grau))) emoldurar(fig);
     });
   }
   /* Os ornamentos nunca podem derrubar uma tela: se algo faltar, ela fica como era */
