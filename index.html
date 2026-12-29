@@ -419,6 +419,7 @@ button.estampa{cursor:zoom-in;-webkit-tap-highlight-color:transparent}
 #roteiro input:checked+.t,#domCheck input:checked+.t,#puProps input:checked+.t{color:var(--text-muted);text-decoration:line-through;text-decoration-color:var(--gold)}
 /* Listas */
 .list{list-style:none;margin:0;padding:0}
+ul.vida-lista{margin:0;padding-left:24px;display:flex;flex-direction:column;gap:8px}
 ol.passos{margin:0;padding-left:28px;display:flex;flex-direction:column;gap:12px}
 ol.passos li::marker{color:var(--text-accent);font-weight:500}
 .list li{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:var(--bw) solid var(--border)}
@@ -495,6 +496,15 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 .det>summary::after{content:"+";flex:none;color:var(--text-link);font-family:var(--f-text);font-weight:400}
 .det[open]>summary::after{content:"\2212"}
 .det-corpo{padding:0 0 var(--s4)}
+/* blocos "para entender" (Hoje e Missa) */
+.ent-caixa>.det{border-top:var(--bw) solid var(--border);border-bottom:var(--bw) solid var(--border)}
+#v-missa .ent-caixa>.det{border-bottom:0}
+.ent-caixa .det-corpo>p,.ent-caixa [data-chaves] p{margin:0 0 var(--s3)}
+.ent-leg{list-style:none;margin:0;padding:0}
+.ent-partes{margin:var(--s3) 0 0}
+.ent-partes>div{padding:var(--s2) 0;border-top:var(--bw) solid var(--border)}
+.ent-partes dt{color:var(--text-accent);font-family:var(--f-display);font-weight:600;font-size:var(--t-lg);line-height:var(--lh-tight)}
+.ent-partes dd{margin:var(--s1) 0 0}
 .jac{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
 .jac li{padding:var(--s2) 0;border-bottom:var(--bw) solid var(--border)}
 .jac li:last-child{border-bottom:0}
@@ -964,7 +974,10 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 <script src="canto.js"></script>
 <script src="ladainha.js"></script>
 <script src="coroa.js"></script>
+<script src="martirologio.js"></script>
+<script src="devocionario.js"></script>
 <script src="ornamentos.js"></script>
+<script src="vida.js"></script>
 <script>
 /* =====================================================================
    SUB TUUM PRAESIDIUM — app pessoal de vida católica tradicional
@@ -1238,7 +1251,7 @@ const MISTERIOS = {
     ['O Encontro do Menino Jesus no Templo', 'Lc 2,41-52', 'Depois de três dias de angústia, Maria e José encontram Jesus entre os doutores. Quando a alma perde Jesus pelo pecado, deve buscá-lo sem descanso.', 'Buscar Jesus em todas as coisas']
   ]},
   dolorosos: { nome: 'Mistérios Dolorosos', la: 'Mysteria Dolorosa', itens: [
-    ['A Agonia de Nosso Senhor no Horto', 'Mt 26,36-46', 'Jesus sua sangue diante do peso dos pecados do mundo e diz: “Não se faça a minha vontade, mas a vossa.” Peça dor sincera dos próprios pecados.', 'Contrição e conformidade com a vontade de Deus'],
+    ['A Agonia de Nosso Senhor no Horto', 'Lc 22,39-46; Mt 26,36-46', 'Jesus sua sangue diante do peso dos pecados do mundo e diz: “Não se faça a minha vontade, mas a vossa.” Peça dor sincera dos próprios pecados.', 'Contrição e conformidade com a vontade de Deus'],
     ['A Flagelação de Nosso Senhor', 'Jo 19,1', 'Jesus é açoitado preso à coluna, em reparação dos pecados da carne. Cada golpe pede de nós a guarda dos sentidos.', 'Mortificação dos sentidos e pureza'],
     ['A Coroação de Espinhos', 'Mt 27,27-31', 'O Rei dos reis é coroado de espinhos e escarnecido como rei de brincadeira. Ele repara o nosso orgulho e a vaidade dos nossos pensamentos.', 'Humildade de coração'],
     ['Jesus carrega a Cruz até o Calvário', 'Lc 23,26-32', 'Jesus cai e se levanta. Encontra sua Mãe no caminho, e Simão o ajuda. Cada um tem a sua cruz e deve levá-la atrás d\'Ele, sem reclamar.', 'Paciência nas cruzes'],
@@ -1315,7 +1328,8 @@ const ORACOES = {
     la: 'Requiem aeternam dona eis, Domine, et lux perpetua luceat eis. Requiescant in pace. Amen.',
     pt: 'Dai-lhes, Senhor, o eterno descanso, e a luz perpétua os ilumine. Descansem em paz. Amém.' },
   sacerdotes: { t: 'Oração breve pelos sacerdotes',
-    pt: 'Senhor Jesus, Sumo e Eterno Sacerdote, guardai os vossos sacerdotes, e de modo especial o meu pároco, à sombra do vosso Coração. Dai-lhes fé firme, pureza de vida e amor ao Santo Sacrifício do altar. Que Nossa Senhora os proteja e os conduza. Amém.' },
+    pt: 'Senhor Jesus, Sumo e Eterno Sacerdote, guardai os vossos sacerdotes, e de modo especial o meu pároco, à sombra do vosso Coração. Dai-lhes fé firme, pureza de vida e amor ao Santo Sacrifício do altar. Que Nossa Senhora os proteja e os conduza. Amém.',
+    nota: 'Redigida para o app.' },
   saomiguel: { t: 'São Miguel Arcanjo',
     la: "Sancte Míchaël Archángele, defénde nos in prǽlio; contra nequítiam et insídias diáboli esto præsídium. Imperet illi Deus, súpplices deprecámur: tuque, Princeps milítiæ cæléstis, sátanam aliósque spíritus malígnos, qui ad perditiónem animárum pervagántur in mundo, divína virtúte in inférnum detrúde. Amen.",
     pt: "São Miguel Arcanjo, defendei-nos no combate; sede o nosso amparo contra a maldade e as ciladas do demônio. Ordene-lhe Deus, instantemente o pedimos; e vós, Príncipe da milícia celeste, pela virtude divina, precipitai no inferno a Satanás e aos outros espíritos malignos que andam pelo mundo para perder as almas. Amém." },
@@ -1332,31 +1346,31 @@ const TEMAS = {
     { t: 'A Encarnação do Verbo', d: 'O Filho de Deus se fez homem no seio da Virgem Maria, sem deixar de ser Deus, para nos salvar.', ref: 'Catecismo de São Pio X, Credo, 3º artigo' },
     { t: 'A Igreja, Corpo Místico de Cristo', d: 'Una, santa, católica e apostólica; por ela recebemos a doutrina e os sacramentos. Fora dela não há salvação. Mas quem está fora sem culpa sua e tem o Batismo ou ao menos o desejo implícito dele, se procura sinceramente a verdade e cumpre a vontade de Deus o melhor que pode, está unido à alma da Igreja e em via de salvação.', ref: 'Catecismo de São Pio X, Credo, 9º artigo' },
     { t: 'A Comunhão dos Santos', d: 'A Igreja do Céu, a do Purgatório e a da terra formam um só corpo, unidas pela oração e pelos méritos.', ref: 'Catecismo de São Pio X, Credo, 9º artigo' },
-    { t: 'A graça santificante', d: 'A vida de Deus na alma. Perde-se pelo pecado mortal e recupera-se pela confissão bem feita.', ref: 'Catecismo de São Pio X, Da graça' },
-    { t: 'A Santa Missa, Sacrifício da Cruz', d: 'A Missa torna presente, de modo incruento, o mesmo Sacrifício do Calvário. Tem quatro fins: adoração, ação de graças, propiciação e impetração.', ref: 'Catecismo de São Pio X, Do Santo Sacrifício da Missa' },
+    { t: 'A graça santificante', d: 'É a vida de Deus na alma. Recebe-se no Batismo, perde-se por um só pecado mortal e recupera-se pela confissão bem feita; ou já antes dela, pela contrição perfeita, que inclui a vontade de confessar-se.', ref: 'Catecismo de São Pio X, nn. 526-546 e 710-712' },
+    { t: 'A Santa Missa, Sacrifício da Cruz', d: 'A Missa torna presente, de modo incruento, o mesmo Sacrifício do Calvário. Tem quatro fins: adoração, ação de graças, propiciação e impetração.', ref: 'Catecismo de São Pio X, nn. 651-671' },
     { t: 'A Presença Real na Eucaristia', d: 'Na Hóstia consagrada está Jesus Cristo inteiro: Corpo, Sangue, Alma e Divindade. Daí a reverência, o jejum eucarístico e o estado de graça para comungar.', ref: 'Catecismo de São Pio X, Da Eucaristia' },
     { t: 'Como fazer uma boa confissão', d: 'Cinco coisas: exame de consciência, dor dos pecados, propósito de não mais pecar, acusação dos pecados e cumprimento da penitência.', ref: 'Catecismo de São Pio X, Da Penitência' },
     { t: 'O sacerdócio', d: 'Pela Ordem, Cristo dá à Igreja homens que oferecem o Sacrifício e perdoam os pecados. Rezar pelos sacerdotes é dever de todo fiel.', ref: 'Catecismo de São Pio X, Da Ordem' },
-    { t: 'O Matrimônio cristão', d: 'Sacramento uno e indissolúvel, ordenado à geração e educação dos filhos e à santificação dos esposos.', ref: 'Catecismo de São Pio X, Do Matrimônio' },
-    { t: 'Santificar o domingo', d: 'Ouvir a Missa inteira e abster-se de trabalhos desnecessários. O domingo é o dia do Senhor, não um dia de folga qualquer.', ref: 'Catecismo de São Pio X, 3º Mandamento' },
+    { t: 'O Matrimônio cristão', d: 'Sacramento uno e indissolúvel. Dá aos esposos a graça de se amarem santamente e de criarem os filhos como cristãos.', ref: 'Catecismo de São Pio X, nn. 830-836' },
+    { t: 'Santificar o domingo', d: 'Ouvir a Missa inteira e abster-se das obras servis, isto é, dos trabalhos materiais pesados, e de tudo o que impeça o culto de Deus. São permitidas as obras necessárias à vida ou ao serviço de Deus e as que têm causa grave.', ref: 'Catecismo de São Pio X, nn. 388-398' },
     { t: 'Honrar pai e mãe', d: 'Amor, respeito e obediência aos pais e superiores legítimos, e cuidado deles na velhice.', ref: 'Catecismo de São Pio X, 4º Mandamento' },
     { t: 'A virtude da castidade', d: 'Guardar a pureza de pensamentos, olhares e atos, segundo o próprio estado de vida. Exige vigilância, oração e fuga das ocasiões.', ref: 'Catecismo de São Pio X, 6º e 9º Mandamentos' },
     { t: 'Os Mandamentos da Igreja', d: 'São cinco. 1º: ouvir Missa todos os domingos e dias santos de guarda. 2º: jejuar nos dias mandados e não comer carne nos dias proibidos. 3º: confessar-se ao menos uma vez por ano e comungar pela Páscoa, cada um na sua paróquia. 4º: pagar os dízimos devidos à Igreja, segundo o costume. 5º: não celebrar núpcias nos tempos proibidos.', ref: 'Catecismo de São Pio X, Preceitos da Igreja' },
     { t: 'Fé, esperança e caridade', d: 'As três virtudes teologais têm Deus por objeto. A caridade é a maior e dá valor a todas as outras.', ref: 'Catecismo de São Pio X, Das virtudes' },
     { t: 'As virtudes cardeais', d: 'Prudência, justiça, fortaleza e temperança: os eixos da vida moral sobre os quais giram as demais virtudes.', ref: 'Suma Teológica, II-II' },
-    { t: 'Os sete pecados capitais', d: 'Soberba, avareza, luxúria, ira, gula, inveja e preguiça. Conhecer o seu defeito dominante é metade da luta.', ref: 'Catecismo de São Pio X, Dos vícios' },
+    { t: 'Os sete pecados capitais', d: 'Soberba, avareza, luxúria, ira, gula, inveja e preguiça. Vencem-se com as virtudes opostas: a soberba com a humildade, a ira com a paciência, a preguiça com o fervor.', ref: 'Catecismo de São Pio X, Dos vícios' },
     { t: 'A oração', d: 'Elevar a alma a Deus para adorá-lo, agradecer, pedir perdão e pedir graças. O Pai-Nosso é a oração perfeita.', ref: 'Catecismo de São Pio X, Da oração' },
     { t: 'A verdadeira devoção a Maria', d: 'Ir a Jesus por Maria. A devoção verdadeira é interior, terna, santa, constante e desinteressada.', ref: 'São Luís de Montfort, Tratado da Verdadeira Devoção' },
     { t: 'O Reinado Social de Cristo', d: 'Cristo é Rei não só das almas, mas das famílias e das nações. Pio XI instituiu a festa de Cristo Rei para recordar isso.', ref: 'Pio XI, encíclica Quas Primas (1925)' },
-    { t: 'Os erros modernos', d: 'Liberalismo, indiferentismo e modernismo, condenados por Pio IX e São Pio X. Conhecê-los ajuda a guardar a fé íntegra.', ref: 'Pio IX, Syllabus; São Pio X, Pascendi' },
+    { t: 'Os erros modernos', d: 'Indiferentismo: achar que toda religião serve. Liberalismo: negar que a sociedade e a consciência devam algo à verdade revelada. Modernismo: tratar o dogma como sentimento que muda com o tempo. Faça um ato de fé.', ref: 'Pio IX, Syllabus; São Pio X, Pascendi' },
     { t: 'O Anjo da Guarda', d: 'Cada um de nós tem um anjo que nos guarda, ilumina e defende. Reze a ele todos os dias.', ref: 'Catecismo de São Pio X, Dos anjos' },
-    { t: 'A mortificação cristã', d: 'Negar-se em pequenas coisas para ser livre nas grandes. Sem cruz não se segue a Cristo.', ref: 'Imitação de Cristo, Livro II, cap. 12' },
+    { t: 'A mortificação cristã', d: 'Cristo manda renunciar a si mesmo e tomar a cruz cada dia. Comece por pouco: aceite sem queixa o primeiro incômodo de hoje e ofereça-o.', ref: 'Lc 9,23; Imitação de Cristo, Livro II, cap. 12' },
     { t: 'A humildade', d: 'Reconhecer a verdade sobre si mesmo diante de Deus. É o fundamento de todas as virtudes.', ref: 'Imitação de Cristo, Livro I' }
   ],
   advento: [
     { t: 'As vindas de Cristo', d: 'Ele veio em Belém, vem à alma pela graça e virá no fim dos tempos para julgar. O Advento prepara as três.', ref: 'Evangelho do 1º Domingo do Advento (Lc 21)' },
     { t: 'A esperança cristã', d: 'Esperar de Deus a vida eterna e os meios para alcançá-la. O Advento é o tempo da esperança.', ref: 'Catecismo de São Pio X, Da esperança' },
-    { t: 'São João Batista, o Precursor', d: '“Preparai o caminho do Senhor.” Penitência, humildade e testemunho da verdade.', ref: 'Evangelhos do 2º e 3º Domingos do Advento' },
+    { t: 'São João Batista, o Precursor', d: '“Preparai o caminho do Senhor.” Penitência, humildade e testemunho da verdade.', ref: 'Evangelhos do 2º, 3º e 4º Domingos do Advento' },
     { t: 'A Imaculada Conceição', d: 'Maria foi preservada do pecado original desde o primeiro instante, em previsão dos méritos de Cristo (Pio IX, 1854).', ref: 'Pio IX, Ineffabilis Deus' },
     { t: 'Maria, a Virgem que espera', d: 'Ninguém esperou o Natal como Nossa Senhora. Viva o Advento com ela, em recolhimento.', ref: 'Lc 1' },
     { t: 'O Juízo Final', d: 'Cristo voltará em glória para julgar vivos e mortos. A Igreja abre o ano litúrgico com essa lembrança.', ref: 'Catecismo de São Pio X, Credo, 7º artigo' }
@@ -1382,7 +1396,7 @@ const TEMAS = {
     { t: 'A confissão quaresmal', d: 'Faça uma confissão bem preparada, com exame cuidadoso. Aproveite o tempo da graça.', ref: 'Preceito da confissão anual' }
   ],
   paixao: [
-    { t: 'As sete palavras de Cristo na Cruz', d: 'Perdão, promessa, Maria, abandono, sede, consumação, entrega. Medite uma por dia.', ref: 'Evangelhos da Paixão' },
+    { t: 'As sete palavras de Cristo na Cruz', d: '1. Pai, perdoa-lhes (Lc 23,34). 2. Hoje estarás comigo no paraíso (Lc 23,43). 3. Eis a tua mãe (Jo 19,26-27). 4. Por que me abandonaste? (Mt 27,46). 5. Tenho sede (Jo 19,28). 6. Tudo está consumado (Jo 19,30). 7. Em tuas mãos entrego o meu espírito (Lc 23,46). Escolha uma e demore-se nela.', ref: 'Evangelhos da Paixão' },
     { t: 'As dores de Nossa Senhora', d: 'Maria de pé junto à Cruz. Ela sofre conosco e por nós.', ref: 'Jo 19,25-27; Stabat Mater' },
     { t: 'A Quinta-feira Santa', d: 'Instituição da Eucaristia e do sacerdócio. O Senhor lava os pés dos Apóstolos.', ref: 'Jo 13; 1Cor 11,23-29' },
     { t: 'O valor do sofrimento', d: 'Unido a Cristo, o sofrimento repara, purifica e salva almas.', ref: 'Cl 1,24' }
@@ -1399,14 +1413,48 @@ const TEMAS = {
     { t: 'O Espírito Santo na alma', d: 'Ele habita na alma em graça como num templo. Não o entristeça pelo pecado.', ref: '1Cor 6,19' }
   ],
   novembro: [
-    { t: 'As almas do Purgatório', d: 'Novembro é o mês dos fiéis defuntos. Ofereça Missas, orações, esmolas e indulgências por eles.', ref: 'Catecismo de São Pio X, Do Purgatório' },
+    { t: 'As almas do Purgatório', d: 'Novembro é o mês dos fiéis defuntos. Ofereça Missas, orações, esmolas e indulgências por eles.', ref: 'Catecismo de São Pio X, nn. 223 e 780' },
     { t: 'A morte do cristão', d: 'Lembra-te, homem, que és pó. Viver cada dia como se fosse o último, em estado de graça.', ref: 'Imitação de Cristo, Livro I, cap. 23' },
     { t: 'O juízo particular', d: 'Logo depois da morte, a alma é julgada sobre toda a sua vida.', ref: 'Catecismo de São Pio X, Dos Novíssimos' },
     { t: 'O Céu', d: 'Ver a Deus face a face, para sempre. Nem olho viu, nem ouvido ouviu.', ref: '1Cor 2,9' },
     { t: 'O Inferno', d: 'A Igreja ensina que existe e é eterno. Meditar nele leva à conversão sincera.', ref: 'Mt 25,41-46' },
-    { t: 'A brevidade da vida', d: 'O tempo passa e não volta. O que você está fazendo dele?', ref: 'Sl 89 (90)' }
+    { t: 'A brevidade da vida', d: 'Não sabemos o dia nem a hora. Peça a graça de viver e morrer em amizade com Deus, e veja se há algo a confessar ou a reparar.', ref: 'Sl 89 (90); Mt 25,13' }
+  ],
+  /* só nos seus dias (TEMAS_PRESOS) */
+  festas: [
+    { t: 'A Assunção de Nossa Senhora', d: 'Terminada a vida terrena, Maria foi elevada em corpo e alma à glória do céu. Peça hoje a graça de uma boa morte.', ref: 'Pio XII, Munificentissimus Deus (1950)' },
+    { t: 'São José', d: 'Esposo de Maria e pai nutrício de Jesus, obedeceu sem demora e trabalhou em silêncio. É o padroeiro da Igreja e dos que morrem. Escolha um dever de hoje e cumpra-o como ele.', ref: 'Leão XIII, Quamquam pluries (1889)' },
+    { t: 'O Coração de Jesus', d: 'Ele nos amou até o fim e é pouco amado. Faça hoje um ato de reparação por essa frieza, a começar pela sua.', ref: 'Pio XI, Miserentissimus Redemptor (1928)' },
+    { t: 'Todos os Santos', d: 'A Igreja honra num só dia todos os que já veem a Deus, também os que ninguém conhece. Eles rezam por nós. A santidade é para qualquer estado de vida.', ref: 'Catecismo de São Pio X, festa de Todos os Santos' }
   ]
 };
+/* Dias presos: a festa (santoChave segue a transferência) ou o Evangelho do dia manda no tema, e esses temas
+   não entram no rodízio dos outros dias. tools/testes/temas.js confere. */
+const TEMAS_PRESOS = [
+  ['O mistério do Natal', dt => chave(dt) === '12-25'],
+  ['A Epifania', dt => chave(dt) === '01-06'],
+  ['Jejum, oração e esmola', (dt, L) => same(dt, L.k.cinzas)],
+  ['As tentações de Cristo', (dt, L) => same(dt, L.k.quad1)],
+  ['A Transfiguração', (dt, L) => same(dt, add(L.k.quad1, 7))],
+  ['Laetare', (dt, L) => same(dt, L.k.laetare)],
+  ['Os trabalhadores da vinha', (dt, L) => same(dt, L.k.septuagesima)],
+  ['A parábola do semeador', (dt, L) => same(dt, L.k.sexagesima)],
+  ['A Quinta-feira Santa', (dt, L) => same(dt, L.k.quintaSanta)],
+  ['As sete palavras de Cristo na Cruz', (dt, L) => same(dt, L.k.sextaSanta)],
+  ['A Ressurreição, fundamento da fé', (dt, L) => same(dt, L.k.pascoa)],
+  ['O Bom Pastor', (dt, L) => same(dt, add(L.k.pascoa, 14))],
+  ['A Ascensão e o desejo do Céu', (dt, L) => same(dt, L.k.ascensao)],
+  ['Os sete dons do Espírito Santo', (dt, L) => same(dt, L.k.pentecostes)],
+  ['A Santíssima Trindade', (dt, L) => same(dt, L.k.trindade)],
+  ['A Presença Real na Eucaristia', (dt, L) => same(dt, L.k.corpus)],
+  ['O Coração de Jesus', (dt, L) => same(dt, L.k.sagradoCoracao)],
+  ['O Reinado Social de Cristo', (dt, L) => same(dt, L.k.cristoRei)],
+  ['São José', (dt, L) => L.santoChave === '03-19'],
+  ['A Assunção de Nossa Senhora', (dt, L) => L.santoChave === '08-15'],
+  ['Todos os Santos', (dt, L) => L.santoChave === '11-01'],
+  ['As almas do Purgatório', (dt, L) => L.santoChave === '11-02'],
+  ['A Imaculada Conceição', (dt, L) => L.santoChave === '12-08']
+];
 
 const PENITENCIAS = [
   'Abster-se de doces e sobremesa hoje.',
@@ -1421,8 +1469,8 @@ const PENITENCIAS = [
   'Não comer nada entre as refeições.',
   'Prestar um serviço escondido a alguém da família.',
   'Rezar pelas almas do Purgatório e oferecer o dia por elas.',
-  'Guardar a vista na rua e na internet.',
-  'Calar uma resposta atravessada.'
+  'Desviar os olhos do que não convém, na rua e na internet.',
+  'Quando vier vontade de responder mal, ficar calado.'
 ];
 
 const DEVOCAO_SEMANA = ['Santíssima Trindade','Espírito Santo e almas do Purgatório','Santos Anjos','São José','Santíssimo Sacramento','Paixão do Senhor e Sagrado Coração','Nossa Senhora'];
@@ -1764,7 +1812,7 @@ function gravuraDoDia(input) {
    1. No domingo não há jejum nem abstinência, e a vigília que cai em domingo NÃO se antecipa para o sábado (simplesmente cessa);
    2. dia santo de guarda fora da Quaresma dispensa a abstinência (e o jejum), mas dentro da Quaresma NÃO dispensa
       ("excepto festo tempore Quadragesimae"): por isso 19/3/2027 (sexta e São José) é dia de jejum e abstinência;
-   3. no Sábado Santo o jejum e a abstinência terminam ao meio-dia. */
+   3. no Sábado Santo o jejum e a abstinência vão até a meia-noite (decreto Maxima redemptionis, 1955, que mudou o meio-dia do cân. 1252 §4). */
 function jejumTradicional(input) {
   const dt = noon(input), L = diaLiturgico(dt), k = L.k, wd = dt.getDay();
   const quaresma = dt >= k.cinzas && dt < k.pascoa;
@@ -1773,7 +1821,7 @@ function jejumTradicional(input) {
     /* Dia santo de guarda na Quaresma (São José, 19/3): a exceção "excepto festo tempore Quadragesimae" mantém o jejum e a abstinência. */
     const ab = same(dt, k.cinzas) || wd === 5 || wd === 6 || !!L.temporas;
     let nota = ab ? 'Dia de jejum e abstinência da Quaresma.' : 'Dia de jejum da Quaresma (carne permitida só na refeição principal).';
-    if (same(dt, k.sabadoSanto)) nota = 'Sábado Santo: dia de jejum e abstinência da Quaresma; o jejum e a abstinência terminam ao meio-dia (cân. 1252 §4).';
+    if (same(dt, k.sabadoSanto)) nota = 'Sábado Santo: dia de jejum e abstinência da Quaresma, até a meia-noite (decreto de 1955).';
     else if (diaSantoDeGuarda(dt)) nota += ' Dia santo de guarda na Quaresma: o jejum e a abstinência não cessam (cân. 1252 §4, "excepto festo tempore Quadragesimae").';
     return { jejum: true, abst: ab, nota };
   }
@@ -1836,7 +1884,7 @@ const NOVENAS = [
       'Véspera do Natal: faça silêncio, perdoe, reze em família e espere o Senhor.'] },
   { id: 'saojose', nome: 'Novena a São José', curto: 'a São José', quando: '10 a 18 de março', inicio: y => D(y, 3, 10),
     intencao: 'Pedir a proteção de São José para a família, o trabalho e a boa morte.', oracoes: ['sinal', 'saojose', 'pai', 'ave', 'gloria'],
-    dias: ['São José, esposo da Virgem Maria e pai adotivo de Jesus, era da casa de Davi.',
+    dias: ['São José, esposo da Virgem Maria e pai putativo de Jesus, que fez para com Ele as vezes de pai; era da casa de Davi.',
       'O Evangelho o chama de justo: ele procurava, em tudo, a vontade de Deus.',
       'Obediência de José: levantou-se e levou o Menino e sua Mãe para o Egito, sem demora.',
       'Carpinteiro, José santificou o trabalho de cada dia. Ofereça a Deus o seu.',
@@ -1848,7 +1896,7 @@ const NOVENAS = [
   { id: 'coracao', nome: 'Novena ao Sagrado Coração de Jesus', curto: 'ao Sagrado Coração', quando: 'Os nove dias antes da festa do Sagrado Coração', inicio: y => add(datas(y).sagradoCoracao, -9),
     intencao: 'Reparar as ofensas ao Coração de Jesus e pedir um coração semelhante ao seu.', oracoes: ['sinal', 'oferecimento', 'comunhao', 'pai', 'gloria'],
     dias: ['O Coração de Jesus é o sinal do amor com que o Filho de Deus nos amou até o fim.',
-      'Esse Coração é verdadeiramente humano: sente, compadece-se e ama com amor divino.',
+      'Esse Coração é verdadeiramente humano: sente, compadece-se e ama, com amor humano e divino.',
       'Jesus nos pede que aprendamos dele, que é manso e humilde de coração.',
       'Na Cruz, o lado de Cristo foi aberto pela lança, e dele saíram sangue e água.',
       'Reparação: ofereça orações e pequenas penitências pelas ofensas feitas ao Senhor.',
@@ -1994,7 +2042,7 @@ function oracaoHTML(id, lang = LANG) {
   if (lang === 'la' && o.la) corpo = la;
   else if (lang === 'ambos' && o.la) corpo = `<div class="pcols two">${la}${pt}</div>`;
   else corpo = pt;
-  return `<div class="prayer"><h3>${esc(o.t)}</h3>${corpo}</div>`;
+  return `<div class="prayer"><h3>${esc(o.t)}</h3>${corpo}${o.nota ? `<p class="small muted">${esc(o.nota)}</p>` : ''}</div>`;
 }
 function segLang(id) {
   const opts = [['la', 'Latim'], ['pt', 'Português'], ['ambos', 'Lado a lado']];
@@ -2018,14 +2066,18 @@ function temaDoDia(dt) {
   else if (t === 'pascoa') pool = TEMAS.pascoa;
   else if (t === 'pentecostes') pool = TEMAS.pentecostes;
   else if (dt.getMonth() === 10) pool = TEMAS.novembro;
-  /* temas presos a um dia: o domingo, só no sábado e no domingo; a Imaculada, só até a oitava; de 17/12 em diante, a espera do Natal */
-  const w = dt.getDay(), dia = dt.getDate(), fora = [];
+  const preso = TEMAS_PRESOS.find(([, vale]) => vale(dt, L));
+  if (preso) return Object.values(TEMAS).flat().find(x => x.t === preso[0]);
+  /* fora do rodízio: os temas presos; o domingo, só no sábado e no domingo; de 17/12 em diante, a espera do Natal */
+  const w = dt.getDay(), dia = dt.getDate(), fora = TEMAS_PRESOS.map(p => p[0]);
   if (w !== 0 && w !== 6) fora.push('Santificar o domingo');
-  if (t === 'advento' && !(dt.getMonth() === 11 && dia <= 15)) fora.push('A Imaculada Conceição');
   if (t === 'advento' && dt.getMonth() === 11 && dia >= 17) fora.push('O Juízo Final');
   if (t === 'advento' && dt.getMonth() === 11 && dia === 24) return pool.find(x => x.t === 'Maria, a Virgem que espera');
-  pool = pool.filter(x => !fora.includes(x.t));
-  return pool[diaDoAno(dt) % pool.length];
+  const livre = lista => lista.filter(x => !fora.includes(x.t));
+  let rodizio = livre(pool);
+  /* tempo que fica com um ou dois temas soltos: junta os gerais, para não repetir o mesmo semanas seguidas */
+  if (rodizio.length < 4) rodizio = rodizio.concat(livre(TEMAS.geral));
+  return rodizio[diaDoAno(dt) % rodizio.length];
 }
 /* Imitação de Cristo com lugar próprio: stp:imitacao = { n: último capítulo lido (0 a 113), d: dia em que se marcou, ou '' }.
    Segue quem lê, não o calendário: sem marcar, o capítulo espera; marcado, só muda no dia seguinte. */
@@ -2077,8 +2129,50 @@ function avisos(dt) {
     const d = diff(dt, t.dias[0]);
     if (d >= 0 && d <= 7) out.push(['Quatro Têmporas ' + t.nome, `${dataCurta(t.dias[0])}, ${dataCurta(t.dias[1])} e ${dataCurta(t.dias[2])}: dias tradicionais de jejum, abstinência e oração pelas ordenações.`]);
   }
-  if (dt.getMonth() === 10 && dt.getDate() <= 8) out.push(['Oitava dos Fiéis Defuntos', 'De 1º a 8 de novembro, a visita ao cemitério com oração pelos defuntos pode lucrar indulgência plenária aplicável às almas, nas condições habituais.']);
+  if (dt.getMonth() === 10 && dt.getDate() <= 8) out.push(['Oitava dos Fiéis Defuntos', 'De 1º a 8 de novembro, quem visita um cemitério e reza pelos defuntos, mesmo só em pensamento, pode lucrar indulgência plenária pelas almas. No dia 2 pode-se também visitar uma igreja ou oratório e rezar ali o Pai-Nosso e o Credo. Condições: confissão, comunhão, uma oração nas intenções do Papa (por exemplo Pai-Nosso e Ave-Maria) e desapego de todo pecado. (Enchiridion Indulgentiarum, concessão 29, e normas sobre a indulgência plenária.)']);
   return out;
+}
+
+/* "O que quer dizer este dia" (Hoje): só o que serve ao dia mostrado */
+const DIA_CLASSE = { 1: 'é a das maiores festas e dias', 2: 'é a dos domingos comuns e das festas importantes', 3: 'é a da maioria dos santos e das férias da Quaresma e do Advento', 4: 'é a dos dias comuns' };
+const DIA_COR = { w: 'festas de Nosso Senhor, de Nossa Senhora, dos anjos e dos santos não mártires', r: 'Pentecostes, a Cruz, apóstolos e mártires', g: 'o tempo depois da Epifania e depois de Pentecostes',
+  v: 'penitência e espera', p: 'uma pausa de alegria no Advento e na Quaresma', n: 'luto: defuntos e Sexta-feira Santa' };
+const DIA_NOTAS = {
+  temporas: ['Por que as Quatro Têmporas', 'Quatro vezes por ano, uma em cada estação, a Igreja separa a quarta, a sexta e o sábado. São para agradecer a Deus os benefícios da estação que passou, lembrar o dever da penitência e pedir bons sacerdotes, porque nesses dias costumam ser feitas as ordenações.'],
+  rogacoes: ['As Rogações', 'Na segunda, terça e quarta antes da Ascensão, a Igreja faz súplicas solenes, com a Ladainha dos Santos e procissões. O costume nasceu na França: São Mamerto, bispo de Viena, diante de calamidades, chamou o povo à penitência e à oração nesses três dias. São também uma preparação para a Ascensão, que lembra que temos no céu o nosso intercessor.']
+};
+/* o santo que o dia impede ou só comemora (L.santo), ou null */
+function santoImpedido(dt, L) {
+  const s = L.santo || '', m = /^(?:Santo do dia: |Comemoração: )(.+)$/.exec(s) || /^(.+) \(transferida (?:para [\d/]+|neste ano)\)$/.exec(s);
+  if (!m) return null;
+  const outraData = / \(transferida /.test(s);
+  return { nome: m[1], outraData, texto: outraData ? 'Esta festa cede hoje o lugar e se celebra em outra data.'
+    : `O calendário lembra este santo, mas a Missa de hoje é a ${L.domingo ? 'do domingo' : 'do dia'}, que tem precedência.` };
+}
+function queDiaHTML(dt, L) {
+  const santo = santoImpedido(dt, L), ep = diff(L.k.pascoa, dt);
+  const nota = ([t, x]) => `<p class="small"><b>${esc(t)}.</b> ${esc(x)}</p>`;
+  return `<div class="ent-caixa" id="hojeDia">${detHTML('hoje-dia', 'O que quer dizer este dia', `<div class="stack">
+    <p class="small"><b>${CLASSES[L.classe]}.</b> O Missal de 1962 ordena os dias em quatro classes, e quando duas celebrações caem juntas vence a mais alta. A ${L.classe}ª ${DIA_CLASSE[L.classe]}.</p>
+    <p class="small"><b>${CORES[L.cor]}.</b> A cor dos paramentos: ${DIA_COR[L.cor]}.</p>
+    ${santo ? `<p class="small"><b>${esc(santo.nome)}.</b> <span id="hojeSanto">${santo.texto}</span></p>` : ''}
+    ${L.temporas ? nota(DIA_NOTAS.temporas) : ''}${ep >= 36 && ep <= 38 ? nota(DIA_NOTAS.rogacoes) : ''}
+  </div>`)}</div>`;
+}
+/* Se o santo tem a sua oração na Missa do dia (comemoracoes, missal.js), o texto diz que é comemorado. Só lê o missal com o bloco aberto. */
+function ligarQueDia(dt, L) {
+  const det = document.querySelector('#hojeDia details'), santo = santoImpedido(dt, L);
+  if (!det || !santo || santo.outraData) return;
+  const ver = () => {
+    if (!det.open) return;
+    carregarMissal().then(() => {
+      const alvo = document.getElementById('hojeSanto'); if (!alvo || !det.isConnected) return;
+      const op = missasDoDia(dt), sel = op.opcoes[op.i], m = obterMissa(sel.f, sel.k), reg = SANTORAL[chave(dt)];
+      if (reg && comemoracoes(dt, m, contexto(dt, m)).some(x => x.nome === reg.nome))
+        alvo.textContent = `É apenas comemorado: a Missa é a ${L.domingo ? 'do domingo' : 'do dia'}, com uma oração pelo santo.`;
+    }).catch(() => {});
+  };
+  det.addEventListener('toggle', ver); ver();
 }
 
 /* === 7. TELAS ======================================================== */
@@ -2219,7 +2313,7 @@ function renderHoje() {
   const oculto = store.arr('roteiroOculto');
   let roteiro = ROTEIRO.slice(); roteiro.splice(2, 0, ...novs.map(({ n, dia }) => ['nov-' + n.id, n.nome, '<a href="#novena/' + n.id + '">abrir</a>', 'Dia ' + dia + ' de 9']));
   const catN = store.get('catRoteiro', false) ? catDoDia(dt) : null;   /* pergunta do dia do Catecismo, só se o usuário ligou */
-  if (catN !== null) roteiro.splice(roteiro.length - 1, 0, ['catecismo', 'Pergunta do dia: Catecismo de São Pio X', '<a href="#formacao/catecismo">abrir</a>', 'nº ' + (catN + 1) + ' de ' + CAT_N + (catDisc1905(catN + 1) ? ' · ' + CAT_DISC_NOTA : '')]);
+  if (catN !== null) roteiro.splice(roteiro.length - 1, 0, ['catecismo', 'Pergunta do dia: Catecismo de São Pio X', '<a href="#formacao/catecismo">abrir</a>', 'nº ' + (catN + 1) + ' de ' + CAT_N + (catDisc1905(catN + 1) ? ' · ' + catDiscNota(catN + 1) : '')]);
   roteiro = roteiro.filter(r => !oculto.includes(r[0]));   /* Preferências: itens escondidos (novena e Catecismo ficam fora) */
   const diaDeJejum = jt.jejum || jt.abst;
   const hh = new Date().getHours(), pAtual = hh < 12 ? 'manha' : hh < 18 ? 'dia' : 'noite';
@@ -2254,6 +2348,8 @@ function renderHoje() {
       <a class="atalho" href="#missa">${ICONE.missa}<span><b>Missa de hoje</b><span>${typeof novusEscolhido === 'function' && novusEscolhido() ? 'Missa nova' : 'Missal de 1962'}</span></span></a>
       <a class="atalho" id="atTerco" href="${at[0]}"${mom[3].startsWith('#rosario/') ? ' hidden' : ''}>${document.querySelector('.bottombar a[href="#rosario"] svg').outerHTML}<span><b>${at[1]}</b><span>${at[2]}</span></span></a>
     </nav>
+    ${queDiaHTML(dt, L)}
+    ${Martirologio.html(dt, 'mart-hoje', 'Martirológio de hoje')}
 
     ${dt.getDay() === 0 ? `<section class="folio stack" id="hojeCasa" aria-labelledby="hCasa">
       <span class="rubrica" id="hCasa">Domingo em casa</span>
@@ -2279,13 +2375,13 @@ function renderHoje() {
       </div>
       <a class="alvo small" href="#preferencias/roteiro" aria-label="Ajustar a lista do que fazer hoje">Ajustar</a>
     </div>
-    <dl class="dados"><dt>Intenção do dia</dt><dd>${esc(intencao)}${porQuem ? `<span id="hojeRol">. ${esc(porQuem)}</span>` : ''}</dd><dt>Devoção do dia</dt><dd>${DEVOCAO_SEMANA[dt.getDay()]}${diaDaCoroa(dt) ? '. <a class="alvo" href="#devocoes/coroa">Coroa das Sete Dores</a>' : ''}</dd><dt>Devoção do mês</dt><dd>${DEVOCAO_MES[dt.getMonth()]}</dd></dl>
+    <dl class="dados"><dt>Intenção do dia</dt><dd>${esc(intencao)}${porQuem ? `<span id="hojeRol">. ${esc(porQuem)}</span>` : ''}</dd><dt>Devoção do dia</dt><dd>${DEVOCAO_SEMANA[dt.getDay()]}${diaDaCoroa(dt) ? '. <a class="alvo" href="#devocoes/coroa">Coroa das Sete Dores</a>' : ''}</dd><dt>Devoção do mês</dt><dd>${DEVOCAO_MES[dt.getMonth()]}${Devocionario.mesLinks(dt)}</dd></dl>
 
     <section class="${diaDeJejum ? 'folio principal stack' : 'secao stack'}" aria-labelledby="hPen">
       <span class="rubrica" id="hPen">${diaDeJejum ? 'Jejum e abstinência hoje' : 'Penitência de hoje'}</span>
       ${diaDeJejum ? `<div class="fast"><div class="lbl">Disciplina tradicional (Código de 1917)</div><div class="st on">${statusTxt(jt)}</div><p class="small muted">${esc(jt.nota)}</p></div>` : ''}
       ${diaDeJejum ? '<p class="small muted">Respeite os limites da sua saúde; penitências maiores, combine com o seu confessor. <a class="alvo" href="#jejum">Como se jejua</a></p>'   /* o dia já tem a sua penitência: não se soma outra */
-        : !festivo ? `<p class="small muted">Penitência sugerida: <b>${esc(pen)}</b> Respeite os limites da sua saúde; penitências maiores, combine com o seu confessor.</p>`
+        : !festivo ? `<p class="small muted">Penitência sugerida: <b>${esc(pen)}</b> Respeite os limites da sua saúde; penitências maiores, combine com o seu confessor.${Devocionario.penitencia(pen)}</p>`
         : `<p class="small muted">${festivo}: hoje não se sugere penitência.</p>`}
     </section>
 
@@ -2300,7 +2396,8 @@ function renderHoje() {
         <a href="${yt('Padre Paulo Ricardo ' + tema.t)}" target="_blank" rel="noopener">Pe. Paulo Ricardo: vídeos sobre "${esc(tema.t)}"</a>
         <a href="${yt('Dom Lefebvre sermão ' + tema.t)}" target="_blank" rel="noopener">Dom Marcel Lefebvre: sermões sobre o tema</a>
         <a href="${yt('Padre Leonardo Wagner ' + tema.t)}" target="_blank" rel="noopener">Pe. Leonardo Wagner: vídeos sobre o tema</a>
-      </div>`)}
+      </div>
+      <p class="small muted">Sobre a situação canônica da FSSPX, veja <a href="#formacao/pregacoes">Formação &gt; Pregações</a>.</p>`)}
     </section>
 
     </div><div class="col">
@@ -2331,8 +2428,10 @@ function renderHoje() {
       cont.textContent = f + ' de ' + itens.length; cont.classList.toggle('ok', f === itens.length);
     }
   });
+  ligarQueDia(dt, L);
   const prop = $('#hojeProp a'); if (prop) prop.addEventListener('click', () => store.set('consParte', 'confissao'));
   $('#v-hoje .hero').dataset.topo = TOPO_HOJE;
+  Martirologio.ligar($('#v-hoje'), 'mart-hoje', dt);
   Promise.all([carregarCreditos(), carregarCredTempos()]).then(() => pintarFronte(dt));
   pregConvite($('#hojePreg'), dt, 1);
   caminhoConvite($('#hojeCaminho'), dt);   /* caminhos.js */
@@ -2924,6 +3023,12 @@ function renderRosario() {
 
     <div class="folio" id="rosMais">
       ${detHTML('ros-como', 'Como rezar o terço', `<div class="stack metodo">
+      <ol aria-label="A ordem do terço">
+        <li>Sinal da cruz e Credo.</li>
+        <li>Um Pai-Nosso, três Ave-Marias e um Glória.</li>
+        <li>Em cada uma das cinco dezenas: anuncie o mistério, reze um Pai-Nosso, dez Ave-Marias, um Glória e a oração de Fátima, pensando no mistério.</li>
+        <li>Salve-Rainha.</li>
+      </ol>
       <p><b>Segundo São Luís Maria Grignion de Montfort</b> (no <i>Segredo Admirável do Santíssimo Rosário</i> ele propõe vários métodos):</p>
       <ul>
         <li>Antes de cada dezena, ofereça-a pedindo <b>o fruto do mistério</b> (já mostrado em cada mistério).</li>
@@ -2937,7 +3042,7 @@ function renderRosario() {
       <p class="small muted">Método da <i>Filoteia</i> (São Francisco de Sales, parte II). Matéria de hoje: ${esc(temaMed ? temaMed.t : set.nome)}.</p>
       ${temaMed ? `<p>${esc(temaMed.d)}</p>` : ''}
       <ol>
-        <li><b>Preparação</b>: pôr-se na presença de Deus; pedir a graça de rezar bem; imaginar a cena ${temaMed ? 'ou a verdade que se medita' : 'do mistério'}.</li>
+        <li><b>Preparação</b>: pôr-se na presença de Deus (escolha um modo: lembrar que Ele está em toda parte; que está no fundo do seu coração; que Jesus o olha do céu; ou imaginá-lo ao seu lado); pedir a graça de rezar bem; imaginar a cena ${temaMed ? 'ou a verdade que se medita' : 'do mistério'}.</li>
         <li><b>Considerações</b>: ${temaMed ? 'reler devagar o tema do dia' : 'ler devagar a meditação do mistério (já existe no app)'} e deter-se onde a alma se move.</li>
         <li><b>Afetos e resoluções</b>: tirar um afeto (amor, arrependimento, confiança) e <b>uma</b> resolução concreta para hoje.</li>
         <li><b>Conclusão</b>: agradecer, oferecer, pedir; terminar com um Pai-Nosso e uma Ave-Maria.</li>
@@ -3011,6 +3116,7 @@ function renderCalendario() {
       </div>
       <div class="cd-corpo">
       ${S.santo ? `<p class="small muted">${esc(S.santo)}</p>` : ''}
+      ${Martirologio.html(calSel, 'mart-cal', same(calSel, hoje) ? 'Martirológio de hoje' : 'Martirológio do dia')}
       <div class="fast"><div class="lbl">Jejum e abstinência (1917)</div><div class="st ${sjt.jejum || sjt.abst ? 'on' : ''}">${statusTxt(sjt)}</div><p class="small muted">${esc(sjt.nota)}</p></div>
       ${sgd ? `<div class="fast"><div class="lbl">Dia santo de guarda</div><div class="st on">Missa obrigatória</div><p class="small muted">${esc(sgd)}. ${esc(NOTA_GUARDA)}</p></div>` : ''}
       ${snv.map(({ n, dia }) => `<p class="small">Novena ${esc(n.curto)}, dia ${dia} de 9. <a class="alvo" href="#novena/${n.id}/${dia}">Abrir a novena</a></p>`).join('')}
@@ -3032,6 +3138,7 @@ function renderCalendario() {
     </div>
   </div>`;
   ligarDetalhes($('#calLeg'));
+  Martirologio.ligar($('#v-calendario'), 'mart-cal', calSel);
   if (!CRED || !CRED_T) Promise.all([carregarCreditos(), carregarCredTempos()]).then(() => {   /* gravuraDoDia precisa dos créditos */
     if (!$('#v-calendario').hidden && (CRED && CRED_T) && gravuraDoDia(calSel)) renderCalendario();
   });
@@ -3129,12 +3236,12 @@ function renderJejum() {
       <h2>O que a disciplina tradicional pede</h2>
       <dl class="regras">
         <div><dt>Jejum</dt><dd>Todos os dias da Quaresma, exceto domingos; Quatro Têmporas; vigílias de Pentecostes, Assunção, Todos os Santos e Natal.</dd></div>
-        <div><dt>Abstinência de carne</dt><dd>Todas as sextas-feiras; Quarta-feira de Cinzas, sextas e sábados da Quaresma; Têmporas e vigílias. Cessa quando cai num dia santo de guarda.</dd></div>
-        <div><dt>Como se jejua</dt><dd>Uma só refeição completa por dia; pela manhã e à noite, um pouco de alimento, segundo o costume aprovado. Nos dias de jejum sem abstinência, a carne é permitida só na refeição principal.</dd></div>
-        <div><dt>Idades</dt><dd>Jejum dos 21 aos 59 anos completos; abstinência a partir dos 7 anos.</dd></div>
-        <div><dt>Jejum eucarístico</dt><dd>3 horas sem alimentos sólidos e bebidas alcoólicas; 1 hora sem outras bebidas; a água não quebra o jejum (Pio XII, <i>Sacram Communionem</i>, 1957). Antes, desde a meia-noite. O app segue a disciplina tradicional: o Código de 1917 com o jejum eucarístico de Pio XII.</dd></div>
+        <div><dt>Abstinência de carne</dt><dd>Todas as sextas-feiras; Quarta-feira de Cinzas, sextas e sábados da Quaresma; Têmporas e vigílias. Cessa aos domingos e nos dias santos de guarda, menos nos dias santos que caem na Quaresma (Código de 1917, cân. 1252 §4). No Sábado Santo vai até a meia-noite (decreto de 1955). Não se come carne nem caldo de carne. Peixe, ovos, leite e derivados são permitidos, assim como temperos feitos com gordura animal (cân. 1250).</dd></div>
+        <div><dt>Como se jejua</dt><dd>Uma refeição completa. De manhã e na outra hora, alguma coisa leve, menos que uma refeição. A lei não dá peso nem medida: segue-se o costume do lugar, e na dúvida pergunta-se ao confessor (cân. 1251). Nos dias de jejum sem abstinência, a carne é permitida só na refeição principal.</dd></div>
+        <div><dt>Idades</dt><dd>Jejum dos 21 anos completos até começar o 60º ano, isto é, até completar 59; abstinência a partir dos 7 completos (Código de 1917, cân. 1254).</dd></div>
+        <div><dt>Jejum eucarístico</dt><dd>3 horas sem alimentos sólidos e bebidas alcoólicas; 1 hora sem outras bebidas; a água não quebra o jejum (Pio XII, <i>Sacram Communionem</i>, 1957). Contam-se até a hora de comungar, não até o começo da Missa. Os doentes, mesmo sem estar de cama, podem tomar bebidas não alcoólicas e remédios, sólidos ou líquidos, sem limite de tempo (n. 4). Antes, desde a meia-noite. O app segue a disciplina tradicional: o Código de 1917 com o jejum eucarístico de Pio XII.</dd></div>
       </dl>
-      <p class="small muted">Doença, trabalho pesado ou outra causa grave dispensam. Em caso de dúvida, e para penitências maiores, fale com o confessor.</p>
+      <p class="small muted">Doença, trabalho pesado ou outra causa grave dispensam. Em caso de dúvida, e para penitências maiores, fale com o confessor. O que obriga você em consciência, pergunte ao confessor.</p>
     </div>
     <div class="grid2" style="align-items:start">
     <div class="secao">
@@ -3144,7 +3251,7 @@ function renderJejum() {
     <div class="secao stack">
       <span class="rubrica">Penitências para escolher</span>
       <p class="small muted">Pequenas, discretas e constantes, sempre dentro dos limites da saúde. As maiores, só com o confessor. Em dia de jejum, de doença ou de festa, dispense as de comida.</p>
-      <ul class="list">${PENITENCIAS.map(p => `<li><span>${esc(p)}</span></li>`).join('')}</ul>
+      <ul class="list">${PENITENCIAS.map(p => `<li><span>${esc(p)}${Devocionario.penitencia(p)}</span></li>`).join('')}</ul>
     </div>
     </div>
     <p class="cred"></p>
@@ -3327,7 +3434,9 @@ function renderOracoes() {
     </div>
     <div id="orCompletas">${esqueletoHTML(1)}</div>
     <div class="folio stack-lg"><span class="rubrica">Marianas</span>${oracaoHTML('salve')}<div id="orMarianas"></div></div>
-    <div class="folio stack-lg"><span class="rubrica">Pelos defuntos e pelos sacerdotes</span>${oracaoHTML('requiem')}<div>${detHTML('rol', 'Por quem rezo', '<div id="rolCaixa">' + rolHTML() + '</div>')}</div>${sep}<div id="or-sacerdotes">${oracaoHTML('sacerdotes')}</div></div>
+    <div class="folio stack-lg"><span class="rubrica">Pelos defuntos e pelos sacerdotes</span>${oracaoHTML('requiem')}${Devocionario.deprofundis()}<div>${detHTML('rol', 'Por quem rezo', '<div id="rolCaixa">' + rolHTML() + '</div><p><button type="button" class="linkbtn" id="rolDoente">Alguém está doente? Junto de quem está doente ›</button></p>')}</div>${sep}<div id="or-sacerdotes">${oracaoHTML('sacerdotes')}</div></div>
+    <div class="folio stack" id="or-vida"><span class="rubrica">Na vida e na morte</span><div>${Vida.det('dia', 'Um dia cristão')}${Vida.det('doentes', 'Junto de quem está doente')}${Vida.det('morte', 'Preparação para a morte')}</div></div>
+    ${Devocionario.comunhaoFolio()}
     <div class="folio stack larga" id="or-jaculatorias"><span class="rubrica">Jaculatórias</span><p class="small muted">Orações curtas, para repetir ao longo do dia.</p>
       <ul class="jac">${JACULATORIAS.map(j => `<li>${esc(j)}</li>`).join('')}</ul></div>
     <div id="oraExtra" class="stack-lg">${esqueletoHTML(5)}</div>
@@ -3342,12 +3451,18 @@ function renderOracoes() {
   $('#exCompleto').addEventListener('click', () => store.set('consParte', 'exame'));
   ligarLang('langOr', renderOracoes);
   ligarRol();
+  Vida.preencher($('#v-oracoes'));
+  $('#rolDoente').addEventListener('click', () => {
+    const d = document.querySelector('#v-oracoes [data-det="vida-doentes"]');
+    d.open = true; d.querySelector('summary').focus({ preventScroll: true }); d.scrollIntoView({ block: 'start' });
+  });
   const extra = $('#oraExtra'); ligarDetalhes(extra.parentElement);
   /* #oracoes/<parte> (botão do Hoje) e os atalhos do topo: as partes de baixo só existem depois de carregar oracoes.json */
   const alvo = novArg[0]; let pend = null;
   const ir = v => { const d = document.querySelector('#or-' + v + ' details'); if (d && /^(completas|mesa)$/.test(v)) d.open = true; if ($('#or-' + v)) irPara('or-' + v); else { pend = v; irPara('oraExtra'); } };
   $('#orSaltos').addEventListener('click', e => { const b = e.target.closest('button[data-ir]'); if (b) ir(b.dataset.ir); });
   if (alvo) { novArg = []; history.replaceState(null, '', '#oracoes'); if (/^(manha|angelus|noite|completas|ladainhas|mesa|jaculatorias|sacerdotes)$/.test(alvo)) requestAnimationFrame(() => ir(alvo)); }
+  Devocionario.oracoes(alvo);
   carregarOracoes().then(d => { if (extra.isConnected) { extra.innerHTML = oracoesExtraHTML(d, LANG); $('#orMarianas').innerHTML = marianasHTML(d, LANG); $('#orCompletas').innerHTML = completasFolio(d, LANG); if (pend) { const v = pend; pend = null; ir(v); } } })
     .catch(() => { if (extra.isConnected) $('#orCompletas').innerHTML = ''; if (extra.isConnected) extra.innerHTML = '<p class="small muted">Não foi possível carregar essas orações. Abra o app uma vez com internet para guardá-las no aparelho.</p>'; });
 }
@@ -3390,21 +3505,22 @@ function renderDevocoes() {
       <p class="small">As quatorze estações do caminho do Senhor até o sepulcro, e um passo por dia no Advento, na Septuagésima e na Quaresma.</p>
       <div class="row"><a class="btn" href="#devocoes/viasacra">Via Sacra</a><a class="btn" href="#caminho">Caminhos do ano litúrgico</a></div></div>
     <div class="folio" id="coroaFolio">${detHTML('coroa', 'Coroa das Sete Dores', '<div id="coroaCorpo"></div>')}</div>
-    <div class="folio stack"><span class="rubrica">Consagração a Nossa Senhora (São Luís de Montfort)</span>${montHTML}<div id="montOr"></div></div>
+    ${Devocionario.folio()}
+    <div class="folio stack"><span class="rubrica">Consagração a Nossa Senhora (São Luís de Montfort)</span><p class="small">Consagrar-se, segundo São Luís de Montfort, é entregar-se inteiramente a Nossa Senhora para por ela ser todo de Jesus Cristo, renovando as promessas do Batismo. Prepara-se em 33 dias: se não puder continuar um dia, retome (<i>Tratado da Verdadeira Devoção</i>, n. 120-121).</p>${montHTML}<div id="montOr"></div></div>
     <div class="grid2">
       <div class="folio stack"><span class="rubrica">Nove primeiras sextas-feiras</span>
         <p class="small">Comungar em reparação ao Sagrado Coração na primeira sexta de nove meses seguidos.</p>
         ${slots(sextas, 9, 'sSextas')}
         <p class="small muted">Próxima: ${dataCurta(pf)} (${emDias(diff(hoje, pf))}).</p></div>
       <div class="folio stack"><span class="rubrica">Cinco primeiros sábados</span>
-        <p class="small">Confissão, comunhão, terço e 15 minutos de meditação dos mistérios, em reparação ao Imaculado Coração.</p>
+        <p class="small">Em cinco meses seguidos: confissão, comunhão, terço e 15 minutos de meditação dos mistérios, em reparação ao Imaculado Coração. Devoção ligada às aparições de Fátima, que são revelação privada: é livre e louvável, não obrigatória.</p>
         ${slots(sabados, 5, 'sSabados')}
         <p class="small muted">Próximo: ${dataCurta(ps)} (${emDias(diff(hoje, ps))}).</p></div>
     </div>
     <div class="secao stack"><span class="rubrica">Reinado Social de Nosso Senhor Jesus Cristo</span>
       <p class="capitular">Pio XI instituiu a festa de Cristo Rei em 1925, na encíclica <i>Quas Primas</i>, para lembrar que Cristo deve reinar não só nas almas, mas também nas famílias e na sociedade. A fé não é assunto apenas privado.</p>
       <ul class="list">
-        <li><span>Entronizar o Sagrado Coração de Jesus em casa.</span></li>
+        <li><span>Entronizar o Sagrado Coração: pôr a sua imagem, de preferência benzida, em lugar de honra, e consagrar a família diante dela. Fale com o seu pároco.</span></li>
         <li><span>Rezar antes e depois das refeições, também fora de casa.</span></li>
         <li><span>Oferecer o trabalho a Deus e fazê-lo com honestidade.</span></li>
         <li><span>Dar testemunho da fé com caridade, sem respeito humano.</span></li>
@@ -3423,6 +3539,7 @@ function renderDevocoes() {
   });
   ligarDetalhes($('#v-devocoes').firstElementChild);
   ligarCoroa($('#coroaCorpo'));
+  Devocionario.ligar();
   const ops = $('#mOps'); if (ops) ops.addEventListener('click', e => { const b = e.target.closest('button[data-ini]'); if (!b) return; store.set('montfortInicio', b.dataset.ini); renderDevocoes(); });
   const rs = $('#mReset'); if (rs) rs.addEventListener('click', () => { store.set('montfortInicio', ''); renderDevocoes(); });
   const toggle = (key, id) => $('#' + id).addEventListener('click', e => {
@@ -3487,9 +3604,9 @@ function purezaHTML() {
     <div class="folio stack">
       <span class="rubrica">Se houve uma queda</span>
       <p><b>Tentação não é pecado.</b> Sentir o impulso, ter o pensamento ou a imagem que vem sem ser chamada, e resistir, é combate, e é mérito. O pecado grave exige três coisas ao mesmo tempo: matéria grave, plena advertência (saber o que se faz) e pleno consentimento da vontade. Se falta qualquer uma delas, não há pecado mortal.</p>
-      <p><b>Na dúvida sobre ter consentido plenamente, não presuma pecado mortal.</b> Não decida por conta própria nos escrúpulos: apresente a dúvida ao confessor e siga o que ele disser.</p>
+      <p><b>Na dúvida sobre ter consentido,</b> quem costuma fugir do pecado grave pode presumir que não consentiu. Quem cai com facilidade não faça desta regra uma desculpa. Nos dois casos faça um ato de contrição e diga a dúvida ao confessor. Quem sofre de escrúpulos siga a regra que ele lhe der.</p>
       <ul class="list">
-        <li><span><b>Não se esconda de Deus.</b> Faça logo um ato de contrição perfeita, por amor a Deus, com o propósito de se confessar: ela já reconcilia a alma com Ele.</span></li>
+        <li><span><b>Não se esconda de Deus.</b> Peça a Deus a contrição perfeita, por amor dele, e faça o ato de contrição com o propósito de se confessar.</span></li>
         <li><span><b>Confesse-se em breve</b>, sem esperar “melhorar primeiro”. A confissão é remédio, não prêmio.</span></li>
         <li><span><b>Sobre a Comunhão:</b> quem tem certeza de ter cometido pecado grave não comunga antes de se confessar. Só em necessidade grave, sem confessor ao alcance, a Igreja admite comungar depois de uma contrição perfeita e com o propósito de se confessar logo. Enquanto isso, faça a <b>comunhão espiritual</b> com desejo e continue indo à Missa. Se houver dúvida real, pergunte ao confessor.</span></li>
         <li><span>Procure ver <b>o que levou à queda</b> (hora, lugar, cansaço, solidão, tédio) e anote no <a href="#caderno">Caderno</a>, para o confessor.</span></li>
@@ -3589,7 +3706,7 @@ const EX_GERAL = [
     'Deixei de rezar por muito tempo, ou rezei sem atenção voluntariamente?',
     'Duvidei voluntariamente da fé, ou pus a fé em perigo com leituras e conversas?',
     'Recorri a superstição, horóscopo, cartomancia ou espiritismo?',
-    'Recebi a Comunhão em pecado mortal?',
+    'Recebi a Comunhão sabendo estar em pecado mortal?',
     'Calei de propósito, na confissão, algum pecado que eu sabia ser grave?',
     'Desesperei da misericórdia de Deus, ou abusei dela pecando porque "depois me confesso"?']],
   ['2º — Não tomar o santo nome de Deus em vão', [
@@ -3609,10 +3726,10 @@ const EX_GERAL = [
     'Feri alguém com palavras, brigas ou desprezo?',
     'Procurei um aborto, ou aconselhei, ajudei ou paguei para que se fizesse?',
     'Pus em risco a minha saúde ou a dos outros (bebida, drogas, imprudência)?',
-    'Dei mau exemplo ou levei alguém a pecar?']],
+    'Dei mau exemplo ou levei alguém a pecar? Procurei remediar?']],
   ['6º e 9º — Castidade (não pecar contra a castidade; não desejar a mulher nem o marido do próximo)', [
     'Consenti em pensamentos ou desejos impuros?',
-    'Vi imagens, vídeos ou leituras impuras?',
+    'Procurei, ou fiquei olhando de propósito, imagens, vídeos ou leituras impuras?',
     'Houve atos impuros, a sós ou com outra pessoa?',
     'Expus-me sem necessidade às ocasiões (lugares, companhias, uso do celular)?',
     'Conversas, piadas ou olhares levaram à impureza?']],
@@ -3621,11 +3738,11 @@ const EX_GERAL = [
     'Agi com desonestidade no trabalho, nos estudos ou nos negócios?',
     'Cedi à inveja, à cobiça ou ao apego ao dinheiro?']],
   ['8º — Não levantar falso testemunho', [
-    'Menti? Caluniei ou difamei alguém?',
+    'Menti? Caluniei ou difamei alguém? Já reparei a fama que tirei?',
     'Revelei sem necessidade os defeitos dos outros (maledicência)?',
     'Julguei temerariamente?']],
   ['Preceitos da Igreja', [
-    'Deixei de jejuar ou de me abster nos dias mandados?',
+    'Deixei, sem motivo, a penitência a que eu estava obrigado?',
     'Passei mais de um ano sem me confessar? Deixei de comungar no tempo pascal?',
     'Deixei, por culpa minha, de cumprir a penitência dada na confissão?',
     'Deixei de ajudar as necessidades da Igreja, segundo as minhas possibilidades?']],
@@ -3689,7 +3806,16 @@ const EX_TRABALHO = [
   'Cometo fraudes, mentiras ou cópias?',
   'Ofereço o meu trabalho a Deus? Santifico o dever de estado?'
 ];
-const EX_RODAPE = 'O exame prepara a confissão; não é preciso detalhar o que não for necessário. Na dúvida, pergunte ao confessor.';
+/* Abre o Exame: o critério (Catecismo de São Pio X, n. 700 a 703, 954, 955) */
+const EX_CRITERIO = [
+  'Um pecado só é mortal quando as três coisas se juntam: matéria grave, plena advertência (saber bem que se faz um grave mal) e perfeito consentimento (querer fazê-lo de propósito).',
+  'Se falta uma delas, não há pecado mortal.',
+  'As perguntas deste exame ajudam a lembrar. Não dizem que tudo é grave, nem que tudo é pecado. O que é tentação, e não foi querido, não é pecado.',
+  'Os pecados veniais não impedem a Comunhão, e é bom confessá-los.'
+];
+const EX_PRECEITOS_NOTA = 'O jejum e a abstinência deste app seguem a disciplina de 1917. O que obriga você em consciência, pergunte ao confessor; não conclua por esta lista que pecou.';
+const exCriterioHTML = () => `<div class="folio stack" id="exCriterio"><span class="rubrica">O que é pecado mortal</span>${EX_CRITERIO.map(t => `<p>${esc(t)}</p>`).join('')}<p class="small muted">Catecismo de São Pio X, n. 700 a 703, 954, 955.</p></div>`;
+const EX_RODAPE = 'O exame prepara a confissão; não é preciso detalhar o que não for necessário. É necessário dizer a circunstância que muda o pecado: por exemplo, se a coisa roubada era sagrada, ou se a mentira causou dano grave. Na dúvida, pergunte ao confessor.';
 const EX_PART_TEXTO = 'Em vez de examinar tudo, o exame particular concentra o combate num único defeito (ou numa virtude a conquistar) por um tempo. Escolha-o com o confessor se puder.';
 
 /* Estado só em memória: as marcas do exame nunca vão para o store (somem ao recarregar, ao sair da aba ou ao fechar o véu). */
@@ -3712,6 +3838,7 @@ function exParticularHTML() {
         <li><b>À noite:</b> faça o mesmo sobre a tarde.</li>
       </ol>
     </div>
+    <div class="folio stack">${Vida.det('defeito', 'Como achar o meu ponto')}</div>
     <div class="folio stack">
       <label class="field" for="exPart"><span>O meu ponto</span><input type="text" id="exPart" maxlength="200" value="${esc(store.get('exPart', ''))}"></label>
       <label class="field" for="exHoje"><span>Como foi hoje</span><input type="text" id="exHoje" maxlength="300" data-dia="${hoje}" value="${esc(store.get('exPartDia:' + hoje, ''))}"></label>
@@ -3725,13 +3852,13 @@ function exameHTML() {
   let corpo;
   if (exTipo === 'particular') corpo = exParticularHTML();
   else {
-    if (exTipo === 'geral') corpo = `<div class="folio stack">${oracaoTexto('Oração antes do exame', EX_ORACAO)}</div>` + EX_GERAL.map(([t, qs], i) => exGrupo('g' + i, t, qs)).join('') + `<p class="small muted">${esc(EX_GERAL_NOTA)}</p>`;
+    if (exTipo === 'geral') corpo = `<div class="folio stack">${oracaoTexto('Oração antes do exame', EX_ORACAO)}</div>` + EX_GERAL.map(([t, qs], i) => exGrupo('g' + i, t, qs) + (t === 'Preceitos da Igreja' ? `<p class="small muted">${esc(EX_PRECEITOS_NOTA)}</p>` : '')).join('') + `<p class="small muted">${esc(EX_GERAL_NOTA)}</p>`;
     else if (exTipo === 'namoro') corpo = `<p class="muted">${esc(EX_NAMORO_ABERTURA)}</p>` + exGrupo('n', '', EX_NAMORO);
     else if (exTipo === 'casado') corpo = `<p class="muted">${esc(EX_CASADO_ABERTURA)}</p>` + exGrupo('c', '', EX_CASADO);
     else if (exTipo === 'discernimento') corpo = `<p class="muted">${esc(EX_DISC_ABERTURA)}</p>` + exGrupo('d', '', EX_DISC) + `<p class="muted">${esc(EX_DISC_NOTA)}</p>`;
     else if (exTipo === 'solteiro') corpo = exGrupo('s', '', EX_SOLTEIRO);
     else corpo = exGrupo('t', '', EX_TRABALHO);
-    corpo += `<div class="folio stack">
+    corpo = exCriterioHTML() + corpo + `<div class="folio stack">
       <div style="display:flex;gap:var(--s3);flex-wrap:wrap"><button class="btn primario" type="button" id="exCaderno" disabled>Levar ao Caderno</button><button class="btn" type="button" id="exLimpar">Limpar</button></div>
       <p class="small muted" id="exMsg" role="status"></p>
       <p class="small muted">${esc(EX_RODAPE)}</p></div>`;
@@ -3822,6 +3949,7 @@ function confissaoHTML() {
     <div class="folio stack"><ol class="passos">${CONF_PASSOS.map(t => `<li>${t.startsWith('Diga') ? t : esc(t)}</li>`).join('')}</ol></div>
     <div class="folio stack"><div class="prayer"><h3>Ato de contrição</h3>
       <div class="ptext">${esc(ORACOES.contricao.pt)}</div></div></div>
+    <div class="folio stack"><span class="rubrica">Confessar bem</span><div>${[['antes', 'Antes'], ['durante', 'Durante'], ['depois', 'Depois'], ['perguntas', 'Perguntas que travam'], ['escrupulos', 'Se os escrúpulos perturbam']].map(([s, t]) => Vida.det(s, t)).join('')}</div></div>
     <div class="folio stack"><span class="rubrica">Última confissão</span>
       <div><button type="button" class="btn" id="confHoje">Confessei-me hoje</button></div>
       <label class="field" for="conf"><span>Data</span><input type="date" id="conf" max="${iso(HOJE())}" value="${esc(ult)}"></label>
@@ -3856,6 +3984,7 @@ function renderConsciencia() {
   el.innerHTML = `<div class="stack-lg"><div class="stack"><span class="rubrica">Consciência</span>
     <div class="seg" role="group" aria-label="Parte" id="consSeg">${CONS_PARTES.map(([v, l]) => `<button type="button" data-parte="${v}" aria-pressed="${parte === v}">${l}</button>`).join('')}</div></div>${corpo}</div>`;
   $('#consSeg').addEventListener('click', e => { const b = e.target.closest('button[data-parte]'); if (!b) return; store.set('consParte', b.dataset.parte); renderConsciencia(); });
+  Vida.preencher(el);
   if (parte === 'exame') ligarExame();
   else if (parte === 'pureza') {
     ligarPureza();
@@ -4076,7 +4205,7 @@ function rota() {
 
 /* Imagem opcional: se existir img/imaculada.jpg (uma pintura em domínio público), ela substitui o emblema no frontispício. */
 const IMG_IMACULADA = 'img/imaculada.jpg';
-const APP_VERSAO = 'stp-v52';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
+const APP_VERSAO = 'stp-v53';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
 let imgImaculadaOk = null;
 /* A sonda gerava um 404 a cada carregamento: o resultado negativo fica em store ('imgImaculada') junto com a versão do app e só é refeito depois de uma atualização. */
 (function () {

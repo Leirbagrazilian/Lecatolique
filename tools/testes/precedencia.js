@@ -199,11 +199,11 @@ sim('29/12: cor branca, com Glória e Credo', L(2027, 12, 29).cor === 'w' && dad
   sim('Sexta que é dia santo fora da Quaresma ainda dispensa (25/12/2026)', !J(2026, 12, 25).abst && !J(2026, 12, 25).jejum);
 }
 
-/* ---------- Sábado Santo: o jejum e a abstinência terminam ao meio-dia ---------- */
+/* ---------- Sábado Santo: o jejum e a abstinência vão até a meia-noite ---------- */
 {
   const j = J(2027, 3, 27);
   sim('Sábado Santo 2027: jejum e abstinência', j.jejum && j.abst);
-  sim('Sábado Santo: nota "o jejum e a abstinência terminam ao meio-dia (cân. 1252 §4)"', j.nota.includes('o jejum e a abstinência terminam ao meio-dia (cân. 1252 §4)'));
+  sim('Sábado Santo: nota "até a meia-noite (decreto de 1955)"', j.nota.includes('até a meia-noite (decreto de 1955)') && !j.nota.includes('meio-dia'));
 }
 
 /* ---------- Casos que não podem mudar ---------- */

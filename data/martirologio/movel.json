@@ -1,0 +1,129 @@
+{
+ "Adv1-0": {
+  "k": "adv1",
+  "textos": [
+   "Primeiro Domingo do Advento de Nosso Senhor Jesus Cristo."
+  ]
+ },
+ "Nat1-0": {
+  "k": "santoNome",
+  "textos": [
+   "Festa do santíssimo Nome de Jesus."
+  ]
+ },
+ "Nat2-0": {
+  "k": "sagradaFamilia",
+  "textos": [
+   "Festa da Sagrada Família de Jesus, Maria e José, da qual se propõem às famílias cristãs santíssimos exemplos e se imploram oportunos auxílios."
+  ]
+ },
+ "Quadp1-0": {
+  "p": -63,
+  "textos": [
+   "Domingo da Septuagésima, em que se depõe o Cântico do Senhor, «Aleluia»."
+  ]
+ },
+ "Quadp3-3": {
+  "p": -46,
+  "textos": [
+   "Quarta-feira de Cinzas, e início do jejum da sacratíssima Quaresma."
+  ]
+ },
+ "Quad5-0": {
+  "p": -14,
+  "textos": [
+   "Primeiro Domingo da Paixão."
+  ]
+ },
+ "Quad5-5": {
+  "p": -9,
+  "textos": [
+   "A Comemoração das Sete Dores da beatíssima Virgem Maria."
+  ]
+ },
+ "Quad6-0": {
+  "p": -7,
+  "textos": [
+   "Segundo Domingo da Paixão, ou de Ramos, quando Nosso Senhor Jesus Cristo, segundo a profecia de Zacarias, sentado sobre o jumentinho de uma jumenta, entrou em Jerusalém; e a multidão saiu-Lhe ao encontro com ramos de palmeiras."
+  ]
+ },
+ "Quad6-4": {
+  "p": -3,
+  "textos": [
+   "Ceia do Senhor, quando Cristo Jesus, na véspera do dia em que havia de ser crucificado pela nossa salvação, entregou aos discípulos os mistérios do Seu Corpo e do Seu Sangue, para que os celebrassem."
+  ]
+ },
+ "Pasc0-1": {
+  "p": 0,
+  "textos": [
+   "Neste dia que o Senhor fez, a Solenidade das solenidades e a nossa Páscoa: a Ressurreição de nosso Salvador Jesus Cristo segundo a carne."
+  ]
+ },
+ "Pasc1-0": {
+  "p": 7,
+  "textos": [
+   "Domingo in Albis, na Oitava da Páscoa."
+  ]
+ },
+ "Pasc5-1": {
+  "p": 36,
+  "textos": [
+   "Em Roma, as Ladainhas Menores em Santa Maria Maior."
+  ]
+ },
+ "Pasc5-2": {
+  "p": 37,
+  "textos": [
+   "Em Roma, as Ladainhas Menores em São João de Latrão."
+  ]
+ },
+ "Pasc5-3": {
+  "p": 38,
+  "textos": [
+   "Vigília da Ascensão de Nosso Senhor Jesus Cristo.",
+   "Em Roma, as Ladainhas Menores em São Pedro."
+  ]
+ },
+ "Pasc5-4": {
+  "p": 39,
+  "textos": [
+   "No Monte das Oliveiras, a Ascensão de Nosso Senhor Jesus Cristo."
+  ]
+ },
+ "Pasc6-6": {
+  "p": 48,
+  "textos": [
+   "Vigília de Pentecostes."
+  ]
+ },
+ "Pasc7-0": {
+  "p": 49,
+  "textos": [
+   "Dia de Pentecostes, quando o Espírito Santo veio sobre os discípulos, em Jerusalém, em línguas de fogo."
+  ]
+ },
+ "Pent01-0": {
+  "p": 56,
+  "textos": [
+   "Festa da sacratíssima e indivisa Trindade, e a Oitava de Pentecostes."
+  ]
+ },
+ "Pent01-4": {
+  "p": 60,
+  "textos": [
+   "Festa do santíssimo Corpo de Cristo."
+  ]
+ },
+ "Pent02-5": {
+  "p": 68,
+  "textos": [
+   "Festa do sacratíssimo Coração de Jesus."
+  ]
+ },
+ "10-DU": {
+  "k": "cristoRei",
+  "textos": [
+   "Festa de Nosso Senhor Jesus Cristo Rei."
+  ]
+ }
+}

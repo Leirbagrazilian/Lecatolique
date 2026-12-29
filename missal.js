@@ -321,6 +321,91 @@ function prefacioHTML(m, c) {
   return `<h3 class="mparte">Prefácio ${PREF_NOME[nome] || ''}</h3>` + fixoHTML('pf:' + nome, trocar);
 }
 
+/* ---------- Para entender ---------- */
+/* Textos em data/entender.json, data/homilias.json e data/homilias-indice.json, gerados por tools/entender/montar.js.
+   O índice (chave → autor) é pequeno e diz se o Evangelho tem homilia; os textos só se leem ao abrir o bloco. */
+const ENT = {};
+const entLer = arq => ENT[arq] || (ENT[arq] = fetch('data/' + arq + '.json').then(r => { if (!r.ok) throw new Error(arq + ': ' + r.status); return r.json(); })
+  .catch(e => { delete ENT[arq]; throw e; }));
+const entChaves = m => [m.f + ':' + m.k, m.f + ':' + m.kp];
+const entAchar = (mapa, chaves) => chaves.map(k => mapa[k]).find(Boolean);
+const entPadresLugar = m => `<div class="ent-caixa" id="entPadres" data-chaves="${esc(entChaves(m).join(' '))}"></div>`;
+const ENT_PARTES = [
+  ['Orações ao pé do altar', 'Antes de subir ao altar, o sacerdote e o ministro pedem perdão.'],
+  ['Intróito', 'O canto de entrada: dá o tom do dia.'],
+  ['Kyrie', 'Pedimos misericórdia às três Pessoas divinas.'],
+  ['Glória', 'O hino dos anjos em Belém. Não se diz nos tempos de penitência nem nas Missas de defuntos.'],
+  ['Coleta', 'A oração que recolhe os pedidos de todos, própria do dia.'],
+  ['Epístola', 'Leitura dos Apóstolos ou dos Profetas.'],
+  ['Gradual e Aleluia (ou Trato)', 'Versos dos salmos, como resposta à leitura.'],
+  ['Evangelho', 'Palavra do próprio Senhor. Ouve-se de pé.'],
+  ['Credo', 'A profissão de fé. Diz-se aos domingos e em certas festas.'],
+  ['Ofertório', 'O pão e o vinho são oferecidos. Ofereça junto o seu dia.'],
+  ['Secreta', 'Oração em voz baixa sobre as oferendas.'],
+  ['Prefácio e Sanctus', 'Ação de graças que abre o Cânon.'],
+  ['Cânon', 'A parte central, em silêncio. Na consagração, adore.'],
+  ['Pai-Nosso', 'Começa a preparação para a Comunhão.'],
+  ['Comunhão', 'Se não for comungar, faça aqui a comunhão espiritual.'],
+  ['Pós-comunhão', 'Agradecimento, pedindo o fruto do sacramento.']
+];
+function entenderHTML(m, c) {
+  if (typeof detHTML !== 'function') return '';   /* testes em node */
+  const vr = x => `<span class="vr">${x}</span>`;
+  return `<div class="ent-caixa">${detHTML('ent-missa', 'Para entender esta Missa', `
+    ${c.defuntos && m.f === 'S' && /^11-02/.test(m.k) ? '<p>Neste dia cada sacerdote pode celebrar três Missas (Bento XV, 1915), em favor das almas do purgatório.</p>' : ''}
+    <div id="entTexto" data-chaves="${esc(entChaves(m).join(' '))}"></div>
+    <h3 class="par-h">Quem fala e o que cada parte é</h3>
+    <ul class="ent-leg">
+      <li>${vr('S.')} o sacerdote.</li>
+      <li>${vr('M.')} o ministro, que responde pelo povo (o coroinha; onde se faz a Missa dialogada, também os fiéis).</li>
+      <li>${vr('℣.')} versículo; ${vr('℟.')} resposta.</li>
+      <li>${vr('✠')} faz-se o sinal da cruz.</li>
+    </ul>
+    <dl class="ent-partes">${ENT_PARTES.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>`)}</div>`;
+}
+const entSemRede = '<p class="small muted">Não foi possível carregar este texto agora.</p>';
+/* abre → carrega; já aberto ao redesenhar (idioma, outro dia) → carrega logo */
+function entAoAbrir(det, encher) {
+  let feito = false;
+  const ver = () => {
+    if (det.open) DET_ABERTOS.add(det.dataset.det); else { DET_ABERTOS.delete(det.dataset.det); return; }
+    if (feito) return;
+    feito = true;
+    encher().catch(() => { feito = false; const alvo = det.querySelector('[data-chaves]'); if (alvo) alvo.innerHTML = entSemRede; });
+  };
+  det.addEventListener('toggle', ver);
+  if (det.open) ver();
+}
+function entTextoHTML(d, e) {
+  if (!e) return '';
+  const link = /^https:\/\//.test(d.url || '') ? ` <a href="${esc(d.url)}" target="_blank" rel="noopener">Ver o livro</a>` : '';
+  return `<p class="small muted">${esc(e.titulo)}</p><p>${esc(e.texto)}</p><p class="small muted">${esc(d.fonte)}.${link}</p>`;
+}
+function entHomiliaHTML(h) {
+  const paragrafos = (campo, attr) => h.licoes.map(l => `<p${attr}>${esc(l[campo])}</p>`).join('');
+  const pt = MLANG !== 'la', la = MLANG !== 'pt';
+  return `${h.nota ? `<p class="small">${esc(h.nota)}</p>` : ''}${pt ? paragrafos('pt', '') : ''}${la ? (pt ? '<h3 class="par-h">Latim</h3>' : '') + paragrafos('la', ' lang="la"') : ''}
+    <p class="small muted">${esc(h.obra)}. Sobre o Evangelho ${esc(h.evangelho)}.${pt ? ' Tradução de apoio do app.' : ''}</p>`;
+}
+function ligarEntender() {
+  const texto = document.getElementById('entTexto');
+  if (texto) entAoAbrir(texto.closest('details'), () => {
+    texto.innerHTML = esqueletoHTML(3);
+    return entLer('entender').then(d => { texto.innerHTML = entTextoHTML(d, entAchar(d.missas, texto.dataset.chaves.split(' '))); });
+  });
+  const lugar = document.getElementById('entPadres'); if (!lugar) return;
+  const chaves = lugar.dataset.chaves.split(' ');
+  entLer('homilias-indice').then(ind => {
+    const chave1 = chaves.find(k => ind[k]); if (!chave1 || !lugar.isConnected) return;
+    lugar.innerHTML = detHTML('ent-padres', 'O que dizem os Padres: ' + ind[chave1], `<div id="entHomilia" data-chaves="${esc(chave1)}"></div>`);
+    const alvo = document.getElementById('entHomilia');
+    entAoAbrir(lugar.firstElementChild, () => {
+      alvo.innerHTML = esqueletoHTML(3);
+      return entLer('homilias').then(d => { const h = d.homilias.find(x => x.chave === chave1); alvo.innerHTML = h ? entHomiliaHTML(h) : ''; });
+    });
+  }).catch(() => {});   /* sem o índice, o Evangelho fica como sempre */
+}
+
 /* ---------- Ordinário ---------- */
 function condOK(cond, m, c) {
   switch (cond) {
@@ -379,7 +464,7 @@ function blocoHTML(b, m, c) {
   return `${b.id === 'canon' ? pranchaCanonHTML() : ''}<section class="folio mbloco" id="m-${b.id}">
     <div class="mcab"><h2>${esc(b.titulo)}</h2><span class="mla">${esc(b.la)}</span></div>
     ${(b.pos && mRub) ? `<p class="mpos">${esc(b.pos)}</p>` : ''}${(b.nota && mRub) ? `<p class="small muted">${esc(b.nota)}</p>` : ''}
-    ${semPe}${itens}${typeof cantoDet === 'function' && (b.id === 'asperges' || b.id === 'kyrie') ? (b.id === 'kyrie' ? cantoDet('kyrie-viii', 'Partitura: Kyrie VIII') : cantoDet(c.pascal ? 'vidi-aquam' : 'asperges')) : ''}</section>`;   /* canto.js: partitura recolhível */
+    ${semPe}${itens}${b.id === 'evangelho' ? entPadresLugar(m) : ''}${typeof cantoDet === 'function' && (b.id === 'asperges' || b.id === 'kyrie') ? (b.id === 'kyrie' ? cantoDet('kyrie-viii', 'Partitura: Kyrie VIII') : cantoDet(c.pascal ? 'vidi-aquam' : 'asperges')) : ''}</section>`;   /* canto.js: partitura recolhível */
 }
 
 /* Prancha da Crucifixão diante do Cânon, como nos missais de altar */
@@ -419,7 +504,7 @@ function soProprioHTML(m, c) {
     if (RITO_QUINTA[p]) return ritoQuintaHTML(m, p);
     const corpo = p === '_prefacio' ? prefacioHTML(m, c).replace(/^<h3[^>]*>.*?<\/h3>/, '') : proprioHTML(m, c, p);
     if (!corpo.trim()) return '';
-    return `<section class="folio mbloco" id="m-p-${p}"><div class="mcab"><h2>${t}</h2><span class="mla">${LA_PARTE[p]}</span></div>${corpo}</section>`;
+    return `<section class="folio mbloco" id="m-p-${p}"><div class="mcab"><h2>${t}</h2><span class="mla">${LA_PARTE[p]}</span></div>${corpo}${p === 'Evangelium' ? entPadresLugar(m) : ''}</section>`;
   }).join('');
 }
 
@@ -601,6 +686,8 @@ function renderMissa() {
       ${c.triduo ? '<p class="small muted">Neste dia a liturgia é própria e vem inteira abaixo, na ordem: não se usa o Ordinário.</p>' : ''}
     ${op.opcoes.length > 1 || c.triduo ? '</div>' : ''}
 
+    ${entenderHTML(m, c)}
+
     ${m.p.Prelude ? `<section class="folio mbloco" id="m-rito"><div class="mcab"><h2>${c.triduo ? tituloRito : RITO_ANTES[m.k] || 'Antes da Missa'}</h2><span class="mla">Ritus</span></div>${linhasHTML(m.p.Prelude, ptParte(m, 'Prelude')).replace(rub(RITO_ANTES[m.k] || ' '), '')}</section>` : ''}
     ${corpo}
 
@@ -692,6 +779,7 @@ function renderMissa() {
   });
   if (typeof ligarRito === 'function') ligarRito();
   ligarPrancha();
+  ligarEntender();
   ligarEmCasa(dt);
   ligarPreparacao();
   if (mDestino) {
@@ -765,8 +853,9 @@ function ligarPreparacao() {
   carregarOracoes().then(d => {
     if (!corpo.isConnected) return;
     const acao = d.acao.map(a => `<h3 class="par-h">${esc(a.t)}</h3>${a.sub ? `<p class="par-r">${esc(a.sub)}</p>` : ''}${parHTML(a.rows, MLANG)}`).join('');
-    corpo.innerHTML = `<h3 class="par-h">Preparação</h3>${parHTML(d.preparacao, MLANG)}
-      <h3 class="par-h">Ação de graças</h3><p class="par-r">Depois da Comunhão, em silêncio e sem pressa. A comunhão espiritual está logo abaixo, em "Domingo em casa".</p>${acao}`;
+    corpo.innerHTML = `<h3 class="par-h">Preparação</h3>${parHTML(d.preparacao, MLANG)}<div data-atos="antes"></div>
+      <h3 class="par-h">Ação de graças</h3><p class="par-r">Depois da Comunhão, em silêncio e sem pressa. A comunhão espiritual está logo abaixo, em "Domingo em casa".</p>${acao}<div data-atos="depois"></div>`;
+    Devocionario.comunhao(corpo);
   }).catch(() => { if (corpo.isConnected) corpo.innerHTML = '<p class="small muted">Não foi possível carregar essas orações. Abra o app uma vez com internet para guardá-las no aparelho.</p>'; });
 }
 
@@ -782,7 +871,7 @@ function emCasaHTML(dt) {
       <div class="stack">
         <p>Participe da Missa da sua paróquia e, em casa, una-se à liturgia tradicional do dia.</p>
         <div class="check" id="domCheck">
-          ${[['missa', 'Missa dominical, onde você puder ir.'], ['proprio', 'Ler o Próprio da Missa de 1962 do dia (acima, em "Só o Próprio").'], ['comunhao', 'Comunhão espiritual, sobretudo se não puder comungar sacramentalmente.'], ['terco', 'Terço em família.'], ['evangelho', 'Evangelho do domingo com um bom comentário.']].map(([id, t]) =>
+          ${[['missa', 'Missa dominical, onde você puder ir.'], ['proprio', 'Ler o Próprio da Missa de 1962 do dia (acima, em "Só o Próprio").'], ['comunhao', 'Comunhão espiritual, sobretudo se não puder comungar sacramentalmente.'], ['terco', 'Terço em família.'], ['evangelho', 'Leia o Evangelho no Próprio (acima) e, se quiser, o texto da semana em Formação > Pregações. Depois pergunte: o que o Senhor me pede nesta semana?']].map(([id, t]) =>
             `<label for="d-${id}"><input type="checkbox" id="d-${id}" data-id="${id}" ${domMarc[id] ? 'checked' : ''}><span class="t">${esc(t)}</span></label>`).join('')}
         </div>
       </div>

@@ -61,6 +61,8 @@ São Agapito (18/8): o DO remetia à Secreta de uma virgem mártir; corrigida em
 **Quinta-feira Santa:** partes `Maundi` (Lava-pés, entre o Evangelho e o Ofertório) e `Post Missam` (trasladação do Santíssimo e desnudação dos altares, depois da
 Conclusão), mostradas por `ritoQuintaHTML` nos dois modos e no Índice; rubricas traduzidas em `ordinario.json`, `rubricas`.
 
+**Para entender** (`missal.js`): bloco fechado depois do cabeçalho (resumo da Missa do dia, legenda e partes) e, no fim do Evangelho, "O que dizem os Padres" quando há homilia. Fontes em `tools/entender/`; `node tools/entender/montar.js` gera `data/entender.json`, `data/homilias.json` e `data/homilias-indice.json`. Textos lidos só ao abrir o bloco. Chave: `f:k` da Missa mostrada (ou `f:kp`).
+
 ### 3.5 Bênção das velas e comemorações
 
 - **Ritos antes da Missa** (`Prelude`; `RITO_ANTES` em `missal.js`): velas (2/2), cinzas e ramos, com título, Índice e tradução de apoio. Uma rubrica avisa que as orações ao pé do altar se omitem; não se escondem, porque a Missa sem a bênção as conserva.

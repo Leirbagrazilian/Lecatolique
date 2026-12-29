@@ -58,7 +58,7 @@
     SECOES.forEach(([h, t, sub]) => item('sec', t, sub, sub, { hash: h }));
     /* orações: abrem onde aparecem na tela; as que só aparecem em outro contexto abrem numa leitura própria */
     const onde = {};
-    ['sinal', 'adoracao', 'anjo', 'oferecimento', 'subtuum', 'contricao', 'adormecer', 'inmanus', 'salve', 'requiem', 'sacerdotes', pascal ? 'reginacaeli' : 'angelus']
+    ['sinal', 'adoracao', 'anjo', 'oferecimento', 'subtuum', 'contricao', 'adormecer', 'inmanus', 'salve', 'requiem', 'comunhao', 'sacerdotes', pascal ? 'reginacaeli' : 'angelus']
       .forEach(id => onde[id] = '#v-oracoes');
     ['pai', 'ave', 'credo'].forEach(id => onde[id] = 'cat-manha');
     ['fe', 'esperanca', 'caridade'].forEach(id => onde[id] = 'atos-manha');
@@ -104,6 +104,8 @@
     const dev = (t, x, rub) => item('dev', t, '', x, { hash: '#devocoes', sel: '#v-devocoes .rubrica', rub, pai: '.folio, .secao' });
     item('dev', 'Via Sacra', '', 'As quatorze estações do caminho do Senhor. Stabat Mater.', { hash: '#devocoes/viasacra' });
     item('dev', 'Coroa das Sete Dores', '', 'Nossa Senhora das Dores: sete dores, sete Ave-Marias em cada uma. Lágrimas, Soledade.', { hash: '#devocoes/coroa' });
+    item('dev', 'Visita ao Santíssimo Sacramento', '', 'Santo Afonso de Ligório: uma visita para cada dia do mês, comunhão espiritual e visita a Nossa Senhora.', { hash: '#devocoes/visita' });
+    item('ora', 'De profundis', 'Salmo 129', 'Do profundo clamei a Vós, Senhor. Pelos fiéis defuntos.', { hash: '#oracoes/deprofundis' });
     item('dev', 'Caminhos do ano litúrgico', '', 'Um passo por dia no Advento, na Septuagésima e na Quaresma.', { hash: '#caminho' });
     dev('Consagração a Nossa Senhora', 'São Luís de Montfort, 33 dias de preparação.', 'Consagração');
     dev('Nove primeiras sextas-feiras', 'Comunhão em reparação ao Sagrado Coração.', 'primeiras sextas');
@@ -132,6 +134,16 @@
     if (d.cat) d.cat.forEach(e => item('cat', e.pergunta || e.domanda, 'Catecismo de São Pio X · nº ' + e.n, e.domanda,
       { hash: '#formacao/catecismo', sel: '#v-formacao #catLista .cat-q', rub: 'nº ' + e.n, antes: () => irCatecismo(e) }));
     if (d.preg) d.preg.forEach(e => item('pre', e.t, e.a, e.a, { hash: pregRota(e) }));
+    /* de vida.json só o que está em Orações: o da Consciência fica fora, por discrição */
+    if (d.vida) {
+      const vida = (sec, t, x, h3) => item('ora', t, 'Orações', x, naTela('#oracoes', '#v-oracoes [data-det="vida-' + sec + '"]', h3));
+      const { dia, doentes, morte } = d.vida;
+      vida('dia', 'Um dia cristão', [...dia.partes.map(p => p.hora + ' ' + p.texto), ...dia.regra.texto, dia.ansiedade.texto].join(' · '));
+      vida('doentes', 'Junto de quem está doente', '');
+      Object.values(doentes).forEach(b => vida('doentes', b.titulo, b.texto.join(' · '), b.titulo));
+      vida('morte', 'Preparação para a morte', [morte.intro, ...morte.passos.map(p => p.d)].join(' · '));
+      vida('morte', morte.oracao.titulo, morte.oracao.texto, morte.oracao.titulo);
+    }
     if (v) v.estacoes.forEach(e => item('via', ROMANO[e.n] + '. ' + e.titulo, 'Estação', e.med + ' Fruto: ' + e.fruto, { hash: '#devocoes/viasacra', estacao: e.n }));
   }
   function irCatecismo(e) {
@@ -145,10 +157,10 @@
   /* Monta o índice: primeiro o que já está na memória, depois o que vem dos arquivos (todos no precache). */
   function indexar() {
     if (carga && feitoDia === iso(HOJE()) && !falhou) return;
-    feitoDia = iso(HOJE()); falhou = false; itens = []; DADOS = {}; pendentes = 4;
+    feitoDia = iso(HOJE()); falhou = false; itens = []; DADOS = {}; pendentes = 5;
     locais();
     const um = (nome, p) => p.then(x => { DADOS[nome] = x; deFora({ [nome]: x }); }).catch(() => { falhou = true; }).then(() => { pendentes--; atualizar(); });
-    carga = Promise.all([um('oracoes', carregarOracoes()), um('cat', carregarCatecismo()), um('preg', carregarPregacoes()), um('via', carregarViaSacra())]);
+    carga = Promise.all([um('oracoes', carregarOracoes()), um('cat', carregarCatecismo()), um('preg', carregarPregacoes()), um('via', carregarViaSacra()), um('vida', window.Vida.carregar())]);
   }
 
   /* ---------- tela ---------- */

@@ -224,15 +224,22 @@ function catBuscar(q) {
   return out;
 }
 /* Perguntas do Catecismo de 1905 cuja disciplina difere da do Código de 1917 (jejum de Advento, abstinência aos sábados, idades, núpcias) */
-const CAT_DISC_1905 = [483, 485, 487, 490, 493, 494, 505];
 const CAT_DISC_NOTA = 'Disciplina de 1905; o app segue a do Código de 1917 (aba Jejum).';
-const catDisc1905 = n => CAT_DISC_1905.indexOf(n) >= 0;
+const CAT_DISC_EUC = 'Disciplina de 1905. O app segue a de Pio XII (Sacram Communionem, 1957): três horas sem alimento sólido nem bebida alcoólica, uma hora sem outra bebida; a água não quebra o jejum. Ver a aba Jejum.';
+const CAT_DISC_1905 = {
+  474: CAT_DISC_NOTA, 483: CAT_DISC_NOTA, 485: CAT_DISC_NOTA, 487: CAT_DISC_NOTA, 490: CAT_DISC_NOTA, 493: CAT_DISC_NOTA, 494: CAT_DISC_NOTA, 505: CAT_DISC_NOTA,
+  628: CAT_DISC_EUC, 633: CAT_DISC_EUC, 634: CAT_DISC_EUC, 635: CAT_DISC_EUC,
+  650: 'São Pio X abriu depois a Comunhão frequente e diária a todos os que estejam em estado de graça e tenham reta intenção (decreto Sacra Tridentina Synodus). O conselho do confessor continua recomendado.',
+  846: 'Disciplina de 1905: os graus do impedimento mudaram depois. Em caso concreto, pergunte ao pároco.'
+};
+const catDisc1905 = n => Object.prototype.hasOwnProperty.call(CAT_DISC_1905, n);
+const catDiscNota = n => CAT_DISC_1905[n] || '';
 function catEntradaHTML(e, ctx) {
   const lang = store.get('catLang', 'pt') === 'it' ? 'it' : 'pt', pt = catTemPt(e), usaPt = lang === 'pt' && pt;
   const q = usaPt ? e.pergunta : e.domanda, r = usaPt ? e.resposta : e.risposta;
   return `<div class="cat-q"><div class="meta"><span class="rubrica cat-n"><span class="sr">nº </span>${e.n}</span>${lang === 'pt' && !pt ? '<span class="small muted">tradução em preparo</span>' : ''}</div>
     ${ctx ? `<p class="small muted">${esc(catRotulo(e, 'parte') + (e.capitolo ? ' · ' + catRotulo(e, 'capitolo') : ''))}</p>` : ''}
-    <p${usaPt ? '' : ' lang="it"'}><b>${esc(q)}</b></p><p class="ptext"${usaPt ? '' : ' lang="it"'}>${esc(r)}</p>${catDisc1905(e.n) ? `<p class="small muted"><i>${esc(CAT_DISC_NOTA)}</i></p>` : ''}</div>`;
+    <p${usaPt ? '' : ' lang="it"'}><b>${esc(q)}</b></p><p class="ptext"${usaPt ? '' : ' lang="it"'}>${esc(r)}</p>${catDisc1905(e.n) ? `<p class="small muted"><i>${esc(catDiscNota(e.n))}</i></p>` : ''}</div>`;
 }
 function catRotulo(e, campo) {
   const lang = store.get('catLang', 'pt') === 'it' ? 'it' : 'pt';

@@ -1,0 +1,348 @@
+{
+ "confessar": {
+  "antes": {
+   "titulo": "Antes",
+   "texto": [
+    "Peça luz a Deus e examine-se desde a última confissão bem feita.",
+    "Peça a dor dos pecados. Ela é um dom, e pede-se de coração. Não é preciso chorar: basta que no coração se faça maior caso de ter ofendido a Deus do que de qualquer outra desgraça.",
+    "Pense nestas quatro coisas, devagar: a justiça de Deus; a graça e a amizade dele que se perderam; o Redentor que morreu por mim; a bondade de Deus, que merece ser amada.",
+    "Faça um propósito concreto. Diga a si mesmo que ocasião vai deixar e que meio vai usar.",
+    "Se há algo a devolver, ou a fama de alguém a reparar, já resolva como."
+   ],
+   "fonte": "Catecismo de São Pio X, n. 721, 724, 725, 738, 739, 791.",
+   "oracao": {
+    "titulo": "Oração antes da confissão",
+    "texto": "Ó meu Deus, muito me pesa de ter pecado, e proponho firmemente, ajudado com a vossa graça, de nunca mais pecar. Também proponho fugir de todas as ocasiões e perigos de pecar, e obedecer pontualmente a todos os preceitos e conselhos do meu confessor. Meu Deus, valha-me a vossa misericórdia; meu Jesus, valha-me o vosso sangue preciosíssimo; Maria Santíssima, minha Mãe, valha-me a vossa intercessão para com o vosso Filho amado. Amém.",
+    "fonte": "Pe. Couto, Missão Abreviada, abreviada."
+   }
+  },
+  "durante": {
+   "titulo": "Durante",
+   "texto": [
+    "Se faz muito tempo, ou se não sabe começar, diga isso logo: \"Padre, faz muito tempo. Ajude-me, por favor.\" Ele conduz com perguntas.",
+    "Diga primeiro o que mais custa.",
+    "Diga o fato, sem história. Em vez de \"não amei o próximo como devia\", diga \"vi alguém que precisava de ajuda e não ajudei, por dureza\".",
+    "Diga a circunstância que muda o pecado. Por exemplo, se alguém roubou uma coisa sagrada, ou se a mentira causou dano grave.",
+    "Não diga o nome de quem pecou junto.",
+    "Se o padre usar outras palavras ou outra ordem, siga-o com simplicidade.",
+    "Se não ouviu bem a penitência, ou se não a pode cumprir, diga na hora e peça outra."
+   ],
+   "fonte": "São Francisco de Sales, Introdução à vida devota, II, 19. Catecismo de São Pio X, n. 744 a 750, 777. Ritual Romano, 1903."
+  },
+  "depois": {
+   "titulo": "Depois",
+   "texto": [
+    "Fique um momento em ação de graças e cumpra a penitência o quanto antes.",
+    "Restitua, peça perdão ou repare a fama de quem prejudicou, o quanto puder e o mais depressa que puder.",
+    "Ponha em prática um conselho do padre, um só, já nesse dia.",
+    "O que foi bem confessado está perdoado. Não volte a remexer nele."
+   ],
+   "fonte": "Catecismo de São Pio X, n. 791 a 793. Santo Afonso, Homo apostolicus, I, 8 a 11.",
+   "oracao": {
+    "titulo": "Oração depois da confissão",
+    "texto": "Meu Deus, sede bendito para sempre, por me terdes perdoado e por me terdes restituído à herança da glória. Eu vos agradeço, ó bondade infinita, este tão grande benefício. De mim não me posso fiar jamais; por isso assisti-me sempre com os vossos auxílios, e tende-me sempre da vossa mão; ajudai-me nas tentações. Amém.",
+    "fonte": "Pe. Couto, Missão Abreviada, abreviada."
+   }
+  },
+  "perguntas": {
+   "titulo": "Perguntas que travam",
+   "itens": [
+    {
+     "p": "Não lembro quantas vezes foi.",
+     "r": "Diga o número aproximado, ou com que frequência e por quanto tempo.",
+     "fonte": "Catecismo de São Pio X, n. 752."
+    },
+    {
+     "p": "Esqueci um pecado mortal.",
+     "r": "Se se examinou com cuidado, a confissão foi boa. Acuse-o na próxima vez que se confessar.",
+     "fonte": "Catecismo de São Pio X, n. 753, 754."
+    },
+    {
+     "p": "Calei um pecado por vergonha.",
+     "r": "Há remédio, e é simples. Diga ao padre o que calou e em quantas confissões; ele ajuda a refazê-las desde a última bem feita. O padre está obrigado ao sigilo do sacramento, sob gravíssimo pecado.",
+     "fonte": "Catecismo de São Pio X, n. 756, 757."
+    },
+    {
+     "p": "Não tenho certeza se pequei.",
+     "r": "Não é obrigado a confessar. Se quiser dizer, para ter paz, diga que é dúvida. Quem sofre de escrúpulos segue nisto a regra que o confessor lhe der.",
+     "fonte": "Catecismo de São Pio X, n. 751."
+    },
+    {
+     "p": "Só tenho pecados veniais.",
+     "r": "Pode confessá-los, com dor ao menos de um deles. É prudente juntar, com verdadeira dor, um pecado mais grave da vida passada, ainda que já confessado.",
+     "fonte": "Catecismo de São Pio X, n. 727 a 729."
+    },
+    {
+     "p": "Caio sempre no mesmo pecado.",
+     "r": "Diga ao padre que é hábito. Vigilância, oração, confissão frequente e um confessor fixo são os remédios. O receio de cair de novo não é o mesmo que querer cair.",
+     "fonte": "Catecismo de São Pio X, n. 737."
+    },
+    {
+     "p": "Não consigo evitar a ocasião.",
+     "r": "A ocasião que costuma levar ao pecado mortal deve ser deixada. Se não depende de você, conte ao confessor e siga o que ele indicar.",
+     "fonte": "Catecismo de São Pio X, n. 739, 740."
+    },
+    {
+     "p": "O padre adiou a absolvição.",
+     "r": "Não é condenação. Aproveite o conselho, faça o que ele pediu e volte logo.",
+     "fonte": "Catecismo de São Pio X, n. 770 a 774."
+    }
+   ]
+  },
+  "escrupulos": {
+   "titulo": "Se os escrúpulos perturbam",
+   "texto": [
+    "Escrúpulo é medo de pecar onde não há razão. Não é delicadeza de consciência, e não se vence pensando mais.",
+    "Depois da oração, o grande remédio é obedecer ao confessor: um só, sempre o mesmo.",
+    "Não repita confissões já feitas, nem volte aos pecados passados, a não ser que ele mande.",
+    "Se ele disse que pode comungar, vá. Quem obedece está seguro.",
+    "Neste caso, use o exame curto da noite, e deixe de lado o exame longo se o confessor assim aconselhar."
+   ],
+   "fonte": "Resumo do app sobre Santo Afonso, Homo apostolicus, I, 8 a 11."
+  }
+ },
+ "defeito": {
+  "titulo": "Como achar o meu ponto",
+  "intro": "Quase sempre há um defeito que dá força aos outros. Procure a causa, e não só a falta: quem só enxuga o chão, sem consertar o telhado, enxuga todos os dias.",
+  "perguntas": [
+   "O que procuro com mais ânsia?",
+   "Em que penso mais vezes, sem querer?",
+   "O que mais me perturba, quando me falta ou me tiram?",
+   "Que falta volta em quase toda confissão?",
+   "O que me dizem com frequência as pessoas que me querem bem?"
+  ],
+  "fecho": "Mostre o que achou ao confessor e deixe que ele escolha com você. Fique num ponto só, ao menos de uma confissão até a outra.",
+  "vicios": [
+   {
+    "vicio": "Soberba",
+    "virtude": "humildade",
+    "sinais": "Quero ter razão, ser notado, ou sofro com a menor correção.",
+    "ato": "Ouvir uma correção sem me justificar. Calar um elogio a mim mesmo.",
+    "jaculatoria": "Jesus, manso e humilde de coração, tende piedade de mim."
+   },
+   {
+    "vicio": "Avareza",
+    "virtude": "liberalidade",
+    "sinais": "Custa-me dar, conto o que emprestei, penso muito em ter.",
+    "ato": "Dar hoje algo que me custe um pouco, sem contar a ninguém.",
+    "jaculatoria": "Meu Deus, vós me bastais."
+   },
+   {
+    "vicio": "Luxúria",
+    "virtude": "castidade",
+    "sinais": "Procuro olhares, imagens ou conversas que sei onde levam.",
+    "ato": "Deixar a ocasião no começo: guardar o telefone, desviar o olhar, sair do lugar.",
+    "jaculatoria": "Maria, minha Mãe, guardai-me."
+   },
+   {
+    "vicio": "Ira",
+    "virtude": "paciência",
+    "sinais": "Respondo depressa, guardo mágoa, falo alto em casa.",
+    "ato": "Calar até passar. Voltar depois com uma palavra mansa.",
+    "jaculatoria": "Jesus, dai-me a vossa paz."
+   },
+   {
+    "vicio": "Gula",
+    "virtude": "abstinência",
+    "sinais": "Como ou bebo sem fome e sem medida, ou me queixo da comida.",
+    "ato": "Deixar uma pequena coisa no prato ou no copo por amor de Deus. Comer o que há sem reclamar.",
+    "jaculatoria": "Senhor, fazei-me livre."
+   },
+   {
+    "vicio": "Inveja",
+    "virtude": "amor fraterno",
+    "sinais": "Entristece-me o bem dos outros, diminuo quem é louvado.",
+    "ato": "Rezar por essa pessoa e dizer dela um bem verdadeiro.",
+    "jaculatoria": "Senhor, dai-lhe ainda mais."
+   },
+   {
+    "vicio": "Preguiça",
+    "virtude": "diligência e fervor",
+    "sinais": "Adio o dever, encurto a oração, perco tempo para fugir do que custa.",
+    "ato": "Fazer primeiro o que mais custa. Começar a oração na hora marcada.",
+    "jaculatoria": "Senhor, por vós."
+   }
+  ],
+  "fonte": "Vícios e virtudes: Catecismo de São Pio X, n. 962. Perguntas resumidas de Brother Philippe, Subjects for Particular Examen, com acréscimos do app. Sinais, atos e frases são texto do app."
+ },
+ "doentes": {
+  "chamar": {
+   "titulo": "Chame o padre cedo",
+   "texto": [
+    "Não espere a última hora. A Extrema-Unção é para a doença perigosa, e é melhor recebê-la com a mente sã e ainda com esperança de vida.",
+    "Ela dá força e paz, apaga os pecados e, se for bom para a alma, ajuda a recuperar a saúde. Chamar o padre não é desistir do doente.",
+    "A ordem é: confissão, Comunhão e Unção. A Comunhão de quem está em perigo de morte chama-se Viático.",
+    "Chame também se a pessoa já não fala ou perdeu os sentidos. O padre pode ungir quem pediu, ou quem teria pedido.",
+    "Se o doente não é batizado e está para morrer, chame o padre com urgência; se não houver tempo e a pessoa o quer, qualquer um pode batizar: derrama água natural sobre a cabeça, de modo que escorra, e diz ao mesmo tempo: \"Eu te batizo em nome do Pai e do Filho e do Espírito Santo\", com a intenção de fazer o que faz a Igreja. Depois avise o pároco."
+   ],
+   "fonte": "Catecismo de São Pio X, n. 553 a 557, 635, 809 a 811. Ritual Romano, 1903."
+  },
+  "preparar": {
+   "titulo": "O que preparar em casa",
+   "texto": [
+    "Uma mesa com toalha branca, perto da cama.",
+    "Um crucifixo e uma ou duas velas.",
+    "Água benta e um copo com água.",
+    "Algodão e miolo de pão, para o padre limpar os dedos.",
+    "Silêncio. Se o doente vai se confessar, todos saem do quarto."
+   ],
+   "fonte": "Ritual Romano, 1903. A última linha é orientação do app."
+  },
+  "visitar": {
+   "titulo": "Ao visitar",
+   "texto": [
+    "Vá com calma e fique pouco. Não canse o doente.",
+    "Ouça mais do que fala.",
+    "Reze baixo, uma frase curta de cada vez, deixando silêncio entre elas.",
+    "Ajude-o a perdoar e a pedir perdão.",
+    "Pergunte se quer que chame um padre, e ofereça-se para chamar."
+   ],
+   "fonte": "Ritual Romano, 1903."
+  },
+  "pelo_doente": {
+   "titulo": "Oração por um doente",
+   "texto": [
+    "Deus eterno e todo-poderoso, salvação eterna dos que creem, ouvi-nos em favor do vosso servo enfermo N., para quem imploramos o auxílio da vossa misericórdia: para que, recobrada a saúde, vos dê graças na vossa Igreja. Por Cristo, nosso Senhor. Amém."
+   ],
+   "nota": "N. é o nome do doente. Para mulher: \"a vossa serva enferma\".",
+   "fonte": "Tradução de apoio, do Ritual Romano, edição de 1903."
+  },
+  "curta": {
+   "titulo": "Quando se leva a Comunhão a um doente",
+   "texto": [
+    "Consolai, ó Senhor, este enfermo, e dai-lhe graça de conformar-se com a vossa santíssima vontade e de alcançar a sua saúde."
+   ],
+   "fonte": "Catecismo de São Pio X, n. 991."
+  },
+  "do_doente": {
+   "titulo": "Para quem está doente",
+   "texto": [
+    "Quando estiverdes enferma, oferecei todas vossas dores, penas e moléstias ao serviço de Nosso Senhor, e pedi-lhe os ajunte aos tormentos que padeceu por vós. Obedecei ao médico, tomai os medicamentos, manjares e mais remédios por amor de Deus, lembrando-vos do fel que tomou por amor de nós. Desejai sarar para o servir, não recuseis enfermar por lhe obedecer: e disponde-vos a morrer, se for do seu agrado, para o louvar e gozar dele."
+   ],
+   "fonte": "São Francisco de Sales, Introdução à vida devota, III, 3, que escreve a Filoteia: por isso o feminino."
+  },
+  "jaculatorias": {
+   "titulo": "Frases curtas para dizer ao ouvido",
+   "instrucao": "Uma de cada vez, sem pressa.",
+   "texto": [
+    "Em vós, Senhor, esperei: não serei confundido eternamente.",
+    "Em vossas mãos, Senhor, entrego o meu espírito.",
+    "Ó Deus, sede propício a mim, pecador.",
+    "Senhor Jesus Cristo, recebei o meu espírito.",
+    "Maria, mãe da graça, mãe de misericórdia, defendei-me do inimigo e recebei-me na hora da morte.",
+    "Santo Anjo de Deus, meu guarda, assisti-me."
+   ],
+   "fonte": "Tradução de apoio, do Ritual Romano, edição de 1903.",
+   "extra": {
+    "texto": "Amado Jesus, José e Maria, assisti-me na minha última agonia.",
+    "fonte": "Pe. Couto, Missão Abreviada, Aditamento."
+   }
+  },
+  "agonia": {
+   "titulo": "Na agonia",
+   "instrucao": "Reze-se de joelhos, com uma vela acesa e o crucifixo à vista do doente. Se o padre está presente, é ele quem reza.",
+   "texto": [
+    "Parte, alma cristã, deste mundo, em nome de Deus Pai todo-poderoso, que te criou; em nome de Jesus Cristo, Filho de Deus vivo, que por ti padeceu; em nome do Espírito Santo, que em ti foi derramado; em nome dos Anjos e Arcanjos; em nome dos Tronos e Dominações; em nome dos Principados e Potestades; em nome dos Querubins e Serafins; em nome dos Patriarcas e Profetas; em nome dos santos Apóstolos e Evangelistas; em nome dos santos Mártires e Confessores; em nome dos santos Monges e Eremitas; em nome das santas Virgens e de todos os Santos e Santas de Deus: hoje seja na paz a tua morada, e a tua habitação na santa Sião. Pelo mesmo Cristo, nosso Senhor. Amém."
+   ],
+   "fonte": "Tradução de apoio, do Ritual Romano, edição de 1903."
+  },
+  "expirou": {
+   "titulo": "Logo depois da morte",
+   "texto": [
+    "Vinde em socorro, Santos de Deus; vinde ao encontro, Anjos do Senhor, * recebendo a sua alma * e apresentando-a diante do Altíssimo. ℣. Receba-te Cristo, que te chamou, e os Anjos te conduzam ao seio de Abraão.",
+    "A vós, Senhor, encomendamos a alma do vosso servo N., para que, morto para o mundo, viva para vós; e os pecados que por fragilidade humana cometeu, apagai-os com o perdão da vossa misericordiosíssima bondade. Por Cristo, nosso Senhor. Amém."
+   ],
+   "nota": "N. é o nome. Para mulher: \"a vossa serva\". Seguem-se o Requiem aeternam e o De profundis.",
+   "fonte": "Tradução de apoio, do Ritual Romano, edição de 1903. Catecismo de São Pio X, n. 993."
+  },
+  "agonizantes": {
+   "titulo": "Pelos que morrem hoje",
+   "instrucao": "Pai-Nosso e Ave-Maria antes da última invocação.",
+   "texto": [
+    "Ó misericordiosíssimo Jesus, que vos abrasais em um tão ardente amor pelas almas, eu vos suplico, pela agonia do vosso sacratíssimo Coração e pelas dores da vossa Mãe imaculada, que purifiqueis em vosso preciosíssimo Sangue todos os pecadores da terra que estão em agonia, e que hoje mesmo devem morrer. Coração agonizante de Jesus, tende piedade dos moribundos."
+   ],
+   "fonte": "Pe. Couto, Missão Abreviada."
+  }
+ },
+ "morte": {
+  "intro": "Pensar na morte com calma ajuda a viver bem. É bom fazer isto de vez em quando, num dia tranquilo. Quem se angustia com o assunto deixe-o e fale com o confessor.",
+  "passos": [
+   {
+    "t": "Diante de Deus",
+    "d": "Este dia pode ser o último, e está nas mãos do Pai. Fique em silêncio um momento."
+   },
+   {
+    "t": "A alma em ordem",
+    "d": "Há algo que preciso confessar? Combine uma confissão, sem esperar a doença."
+   },
+   {
+    "t": "O próximo",
+    "d": "A quem devo pedir perdão? A quem preciso perdoar? Há algo a devolver?"
+   },
+   {
+    "t": "A casa em ordem",
+    "d": "Papéis, dívidas e vontade por escrito, para não deixar peso aos outros. Escreva também: \"Se eu adoecer gravemente, chamem um padre.\""
+   },
+   {
+    "t": "A aceitação",
+    "d": "Reze devagar a oração abaixo."
+   }
+  ],
+  "fonte": "Catecismo de São Pio X, n. 730, 791 a 793, 973, 985. A casa em ordem é orientação do app.",
+  "oracao": {
+   "titulo": "Aceitação da vontade de Deus",
+   "texto": "Se quereis, meu Deus, que eu morra, estou pronto, faça-se a vossa vontade. Se quereis que eu viva, assim seja, faça-se a vossa vontade; eu desejo e quero fazer ou padecer aquilo que vós quereis que eu faça ou padeça. Eu descanso em vós, ó meu Deus; eu me entrego a vós; eu vos entrego o cuidado do meu corpo, da minha alma, da minha vida e da minha morte. Nada mais tenho a pedir-vos, senão que façais de mim o que vos agradar. Amado Jesus, José e Maria, o meu coração vos dou e a alma minha. Amado Jesus, José e Maria, assisti-me na minha última agonia. Amado Jesus, José e Maria, expire em paz entre vós a alma minha.",
+   "fonte": "Pe. Couto, Missão Abreviada, Aditamento, abreviada."
+  }
+ },
+ "dia": {
+  "partes": [
+   {
+    "hora": "Ao acordar",
+    "texto": "Sinal da cruz. \"Meu Deus, eu vos dou o meu coração e a minha alma.\"",
+    "fonte": "Catecismo de São Pio X, n. 972."
+   },
+   {
+    "hora": "Antes de sair",
+    "texto": "Um minuto: que encontros e que perigos terá o dia? Escolha já o meio. Se vai tratar com alguém que se irrita, prepare palavras brandas. Se vai ver um doente, pense no que o pode consolar.",
+    "fonte": "São Francisco de Sales, Introdução à vida devota, II, 10."
+   },
+   {
+    "hora": "Antes do trabalho ou do estudo",
+    "texto": "\"Senhor, ofereço-vos este trabalho: dai-me a vossa bênção.\"",
+    "fonte": "Catecismo de São Pio X, n. 976."
+   },
+   {
+    "hora": "No meio do trabalho",
+    "texto": "Um negócio de cada vez, com sossego. \"Sempre fazemos muito, quando o fazemos bem feito.\" De tempos em tempos, olhe para Deus.",
+    "fonte": "São Francisco de Sales, III, 10."
+   },
+   {
+    "hora": "Quando algo contraria",
+    "texto": "Aceitar, por amor de Deus, uma coisa que desagrada. Deixar, por amor dele, uma que agrada.",
+    "fonte": "Catecismo de São Pio X, n. 990."
+   },
+   {
+    "hora": "À noite",
+    "texto": "Exame breve, ato de contrição. \"Senhor e Deus meu, eu vos dou todo o meu coração; Santíssima Trindade, dai-me graça de bem viver e de bem morrer; Jesus, José e Maria, eu vos recomendo a minha alma.\"",
+    "fonte": "Catecismo de São Pio X, n. 984, 985."
+   }
+  ],
+  "estudo": "Para o estudo vale a mesma oração do trabalho.",
+  "ansiedade": {
+   "titulo": "Como trabalhar sem ansiedade",
+   "texto": "Fazei como os meninos pequenos, que com uma mão tomam a de seus pais, e com a outra colhem morangos ou amoras pelos valados. Porque de semelhante modo, ajuntando e manejando os bens deste mundo, com uma de vossas mãos vos apegareis à outra do Pai celestial, voltando-vos de quando em quando para ele, para ver se lhe é agradável o vosso cabedal, ou as vossas ocupações.",
+   "fonte": "São Francisco de Sales, III, 10."
+  },
+  "regra": {
+   "titulo": "Uma regra de vida curta",
+   "texto": [
+    "Poucos pontos, que caibam num dia ruim: uma oração de manhã, uma à noite, a Missa de domingo, a confissão com o mesmo padre, um dever de estado bem feito.",
+    "Leve a regra ao confessor antes de começar. Ele corta o que é demais e acrescenta o que falta.",
+    "Se um dia faltar, recomece no seguinte. A regra serve à alma, e não o contrário.",
+    "Uma vez por ano, revise-a com ele. São Francisco de Sales compara o coração ao relógio, que se desmonta uma vez por ano para limpar."
+   ],
+   "fonte": "Pontos: texto do app sobre o Catecismo de São Pio X, n. 737, 972 a 990. A última linha: São Francisco de Sales, V, 1."
+  }
+ }
+}
