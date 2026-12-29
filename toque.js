@@ -111,6 +111,7 @@
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('.seg > button');
     if (!b || reduz() || b.getAttribute('aria-pressed') !== 'false') return;
+    if (!e.isTrusted && document.startViewTransition) return;   /* clique repassado por movimento.js: a passagem dele já leva a pastilha */
     const s = b.parentElement, velho = marcado(s);
     if (!velho) return;
     const de = medida(velho), i = posicao(velho), achar = achador(s);

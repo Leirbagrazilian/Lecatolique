@@ -1,0 +1,38 @@
+/* Movimento entre telas e partes (movimento.js). Curto e calmo; com movimento reduzido, nada se mexe. */
+/* O movimento é daqui: o antigo aparecer da vista somaria a sua opacidade à da passagem, e a faixa chegaria à cor nova depois do pano. */
+.view:not([hidden]){animation:none}
+.top{transition:none}
+/* Enquanto o texto carrega, o rodapé não fica no meio da tela para depois saltar */
+footer{transition:opacity .3s var(--ease)}
+body:has(.view:not([hidden]) .esqueleto) footer{opacity:0;transition:none}
+
+/* A marca de ouro corre de aba em aba. O elemento ocupa uma das cinco colunas; o deslocamento é em colunas inteiras. */
+.mov-marca{position:absolute;top:0;left:env(safe-area-inset-left,0px);width:calc((100% - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)) / 5);height:3px;pointer-events:none;transition:transform .36s cubic-bezier(.22,.7,.2,1),opacity .2s var(--ease)}
+.mov-marca::before{content:"";position:absolute;left:50%;top:0;width:32px;height:3px;margin-left:-16px;border-radius:0 0 3px 3px;background:var(--dia-marca)}
+.bottombar.com-marca [aria-current="page"]::before{display:none}
+
+/* A camada das fotografias não segura o dedo (o toque nas peças em movimento é entregue por movimento.js). */
+::view-transition{pointer-events:none}
+::view-transition-group(*){animation-duration:.32s;animation-timing-function:cubic-bezier(.22,.7,.2,1);z-index:2}
+::view-transition-group(root){z-index:0}
+/* O pano e as folhas mudam de altura sem esticar o que levam: cada fotografia fica do seu tamanho, presa ao alto. */
+::view-transition-group(mov-pano),::view-transition-group(mov-pano-b),::view-transition-group(mov-faixa),::view-transition-group(mov-faixa-b),::view-transition-group(mov-folha),::view-transition-group(mov-dia){z-index:1}
+::view-transition-group(mov-pano){overflow:clip}
+::view-transition-old(mov-pano),::view-transition-new(mov-pano),::view-transition-old(mov-folha),::view-transition-new(mov-folha),::view-transition-old(mov-dia),::view-transition-new(mov-dia){height:auto;width:100%}
+::view-transition-group(mov-comando),::view-transition-group(mov-rito),::view-transition-group(mov-gravura),::view-transition-group(mov-quadro){z-index:3}
+::view-transition-old(mov-gravura),::view-transition-new(mov-gravura){width:100%;height:100%}
+::view-transition-group(mov-data-a),::view-transition-group(mov-data-b){z-index:4}
+/* O botão escolhido leva o fundo claro consigo até o lugar novo. */
+::view-transition-group(mov-pastilha){z-index:4;animation-duration:.24s}
+::view-transition-old(mov-pastilha),::view-transition-new(mov-pastilha){width:100%;height:100%}
+/* Barras fixas: por cima e quietas. A do polegar sobe de trás da barra de baixo quando a Missa abre, e desce quando fecha. */
+::view-transition-group(mov-fina),::view-transition-group(mov-polegar){z-index:5}
+::view-transition-group(mov-barra){z-index:6}
+::view-transition-group(mov-gaveta){z-index:7}
+::view-transition-old(mov-barra){display:none}
+::view-transition-new(mov-barra){animation:none}
+::view-transition-old(mov-polegar):only-child{animation-name:mov-desce}
+::view-transition-new(mov-polegar):only-child{animation-name:mov-sobe}
+@keyframes mov-desce{to{transform:translateY(100%)}}
+@keyframes mov-sobe{from{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){.mov-marca,footer{transition:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

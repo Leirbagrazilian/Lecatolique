@@ -42,7 +42,7 @@ Para testar localmente: `python3 -m http.server` na pasta e abrir `http://localh
 
 **Navegação:** só a **barra inferior**, em qualquer tamanho de tela (o cabeçalho rola junto com a página, não é fixo; o modo Rezar empurra uma entrada no histórico, então o Voltar do Android o fecha e o ✕ volta uma entrada): Hoje, Missa, Rosário, Orações
 e **Mais** (abre uma lista com Calendário, Jejum, Devoções, Consciência, Caderno e Mestres).
-Ao trocar de seção, a página volta ao topo; **exceção:** a Missa volta ao trecho e ao modo em que se lia por 3h no mesmo dia (`missaLugar`), sem valer para "Ler o Próprio" (Hoje de domingo), que é de uma só visita.
+Ao abrir uma seção por um link, a página começa do topo; Voltar, avançar, "‹ Devoções" e a barra de baixo (até 30 min; o Hoje sempre do topo) devolvem o lugar da rolagem (`movimento.js`, em memória; `history.state.mov` numera as entradas). **À parte:** a Missa volta ao trecho e ao modo em que se lia por 3h no mesmo dia (`missaLugar`), sem valer para "Ler o Próprio" (Hoje de domingo), que é de uma só visita.
 
 | Aba (`#hash`) | Conteúdo |
 |---|---|

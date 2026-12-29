@@ -517,22 +517,6 @@ ol.passos li::marker{color:var(--text-accent);font-weight:500}
 .gal-i .n{font-family:var(--f-display);font-weight:600;color:var(--text-accent);font-size:var(--t-md);line-height:1}
 .gal-i .gt{font-family:var(--f-display);font-weight:600;font-size:19px;line-height:1.08;text-wrap:balance}
 @media (min-width:700px){.galeria{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-inline:0;padding-inline:0;overflow:visible}.galeria li{width:auto}}
-/* Transição entre abas (document.startViewTransition): opacidade e um pequeno deslocamento; sem nada em movimento reduzido */
-@media (prefers-reduced-motion:no-preference){
-  ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-  ::view-transition-group(vista){animation-duration:240ms;animation-timing-function:var(--ease)}
-  ::view-transition-old(vista){animation:vt-sai 140ms var(--ease) both}
-  ::view-transition-new(vista){animation:vt-entra 240ms var(--ease) both}
-  .bottombar{view-transition-name:barra}   /* a barra fica por cima do conteúdo enquanto a tela troca */
-  ::view-transition-old(barra){display:none}
-  ::view-transition-new(barra){animation:none}
-  html.vt-abrir::view-transition-new(vista){animation-name:vt-abrir}
-  html.vt-abrir::view-transition-old(vista){animation-name:vt-sai-lado}
-}
-@keyframes vt-sai{to{opacity:0;transform:translateY(-4px)}}
-@keyframes vt-entra{from{opacity:0;transform:translateY(10px)}}
-@keyframes vt-abrir{from{opacity:0;transform:translateX(16px)}}
-@keyframes vt-sai-lado{to{opacity:0;transform:translateX(-10px)}}
 /* Formação: título numa linha e idioma do Catecismo junto da pergunta do dia, para o conteúdo vir mais cedo */
 #v-formacao .abertura h1,#v-biblia .abertura h1{font-size:clamp(26px,7.4vw,36px);line-height:1.08}
 .cab-idioma{display:flex;align-items:center;justify-content:space-between;gap:var(--s2) var(--s3);flex-wrap:wrap}
@@ -860,6 +844,7 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 <link rel="stylesheet" href="iniciais.css">
 <link rel="stylesheet" href="acesso.css">
 <link rel="stylesheet" href="luz.css">
+<link rel="stylesheet" href="movimento.css">
 </head>
 <body>
 
@@ -961,6 +946,7 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 </dialog>
 
 <script src="icones.js"></script>
+<script src="movimento.js"></script>
 <script src="missal.js"></script>
 <script src="novus-dados.js"></script>
 <script src="novus.js"></script>
@@ -3941,7 +3927,7 @@ let cadernoLigado = false;
 
 /* === 8. ROTEADOR ===================================================== */
 const VIEWS = { hoje: renderHoje, missa: renderMissa, rosario: renderRosario, calendario: renderCalendario, novena: renderNovena, jejum: renderJejum, oracoes: renderOracoes, devocoes: renderDevocoes, consciencia: renderConsciencia, caderno: renderCaderno, formacao: renderFormacao, biblia: renderBiblia, preferencias: renderPreferencias, caminho: renderCaminho, busca: renderBusca };
-const MAIS = ['busca', 'calendario', 'jejum', 'devocoes', 'consciencia', 'caderno', 'formacao', 'biblia', 'preferencias'];
+const MAIS = ['busca', 'calendario', 'novena', 'caminho', 'jejum', 'devocoes', 'consciencia', 'caderno', 'formacao', 'biblia', 'preferencias'];
 let vistaAtual = null, diaDaTela = null;
 /* A busca (busca.js, busca.css) só é carregada quando a pessoa a abre */
 let buscaCarga = false;
@@ -3962,8 +3948,6 @@ function rota() {
   const corDia = diaLiturgico(HOJE()).cor;   /* a cor litúrgica de hoje tinge o app inteiro */
   if (document.documentElement.dataset.cor !== corDia) { document.documentElement.dataset.cor = corDia; aplicarTema(store.get('tema', 'auto'), false); }
   fecharVisor(true); fecharRezar(true);
-  document.querySelectorAll('dialog[open]').forEach(f => f.close());   /* o Voltar não deixa folha aberta sobre outra tela */
-  { const tp = document.querySelector('.top'); if (tp) tp.removeAttribute('data-cor'); }   /* a Missa de outro dia tinge a faixa só dentro dela */
   if (typeof fecharViaSacra === 'function') fecharViaSacra(true);   /* caminhos.js */
   if (typeof fecharLadainha === 'function') fecharLadainha(true);   /* ladainha.js */
   let h = (location.hash || '#hoje').slice(1);
@@ -3982,6 +3966,8 @@ function rota() {
   }
   const trocar = () => {
     novArg = args;
+    document.querySelectorAll('dialog[open]').forEach(f => f.close());   /* o Voltar não deixa folha aberta sobre outra tela */
+    { const tp = document.querySelector('.top'); if (tp) tp.removeAttribute('data-cor'); }   /* a Missa de outro dia tinge a faixa só dentro dela */
     document.querySelectorAll('.view').forEach(s => { s.hidden = s.id !== 'v-' + v; });
     document.querySelectorAll('.bottombar a, #maisSheet a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
     $('#maisBtn').setAttribute('aria-current', MAIS.includes(v) ? 'page' : 'false');
@@ -3992,25 +3978,9 @@ function rota() {
     ajustarTela();
   };
   vistaAtual = v;
-  if (vtAtual) { try { vtAtual.skipTransition(); } catch (e) {} vtAtual = null; }
-  if (!mudou || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { trocar(); return; }
-  /* Transição entre abas: só o conteúdo da aba (primeiro filho da vista) ganha nome, para as barras fixas ficarem quietas. */
-  const raiz = document.documentElement, miolo = el => el && el.querySelector(':scope > :first-child');
-  const velho = miolo(document.querySelector('.view:not([hidden])'));
-  if (velho) velho.style.viewTransitionName = 'vista';
-  raiz.classList.toggle('vt-abrir', antes === 'hoje' && v === 'missa');
-  let novo = null;
-  const t = vtAtual = document.startViewTransition(() => {
-    trocar();
-    if (velho) velho.style.viewTransitionName = '';
-    novo = miolo(document.getElementById('v-' + v));
-    if (novo) novo.style.viewTransitionName = 'vista';
-  });
-  const limpar = () => { if (velho) velho.style.viewTransitionName = ''; if (novo) novo.style.viewTransitionName = ''; raiz.classList.remove('vt-abrir'); if (vtAtual === t) vtAtual = null; };
-  t.ready.catch(() => {});   /* troca rápida de aba: a transição é pulada, sem erro no console */
-  t.finished.then(limpar, limpar);
+  /* movimento.js: a passagem entre telas e o lugar da rolagem; sem ele, troca direta */
+  if (typeof MOV === 'object') MOV.tela(mudou, trocar); else trocar();
 }
-let vtAtual = null;
 
 /* Botão de tema: Automático -> Dia -> Vigília */
 (function () {
@@ -4028,7 +3998,8 @@ let vtAtual = null;
   $('#maisBtn').addEventListener('click', () => sheet.showModal());
   $('#maisFechar').addEventListener('click', () => sheet.close());
   sheet.addEventListener('click', e => { const r = sheet.getBoundingClientRect(); if (e.clientY < r.top) sheet.close(); }); // toque fora da lista fecha
-  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => sheet.close()));
+  /* com troca de tela, quem fecha a folha é a própria troca (rota), para a tela de trás não reaparecer no meio */
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { if (a.hash === (location.hash || '#hoje')) sheet.close(); }));
 })();
 
 /* Desenha raios e estrelas do emblema da Imaculada */
@@ -4049,7 +4020,7 @@ let vtAtual = null;
 
 /* Imagem opcional: se existir img/imaculada.jpg (uma pintura em domínio público), ela substitui o emblema no frontispício. */
 const IMG_IMACULADA = 'img/imaculada.jpg';
-const APP_VERSAO = 'stp-v49';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
+const APP_VERSAO = 'stp-v50';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
 let imgImaculadaOk = null;
 /* A sonda gerava um 404 a cada carregamento: o resultado negativo fica em store ('imgImaculada') junto com a versão do app e só é refeito depois de uma atualização. */
 (function () {
