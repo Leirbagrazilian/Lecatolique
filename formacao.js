@@ -343,7 +343,7 @@ function fmEstanteHTML() {
         <div><button type="submit" class="btn">Acrescentar</button></div></form>
       <div><button type="button" class="btn primario" data-act="estfechar">Pronto</button></div></div>` : '';
   return `<div class="folio stack larga"><span class="rubrica">A minha estante</span>
-    ${est.length ? `<ul class="list estante">${itens}</ul>` : vazioHTML('Estante vazia', 'A sua estante está vazia. Marque os livros que você tem, e as trilhas de leitura passam a sugerir só esses livros.')}
+    ${est.length ? `<ul class="list estante">${itens}</ul>` : vazioHTML('Estante vazia', 'Marque os livros que você tem, e as trilhas de leitura passam a sugerir só esses.')}
     ${FM.catalogo ? '' : `<div><button type="button" class="btn${est.length ? '' : ' primario'}" data-act="estabrir">${est.length ? 'Editar a minha estante' : 'Montar a minha estante'}</button></div>`}
     ${cat}</div>`;
 }
@@ -425,7 +425,7 @@ const FM_MESTRE_LINHA = {
   'tomas': 'Pensar a fé com ordem e clareza.',
   'kempis': 'A humildade e a vida interior.',
   'sales': 'A devoção de quem vive no mundo.',
-  'vieira': 'A palavra de Deus em grande português.',
+  'vieira': 'A palavra de Deus em português clássico.',
   'bernardes': 'Meditar com exemplos e prosa clara.',
   'montfort': 'A consagração a Nossa Senhora.',
   'afonso': 'A oração simples e confiante.',
@@ -575,7 +575,7 @@ function fmLigar(el) {
     const t = FM.novo.t.trim().slice(0, 120), a = FM.novo.a.trim().slice(0, 80);
     if (!t) { FM.msg = 'Escreva o título do livro.'; return fmRedesenhar('#novoT'); }
     const arr = fmEstante(); arr.push({ id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), titulo: t, autor: a, proprio: true });
-    FM.msg = store.set('estante', arr) ? '' : 'Não foi possível guardar neste navegador.';
+    FM.msg = store.set('estante', arr) ? '' : 'Não foi possível guardar neste aparelho.';
     FM.novo = { t: '', a: '' }; fmRedesenhar('#novoT');
   });
 }

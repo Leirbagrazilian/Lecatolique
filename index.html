@@ -3038,7 +3038,7 @@ function renderRosario() {
       <span class="rubrica">Do seu jeito</span>
       ${segLang('langRos')}
       <details class="pref"${rosPref ? ' open' : ''}><summary>Preferências</summary>
-        <label><input type="checkbox" id="prefVibrar" ${store.get('vibrar', false) ? 'checked' : ''}><span>Vibração leve<span class="small">10 ms a cada conta e 30 ms no fim da dezena; também uma vibração ao fim da meditação. No iPhone o navegador não permite vibração.</span></span></label>
+        <label><input type="checkbox" id="prefVibrar" ${store.get('vibrar', false) ? 'checked' : ''}><span>Vibração leve<span class="small">Um toque curto a cada conta e um mais longo no fim da dezena; vibra também ao fim da meditação. No iPhone o navegador não permite vibração.</span></span></label>
         <label><input type="checkbox" id="prefClausulas" ${store.get('clausulas', false) ? 'checked' : ''}><span>Cláusulas de Montfort na Ave-Maria<span class="small">Mostra, depois de “Jesus”, uma breve lembrança do mistério. Só em português.</span></span></label>
       </details>
       ${rosIntHTML()}
@@ -3605,7 +3605,7 @@ function purezaHTML() {
         <li><span><b>O celular dorme fora do quarto.</b> À noite e a sós é a hora mais perigosa.</span></li>
         <li><span><b>Filtro de conteúdo</b> no celular e no computador, de preferência com a senha guardada por outra pessoa.</span></li>
         <li><span><b>Nada de navegar sem propósito</b>: rede social e vídeo curto sem fim costumam abrir a porta.</span></li>
-        <li><span><b>Conheça os seus gatilhos.</b> Fome, raiva, solidão, cansaço e tédio são comuns, e grupos de recuperação os resumem na sigla em inglês <i>HALT</i>. Quando aparecer um deles, cuide dele antes que vire tentação.</span></li>
+        <li><span><b>Conheça os seus gatilhos.</b> Fome, raiva, solidão, cansaço e tédio são comuns; grupos de recuperação resumem os quatro primeiros na sigla em inglês <i>HALT</i>. Quando aparecer um deles, cuide dele antes que vire tentação.</span></li>
         <li><span><b>Ordem de vida</b>: dormir na hora, exercício físico, trabalho bem feito, amizades verdadeiras. A ociosidade é mãe dos vícios.</span></li>
         <li><span><b>Prestação de contas</b>: um amigo de confiança ou o diretor espiritual, com quem você fala com franqueza.</span></li>
       </ul>
@@ -3714,7 +3714,7 @@ const EX_GERAL = [
     'Deixei, sem motivo, a penitência a que eu estava obrigado?',
     'Passei mais de um ano sem me confessar? Deixei de comungar no tempo pascal?',
     'Deixei, por culpa minha, de cumprir a penitência dada na confissão?',
-    'Deixei de ajudar as necessidades da Igreja, segundo as minhas possibilidades?']],
+    'Deixei de ajudar a Igreja nas suas necessidades, segundo as minhas possibilidades?']],
   ['Pecados capitais (para o exame mais profundo)', [
     ['Soberba:', 'vaidade, desejo de aparecer, desprezo pelos outros, não aceitar correção.'],
     ['Avareza:', 'apego aos bens, falta de generosidade.'],
@@ -3861,7 +3861,7 @@ function ligarExame() {
     const itens = marcadas().map(i => '• ' + i.parentElement.querySelector('.t').textContent);
     if (!itens.length) return;
     const nome = exTipos().find(t => t[0] === exTipo)[1];
-    $('#exMsg').textContent = novaNota('Para a confissão', 'Exame: ' + nome + '\n' + itens.join('\n')) ? 'Guardado no Caderno.' : 'Não foi possível guardar neste navegador.';
+    $('#exMsg').textContent = novaNota('Para a confissão', 'Exame: ' + nome + '\n' + itens.join('\n')) ? 'Guardado no Caderno.' : 'Não foi possível guardar neste aparelho.';
   });
 }
 
@@ -3993,12 +3993,12 @@ function renderCaderno() {
   $('#v-caderno').innerHTML = `
   <div class="stack-lg">
     <div class="stack">${aberturaHTML('caderno', 'Caderno espiritual', 'Para levar ao confessor')}
-      <p class="muted abertura-sub">Dúvidas, luzes da oração e propósitos. Fica guardado só neste navegador.</p></div>
+      <p class="muted abertura-sub">Dúvidas, luzes da oração e propósitos. Fica guardado só neste aparelho.</p></div>
     <form class="folio stack" id="fNota">
       <label class="field" for="nTipo"><span>Tipo</span>
         <select id="nTipo"><option>Dúvida</option><option>Para a confissão</option><option>Direção espiritual</option><option>Luz da oração</option><option>Propósito</option></select></label>
       <label class="field" for="nTexto"><span>Anotação</span><textarea id="nTexto" required placeholder="Escreva aqui...">${esc(rascunho.texto)}</textarea></label>
-      <p class="small" id="nErro" role="alert" hidden>Não foi possível guardar neste navegador.</p>
+      <p class="small" id="nErro" role="alert" hidden>Não foi possível guardar neste aparelho.</p>
       <div><button class="btn primario" type="submit">Guardar anotação</button></div>
     </form>
     <div class="secao stack">
