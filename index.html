@@ -32,6 +32,7 @@ try { (function () { var r = document.documentElement, j = function (k) { return
 <link rel="stylesheet" href="caminhos.css">
 <link rel="stylesheet" href="ladainha.css">
 <link rel="stylesheet" href="ornamentos.css">
+<link rel="stylesheet" href="momentos.css">
 <style>
 /* Fontes hospedadas (SIL OFL, ver fonts/OFL-*.txt): fontes variáveis, só latim e latim estendido (æ, ǽ, macrons do latim litúrgico). */
 @font-face{font-family:'EB Garamond';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/eb-garamond-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -984,6 +985,7 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 <script src="festas.js"></script>
 <script src="ornamentos.js"></script>
 <script src="vida.js"></script>
+<script src="momentos.js"></script>
 <script>
 /* =====================================================================
    SUB TUUM PRAESIDIUM — app pessoal de vida católica tradicional
@@ -3342,14 +3344,8 @@ const JACULATORIAS = ['Jesus, Maria, José.', 'Ó Maria concebida sem pecado, ro
   'Doce Coração de Maria, sede a minha salvação.', 'Jesus, manso e humilde de coração, fazei o meu coração semelhante ao vosso.', 'Meu Deus e meu tudo.', 'São José, rogai por nós.',
   'São Miguel Arcanjo, defendei-nos no combate.', 'Anjo da minha guarda, rogai por mim.'];
 const marianasHTML = (d, lang) => d.marianas.map(m => detHTML('mar-' + m.id, m.t, parHTML(m.rows, lang))).join('');
-const completasFolio = (d, lang) => `<div class="folio stack" id="or-completas"><span class="rubrica">Completas</span>${detHTML('completas', 'Completas de hoje', completasHTML(d, lang))}</div>`;
-function oracoesExtraHTML(d, lang) {
-  const lits = d.ladainhas.map(l => detHTML('lit-' + l.id, l.t, (l.id === 'lauretana' ? '<div><button class="btn primario" type="button" data-rezar-ladainha>Rezar a ladainha</button></div>' : '') + parHTML(l.rows, lang))).join('');
-  const mesa = d.mesa.map(m => `<h3 class="par-h">${esc(m.t)}</h3>${parHTML(m.rows, lang)}`).join('');
-  return `
-    <div class="folio stack" id="or-ladainhas"><span class="rubrica">Ladainhas</span>${lits}</div>
-    <div class="folio stack" id="or-mesa"><span class="rubrica">Bênção da mesa</span>${detHTML('mesa', 'Antes e depois das refeições', mesa)}</div>`;
-}
+const ladainhasHTML = (d, lang) => d.ladainhas.map(l => detHTML('lit-' + l.id, l.t, (l.id === 'lauretana' ? '<div><button class="btn primario" type="button" data-rezar-ladainha>Rezar a ladainha</button></div>' : '') + parHTML(l.rows, lang))).join('');
+const mesaHTML = (d, lang) => d.mesa.map(m => `<h3 class="par-h">${esc(m.t)}</h3>${parHTML(m.rows, lang)}`).join('');
 function ligarDetalhes(el) {
   el.addEventListener('toggle', e => { const dt = e.target.closest && e.target.closest('details[data-det]'); if (dt) { if (dt.open) DET_ABERTOS.add(dt.dataset.det); else DET_ABERTOS.delete(dt.dataset.det); } }, true);
 }
@@ -3412,65 +3408,11 @@ function ligarRol() {
   });
 }
 
+/* A tela inteira está em momentos.js */
 function renderOracoes() {
   noiteDaTela = iso(noiteDe());   /* antes do canto: senão conferirDia redesenha a página a cada volta */
   if (novArg[0] === 'canto' && typeof cantoPagina === 'function') return cantoPagina($('#v-oracoes'));   /* #oracoes/canto: partituras (canto.js) */
-  const L = diaLiturgico(HOJE()), pascal = L.tempo.id === 'pascoa' || L.tempo.id === 'pentecostes';
-  const sep = '<div class="fio" aria-hidden="true"><span>✠</span></div>';
-  /* Catecismo de São Pio X, n. 974 e 984: as mesmas orações pela manhã e à noite */
-  const comuns = v => detHTML('cat-' + v, 'Pai-Nosso, Ave-Maria e Credo', '<div class="stack-lg">' + ['pai', 'ave', 'credo'].map(k => oracaoHTML(k)).join(sep) + '</div>') + detHTML('atos-' + v, 'Atos de fé, esperança e caridade', '<div class="stack-lg">' + ['fe', 'esperanca', 'caridade'].map(k => oracaoHTML(k)).join(sep) + '</div>');
-  /* Fecho da Manhã e da Noite: só o botão marca o item do roteiro */
-  const terminei = id => `<div class="stack"><div class="fio" aria-hidden="true"><span>❦</span></div><div><button type="button" class="btn grande" data-terminei="${id}">Terminei</button></div></div>`;
-  $('#v-oracoes').innerHTML = `
-  <div class="stack-lg">
-    <div class="stack">${aberturaHTML('oracoes', 'Orações', 'O ritmo do dia')}
-      <nav class="saltos" id="orSaltos" aria-label="Ir para">${[['manha', 'Manhã'], ['angelus', pascal ? 'Regina Caeli' : 'Angelus'], ['noite', 'Noite'], ['completas', 'Completas'], ['jaculatorias', 'Jaculatórias'], ['ladainhas', 'Ladainhas'], ['mesa', 'Bênção da mesa']].map(([v, l]) => `<button type="button" data-ir="${v}">${l}</button>`).join('')}</nav>
-      ${segLang('langOr')}<a class="alvo" href="#oracoes/canto">Partituras do canto gregoriano ›</a></div>
-    <div class="folio stack-lg" id="or-manha"><span class="rubrica">Manhã</span>${oracaoHTML('sinal')}${sep}${oracaoHTML('adoracao')}${sep}${oracaoHTML('anjo')}${sep}${oracaoHTML('oferecimento')}${sep}${oracaoHTML('subtuum')}
-      <div>${comuns('manha')}</div>${terminei('oferecimento')}</div>
-    <div class="folio stack-lg" id="or-angelus"><span class="rubrica">6h, 12h e 18h</span>${oracaoHTML(pascal ? 'reginacaeli' : 'angelus')}
-      <p class="small muted">${pascal ? 'No Tempo Pascal reza-se o Regina Caeli em lugar do Angelus.' : 'Do domingo da Páscoa até o sábado depois de Pentecostes, reza-se o Regina Caeli.'}</p></div>
-    <div class="folio stack larga" id="or-noite">
-      <span class="rubrica">Noite: exame de consciência</span>
-      <div class="links small"><a href="#consciencia" id="exCompleto">Perguntas para o exame: Consciência</a></div>
-      <p>Ponha-se na presença de Deus, agradeça o dia, peça luz e recorde com calma o que fez, disse, pensou e deixou de fazer. Depois peça perdão.</p>
-      <div>${comuns('noite')}</div>
-      ${sep}${oracaoHTML('contricao')}${sep}${oracaoHTML('adormecer')}${sep}${oracaoHTML('inmanus')}
-      ${terminei('exame')}
-    </div>
-    <div id="orCompletas">${esqueletoHTML(1)}</div>
-    <div class="folio stack-lg"><span class="rubrica">Marianas</span>${oracaoHTML('salve')}<div id="orMarianas"></div></div>
-    <div class="folio stack-lg"><span class="rubrica">Pelos defuntos e pelos sacerdotes</span>${oracaoHTML('requiem')}${Devocionario.deprofundis()}<div>${detHTML('rol', 'Por quem rezo', '<div id="rolCaixa">' + rolHTML() + '</div><p><button type="button" class="linkbtn" id="rolDoente">Alguém está doente? Junto de quem está doente ›</button></p>')}</div>${sep}<div id="or-sacerdotes">${oracaoHTML('sacerdotes')}</div></div>
-    <div class="folio stack" id="or-vida"><span class="rubrica">Na vida e na morte</span><div>${Vida.det('dia', 'Um dia cristão')}${Vida.det('doentes', 'Junto de quem está doente')}${Vida.det('morte', 'Preparação para a morte')}</div></div>
-    ${Devocionario.comunhaoFolio()}
-    <div class="folio stack larga" id="or-jaculatorias"><span class="rubrica">Jaculatórias</span><p class="small muted">Orações curtas, para repetir ao longo do dia.</p>
-      <ul class="jac">${JACULATORIAS.map(j => `<li>${esc(j)}</li>`).join('')}</ul></div>
-    <div id="oraExtra" class="stack-lg">${esqueletoHTML(5)}</div>
-    <p class="small muted">As indulgências seguem hoje o <i>Enchiridion Indulgentiarum</i>; as contagens em dias da antiga <i>Raccolta</i> são históricas.
-      Latim: Divinum Officium (licença MIT) e Wikisource latina (domínio público). Português: tradução de apoio do app.</p>
-  </div>`;
-  document.querySelectorAll('#v-oracoes [data-terminei]').forEach(b => b.addEventListener('click', () => {
-    const id = b.dataset.terminei, chaveDia = 'roteiro:' + iso(id === 'exame' ? noiteDe() : HOJE());   /* até as 3h, a noite é a de ontem */
-    const m = store.obj(chaveDia); m[id] = true; store.set(chaveDia, m);
-    location.hash = '#hoje';
-  }));
-  $('#exCompleto').addEventListener('click', () => store.set('consParte', 'exame'));
-  ligarLang('langOr', renderOracoes);
-  ligarRol();
-  Vida.preencher($('#v-oracoes'));
-  $('#rolDoente').addEventListener('click', () => {
-    const d = document.querySelector('#v-oracoes [data-det="vida-doentes"]');
-    d.open = true; d.querySelector('summary').focus({ preventScroll: true }); d.scrollIntoView({ block: 'start' });
-  });
-  const extra = $('#oraExtra'); ligarDetalhes(extra.parentElement);
-  /* #oracoes/<parte> (botão do Hoje) e os atalhos do topo: as partes de baixo só existem depois de carregar oracoes.json */
-  const alvo = novArg[0]; let pend = null;
-  const ir = v => { const d = document.querySelector('#or-' + v + ' details'); if (d && /^(completas|mesa)$/.test(v)) d.open = true; if ($('#or-' + v)) irPara('or-' + v); else { pend = v; irPara('oraExtra'); } };
-  $('#orSaltos').addEventListener('click', e => { const b = e.target.closest('button[data-ir]'); if (b) ir(b.dataset.ir); });
-  if (alvo) { novArg = []; history.replaceState(null, '', '#oracoes'); if (/^(manha|angelus|noite|completas|ladainhas|mesa|jaculatorias|sacerdotes)$/.test(alvo)) requestAnimationFrame(() => ir(alvo)); }
-  Devocionario.oracoes(alvo);
-  carregarOracoes().then(d => { if (extra.isConnected) { extra.innerHTML = oracoesExtraHTML(d, LANG); $('#orMarianas').innerHTML = marianasHTML(d, LANG); $('#orCompletas').innerHTML = completasFolio(d, LANG); if (pend) { const v = pend; pend = null; ir(v); } } })
-    .catch(() => { if (extra.isConnected) $('#orCompletas').innerHTML = ''; if (extra.isConnected) extra.innerHTML = '<p class="small muted">Não foi possível carregar essas orações. Abra o app uma vez com internet para guardá-las no aparelho.</p>'; });
+  Momentos.desenhar($('#v-oracoes'));
 }
 
 function renderDevocoes() {

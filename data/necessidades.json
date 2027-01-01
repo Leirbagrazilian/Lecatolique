@@ -1,0 +1,23 @@
+{
+ "grupos": [
+  {
+   "id": "tentacao",
+   "nome": "Na tentação e no perigo",
+   "icone": "espada",
+   "oracoes": [
+    {
+     "id": "subtuum",
+     "t": "Sub tuum praesidium",
+     "la": "Sub tuum praesidium confugimus, sancta Dei Genetrix; nostras deprecationes ne despicias in necessitatibus; sed a periculis cunctis libera nos semper, Virgo gloriosa et benedicta.",
+     "pt": "À vossa proteção recorremos, santa Mãe de Deus; não desprezeis as nossas súplicas em nossas necessidades, mas livrai-nos sempre de todos os perigos, ó Virgem gloriosa e bendita."
+    },
+    {
+     "id": "anjo",
+     "t": "Santo Anjo da Guarda",
+     "la": "Ángele Dei, qui custos es mei, me, tibi commíssum pietáte supérna, illúmina, custódi, rege et gubérna. Amen.",
+     "pt": "Santo Anjo do Senhor, meu zeloso guardador, se a ti me confiou a piedade divina, sempre me rege, me guarda, me governa e me ilumina. Amém."
+    }
+   ]
+  }
+ ]
+}

@@ -84,6 +84,15 @@ Ao abrir uma seção por um link, a página começa do topo; Voltar, avançar, "
 Classes: 1 a 3 = classes de 1962; 4 = comemoração ou féria simples.
 Cores: `v` violeta, `w` branco, `g` verde, `r` vermelho, `p` rosa, `n` preto.
 
+### 3.2 Tela Orações em blocos (`momentos.js`, `momentos.css`)
+
+- No alto (depois dos atalhos `#orSaltos` e do idioma) vem a **oração da hora**, aberta: a mesma escolha do Hoje (`momentoDoHoje`): Manhã, Angelus/Regina Caeli, Completas; na hora do terço, o botão que leva a ele.
+- O resto fica recolhido: **Ao longo do dia** (os outros momentos) e **Para rezar** (Conforme a necessidade, Nossa Senhora, Defuntos e sacerdotes, Na vida e na morte, Comunhão espiritual, Jaculatórias, Ladainhas, Bênção da mesa). Partituras segue como atalho do topo.
+- Cada bloco é `<div id="or-X">` com um `<details data-det>` (`completas` e `mesa` guardam os nomes antigos, que a busca usa). `#oracoes/<parte>` e os atalhos abrem o bloco e os que o envolvem (mapa `ABRIR`). Bloco novo com destino próprio entra nesse mapa.
+- `renderOracoes` (index.html) só chama `Momentos.desenhar`.
+- **`data/necessidades.json`**: `{"grupos":[{"id","nome","icone","oracoes":[{"id","t","la","pt","autor","fonte","url"}]}]}`. `la`, `autor`, `fonte` e `url` (https) podem faltar; `icone` é nome de `icones.js`. Sem grupos, o bloco fica escondido. `#oracoes/necessidades` abre o bloco. Hoje há um grupo só, com textos que o app já tinha.
+- Teste: `tools/testes/necessidades.js` (toda oração de `ORACOES` e de `data/oracoes.json` tem lugar; formato do JSON).
+
 ### 3.3 Completas de cada dia, orações do Catecismo e lugar guardado
 
 - **Completas** (`completas.js` + `data/completas.json`): `completasDoDia(data, motor)` é pura (motor = `diaLiturgico, datas, marianaDe, diff, add`) e devolve tipo (`normal`, `oitava`, `triduo`, `defuntos`),

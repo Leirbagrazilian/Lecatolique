@@ -1,0 +1,10 @@
+/* Orações em blocos (momentos.js). Cada bloco vem num <div> próprio: a linha de separação vai no <details>. */
+.or-bloco>.det{border-top:var(--bw) solid var(--border)}
+.or-bloco:first-child>.det{border-top:0}
+.or-det>summary.com-ic{justify-content:flex-start;gap:var(--s3)}
+.or-det>summary.com-ic::after{margin-left:auto}
+.or-det>summary svg.ic{--ic-a:var(--text-accent);flex:none;width:22px;height:22px}
+.or-momento .btn.primario{text-decoration:none}
+/* o título do bloco da hora, do mesmo tamanho dos outros (iniciais.css só alcança .folio>.rubrica) */
+#v-oracoes .or-momento>.stack>.rubrica{font-size:calc(36px * var(--ls,1));line-height:1.05}
+#orNec>.det{margin-left:var(--s4)}

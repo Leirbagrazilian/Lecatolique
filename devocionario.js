@@ -67,7 +67,7 @@ const Devocionario = (() => {
 
   /* ---------- Orações: De profundis (junto de "Pelos defuntos") e a comunhão espiritual ---------- */
   const deprofundis = () => `<div id="orDeprofundis">${detHTML('deprofundis', 'De profundis (Salmo 129)', '<div id="dpCorpo"></div>')}</div>`;
-  const comunhaoFolio = () => `<div class="folio stack-lg" id="or-comunhao"><span class="rubrica">A qualquer hora</span>${oracaoHTML('comunhao')}</div>`;
+  const comunhaoFolio = () => oracaoHTML('comunhao');   /* o bloco é de momentos.js */
   function oracoes(alvo) {
     const el = $('#dpCorpo'); if (!el) return;
     const vai = alvo === 'deprofundis' ? 'orDeprofundis' : alvo === 'comunhao' ? 'or-comunhao' : '';
