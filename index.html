@@ -323,6 +323,9 @@ button.estampa{cursor:zoom-in;-webkit-tap-highlight-color:transparent}
 .nov-cabeca>.stack{flex:1;min-width:0}
 .nov-cabeca h1{font-size:clamp(28px,8vw,40px);line-height:1.08}
 .folio.novlista{padding-block:var(--s2)}
+.estampa.nov-orna{color:var(--gold);font-size:28px}
+.nov-grupo{gap:var(--s2)}
+.view .nov-fonte{text-align:left;overflow-wrap:anywhere}
 /* Jejum: cada regra com o seu nome em rubrica, separada por filete */
 .regras{margin:0}
 .regras>div{padding:var(--s3) 0;border-bottom:var(--bw) solid var(--border)}
@@ -821,6 +824,7 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 .saltos button{min-height:var(--tap);padding:0 14px;border:0;border-radius:999px;background:var(--surface-raised);color:var(--text);font:inherit;font-size:var(--t-sm);font-weight:500;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .saltos button:active{background:var(--surface-pressed)}
 .dados{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px var(--s4);margin:0;font-size:var(--t-sm)}
+.det[data-det=caridade]>summary{font-family:var(--f-body);font-size:var(--t-sm);font-weight:500;color:var(--text-muted)}
 .dados dt{color:var(--text-muted)}.dados dd{margin:0;font-weight:500;overflow-wrap:anywhere}
 .hoje-jejum .st{font-family:var(--f-display);font-weight:600;font-size:34px;line-height:1.08}
 /* Preferências e escolhas: linha escolhida com fundo */
@@ -975,6 +979,7 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 <script src="gravuras.js"></script>
 <script src="biblia.js"></script>
 <script src="pregacoes.js"></script>
+<script src="sermoes.js"></script>
 <script src="caminhos.js"></script>
 <script src="completas.js"></script>
 <script src="canto.js"></script>
@@ -986,6 +991,9 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 <script src="ornamentos.js"></script>
 <script src="vida.js"></script>
 <script src="momentos.js"></script>
+<script src="novenas-dados.js"></script>
+<script src="novenas-tela.js"></script>
+<script src="caridade.js"></script>
 <script>
 /* =====================================================================
    SUB TUUM PRAESIDIUM — app pessoal de vida católica tradicional
@@ -1946,6 +1954,8 @@ const NOVENAS = [
       'Pense na hora da sua morte, e viva hoje como quem se prepara para ela.',
       'Hoje a Igreja celebra todos os santos; amanhã, os fiéis defuntos. Uma só Igreja, no céu, na terra e no purgatório.'] }
 ];
+/* As demais: dados em novenas-dados.js, juntadas por novenas-tela.js */
+if (typeof NovenasTela !== 'undefined') NOVENAS.push(...NovenasTela.novas());
 /* Período de uma novena no ano y (9 dias) */
 const periodoNovena = (n, y) => { const ini = n.inicio(y); return { ini, fim: add(ini, 8) }; };
 /* Novenas em curso em dt: [{ n, dia }] (dia de 1 a 9) */
@@ -1965,8 +1975,8 @@ function avisoDoDia(input, ultConf) {
   if (ja.jejum && !(jh.jejum && !!jh.abst === !!ja.abst)) return 'Amanhã é dia de ' + (ja.abst ? 'jejum e abstinência' : 'jejum') + '.';
   const g = diaSantoDeGuarda(am);
   if (g) return 'Amanhã é dia santo de guarda: ' + g + '.';
-  const nv = NOVENAS.find(n => same(n.inicio(am.getFullYear()), am));
-  if (nv) return 'Amanhã começa a novena ' + nv.curto + '.';
+  const nvs = NOVENAS.filter(n => same(n.inicio(am.getFullYear()), am));
+  if (nvs.length) return typeof NovenasTela !== 'undefined' ? NovenasTela.juntas(nvs) : 'Amanhã começa a novena ' + nvs[0].curto + '.';
   const sept = same(add(dt, 7), k.septuagesima) ? k.septuagesima : null;
   if (sept) return 'A Septuagésima começa em 7 dias (' + dataCurta(sept) + '). Já se prepara a Quaresma.';
   if (isoOk(ultConf)) { const d = diff(fromIso(ultConf), dt); if (d > 30) return 'Já faz um tempo desde a última confissão. Quando puder, procure um confessor.'; }
@@ -2317,7 +2327,7 @@ function renderHoje() {
   const av = avisos(dt);
   const linhaAviso = avisoDoDia(dt, store.iso('ultimaConfissao')), mom = momentoDoHoje(new Date(), mist, pascal), at = atalhoTerco(mist);
   const guarda = diaSantoDeGuarda(dt), prox = marcos(dt, 5);
-  const novs = novenasEm(dt);
+  const [nov1, ...novOutras] = NovenasTela.principal(novenasEm(dt), dt), novs = nov1 ? [nov1] : [];
   const oculto = store.arr('roteiroOculto');
   let roteiro = ROTEIRO.slice(); roteiro.splice(2, 0, ...novs.map(({ n, dia }) => ['nov-' + n.id, n.nome, '<a href="#novena/' + n.id + '">abrir</a>', 'Dia ' + dia + ' de 9']));
   const catN = store.get('catRoteiro', false) ? catDoDia(dt) : null;   /* pergunta do dia do Catecismo, só se o usuário ligou */
@@ -2380,9 +2390,11 @@ function renderHoje() {
         }).join('')}
         ${roteiro.length ? '' : '<p class="small muted">Nada escolhido para hoje.</p>'}
       </div>
+      ${NovenasTela.outrasHTML(novOutras)}
       <a class="alvo small" href="#preferencias/roteiro" aria-label="Ajustar a lista do que fazer hoje">Ajustar</a>
     </div>
     <dl class="dados"><dt>Intenção do dia</dt><dd>${esc(intencao)}${porQuem ? `<span id="hojeRol">. ${esc(porQuem)}</span>` : ''}</dd><dt>Devoção do dia</dt><dd>${DEVOCAO_SEMANA[dt.getDay()]}${diaDaCoroa(dt) ? '. <a class="alvo" href="#devocoes/coroa">Coroa das Sete Dores</a>' : ''}</dd><dt>Devoção do mês</dt><dd>${DEVOCAO_MES[dt.getMonth()]}${Devocionario.mesLinks(dt)}</dd></dl>
+    ${Caridade.html(dt)}
 
     <section class="${diaDeJejum ? 'folio principal stack' : 'secao stack'}" aria-labelledby="hPen">
       <span class="rubrica" id="hPen">${diaDeJejum ? 'Jejum e abstinência hoje' : 'Penitência de hoje'}</span>
@@ -2440,7 +2452,8 @@ function renderHoje() {
   $('#v-hoje .hero').dataset.topo = TOPO_HOJE;
   Martirologio.ligar($('#v-hoje'), 'mart-hoje', dt);
   Promise.all([carregarCreditos(), carregarCredTempos()]).then(() => pintarFronte(dt));
-  pregConvite($('#hojePreg'), dt, 1);
+  const paraLer = $('#hojePreg');
+  pregConvite(paraLer, dt, 1).then(() => Sermoes.convite(paraLer, dt));
   caminhoConvite($('#hojeCaminho'), dt);   /* caminhos.js */
   FESTAS.festasHoje($('#hojeFesta'), dt);   /* festas.js */
   bibHoje($('#v-hoje'));
@@ -2942,8 +2955,9 @@ function passosTerco(set) {
 }
 /* Estampa pequena: o lugar é reservado no HTML e a gravura entra depois de lidos os créditos (só as listadas neles) */
 const estampaHTML = (id, extra = '', tag = 'span') => `<${tag} class="estampa${extra}" data-est="${id || ''}"${tag === 'button' ? ' type="button"' : ' aria-hidden="true"'}></${tag}>`;
-const credEstampa = id => (/^(gozoso|doloroso|glorioso)-\d$/.test(id) ? CRED : CRED_T) || {};
-const srcEstampa = id => (/^(gozoso|doloroso|glorioso)-\d$/.test(id) ? 'img/misterios/' : 'img/tempos/') + id + '.jpg';
+const ehSanto = id => !!(CRED_S && CRED_S[id] && !(CRED_T && CRED_T[id]));
+const credEstampa = id => (/^(gozoso|doloroso|glorioso)-\d$/.test(id) ? CRED : ehSanto(id) ? CRED_S : CRED_T) || {};
+const srcEstampa = id => (/^(gozoso|doloroso|glorioso)-\d$/.test(id) ? 'img/misterios/' : ehSanto(id) ? 'img/santos/' : 'img/tempos/') + id + '.jpg';
 function pintarEstampas(el, depois) {
   Promise.all([carregarCreditos(), carregarCredTempos()]).then(() => {
     el.querySelectorAll('.estampa[data-est]').forEach(f => {
@@ -3169,7 +3183,10 @@ function renderCalendario() {
   const ch = $('#cHoje'); if (ch) ch.addEventListener('click', () => { calMes = null; calSel = null; renderCalendario(); $('#cPrev').focus(); });
 }
 
-const ESTAMPA_NOVENA = { espirito: 'glorioso-3', imaculada: 'imaculada', natal: 'gozoso-3', saojose: 'gozoso-4', coracao: 'doloroso-5', assuncao: 'glorioso-4', aparecida: 'glorioso-5', almas: 'defuntos' };
+const ESTAMPA_NOVENA = { espirito: 'glorioso-3', imaculada: 'imaculada', natal: 'gozoso-3', saojose: 'gozoso-4', coracao: 'doloroso-5', assuncao: 'glorioso-4', aparecida: 'glorioso-5', almas: 'defuntos',
+  miguel: 'sao-miguel', antonio: 'santo-antonio', cristorei: 'cristo-rei', rosario: 'gozoso-1', natividade: 'santa-ana', dores: 'doloroso-5' };   /* carmo e teresinha: sem gravura certa, fica o ornamento */
+const estampaNovena = (n, extra = '', tag = 'span') => ESTAMPA_NOVENA[n.id] ? estampaHTML(ESTAMPA_NOVENA[n.id], extra, tag)
+  : `<span class="estampa nov-orna${extra}" aria-hidden="true">❦</span>`;
 /* Novenas: lista (#novena) e texto de uma novena (#novena/<id>[/<dia>]) */
 let novArg = [];
 function sequenciaVeniHTML() {
@@ -3190,8 +3207,8 @@ function renderNovena() {
   const hoje = HOJE(), el = $('#v-novena'), [id, dArg] = novArg, nov = NOVENAS.find(n => n.id === id);
   if (!nov) {
     el.innerHTML = `<div class="stack-lg"><div class="stack"><span class="rubrica">Devoção</span><h1>Novenas</h1><p class="muted">Nove dias de oração, ligados ao calendário. Oferecer uma novena é devoção privada: reze como puder, sem aflição.</p></div>
-      <div class="folio novlista">${NOVENAS.slice().sort((a, b) => proximoPeriodoNovena(a, hoje).ini - proximoPeriodoNovena(b, hoje).ini).map(n => { const p = proximoPeriodoNovena(n, hoje), em = novenasEm(hoje).find(x => x.n === n); return `<a href="#novena/${n.id}">${estampaHTML(ESTAMPA_NOVENA[n.id])}<span><b>${esc(n.nome)}</b><br><span class="small muted">${em ? 'Em curso: dia ' + em.dia + ' de 9' : periodoTxt(p)}</span></span><span aria-hidden="true">›</span></a>`; }).join('')}</div>
-      <p class="cred">Gravuras em domínio público: Dürer, Wierix, Schnorr von Carolsfeld e irmãos Klauber. O crédito de cada uma está na sua novena.</p></div>`;
+      ${NovenasTela.listaHTML(hoje, estampaNovena)}
+      <p class="cred">Gravuras em domínio público: Dürer, Wierix, Raimondi, Schnorr von Carolsfeld e irmãos Klauber. O crédito de cada uma está na sua novena.</p></div>`;
     pintarEstampas(el);
     return;
   }
@@ -3199,14 +3216,17 @@ function renderNovena() {
   const dia = Math.min(9, Math.max(1, Math.trunc(+dArg) || (emCurso ? diff(p.ini, hoje) + 1 : 1)));
   const rot = emCurso ? `Dia ${dia} de 9` : `Dia ${dia} de 9 · começa em ${dataCurta(p.ini)}`;
   el.innerHTML = `<div class="stack-lg">
-    <div class="stack"><div class="nov-cabeca">${estampaHTML(ESTAMPA_NOVENA[nov.id], ' grande', 'button')}<div class="stack"><span class="rubrica">Novena</span><h1>${esc(nov.nome)}</h1></div></div>
-      <p class="muted">${/^\d/.test(nov.quando) ? esc(nov.quando) + ' de ' + p.fim.getFullYear() : esc(nov.quando) + ': ' + periodoTxt(p)}.</p>
+    <div class="stack"><div class="nov-cabeca">${estampaNovena(nov, ' grande', 'button')}<div class="stack"><span class="rubrica">Novena</span><h1>${esc(nov.nome)}</h1></div></div>
+      <p class="muted">${/^\d/.test(nov.quando) ? esc(nov.quando).replace(/( \(.*)?$/, ' de ' + p.fim.getFullYear() + '$1')   /* o ano vem antes do parêntese */ : esc(nov.quando) + ': ' + periodoTxt(p)}.</p>
       <p class="small">Intenção: ${esc(nov.intencao)}</p><p class="cred" id="novCred"></p></div>
     <div class="folio stack"><span class="rubrica">${esc(rot)}</span>
       <p class="${capClasse(nov.dias[dia - 1]).trim()}">${esc(nov.dias[dia - 1])}</p>
+      ${nov.fontesDias ? `<p class="cred nov-fonte">${esc(nov.fontesDias[dia - 1])}</p>` : ''}
       <nav class="novdias" aria-label="Dias da novena">${nov.dias.map((_, i) => `<a href="#novena/${nov.id}/${i + 1}" aria-current="${i + 1 === dia}" aria-label="Dia ${i + 1}">${i + 1}</a>`).join('')}</nav></div>
     <div class="folio stack"><span class="rubrica">Orações</span>${segLang('novLang')}
       ${nov.oracoes.map(o => o === 'veni' ? '<div id="novVeni">' + esqueletoHTML(3) + '</div>' : oracaoHTML(o)).join('')}
+      ${NovenasTela.proprioHTML(nov.oracaoDia, LANG)}${NovenasTela.proprioHTML(nov.oracaoFinal, LANG)}
+      ${nov.nota ? `<p class="cred nov-fonte">${esc(nov.nota)}</p>` : ''}
       <p class="small muted"><a class="alvo" href="#novena">Todas as novenas</a></p></div></div>`;
   ligarLang('novLang', renderNovena);
   pintarEstampas(el, (f, id, c) => {
@@ -4153,7 +4173,7 @@ function rota() {
 
 /* Imagem opcional: se existir img/imaculada.jpg (uma pintura em domínio público), ela substitui o emblema no frontispício. */
 const IMG_IMACULADA = 'img/imaculada.jpg';
-const APP_VERSAO = 'stp-v54';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
+const APP_VERSAO = 'stp-v55';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
 let imgImaculadaOk = null;
 /* A sonda gerava um 404 a cada carregamento: o resultado negativo fica em store ('imgImaculada') junto com a versão do app e só é refeito depois de uma atualização. */
 (function () {

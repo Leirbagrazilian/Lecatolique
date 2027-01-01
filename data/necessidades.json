@@ -1,6 +1,81 @@
 {
  "grupos": [
   {
+   "id": "trabalho",
+   "nome": "Trabalho",
+   "icone": "pao",
+   "oracoes": [
+    {
+     "id": "nec-actiones",
+     "t": "Antes de começar",
+     "la": "Actiónes nostras, quǽsumus, Dómine, aspirándo prǽveni et adjuvándo proséquere: ut cuncta nostra orátio et operátio a te semper incípiat, et per te cœpta finiátur. Per Christum Dóminum nostrum. Amen.",
+     "pt": "Preveni, Senhor, nós vos pedimos, as nossas ações com a vossa inspiração e acompanhai-as com o vosso auxílio, para que toda a nossa oração e todo o nosso trabalho comecem sempre por vós e por vós, uma vez começados, cheguem ao fim. Por Cristo, Nosso Senhor. Amém.",
+     "autor": "Liturgia romana",
+     "fonte": "Uma das orações da Ladainha dos Santos (Divinum Officium, Preces.txt); conclusão breve. Tradução de apoio do app.",
+     "url": "https://github.com/DivinumOfficium/divinum-officium/blob/master/web/www/horas/Latin/Psalterium/Special/Preces.txt"
+    },
+    {
+     "id": "nec-obras",
+     "t": "Dirigi as obras das nossas mãos",
+     "la": "Et sit splendor Dómini, Dei nostri, super nos, et ópera mánuum nostrárum dírige super nos: et opus mánuum nostrárum dírige.",
+     "pt": "Esteja sobre nós o esplendor do Senhor, nosso Deus. Dirigi, Senhor, as obras das nossas mãos; dirigi a obra das nossas mãos.",
+     "autor": "Sagrada Escritura",
+     "fonte": "Salmo 89, v. 17, numeração da Vulgata; latim do Divinum Officium (MIT). Tradução de apoio do app.",
+     "url": "https://github.com/DivinumOfficium/divinum-officium/blob/master/web/www/horas/Latin/Psalterium/Psalmorum/Psalm89.txt"
+    }
+   ]
+  },
+  {
+   "id": "estudo",
+   "nome": "Estudo",
+   "icone": "livro",
+   "oracoes": [
+    {
+     "id": "nec-creator",
+     "t": "Antes do estudo (Creator ineffabilis)",
+     "la": "Creator ineffabilis, qui de thesauris sapientiae tuae tres Angelorum hierarchias designasti, et eas super caelum empyreum miro ordine collocasti, atque universi partes elegantissime distribuisti: Tu, inquam, qui verus Fons Luminis et Sapientiae diceris, ac supereminens Principium, infundere digneris super intellectus mei tenebras, tuae radium claritatis, duplices, in quibus natus sum, a me removens tenebras, peccatum scilicet, et ignorantiam. Tu, qui linguas infantium facis disertas, linguam meam erudias atque in labiis meis gratiam tuae benedictionis infundas. Da mihi intelligendi acumen, retinendi capacitatem, addiscendi modum et facilitatem, interpretandi subtilitatem, loquendi gratiam copiosam. Ingressum instruas, progressum dirigas, egressum compleas: Tu qui es verus Deus et homo, qui vivis et regnas in saecula saeculorum. Amen.",
+     "pt": "Criador inefável, que dos tesouros da vossa sabedoria designastes as três hierarquias dos Anjos e as colocastes em ordem admirável acima do céu empíreo, e dispusestes com toda a beleza as partes do universo: vós, que sois chamado a verdadeira Fonte da luz e da sabedoria e o Princípio supremo, dignai-vos derramar sobre as trevas da minha inteligência um raio da vossa claridade, afastando de mim as duas trevas em que nasci: o pecado e a ignorância. Vós, que tornais eloquentes as línguas dos pequeninos, instruí a minha língua e derramai nos meus lábios a graça da vossa bênção. Dai-me agudeza para entender, capacidade para reter, método e facilidade para aprender, sutileza para interpretar e graça abundante para falar. Orientai o começo, dirigi o progresso e completai o fim: vós, que sois verdadeiro Deus e verdadeiro homem, que viveis e reinais pelos séculos dos séculos. Amém.",
+     "autor": "Atribuída a Santo Tomás de Aquino",
+     "fonte": "Pio XI, Studiorum ducem (1923), no fim da encíclica, em la.wikisource.org; corrigida uma letra trocada (“atque”). Tradução de apoio do app.",
+     "url": "https://la.wikisource.org/wiki/Studiorum_ducem"
+    },
+    {
+     "id": "nec-corda",
+     "t": "Ao Espírito Santo",
+     "la": "Deus, qui corda fidélium Sancti Spíritus illustratióne docuísti: da nobis in eódem Spíritu recta sápere; et de ejus semper consolatióne gaudére. Per Christum Dóminum nostrum. Amen.",
+     "pt": "Ó Deus, que instruístes os corações dos fiéis com a luz do Espírito Santo, concedei-nos, no mesmo Espírito, saborear o que é reto e gozar sempre da sua consolação. Por Cristo, Nosso Senhor. Amém.",
+     "autor": "Liturgia romana",
+     "fonte": "Missal Romano, oração do Espírito Santo (Divinum Officium, Suffragium.txt); conclusão breve. Tradução de apoio do app.",
+     "url": "https://github.com/DivinumOfficium/divinum-officium/blob/master/web/www/missa/Latin/Ordo/Suffragium.txt"
+    }
+   ]
+  },
+  {
+   "id": "viagem",
+   "nome": "Viagem",
+   "icone": "estrela",
+   "oracoes": [
+    {
+     "id": "nec-itinerario",
+     "t": "Ao sair em viagem",
+     "la": "In viam pacis et prosperitátis dírigat nos omnípotens et miséricors Dóminus: et Angelus Raphael comitétur nobíscum in via, ut cum pace, salúte et gáudio revertámur ad própria.\n\nAdesto, quæsumus, Dómine, supplicatiónibus nostris, et viam famulórum tuórum in salútis tuæ prosperitáte dispóne: ut inter omnes viæ et vitæ hujus varietátes tuo semper protegámur auxílio. Per Christum Dóminum nostrum. Amen.",
+     "pt": "No caminho da paz e da prosperidade nos dirija o Senhor todo-poderoso e misericordioso, e o Anjo Rafael nos acompanhe na viagem, para que voltemos para casa em paz, com saúde e alegria.\n\nAtendei, Senhor, às nossas súplicas e disponde o caminho dos vossos servos na prosperidade da vossa salvação, para que, entre todas as mudanças desta viagem e desta vida, sejamos sempre protegidos pelo vosso auxílio. Por Cristo, Nosso Senhor. Amém.",
+     "autor": "Breviário Romano",
+     "fonte": "Do Itinerário dos clérigos (Divinum Officium, Itinerarium.txt): a antífona e uma das orações. Tradução de apoio do app.",
+     "url": "https://github.com/DivinumOfficium/divinum-officium/blob/master/web/www/horas/Latin/Appendix/Itinerarium.txt"
+    },
+    {
+     "id": "nec-sl120",
+     "t": "Salmo 120: o Senhor te guarda",
+     "la": "Levávi óculos meos in montes, unde véniet auxílium mihi.\nAuxílium meum a Dómino, qui fecit cælum et terram.\nNon det in commotiónem pedem tuum: neque dormítet qui custódit te.\nEcce, non dormitábit neque dórmiet, qui custódit Israël.\nDóminus custódit te, Dóminus protéctio tua, super manum déxteram tuam.\nPer diem sol non uret te: neque luna per noctem.\nDóminus custódit te ab omni malo: custódiat ánimam tuam Dóminus.\nDóminus custódiat intróitum tuum, et éxitum tuum: ex hoc nunc, et usque in sǽculum.",
+     "pt": "Levantei os meus olhos para os montes: de onde me virá o auxílio?\nO meu auxílio vem do Senhor, que fez o céu e a terra.\nNão permita ele que o teu pé vacile, nem durma aquele que te guarda.\nEis que não dormitará nem dormirá o que guarda Israel.\nO Senhor te guarda, o Senhor é a tua proteção, à tua mão direita.\nDe dia o sol não te queimará, nem a lua de noite.\nO Senhor te guarda de todo mal; guarde o Senhor a tua alma.\nO Senhor guarde a tua entrada e a tua saída, desde agora e para sempre.",
+     "autor": "Sagrada Escritura",
+     "fonte": "Salmo 120, numeração da Vulgata; latim do Divinum Officium (MIT). Tradução de apoio do app.",
+     "url": "https://github.com/DivinumOfficium/divinum-officium/blob/master/web/www/horas/Latin/Psalterium/Psalmorum/Psalm120.txt"
+    }
+   ]
+  },
+  {
    "id": "tentacao",
    "nome": "Na tentação e no perigo",
    "icone": "espada",
@@ -16,6 +91,185 @@
      "t": "Santo Anjo da Guarda",
      "la": "Ángele Dei, qui custos es mei, me, tibi commíssum pietáte supérna, illúmina, custódi, rege et gubérna. Amen.",
      "pt": "Santo Anjo do Senhor, meu zeloso guardador, se a ti me confiou a piedade divina, sempre me rege, me guarda, me governa e me ilumina. Amém."
+    },
+    {
+     "id": "nec-miguel",
+     "t": "A São Miguel",
+     "la": "Sancte Míchaël Archángele, defénde nos in prǽlio; contra nequítiam et insídias diáboli esto præsídium. Imperet illi Deus, súpplices deprecámur: tuque, Princeps milítiæ cæléstis, sátanam aliósque spíritus malígnos, qui ad perditiónem animárum pervagántur in mundo, divína virtúte in inférnum detrúde. Amen.",
+     "pt": "São Miguel Arcanjo, defendei-nos no combate; sede o nosso amparo contra a maldade e as ciladas do demônio. Ordene-lhe Deus, instantemente o pedimos; e vós, Príncipe da milícia celeste, pela virtude divina, precipitai no inferno a Satanás e aos outros espíritos malignos que andam pelo mundo para perder as almas. Amém.",
+     "autor": "Leão XIII",
+     "fonte": "Texto já usado no app; conferido com la.wikisource.org, Oratio ad Sanctum Michaelem. Tradução de apoio do app.",
+     "url": "https://la.wikisource.org/wiki/Oratio_ad_Sanctum_Michaelem"
+    },
+    {
+     "id": "nec-adjutorium",
+     "t": "Deus, vinde em meu auxílio",
+     "la": "Deus, in adjutórium meum inténde: Dómine, ad adjuvándum me festína.",
+     "pt": "Ó Deus, vinde em meu auxílio; Senhor, apressai-vos em socorrer-me.",
+     "autor": "Sagrada Escritura",
+     "fonte": "Salmo 69, v. 2, numeração da Vulgata; latim do Divinum Officium (MIT). Tradução de apoio do app.",
+     "url": "https://github.com/DivinumOfficium/divinum-officium/blob/master/web/www/horas/Latin/Psalterium/Psalmorum/Psalm69.txt"
+    },
+    {
+     "id": "nec-ure",
+     "t": "Pela pureza",
+     "la": "Ure igne Sancti Spíritus renes nostros et cor nostrum, Dómine: ut tibi casto córpore serviámus, et mundo corde placeámus. Per Christum Dóminum nostrum. Amen.",
+     "pt": "Abrasai, Senhor, com o fogo do Espírito Santo os nossos rins e o nosso coração, para que vos sirvamos com corpo casto e vos agrademos com coração puro. Por Cristo, Nosso Senhor. Amém.",
+     "autor": "Liturgia romana",
+     "fonte": "Uma das orações da Ladainha dos Santos (Divinum Officium, Preces.txt); conclusão breve. Tradução de apoio do app.",
+     "url": "https://github.com/DivinumOfficium/divinum-officium/blob/master/web/www/horas/Latin/Psalterium/Special/Preces.txt"
+    }
+   ]
+  },
+  {
+   "id": "familia",
+   "nome": "Família",
+   "icone": "coracao",
+   "oracoes": [
+    {
+     "id": "nec-sagradafamilia",
+     "t": "À Sagrada Família",
+     "la": "Dómine Jesu Christe, qui, Maríæ et Joseph súbditus, domésticam vitam ineffabílibus virtútibus consecrásti: fac nos, utriúsque auxílio, Famíliæ sanctæ tuæ exémplis ínstrui; et consórtium cónsequi sempitérnum: Qui vivis et regnas cum Deo Patre, in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.",
+     "pt": "Senhor Jesus Cristo, que, submisso a Maria e a José, consagrastes a vida do lar com virtudes inefáveis, fazei que, com o auxílio de ambos, nos instruamos pelos exemplos da vossa santa Família e alcancemos a sua eterna companhia, vós que viveis e reinais com Deus Pai, na unidade do Espírito Santo, Deus, por todos os séculos dos séculos. Amém.",
+     "autor": "Liturgia romana",
+     "fonte": "Missal Romano de 1962, coleta (Epi1-0), dos dados do app (Divinum Officium, MIT). Tradução de apoio do app.",
+     "url": "https://github.com/DivinumOfficium/divinum-officium/blob/master/web/www/missa/Latin/Tempora/Epi1-0.txt"
+    },
+    {
+     "id": "nec-joseph",
+     "t": "A São José, pela família e pela Igreja",
+     "la": "Ad te, beate Ioseph, in tribulatione nostra confugimus, atque, implorato sponsae tuae sanctissimae auxilio, patrocinium quoque tuum fidenter exposcimus. Per eam, quaesumus, quae te cum immaculata Virgine Dei genetrice coniunxit caritatem, perque paternum, quo puerum Iesum amplexus es, amorem, supplices deprecamur ut ad hereditatem quam Iesus Christus acquisivit sanguine suo benignius respicias, ac necessitatibus nostris tua virtute et ope succurras. Tuere, o custos providentissime divinae familiae, Iesu Christi sobolem electam; prohibe a nobis, amantissime pater, omnem errorum ac corruptelarum luem; propitius nobis, sospitator noster fortissime, in hoc cum potestate tenebrarum certamine e caelo adesto; et, sicut olim puerum Iesum e summo eripuisti vitae discrimine, ita nunc Ecclesiam sanctam Dei ab hostilibus insidiis atque ab omni adversitate defende; nosque singulos perpetuo tege patrocinio, ut, ad tui exemplar et ope tua suffulti, sancte vivere, pie emori, sempiternamque in caelis beatitudinem assequi possimus. Amen.",
+     "pt": "A vós, São José, recorremos na nossa tribulação e, depois de implorar o auxílio de vossa santíssima Esposa, também pedimos com confiança o vosso patrocínio. Por aquele amor que vos uniu à Virgem Imaculada, Mãe de Deus, e pelo amor de pai com que abraçastes o Menino Jesus, suplicamos que olheis com bondade a herança que Jesus Cristo conquistou com o seu sangue e que nos socorrais nas nossas necessidades com o vosso poder e auxílio. Protegei, ó guarda providentíssimo da Sagrada Família, a descendência eleita de Jesus Cristo; afastai de nós, pai amantíssimo, toda a peste dos erros e da corrupção; assisti-nos propício do céu, fortíssimo defensor nosso, neste combate contra o poder das trevas; e assim como outrora livrastes o Menino Jesus do extremo perigo de vida, defendei agora a santa Igreja de Deus das ciladas do inimigo e de toda adversidade. Amparai a cada um de nós com o vosso constante patrocínio, para que, a vosso exemplo e sustentados pelo vosso auxílio, possamos viver santamente, morrer piedosamente e alcançar no céu a eterna bem-aventurança. Amém.",
+     "autor": "Leão XIII (1889)",
+     "fonte": "la.wikisource.org, Oratio ad Sanctum Iosephum. Tradução de apoio do app.",
+     "url": "https://la.wikisource.org/wiki/Oratio_ad_Sanctum_Iosephum"
+    },
+    {
+     "id": "nec-sl127",
+     "t": "Salmo 127: a casa de quem teme o Senhor",
+     "la": "Beáti, omnes, qui timent Dóminum, qui ámbulant in viis ejus.\nLabóres mánuum tuárum quia manducábis: beátus es, et bene tibi erit.\nUxor tua sicut vitis abúndans, in latéribus domus tuæ.\nFílii tui sicut novéllæ olivárum, in circúitu mensæ tuæ.\nEcce, sic benedicétur homo, qui timet Dóminum.\nBenedícat tibi Dóminus ex Sion: et vídeas bona Jerúsalem ómnibus diébus vitæ tuæ.\nEt vídeas fílios filiórum tuórum, pacem super Israël.",
+     "pt": "Bem-aventurados todos os que temem o Senhor, os que andam nos seus caminhos.\nPorque comerás do trabalho das tuas mãos, és feliz e tudo te irá bem.\nTua esposa será como videira fecunda no interior da tua casa;\nteus filhos, como rebentos de oliveira ao redor da tua mesa.\nEis como será abençoado o homem que teme o Senhor.\nDe Sião o Senhor te abençoe, e vejas os bens de Jerusalém todos os dias da tua vida.\nE vejas os filhos de teus filhos, e a paz sobre Israel.",
+     "autor": "Sagrada Escritura",
+     "fonte": "Salmo 127, numeração da Vulgata; latim do Divinum Officium (MIT). Tradução de apoio do app.",
+     "url": "https://github.com/DivinumOfficium/divinum-officium/blob/master/web/www/horas/Latin/Psalterium/Psalmorum/Psalm127.txt"
+    }
+   ]
+  },
+  {
+   "id": "doenca",
+   "nome": "Doença",
+   "icone": "calvario",
+   "oracoes": [
+    {
+     "id": "nec-salus",
+     "t": "Pela saúde da alma e do corpo",
+     "la": "Concéde nos fámulos tuos, quǽsumus, Dómine Deus, perpétua mentis et córporis sanitáte gaudére: et, gloriósa beátæ Maríæ semper Vírginis intercessióne, a præsénti liberári tristítia, et ætérna pérfrui lætítia. Per Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte Spíritus Sancti Deus, per ómnia sǽcula sæculórum. Amen.",
+     "pt": "Concedei, nós vos pedimos, Senhor Deus, que nós, vossos servos, gozemos de perpétua saúde da alma e do corpo e, pela gloriosa intercessão da bem-aventurada sempre Virgem Maria, sejamos libertados da tristeza presente e gozemos da alegria eterna. Por Nosso Senhor Jesus Cristo, vosso Filho, que convosco vive e reina na unidade do Espírito Santo, Deus, por todos os séculos dos séculos. Amém.",
+     "autor": "Liturgia romana",
+     "fonte": "Breviário e Missal, Comum de Nossa Senhora no sábado (Divinum Officium, C11.txt). Tradução de apoio do app.",
+     "url": "https://github.com/DivinumOfficium/divinum-officium/blob/master/web/www/horas/Latin/Commune/C11.txt"
+    },
+    {
+     "id": "nec-camilo",
+     "t": "Para a hora da morte (coleta de São Camilo de Lélis)",
+     "la": "Deus, qui sanctum Camíllum, ad animárum in extrémo agóne luctántium subsídium, singulári caritátis prærogatíva decorásti: ejus, quǽsumus, méritis, spíritum nobis tuæ dilectiónis infúnde; ut in hora éxitus nostri hostem víncere, et ad cœléstem mereámur corónam perveníre. Per Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte Spíritus Sancti Deus, per ómnia sǽcula sæculórum. Amen.",
+     "pt": "Ó Deus, que ornastes São Camilo com a singular prerrogativa da caridade, para socorro das almas que lutam na última agonia, infundi em nós, pelos seus méritos, nós vos pedimos, o espírito do vosso amor, para que, na hora da nossa partida, mereçamos vencer o inimigo e chegar à coroa celeste. Por Nosso Senhor Jesus Cristo, vosso Filho, que convosco vive e reina na unidade do Espírito Santo, Deus, por todos os séculos dos séculos. Amém.",
+     "autor": "Liturgia romana",
+     "fonte": "Missal Romano de 1962, coleta (07-18), dos dados do app (Divinum Officium, MIT). Tradução de apoio do app.",
+     "url": "https://github.com/DivinumOfficium/divinum-officium/blob/master/web/www/missa/Latin/Sancti/07-18.txt"
+    }
+   ]
+  },
+  {
+   "id": "agradecimento",
+   "nome": "Agradecimento",
+   "icone": "sol",
+   "oracoes": [
+    {
+     "id": "nec-tedeum",
+     "t": "Te Deum",
+     "la": "Te Deum laudámus: te Dóminum confitémur.\nTe ætérnum Patrem omnis terra venerátur.\nTibi omnes Ángeli, tibi Cæli, et univérsæ Potestátes:\nTibi Chérubim et Séraphim incessábili voce proclámant:\nSanctus, Sanctus, Sanctus Dóminus Deus Sábaoth.\nPleni sunt cæli et terra majestátis glóriæ tuæ.\nTe gloriósus Apostolórum chorus,\nTe Prophetárum laudábilis númerus,\nTe Mártyrum candidátus laudat exércitus.\nTe per orbem terrárum sancta confitétur Ecclésia,\nPatrem imménsæ majestátis;\nVenerándum tuum verum et únicum Fílium;\nSanctum quoque Paráclitum Spíritum.\nTu Rex glóriæ, Christe.\nTu Patris sempitérnus es Fílius.\nTu, ad liberándum susceptúrus hóminem: non horruísti Vírginis úterum.\nTu, devícto mortis acúleo, aperuísti credéntibus regna cælórum.\nTu ad déxteram Dei sedes, in glória Patris.\nJudex créderis esse ventúrus.\nTe ergo quǽsumus, tuis fámulis súbveni, quos pretióso sánguine redemísti.\nÆtérna fac cum Sanctis tuis in glória numerári.\nSalvum fac pópulum tuum, Dómine, et bénedic hereditáti tuæ.\nEt rege eos, et extólle illos usque in ætérnum.\nPer síngulos dies benedícimus te.\nEt laudámus nomen tuum in sǽculum, et in sǽculum sǽculi.\nDignáre, Dómine, die isto sine peccáto nos custodíre.\nMiserére nostri, Dómine, miserére nostri.\nFiat misericórdia tua, Dómine, super nos, quemádmodum sperávimus in te.\nIn te, Dómine, sperávi: non confúndar in ætérnum.",
+     "pt": "Nós vos louvamos, ó Deus, nós vos confessamos por Senhor.\nA vós, Pai eterno, adora toda a terra.\nA vós todos os Anjos, a vós os Céus e todas as Potestades,\na vós os Querubins e Serafins proclamam sem cessar:\nSanto, Santo, Santo é o Senhor Deus dos exércitos.\nOs céus e a terra estão cheios da majestade da vossa glória.\nA vós o glorioso coro dos Apóstolos,\na vós a venerável multidão dos Profetas,\na vós louva o brilhante exército dos Mártires.\nA santa Igreja vos confessa por toda a terra:\nPai de imensa majestade;\no vosso adorável, verdadeiro e único Filho;\ne também o Espírito Santo Paráclito.\nVós sois o Rei da glória, ó Cristo.\nVós sois o Filho eterno do Pai.\nVós, para libertar o homem, não desdenhastes o seio da Virgem.\nVós, vencendo o aguilhão da morte, abristes aos fiéis o reino dos céus.\nVós estais sentado à direita de Deus, na glória do Pai.\nCremos que haveis de vir como Juiz.\nPor isso vos pedimos: socorrei os vossos servos, que remistes com o vosso precioso Sangue.\nFazei que sejamos contados na glória eterna entre os vossos Santos.\nSalvai o vosso povo, Senhor, e abençoai a vossa herança.\nE governai-os e exaltai-os para sempre.\nTodos os dias vos bendizemos\ne louvamos o vosso nome para sempre, pelos séculos dos séculos.\nDignai-vos, Senhor, neste dia, guardar-nos sem pecado.\nTende piedade de nós, Senhor, tende piedade de nós.\nVenha sobre nós, Senhor, a vossa misericórdia, conforme esperamos em vós.\nEm vós, Senhor, esperei: não serei confundido eternamente.",
+     "autor": "Hino antigo, que a tradição atribui a Santo Ambrósio",
+     "fonte": "Divinum Officium, Prayers.txt, [Te Deum], sem as rubricas. Tradução de apoio do app.",
+     "url": "https://github.com/DivinumOfficium/divinum-officium/blob/master/web/www/horas/Latin/Psalterium/Common/Prayers.txt"
+    },
+    {
+     "id": "nec-sl116",
+     "t": "Salmo 116: louvai o Senhor",
+     "la": "Laudáte Dóminum, omnes gentes: laudáte eum, omnes pópuli:\nQuóniam confirmáta est super nos misericórdia ejus: et véritas Dómini manet in ætérnum.",
+     "pt": "Louvai o Senhor, todas as nações; louvai-o, todos os povos.\nPorque a sua misericórdia se confirmou sobre nós, e a verdade do Senhor permanece para sempre.",
+     "autor": "Sagrada Escritura",
+     "fonte": "Salmo 116, numeração da Vulgata; latim do Divinum Officium (MIT). Tradução de apoio do app.",
+     "url": "https://github.com/DivinumOfficium/divinum-officium/blob/master/web/www/horas/Latin/Psalterium/Psalmorum/Psalm116.txt"
+    },
+    {
+     "id": "nec-sl102",
+     "t": "Salmo 102: não te esqueças dos seus benefícios",
+     "la": "Bénedic, ánima mea, Dómino: et ómnia, quæ intra me sunt, nómini sancto ejus.\nBénedic, ánima mea, Dómino: et noli oblivísci omnes retributiónes ejus.\nQui propitiátur ómnibus iniquitátibus tuis: qui sanat omnes infirmitátes tuas.\nQui rédimit de intéritu vitam tuam: qui corónat te in misericórdia et miseratiónibus.",
+     "pt": "Bendize, ó minha alma, o Senhor, e tudo o que há em mim bendiga o seu santo nome.\nBendize, ó minha alma, o Senhor, e não te esqueças de nenhum dos seus benefícios.\nÉ ele que perdoa todas as tuas iniquidades e cura todas as tuas enfermidades.\nÉ ele que resgata da morte a tua vida e te coroa de misericórdia e compaixão.",
+     "autor": "Sagrada Escritura",
+     "fonte": "Salmo 102, v. 1-4, numeração da Vulgata; latim do Divinum Officium (MIT). Tradução de apoio do app.",
+     "url": "https://github.com/DivinumOfficium/divinum-officium/blob/master/web/www/horas/Latin/Psalterium/Psalmorum/Psalm102.txt"
+    }
+   ]
+  },
+  {
+   "id": "decisao",
+   "nome": "Decisão",
+   "icone": "lampada",
+   "oracoes": [
+    {
+     "id": "nec-vota",
+     "t": "Para ver o que fazer e ter força",
+     "la": "Vota, quǽsumus, Dómine, supplicántis pópuli cœlésti pietáte proséquere: ut et, quæ agénda sunt, vídeant, et ad implénda, quæ víderint, convaléscant. Per Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte Spíritus Sancti Deus, per ómnia sǽcula sæculórum. Amen.",
+     "pt": "Acolhei, Senhor, nós vos pedimos, com celeste piedade, os votos do povo que vos suplica, para que vejam o que devem fazer e tenham força para cumprir o que tiverem visto. Por Nosso Senhor Jesus Cristo, vosso Filho, que convosco vive e reina na unidade do Espírito Santo, Deus, por todos os séculos dos séculos. Amém.",
+     "autor": "Liturgia romana (1º domingo depois da Epifania, nas férias)",
+     "fonte": "Missal Romano de 1962, coleta (Epi1-1), dos dados do app (Divinum Officium, MIT). Tradução de apoio do app.",
+     "url": "https://github.com/DivinumOfficium/divinum-officium/blob/master/web/www/missa/Latin/Tempora/Epi1-1.txt"
+    },
+    {
+     "id": "nec-consilia",
+     "t": "Por um bom conselho e pela paz",
+     "la": "Deus, a quo sancta desidéria, recta consília et justa sunt ópera: da servis tuis illam, quam mundus dare non potest, pacem; ut et corda nostra mandátis tuis dédita, et, hóstium subláta formídine, témpora sint, tua protectióne, tranquílla. Per Christum Dóminum nostrum. Amen.",
+     "pt": "Ó Deus, de quem procedem os santos desejos, os retos conselhos e as obras justas, dai aos vossos servos aquela paz que o mundo não pode dar, para que os nossos corações se entreguem aos vossos mandamentos e, afastado o temor dos inimigos, os tempos sejam tranquilos sob a vossa proteção. Por Cristo, Nosso Senhor. Amém.",
+     "autor": "Liturgia romana",
+     "fonte": "Missal, oração pela paz (Divinum Officium, Preces.txt); conclusão breve. Tradução de apoio do app.",
+     "url": "https://github.com/DivinumOfficium/divinum-officium/blob/master/web/www/horas/Latin/Psalterium/Special/Preces.txt"
+    }
+   ]
+  },
+  {
+   "id": "tristeza",
+   "nome": "Tristeza",
+   "icone": "vela",
+   "oracoes": [
+    {
+     "id": "nec-maestorum",
+     "t": "Consolação dos aflitos",
+     "la": "Omnípotens sempitérne Deus, mæstórum consolátio, laborántium fortitúdo: pervéniant ad te preces de quacúmque tribulatióne clamántium; ut omnes sibi in necessitátibus suis misericórdiam tuam gáudeant affuísse. Per Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte Spíritus Sancti Deus, per ómnia sǽcula sæculórum. Amen.",
+     "pt": "Deus eterno e todo-poderoso, consolação dos aflitos, fortaleza dos que sofrem, cheguem até vós as preces dos que clamam em qualquer tribulação, para que todos se alegrem por terem recebido nas suas necessidades a vossa misericórdia. Por Nosso Senhor Jesus Cristo, vosso Filho, que convosco vive e reina na unidade do Espírito Santo, Deus, por todos os séculos dos séculos. Amém.",
+     "autor": "Liturgia romana (orações solenes da Sexta-feira Santa)",
+     "fonte": "Divinum Officium, missa Quad6-5.txt. Tradução de apoio do app.",
+     "url": "https://github.com/DivinumOfficium/divinum-officium/blob/master/web/www/missa/Latin/Tempora/Quad6-5.txt"
+    },
+    {
+     "id": "nec-sl41",
+     "t": "Por que estás triste, minha alma?",
+     "la": "Quare tristis es, ánima mea? et quare contúrbas me?\nSpera in Deo, quóniam adhuc confitébor illi: salutáre vultus mei, et Deus meus.",
+     "pt": "Por que estás triste, ó minha alma, e por que me perturbas?\nEspera em Deus, porque ainda o louvarei: ele é a salvação da minha face e o meu Deus.",
+     "autor": "Sagrada Escritura",
+     "fonte": "Salmo 41, v. 6, numeração da Vulgata; latim do Divinum Officium (MIT). Tradução de apoio do app.",
+     "url": "https://github.com/DivinumOfficium/divinum-officium/blob/master/web/www/horas/Latin/Psalterium/Psalmorum/Psalm41.txt"
+    },
+    {
+     "id": "nec-memorare",
+     "t": "Lembrai-vos (Memorare)",
+     "la": "Memorare, o piissima Virgo Maria, non esse auditum a sæculo, quemquam ad tua currentem præsidia, tua implorantem auxilia, tua petentem suffragia, esse derelictum. Ego tali animatus confidentia, ad te, Virgo Virginum, Mater, curro, ad te venio, coram te gemens peccator assisto. Noli, Mater Verbi, verba mea despicere; sed audi propitia et exaudi. Amen.",
+     "pt": "Lembrai-vos, ó piíssima Virgem Maria, de que nunca se ouviu dizer que alguém que tivesse recorrido à vossa proteção, implorado o vosso auxílio e pedido a vossa intercessão fosse por vós desamparado. Animado de igual confiança, a vós, ó Mãe, Virgem das virgens, recorro; a vós venho e, pecador, gemendo, me apresento diante de vós. Não desprezeis as minhas palavras, ó Mãe do Verbo, mas ouvi-as propícia e atendei-as. Amém.",
+     "autor": "Tradicionalmente atribuída a São Bernardo",
+     "fonte": "la.wikisource.org, Memorare. Tradução de apoio do app.",
+     "url": "https://la.wikisource.org/wiki/Memorare"
     }
    ]
   }

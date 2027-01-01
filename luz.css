@@ -54,17 +54,18 @@
 #v-novena .novlista a br{display:none}
 #v-novena .novlista a .small{display:block}
 #v-novena .novlista .estampa{width:72px;height:94px}
-/* a primeira da lista (em curso, ou a que vem) abre a folha, maior */
-#v-novena .novlista a:first-child{flex-direction:column;text-align:center;gap:var(--s3);padding-block:var(--s5) var(--s5);border-bottom:3px double var(--border)}
-#v-novena .novlista a:first-child .estampa{width:148px;height:194px;padding:7px;outline:var(--bw) solid var(--gold);outline-offset:4px}
-#v-novena .novlista a:first-child b{font-size:27px;line-height:1.06;text-wrap:balance}
-#v-novena .novlista a:first-child>span:last-child{display:none}
+/* a do alto (em curso, ou a que vem) abre a folha, maior */
+#v-novena .nov-topo a:first-child{flex-direction:column;text-align:center;gap:var(--s3);padding-block:var(--s5) var(--s5);border-bottom:3px double var(--border)}
+#v-novena .nov-topo a:first-child .estampa{width:148px;height:194px;padding:7px;outline:var(--bw) solid var(--gold);outline-offset:4px}
+#v-novena .nov-topo a:first-child b{font-size:27px;line-height:1.06;text-wrap:balance}
+#v-novena .nov-topo a:first-child>span:last-child{display:none}
 #v-novena .nov-cabeca{flex-direction:column;text-align:center;gap:var(--s4)}
 #v-novena .nov-cabeca .estampa{width:148px;height:194px;padding:7px}
+#v-novena .nov-cabeca .nov-orna,#v-novena .nov-topo a:first-child .nov-orna{font-size:56px}
 #v-novena .nov-cabeca>.stack{gap:var(--s1);align-items:center}
 #v-novena .nov-cabeca~p{text-align:center;margin-inline:auto;text-wrap:balance}
 @media (min-width:600px){
-  #v-novena .novlista a:first-child{flex-direction:row;text-align:left;gap:var(--s5)}
+  #v-novena .nov-topo a:first-child{flex-direction:row;text-align:left;gap:var(--s5)}
   #v-novena .nov-cabeca{flex-direction:row;text-align:left;gap:var(--s5)}
   #v-novena .nov-cabeca>.stack{align-items:flex-start}
   #v-novena .nov-cabeca~p{text-align:left;margin-inline:0}

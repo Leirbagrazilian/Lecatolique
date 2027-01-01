@@ -120,6 +120,11 @@
 
   function deFora(d) {
     const o = d.oracoes, v = d.via;
+    /* Conforme a necessidade: abre o bloco do grupo e cai na oração (as que já são orações do app já estão na lista) */
+    if (d.nec) d.nec.grupos.forEach(g => g.oracoes.forEach(r => {
+      if (ORACOES.hasOwnProperty(r.id)) return;
+      item('ora', r.t, 'Conforme a necessidade: ' + g.nome, [r.pt, r.la].filter(Boolean).join(' · '), naTela('#oracoes', '#v-oracoes [data-det="nec-' + g.id + '"]', r.t));
+    }));
     if (o) {
       const prep = (t, sub, x) => item('ora', t, sub, x, naTela('#missa', '#v-missa #mPrep', t));
       o.preparacao.forEach((r, i) => { const n = o.preparacao[i + 1]; if (r[0] === 'h' && n) prep(r[2], 'Preparação para a Missa', n[2]); });
@@ -133,6 +138,7 @@
     }
     if (d.cat) d.cat.forEach(e => item('cat', e.pergunta || e.domanda, 'Catecismo de São Pio X · nº ' + e.n, e.domanda,
       { hash: '#formacao/catecismo', sel: '#v-formacao #catLista .cat-q', rub: 'nº ' + e.n, antes: () => irCatecismo(e) }));
+    if (d.serm) d.serm.forEach(s => item('pre', s.t, Sermoes.quem(s), [s.obra || '', Sermoes.assunto(s), ...s.ps].join(' '), { hash: Sermoes.rota(s) }));
     if (d.preg) d.preg.forEach(e => item('pre', e.t, e.a, e.a, { hash: pregRota(e) }));
     /* de vida.json só o que está em Orações: o da Consciência fica fora, por discrição */
     if (d.vida) {
@@ -157,10 +163,10 @@
   /* Monta o índice: primeiro o que já está na memória, depois o que vem dos arquivos (todos no precache). */
   function indexar() {
     if (carga && feitoDia === iso(HOJE()) && !falhou) return;
-    feitoDia = iso(HOJE()); falhou = false; itens = []; DADOS = {}; pendentes = 5;
+    feitoDia = iso(HOJE()); falhou = false; itens = []; DADOS = {}; pendentes = 7;
     locais();
     const um = (nome, p) => p.then(x => { DADOS[nome] = x; deFora({ [nome]: x }); }).catch(() => { falhou = true; }).then(() => { pendentes--; atualizar(); });
-    carga = Promise.all([um('oracoes', carregarOracoes()), um('cat', carregarCatecismo()), um('preg', carregarPregacoes()), um('via', carregarViaSacra()), um('vida', window.Vida.carregar())]);
+    carga = Promise.all([um('oracoes', carregarOracoes()), um('cat', carregarCatecismo()), um('preg', carregarPregacoes()), um('serm', Sermoes.carregar()), um('via', carregarViaSacra()), um('vida', window.Vida.carregar()), um('nec', fetch('data/necessidades.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }))]);
   }
 
   /* ---------- tela ---------- */

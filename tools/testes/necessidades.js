@@ -29,5 +29,12 @@ for (const g of n.grupos || []) {
     ok(!o.url || /^https:\/\//.test(o.url), 'necessidades: url sem https em ' + o.id);
   }
 }
+const nomes = [...ler('icones.js').matchAll(/^    ([a-z]+): \[/gm)].map(m => m[1]), latino = /[æœǽ]|\b(Dóminum|Dómine|quǽsumus|sǽcula|Fílium|nóbis|ómnia)\b/;
+for (const g of n.grupos || []) {
+  ok(nomes.includes(g.icone), 'necessidades: ícone inexistente ' + g.icone);
+  for (const o of g.oracoes || []) ok(!latino.test([o.t, o.pt].join(' ').replace(/Actiones nostras/g, '')), 'necessidades: latim fora do campo la em ' + o.id);
+}
+for (const a of ['subtuum', 'anjo']) ok((n.grupos || []).some(g => g.id === 'tentacao' && g.oracoes.some(o => o.id === a)), 'necessidades: sumiu ' + a);
+ok(ler('busca.js').includes("fetch('data/necessidades.json')"), 'a busca não lê as orações conforme a necessidade');
 if (erros.length) { console.error('FALHOU\n' + erros.join('\n')); process.exit(1); }
 console.log('Orações em blocos: todas as orações têm lugar; ' + n.grupos.length + ' grupo(s) de necessidades.');

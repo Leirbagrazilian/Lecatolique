@@ -3,8 +3,9 @@
 const fs = require('fs'), path = require('path');
 const raiz = path.join(__dirname, '..', '..');
 const html = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8');
-let js = 'const localStorage = { getItem() { return null }, setItem() {} };\n' + html.slice(html.indexOf('/* === 1. DADOS'), html.indexOf('/* === 7. TELAS'));
-js += '\nreturn { D, pascoa, datas, add, diff, same, iso, jejumTradicional, diaSantoDeGuarda, NOVENAS, novenasEm, periodoNovena, avisoDoDia, NOTA_GUARDA, LISTA_GUARDA };';
+const ler = f => fs.readFileSync(path.join(raiz, f), 'utf8');
+let js = 'const localStorage = { getItem() { return null }, setItem() {} }, window = {};\n' + ler('novenas-dados.js') + ler('novenas-tela.js') + html.slice(html.indexOf('/* === 1. DADOS'), html.indexOf('/* === 7. TELAS'));
+js += '\nreturn { D, pascoa, datas, add, diff, same, iso, jejumTradicional, diaSantoDeGuarda, NOVENAS, novenasEm, periodoNovena, avisoDoDia, NOTA_GUARDA, LISTA_GUARDA, NovenasTela, proximoPeriodoNovena };';
 const m = new Function(js)();
 const { D, add, diff, iso } = m;
 let falhas = 0;
@@ -38,14 +39,41 @@ const eq = (nome, a, b) => { const ok = String(a) === String(b); if (!ok) falhas
   eq('Novena do Sagrado Coração começa', iso(p.ini), '2027-05-26');
   eq('Novena do Sagrado Coração termina na véspera', iso(p.fim), '2027-06-03');
 }
-/* Todas as novenas: 9 dias, 9 meditações, sem aspas, sem sobreposição, dentro do ano */
-for (const y of [2025, 2026, 2027, 2028, 2038]) {
-  const ps = m.NOVENAS.map(n => ({ n, ...m.periodoNovena(n, y) })).sort((a, b) => a.ini - b.ini);
+/* Todas as novenas: 9 dias, terminando na véspera da festa, dentro do ano. As oito primeiras não se sobrepõem entre si. */
+const ANTIGAS = ['espirito', 'imaculada', 'natal', 'saojose', 'coracao', 'assuncao', 'aparecida', 'almas'];
+const NOVAS = ['miguel', 'carmo', 'dores', 'antonio', 'teresinha', 'rosario', 'natividade', 'cristorei'];
+const FESTA = { miguel: '09-29', carmo: '07-16', dores: '09-15', antonio: '06-13', teresinha: '10-03', rosario: '10-07', natividade: '09-08',
+  imaculada: '12-08', natal: '12-25', saojose: '03-19', assuncao: '08-15', aparecida: '10-12', almas: '11-02' };
+const MOVEL = { cristorei: 'cristoRei', coracao: 'sagradoCoracao', espirito: 'pentecostes' };
+eq('ids das novenas', m.NOVENAS.map(n => n.id).join(), ANTIGAS.concat(NOVAS).join());
+for (const y of [2025, 2026, 2027, 2028, 2029, 2030, 2038]) {
+  const ps = m.NOVENAS.map(n => ({ n, ...m.periodoNovena(n, y) }));
   eq('novenas ' + y + ': no mesmo ano', ps.every(p => p.ini.getFullYear() === y && p.fim.getFullYear() === y), true);
-  eq('novenas ' + y + ': sem sobreposição', ps.every((p, i) => i === 0 || diff(ps[i - 1].fim, p.ini) > 0), true);
+  eq('novenas ' + y + ': 9 dias', ps.every(p => diff(p.ini, p.fim) === 8), true);
+  const fora = ps.filter(p => { const f = MOVEL[p.n.id] ? m.datas(y)[MOVEL[p.n.id]] : D(y, +FESTA[p.n.id].slice(0, 2), +FESTA[p.n.id].slice(3)); return diff(p.fim, f) !== 1; });
+  eq('novenas ' + y + ': terminam na véspera', fora.map(p => p.n.id).join(), '');
+  const velhas = ps.filter(p => ANTIGAS.includes(p.n.id)).sort((a, b) => a.ini - b.ini);
+  eq('novenas ' + y + ': as oito primeiras sem sobreposição', velhas.every((p, i) => i === 0 || diff(velhas[i - 1].fim, p.ini) > 0), true);
+}
+/* Novas: passagem de cada dia, orações com fonte, latim só nos campos la */
+{
+  const novas = m.NOVENAS.filter(n => NOVAS.includes(n.id)), latino = /[æœǽ]|\b(Dóminum|Dómine|quǽsumus|sǽcula|Fílium|nóbis|ómnia)\b/;
+  eq('9 passagens em cada nova', novas.every(n => n.fontesDias.length === 9 && n.fontesDias.every(Boolean)), true);
+  eq('oração do dia com título, português e fonte', novas.every(n => n.oracaoDia.t && n.oracaoDia.pt && n.oracaoDia.fonte), true);
+  eq('coleta com latim, português e fonte', novas.every(n => n.oracaoFinal.la && n.oracaoFinal.pt && n.oracaoFinal.fonte), true);
+  const soPt = n => [n.nome, n.curto, n.quando, n.intencao, n.nota, ...n.dias, n.oracaoDia.t, n.oracaoDia.pt, n.oracaoFinal.t, n.oracaoFinal.pt].join(' ');
+  eq('latim só nos campos la', novas.filter(n => latino.test(soPt(n))).map(n => n.id).join(), '');
+  eq('orações citadas existem', novas.every(n => n.oracoes.every(o => html.includes('\n  ' + o + ': { t:'))), true);
+}
+/* Duas juntas: o Hoje fica com uma (a marcada, depois a das oito, depois a mais adiantada); o aviso cita as duas */
+{
+  const nvs = m.novenasEm(D(2026, 9, 29));
+  eq('29/9/2026: duas em curso', nvs.map(x => x.n.id).sort().join(), 'rosario,teresinha');
+  eq('principal: a mais adiantada', m.NovenasTela.principal(nvs, D(2026, 9, 29))[0].n.id, 'teresinha');
+  eq('aviso de duas novenas', m.NovenasTela.juntas([{ curto: 'a' }, { curto: 'b' }]), 'Amanhã começam as novenas a e b.');
 }
 eq('9 meditações em cada novena', m.NOVENAS.every(n => n.dias.length === 9 && n.dias.every(d => d.length > 20)), true);
-eq('meditações sem aspas', m.NOVENAS.every(n => n.dias.every(d => !/["“”«»]/.test(d))), true);
+eq('meditações sem aspas nas oito primeiras', m.NOVENAS.filter(n => ANTIGAS.includes(n.id)).every(n => n.dias.every(d => !/["“”«»]/.test(d))), true);
 eq('novenasEm 2026-12-05', m.novenasEm(D(2026, 12, 5)).map(x => x.n.id + ':' + x.dia).join(), 'imaculada:7');
 eq('novenasEm 2026-12-08 vazio', m.novenasEm(D(2026, 12, 8)).length, 0);
 eq('novenasEm 2026-10-12 vazio (festa de Aparecida)', m.novenasEm(D(2026, 10, 12)).length, 0);

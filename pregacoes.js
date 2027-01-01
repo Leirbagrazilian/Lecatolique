@@ -85,6 +85,8 @@ function pregacoesHTML() {
     ${detHTML('preg-inst', 'Vídeos por instituição', `<div class="links">${FM_PREG_INST.map(pregVideo).join('')}</div>`)}
     ${detHTML('preg-tema', 'Vídeos por tema', `<div class="links">${FM_PREG_TEMAS.map(pregVideo).join('')}</div><p class="small muted">Os links abrem uma busca no YouTube.</p>`)}
     ${detHTML('preg-fsspx', 'Sobre os textos da FSSPX', pregAvisoHTML())}</div>`;
+  const temSermoes = typeof Sermoes !== 'undefined';
+  if (temSermoes && Sermoes.eh(PG.id)) return Sermoes.leituraHTML(PG.id);   /* sermão inteiro: sermoes.js */
   if (!PREG) return `<div class="folio stack">${PG.erro ? '<p class="muted" role="status">Não foi possível carregar os textos agora (talvez sem conexão).</p><div><button type="button" class="btn" data-act="pregretry">Tentar de novo</button></div>' : esqueletoHTML(5)}</div>${videos}`;
   const aberta = PG.id && PREG.find(e => e.id === PG.id);
   if (aberta) return pregLeituraHTML(aberta);
@@ -94,6 +96,7 @@ function pregacoesHTML() {
       <h2 id="pregDia">${esc(dia[0].e.t)}</h2><p class="muted">${esc(dia[0].e.a)}</p>
       <div><a class="btn primario" href="${pregRota(dia[0].e)}">Ler o resumo</a></div>
       ${dia.length > 1 ? `<div class="novlista">${dia.slice(1, 4).map(x => pregLinha(x.e)).join('')}</div>` : ''}</section>` : ''}
+    ${temSermoes ? Sermoes.blocoHTML() : ''}
     <div class="folio stack larga"><span class="rubrica">Sermões e textos espirituais</span>
       <p class="muted">${PREG.length} resumos redigidos para o app, com o link do original.</p>
       <label class="field" for="pregFiltro"><span>Mostrar</span><select id="pregFiltro" data-ch="pregfiltro">${op('', 'Todos os textos')}
@@ -130,14 +133,18 @@ function pregAntes(arg) {
   if (PG.id && !PG.antes) { PG.y = window.scrollY; PG.daLista = vistaAtual === 'formacao'; }
 }
 function pregDepois() {
+  const sermao = typeof Sermoes !== 'undefined' && Sermoes.eh(PG.id);
+  if (typeof Sermoes !== 'undefined' && !Sermoes.pronto() && !Sermoes.falhou())
+    Sermoes.carregar().catch(() => {}).then(() => { if (vistaAtual === 'formacao' && store.get('fmParte', 'catecismo') === 'pregacoes') renderFormacao(); });
+  if (sermao && Sermoes.pronto() && !Sermoes.achar(PG.id)) { PG.id = null; history.replaceState(null, '', '#formacao'); renderFormacao(); return; }
   if (!PREG && !PG.erro) {
     carregarPregacoes().catch(() => { PG.erro = true; }).then(() => { if (vistaAtual === 'formacao' && store.get('fmParte', 'catecismo') === 'pregacoes') renderFormacao(); });
     return;
   }
-  if (PREG && PG.id && !PREG.some(e => e.id === PG.id)) { PG.id = null; history.replaceState(null, '', '#formacao'); renderFormacao(); return; }   /* endereço que não existe */
+  if (PREG && PG.id && !sermao && !PREG.some(e => e.id === PG.id)) { PG.id = null; history.replaceState(null, '', '#formacao'); renderFormacao(); return; }   /* endereço que não existe */
   if (PG.antes === PG.id) return;
   const abriu = !!PG.id; PG.antes = PG.id;
-  requestAnimationFrame(() => { window.scrollTo(0, abriu ? 0 : PG.y); if (abriu) { const h = document.getElementById('pregTit'); if (h) h.focus({ preventScroll: true }); } });
+  requestAnimationFrame(() => { window.scrollTo(0, abriu ? 0 : PG.y); if (abriu) { const h = document.getElementById('pregTit') || document.getElementById('sermTit'); if (h) h.focus({ preventScroll: true }); } });
 }
 function pregClique(act, id) {   /* devolve true se tratou */
   if (act === 'pregretry') { PG.erro = false; renderFormacao(); }
@@ -153,7 +160,7 @@ function pregPintarLista() { const el = document.getElementById('pregLista'); if
 /* Convite discreto em outras telas: preenche o elemento `alvo` quando os dados chegam; sem dados, ele continua escondido. */
 function pregConvite(alvo, dt, minimo) {
   if (!alvo) return;
-  carregarPregacoes().then(() => {
+  return carregarPregacoes().then(() => {
     const x = pregDoDia(dt)[0];
     if (!alvo.isConnected || !x || x.p < minimo) return;
     const noDia = x.p >= 90;   /* fora do próprio dia, o rótulo diz por que vale e o nome da festa não aparece */
