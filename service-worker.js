@@ -11,7 +11,7 @@ const APP = ['./', './index.html', './momentos.js', './novenas-dados.js', './nov
   './data/missal/la-tempora.json', './data/missal/la-sancti.json', './data/missal/la-ordo.json',
   './data/missal/kalendarium.json', './data/missal/ordinario.json', './data/missal/pt-tempora.json', './data/missal/pt-sancti.json', './data/missal/comemoracoes.json', './data/entender.json', './data/homilias.json', './data/homilias-indice.json', './data/oracoes.json', './data/completas.json', './data/catecismo.json', './data/pregacoes.json', './data/biblia.json', './data/canto.json', './data/viasacra.json', './data/caminhos.json',
   './luz.js', './luz.css', './menus.css', './tablet.css',
-  './data/gravuras.json', './img/misterios/creditos.json', './img/tempos/creditos.json', './img/santos/creditos.json', './img/viasacra/creditos.json', './img/ladainha/creditos.json',
+  './data/gravuras.json', './img/misterios/creditos.json', './img/tempos/creditos.json', './img/santos/creditos.json', './img/viasacra/creditos.json', './img/ladainha/creditos.json', './img/mestres/creditos.json', './mestres.css',
   './vendor/exsurge.min.js',   /* desenhador das partituras (310 KB, 95 KB comprimido): no precache de propósito, ver CLAUDE.md > Canto */
   './fonts/eb-garamond-latin.woff2', './fonts/eb-garamond-latin-ext.woff2', './fonts/eb-garamond-italic-latin.woff2', './fonts/eb-garamond-italic-latin-ext.woff2', './fonts/eb-garamond-marcas.woff2',
   './fonts/cormorant-garamond-latin.woff2', './fonts/cormorant-garamond-latin-ext.woff2'];

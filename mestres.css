@@ -1,0 +1,17 @@
+/* Formação > Mestres: lista com miniatura, grupo "Comece por aqui" e estampa da ficha */
+.ficha.mst>summary{flex-direction:row;justify-content:flex-start;align-items:center;gap:var(--s3);padding-right:44px;scroll-margin-top:72px}
+.ficha.mst{scroll-margin-top:72px}
+.mst-fig{flex:none;width:56px;height:68px;display:grid;place-items:center;overflow:hidden;background:var(--mat);border:var(--bw) solid var(--line)}
+.mst-fig img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block}
+.mst-fig svg{width:32px;height:32px;fill:none;stroke:var(--gold-mat,var(--gold));stroke-width:1.2}
+.mst-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mst-linha{color:var(--ink);line-height:1.3}
+.mst-comece ul{list-style:none;margin:0;padding:0}
+.mst-comece li+li{border-top:var(--bw) solid var(--line)}
+.mst-comece button{display:flex;align-items:center;gap:var(--s3);width:100%;min-height:44px;padding:var(--s3) 0;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.mst-comece .nome{font-family:var(--f-display);font-weight:600;font-size:var(--t-lg)}
+.mst-estampa{margin:0 auto;max-width:220px;text-align:center}
+.mst-estampa img{display:block;width:100%;height:auto;background:var(--mat);padding:6px;box-sizing:border-box}
+/* sem gravura, só o ornamento: sem placa clara, que no escuro parece retrato que não carregou */
+.mst-fig:not(:has(img)){background:none}
+.mst-fig:not(:has(img)) svg{stroke:var(--gold)}

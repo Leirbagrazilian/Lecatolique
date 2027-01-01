@@ -150,10 +150,14 @@ function fmEtapaSeguinte(tr, st) {
 /* [id, nome, datas, vida, obras, por onde começar, direitos] */
 const FM_MESTRES = [
   ['Clássicos', [
+    ['crisostomo', 'São João Crisóstomo', 'c. 347–407', 'Nascido em Antioquia, ali foi ordenado sacerdote e ficou conhecido pela pregação; Crisóstomo quer dizer “boca de ouro”. Feito bispo de Constantinopla em 398, foi deposto e exilado, e morreu no exílio. É Doutor da Igreja.', ['Sobre o Sacerdócio', 'Homilias sobre o Evangelho de São Mateus'], 'Uma homilia sobre São Mateus por vez.', 'Texto antigo em domínio público; as traduções recentes podem ser protegidas. Só indicação.', null, [['Obras em inglês, com Sobre o Sacerdócio (CCEL)', 'https://ccel.org/ccel/schaff/npnf109']]],
     ['agostinho', 'Santo Agostinho', '354–430', 'Nascido em Tagaste, no norte da África, foi professor de retórica e andou anos longe da fé. Converteu-se em Milão, sob a pregação de Santo Ambrósio e as orações de Santa Mônica, sua mãe, e foi batizado em 387. Bispo de Hipona desde os anos 390, escreveu contra os erros do seu tempo. É Doutor da Igreja.', ['Confissões', 'A Cidade de Deus', 'Sobre a Trindade', 'Comentários aos Salmos'], 'As Confissões, a começar pelo livro I.', 'Texto antigo em domínio público; muitas traduções recentes são protegidas. Só indicação.'],
+    ['bernardo', 'São Bernardo de Claraval', '1090–1153', 'Entrou no mosteiro de Cister por volta de 1112 e em 1115 foi enviado a fundar o de Claraval, do qual foi abade. Homem de oração, foi também muito ouvido na Igreja do seu tempo. É Doutor da Igreja.', ['Sobre o Amor de Deus', 'Sermões sobre o Cântico dos Cânticos', 'Sobre a Consideração (escrito ao Papa Eugênio III)'], 'Sobre o Amor de Deus, que é curto.', 'Texto antigo em domínio público; as traduções recentes podem ser protegidas. Só indicação.', null, [['Sobre o Amor de Deus, em inglês (CCEL)', 'https://www.ccel.org/ccel/bernard/loving_god.html']]],
     ['tomas', 'Santo Tomás de Aquino', '1225–1274', 'Frade dominicano, estudou em Nápoles, Paris e Colônia, com Santo Alberto Magno, e ensinou em Paris e na Itália. Uniu a fé e a razão numa síntese que a Igreja recomenda como guia seguro. Morreu a caminho do Concílio de Lyon. É o Doutor Angélico.', ['Suma Teológica', 'Suma contra os Gentios', 'Questões Disputadas', 'Exposição do Credo e do Pai-Nosso', 'Hinos eucarísticos'], 'Os comentários ao Credo e ao Pai-Nosso e, depois, a Suma Teológica, uma questão por vez.', 'Texto latino em domínio público; as edições em português dependem do tradutor. Só indicação.'],
     ['kempis', 'Tomás de Kempis', 'c. 1380–1471', 'Cônego regular de Santo Agostinho, viveu a maior parte da vida num mosteiro nos Países Baixos, copiando livros, ensinando noviços e rezando. Pertence ao movimento da devoção moderna, de oração simples e vida interior.', ['Imitação de Cristo (quatro livros)'], 'O livro I, em pequenas doses, um capítulo por dia (o app indica o capítulo do dia).', 'Obra antiga em domínio público; há traduções antigas livres. O app não traz o texto.'],
     ['sales', 'São Francisco de Sales', '1567–1622', 'Nobre de Saboia, deixou a carreira de advogado para ser sacerdote e foi bispo de Genebra, com sede em Annecy. Ensinou que a santidade é para todos os estados de vida. Com Santa Joana de Chantal fundou a Visitação. É Doutor da Igreja.', ['Introdução à Vida Devota (Filoteia)', 'Tratado do Amor de Deus'], 'A Filoteia, parte I.', 'Original em domínio público; as edições em português variam. Só indicação.'],
+    ['vieira', 'Pe. Antônio Vieira', '1608–1697', 'Nascido em Lisboa, veio menino para a Bahia e entrou na Companhia de Jesus em 1623. Pregou no Brasil e em Portugal. Seus sermões são um marco da língua portuguesa. Morreu na Bahia.', ['Sermões', 'Cartas'], 'O Sermão da Sexagésima, sobre a arte de pregar a palavra de Deus.', 'Texto antigo em domínio público; as edições modernas variam.', null, [['Sermão da Sexagésima, inteiro (Wikisource)', 'https://pt.wikisource.org/wiki/Serm%C3%A3o_da_Sexag%C3%A9sima']]],
+    ['bernardes', 'Pe. Manuel Bernardes', '1644–1710', 'Sacerdote de Lisboa, entrou em 1674 na Congregação do Oratório, onde foi mestre de noviços. Escreveu livros de meditação e de exemplos.', ['Nova Floresta', 'Luz e Calor', 'Exercícios Espirituais', 'Os Últimos Fins do Homem'], 'Alguns trechos da Nova Floresta.', 'Texto antigo em domínio público; as edições modernas variam.', null, [['Nova Floresta e outros, em antologia antiga', 'https://archive.org/details/novaflorestaesti01bernuoft']]],
     ['montfort', 'São Luís Maria Grignion de Montfort', '1673–1716', 'Sacerdote bretão e missionário popular no oeste da França, pregou sobretudo missões e o Santo Rosário. Fundou a Companhia de Maria e as Filhas da Sabedoria. Sua doutrina da consagração a Nossa Senhora marcou a devoção mariana dos séculos seguintes.', ['Tratado da Verdadeira Devoção à Santíssima Virgem', 'O Segredo de Maria', 'O Segredo Admirável do Santíssimo Rosário', 'O Amor da Sabedoria Eterna'], 'O Segredo de Maria, que é curto, e depois o Tratado. A consagração de 33 dias está na aba Devoções.', 'Original em domínio público; as edições em português variam. Só indicação.'],
     ['afonso', 'Santo Afonso Maria de Ligório', '1696–1787', 'Napolitano e advogado, tornou-se sacerdote, missionário dos pobres e fundador dos Redentoristas. Foi bispo de Sant\'Agata dei Goti e é Doutor da Igreja e patrono dos confessores e moralistas. Escreveu para o povo, de modo simples e prático.', ['Glórias de Maria', 'Preparação para a Morte', 'Visitas ao Santíssimo Sacramento', 'A Prática do Amor a Jesus Cristo', 'Teologia Moral'], 'As Visitas ao Santíssimo Sacramento ou a Preparação para a Morte.', 'Original em domínio público; as edições em português variam. Só indicação.'],
     ['scupoli', 'Lourenço Scupoli', 'c. 1530–1610', 'Clérigo regular teatino, natural de Otranto, na Itália. Escreveu um pequeno livro sobre a luta interior, que foi muito apreciado por São Francisco de Sales e acompanhou gerações de leitores.', ['O Combate Espiritual'], 'O próprio Combate Espiritual, em poucos capítulos por vez.', 'Original em domínio público; as edições em português variam. Só indicação.'],
@@ -164,6 +168,7 @@ const FM_MESTRES = [
   ]],
   ['Mestres modernos', [
     ['gueranger', 'Dom Prosper Guéranger', '1805–1875', 'Abade de Solesmes, restaurou a vida beneditina na França e promoveu a liturgia romana. Quis que os fiéis rezassem com a Igreja, ao ritmo do ano litúrgico.', ['O Ano Litúrgico (vários volumes)', 'Institutions liturgiques'], 'O volume do tempo litúrgico em que estiver, por exemplo o do Advento ou o da Quaresma.', 'Original em domínio público; as edições em português variam. Só indicação.'],
+    ['bosco', 'São João Bosco', '1815–1888', 'Nascido perto de Castelnuovo d\'Asti, no Piemonte. Ordenado sacerdote em 1841, dedicou-se em Turim aos rapazes pobres. Fundou os Salesianos (1859) e, com Santa Maria Domingas Mazzarello, as Filhas de Maria Auxiliadora (1872). Foi canonizado em 1934.', ['O Jovem Instruído', 'Memórias do Oratório'], 'As Memórias do Oratório, em que ele conta a própria obra.', 'Originais em domínio público; as edições em português variam. Só indicação.'],
     ['marmion', 'Dom Columba Marmion', '1858–1923', 'Irlandês, monge e depois abade de Maredsous, na Bélgica. Foi diretor espiritual de muitas almas, leigas e religiosas, e ensinou a vida cristã a partir do mistério de Cristo e da liturgia. Foi beatificado em 2000.', ['Cristo, Vida da Alma', 'Cristo nos seus Mistérios', 'Cristo, Ideal do Sacerdote', 'Cristo, Ideal do Monge'], 'Cristo, Vida da Alma.', 'Original em domínio público; as traduções recentes podem ser protegidas. Só indicação.'],
     ['chautard', 'Dom Jean-Baptiste Chautard', '1858–1935', 'Monge trapista, abade de Sept-Fons, na França. Escreveu para sacerdotes e leigos ativos, lembrando que o apostolado só dá fruto quando nasce da vida interior e da oração.', ['A Alma de Todo Apostolado'], 'O próprio livro, principalmente a primeira parte.', 'Original em domínio público; as traduções recentes podem ser protegidas. Só indicação.'],
     ['tanquerey', 'Pe. Adolphe Tanquerey', '1854–1932', 'Sacerdote sulpiciano francês, professor de teologia nos seminários. Reuniu numa exposição clara a teologia da vida espiritual, para o estudo e para a direção das almas.', ['Compêndio de Teologia Ascética e Mística', 'Manuais de Teologia Dogmática e Moral'], 'O Compêndio de Teologia Ascética e Mística, pelos capítulos sobre os princípios da vida espiritual.', 'Original em domínio público; as edições em português variam. Só indicação.'],
@@ -412,15 +417,81 @@ function fmLeiturasHTML() {
     FM_TRILHAS.map(fmTrilhaHTML).join('') + `<div class="fio" aria-hidden="true"><span>❦</span></div>` + fmBibliaHTML();
 }
 
+/* O que se aprende com cada mestre (linha da lista) */
+const FM_MESTRE_LINHA = {
+  'crisostomo': 'O Evangelho pregado para a vida de cada dia.',
+  'agostinho': 'A conversão e a sede de Deus.',
+  'bernardo': 'O amor a Deus e a oração.',
+  'tomas': 'Pensar a fé com ordem e clareza.',
+  'kempis': 'A humildade e a vida interior.',
+  'sales': 'A devoção de quem vive no mundo.',
+  'vieira': 'A palavra de Deus em grande português.',
+  'bernardes': 'Meditar com exemplos e prosa clara.',
+  'montfort': 'A consagração a Nossa Senhora.',
+  'afonso': 'A oração simples e confiante.',
+  'scupoli': 'A luta contra os próprios defeitos.',
+  'teresa': 'A oração como trato com Deus.',
+  'joao-cruz': 'O desapego e a união com Deus.',
+  'inacio': 'O exame de consciência e o discernimento.',
+  'vianney': 'A confissão e a santidade de um pároco.',
+  'gueranger': 'Rezar com o ano litúrgico.',
+  'bosco': 'Formar os jovens com bondade e alegria.',
+  'marmion': 'Cristo no centro da vida cristã.',
+  'chautard': 'A ação que nasce da oração.',
+  'tanquerey': 'A vida espiritual estudada com ordem.',
+  'caussade': 'A confiança na Providência.',
+  'garrigou': 'As etapas da vida interior.',
+  'lefebvre': 'O sacerdócio e a Missa tradicional.',
+  'castromayer': 'A doutrina e a liturgia numa diocese.',
+  'wagner': 'Pregações e aulas curtas, em vídeo.',
+  'paulo': 'A fé explicada em cursos.',
+};
+/* "Comece por aqui": leitura fácil para um leigo */
+const FM_COMECE = [
+  ['sales', 'Escreveu a Filoteia para quem vive no mundo, em capítulos curtos.'],
+  ['afonso', 'Escreveu para o povo, de modo simples; as Visitas cabem em poucos minutos.'],
+  ['vianney', 'Não pede leitura difícil: basta uma boa biografia para ver um pároco santo.']
+];
+/* gravuras reaproveitadas de img/santos; as demais vêm de img/mestres (mesmo id do mestre) */
+const FM_MESTRE_SANTOS = { agostinho: 'santo-agostinho', teresa: 'santa-teresa', inacio: 'santo-inacio' };
+let FM_MESTRE_CRED = null, FM_MESTRE_PEDIDO = false;
+function fmMestreGravura(id) {
+  if (!FM_MESTRE_CRED) return null;
+  const santo = FM_MESTRE_SANTOS[id], c = FM_MESTRE_CRED[santo || id];
+  return c ? { src: santo ? `img/santos/${santo}.jpg` : `img/mestres/${id}.jpg`, c } : null;
+}
+function fmMestreCreditos() {
+  if (FM_MESTRE_CRED || FM_MESTRE_PEDIDO) return;
+  FM_MESTRE_PEDIDO = true;
+  Promise.all([lerCreditos('img/santos/creditos.json'), lerCreditos('img/mestres/creditos.json')]).then(([s, m]) => {
+    FM_MESTRE_PEDIDO = false;
+    if (!s || !m) return;   /* sem os créditos, a lista fica com o ornamento */
+    FM_MESTRE_CRED = Object.assign({}, s, m);
+    if (vistaAtual === 'formacao' && store.get('fmParte', 'catecismo') === 'mestres') renderFormacao();
+  });
+}
+const FM_MESTRE_ORNA = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 7l13 13-13 13L7 20zM20 14v12M14 20h12"/></svg>';
+function fmMestreFig(id) {
+  const g = fmMestreGravura(id);
+  return `<span class="mst-fig">${g ? `<img src="${esc(g.src)}" alt="" loading="lazy" decoding="async">` : FM_MESTRE_ORNA}</span>`;
+}
+
 /* ---------- Mestres e Pregações: HTML ---------- */
 function fmMestresHTML() {
-  const ficha = ([id, nome, datas, vida, obras, comeco, dir, links]) => `<details class="folio ficha"><summary><span class="nome">${esc(nome)}</span><span class="small muted">${esc(datas)}</span></summary>
-    <div class="stack"><p>${esc(vida)}</p>
+  fmMestreCreditos();
+  const ficha = ([id, nome, datas, vida, obras, comeco, dir, links, textos]) => {
+    const g = fmMestreGravura(id);
+    return `<details class="folio ficha mst" id="mst-${esc(id)}"><summary>${fmMestreFig(id)}<span class="mst-txt"><span class="nome">${esc(nome)}</span><span class="small muted">${esc(datas)}</span><span class="small mst-linha">${esc(FM_MESTRE_LINHA[id] || '')}</span></span></summary>
+    <div class="stack">${g ? `<figure class="mst-estampa"><img src="${esc(g.src)}" alt="${esc(g.c.titulo || nome)}" loading="lazy" decoding="async"><figcaption class="small muted">${esc([g.c.artista, g.c.titulo, g.c.data].filter(Boolean).join(', '))}</figcaption></figure>` : ''}<p>${esc(vida)}</p>
       <p class="small"><b>Obras:</b> ${obras.map(esc).join('; ')}.</p>
       <p class="small"><b>Por onde começar:</b> ${esc(comeco)}</p>
       <p class="small muted"><b>Direitos:</b> ${esc(dir)}</p>
-      ${links ? `<div class="links small">${links.map(([l, q]) => `<a href="${yt(q)}" target="_blank" rel="noopener">${esc(l)}</a>`).join('')}</div>` : ''}</div></details>`;
+      ${links || textos ? `<div class="links small">${(links || []).map(([l, q]) => `<a href="${yt(q)}" target="_blank" rel="noopener">${esc(l)}</a>`).join('')}${(textos || []).map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join('')}</div>` : ''}</div></details>`;
+  };
+  const todos = FM_MESTRES.reduce((a, [, l]) => a.concat(l), []);
+  const comece = FM_COMECE.map(([id, porque]) => { const m = todos.find(x => x[0] === id); return m ? `<li><button type="button" data-act="mestre" data-id="${esc(id)}">${fmMestreFig(id)}<span class="mst-txt"><span class="nome">${esc(m[1])}</span><span class="small muted">${esc(porque)}</span></span></button></li>` : ''; }).join('');
   return `<p class="muted">Fichas curtas, redigidas pelo app, sem citações. Toque no nome para abrir.</p>` +
+    `<div class="folio larga mst-comece"><span class="rubrica">Comece por aqui</span><ul>${comece}</ul></div>` +
     FM_MESTRES.map(([g, lista]) => `<span class="rubrica">${esc(g)}</span>${lista.map(ficha).join('')}`).join('');
 }
 function renderFormacao() {
@@ -440,11 +511,18 @@ function renderFormacao() {
 }
 
 function fmLigar(el) {
+  /* gravura que não veio (sem internet): o ornamento toma o lugar; na ficha aberta, a figura some */
+  el.addEventListener('error', e => {
+    const i = e.target; if (!i || i.tagName !== 'IMG') return;
+    if (i.parentElement.className === 'mst-fig') i.parentElement.innerHTML = FM_MESTRE_ORNA;
+    else if (i.parentElement.className === 'mst-estampa') i.parentElement.remove();
+  }, true);
   const gravaEstante = arr => store.set('estante', arr);
   const trilha = id => FM_TRILHAS.find(t => t.id === id);
   el.addEventListener('click', e => {
     const b = e.target.closest('[data-act]'); if (!b) return;
     const act = b.dataset.act, id = b.dataset.id, v = b.dataset.v;
+    if (act === 'mestre') { const d = document.getElementById('mst-' + id); if (d) { d.open = true; d.scrollIntoView({ block: 'start' }); d.querySelector('summary').focus({ preventScroll: true }); } return; }
     if (act.startsWith('preg') && pregClique(act, id)) return e.preventDefault();
     if (act === 'parte') { store.set('fmParte', v); FM.conf = null; if (PG.id) { PG.id = PG.antes = null; PG.y = 0; history.replaceState(null, '', '#formacao'); } return fmRedesenhar(); }
     if (act === 'catlang') { store.set('catLang', v); return fmRedesenhar(); }

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "bernardo",
+    "artista": "Jean Morin, a partir de Champaigne",
+    "titulo": "São Bernardo de Claraval",
+    "data": "século XVII",
+    "licenca": "domínio público",
+    "url": "https://www.metmuseum.org/art/collection/search/369258"
+  },
+  {
+    "id": "sales",
+    "artista": "Jean Morin",
+    "titulo": "São Francisco de Sales",
+    "data": "século XVII",
+    "licenca": "domínio público",
+    "url": "https://www.metmuseum.org/art/collection/search/369138"
+  },
+  {
+    "id": "tomas",
+    "artista": "Jacques Callot",
+    "titulo": "Santo Tomás de Aquino",
+    "data": "1636",
+    "licenca": "domínio público",
+    "url": "https://www.metmuseum.org/art/collection/search/420330"
+  },
+  {
+    "id": "joao-cruz",
+    "artista": "Jean Audran",
+    "titulo": "São João da Cruz",
+    "data": "séculos XVII–XVIII",
+    "licenca": "domínio público",
+    "url": "https://www.metmuseum.org/art/collection/search/745922"
+  },
+  {
+    "id": "vieira",
+    "artista": "Autor desconhecido",
+    "titulo": "Retrato do Pe. Antônio Vieira",
+    "data": "século XVIII",
+    "licenca": "domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Padre_Ant%C3%B3nio_Vieira.jpg"
+  }
+]
