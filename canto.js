@@ -90,10 +90,11 @@
 const TAMANHO = w => (w < 360 ? 18.4 : 20), ESCALA_NOTAS = 1.2, MARGEM = 18, RECUO = 6;   /* MARGEM: folga à direita para o custos no fim da linha */
   /* Em telefone lento o desenho de uma página inteira travava a tela. Por isso: uma partitura de cada vez (fila), em etapas,
      só as que estão perto da tela, e a pauta aparece linha por linha. O desenho pronto fica guardado enquanto a largura e as cores não mudam. */
+  const LARGURA_PAPEL = 560;
   const prontos = new Map();   /* peça|largura|cores → { svg, n } */
   const respiro = () => new Promise(r => { let feito = false; const ir = () => { if (!feito) { feito = true; r(); } };
     requestAnimationFrame(() => setTimeout(ir, 0)); setTimeout(ir, 100); });   /* deixa a tela pintar e responder ao toque */
-  let fila = Promise.resolve();
+  let fila = Promise.resolve(), imprimindo = false;   /* no papel, só o desenho feito de uma vez: o redesenho em etapas apagaria a pauta */
   /* uma folha por tamanho de letra: no tablet, a peça de largura inteira e as de meia largura têm letras diferentes; uma regra só
      para todas mostrava a letra maior numa pauta disposta para a menor, com as sílabas umas sobre as outras */
   function regrasNaPagina(regras, classe) {
@@ -103,20 +104,23 @@ const TAMANHO = w => (w < 360 ? 18.4 : 20), ESCALA_NOTAS = 1.2, MARGEM = 18, REC
     if (folha.textContent !== regras) folha.textContent = regras;
   }
   function desenhar(box) {
-    if (!box._peca || box._naFila) return;
+    if (!box._peca || box._naFila || imprimindo) return;
     box._naFila = true;
     fila = fila.then(() => { box._naFila = false; if (box._perto && box.isConnected) return tracar(box); }).catch(() => {});
   }
-  async function tracar(box) {
-    const peca = box._peca, fig = box.querySelector('.canto-fig'), largura = Math.floor(fig.clientWidth);
-    if (largura < 120) return;   /* fechado ou ainda sem caixa */
+  /* `ja`: desenha de uma vez, sem esperar a tela (impressão); só com o desenhador já carregado */
+  async function tracar(box, ja) {
+    const peca = box._peca, fig = box.querySelector('.canto-fig'), naTela = Math.floor(fig.clientWidth);
+    if (naTela < 120) return;   /* fechado ou ainda sem caixa */
+    const largura = ja ? LARGURA_PAPEL : naTela;   /* o papel sai igual em qualquer aparelho */
     const cor = cores(fig), chave = largura + '|' + cor.tinta + '|' + cor.rubrica;
+    if (imprimindo && !ja) return;
     if (box._chave === chave) { regrasNaPagina(box._regras, box._classe); return; }   /* outra partitura, de outra largura, pode ter trocado a folha */
     const velho = () => !box.isConnected;
     try {
       let feito = prontos.get(peca.id + '|' + chave);
       if (!feito) {
-        await carregarLib(); await fontes(); await respiro(); if (velho()) return;
+        if (!ja) { await carregarLib(); await fontes(); await respiro(); if (velho()) return; }
         const fs = TAMANHO(largura), ctxt = new exsurge.ChantContext();
         ctxt.textColor = cor.tinta;
         ctxt.setFont("'EB Garamond', Georgia, serif", fs);
@@ -136,14 +140,14 @@ const TAMANHO = w => (w < 360 ? 18.4 : 20), ESCALA_NOTAS = 1.2, MARGEM = 18, REC
         const mapas = exsurge.Gabc.createMappingsFromSource(ctxt, peca.gabc);
         const score = new exsurge.ChantScore(ctxt, mapas, true);
         score.performLayout(ctxt);
-        await respiro(); if (velho()) return;
-        await new Promise((ok, erro) => score.layoutChantLines(ctxt, largura - MARGEM - RECUO, () => { try { ok(); } catch (e) { erro(e); } }));
-        await respiro(); if (velho()) return;
+        if (!ja) { await respiro(); if (velho()) return; }
+        const pronta = new Promise(ok => score.layoutChantLines(ctxt, largura - MARGEM - RECUO, () => ok()));   /* dispõe já na chamada */
+        if (!ja) { await pronta; await respiro(); if (velho()) return; }
         const svg = score.createSvg(ctxt);
         feito = { svg: typeof svg === 'string' ? svg : '', n: box._id || 0 };
         if (prontos.size > 40) prontos.clear();   /* girar e trocar de tema muitas vezes não enche a memória */
         prontos.set(peca.id + '|' + chave, feito);
-        await respiro(); if (velho()) return;
+        if (!ja) { await respiro(); if (velho()) return; }
       }
       const molde = document.createElement('template');
       /* guardado de outra caixa: os identificadores dos sinais passam a ser os desta */
@@ -170,8 +174,10 @@ const TAMANHO = w => (w < 360 ? 18.4 : 20), ESCALA_NOTAS = 1.2, MARGEM = 18, REC
       fig.setAttribute('aria-label', 'Partitura em notação quadrada: ' + peca.titulo + '. Texto latino: ' + cantoTexto(peca.gabc).replace(/\n+/g, ' '));
       const t = box.querySelector('.canto-txt'); if (t) t.remove();
       const n = box.querySelector('.canto-nota'); if (n) n.remove();
+      const vez = box._vez = (box._vez || 0) + 1;
       for (const [l, antes] of linhas) {
-        await respiro(); if (velho()) return;
+        if (!ja) { await respiro(); if (velho()) return; }
+        if (box._vez !== vez) return;
         if (antes === null) l.removeAttribute('style'); else l.setAttribute('style', antes);
       }
       box.removeAttribute('aria-busy'); box._chave = chave;
@@ -182,6 +188,70 @@ const TAMANHO = w => (w < 360 ? 18.4 : 20), ESCALA_NOTAS = 1.2, MARGEM = 18, REC
     if (box._ficha === undefined || box._morta) return;
     box.removeAttribute('aria-busy');
     if (!box.querySelector('.canto-nota') && !box.querySelector('svg')) box.insertAdjacentHTML('beforeend', '<p class="canto-nota">Não foi possível desenhar a partitura agora (o texto vai acima). Abra o app uma vez com internet para guardar o desenhador no aparelho.</p>');
+  }
+
+  /* ---- Impressão (o "Imprimir" do navegador) ----
+     Sai no papel claro, sem a barra do app, com todas as partituras desenhadas e uma linha de pauta por bloco, que não se parte. */
+  function estiloImpresso() {
+    const s = document.createElement('style'); s.id = 'canto-print-css';
+    s.textContent = `
+.canto-linhas{display:none}
+@media print{
+  .bottombar,.ac-flutua,.ac-pular,.temabtn,.canto-pagina a.alvo{display:none!important}
+  html .canto-pagina .canto-lista{display:block}
+  .canto-pagina .canto-lista>.folio{box-shadow:none;border:0;padding:0;margin:0 0 var(--s4,16px)}
+  .canto-pag-t{break-inside:avoid;break-after:avoid}
+  .canto-fig{content-visibility:visible!important}
+  .canto-fig.impressa>svg{display:none}
+  .canto-fig.impressa>.canto-linhas{display:block;max-width:34rem}
+  .canto-linhas>svg{break-inside:avoid;margin-bottom:var(--s2,8px)}
+}`;
+    document.head.appendChild(s);
+  }
+  function separarLinhas(fig) {
+    const svg = fig.querySelector(':scope>svg'); if (!svg) return;
+    const vb = (svg.getAttribute('viewBox') || '').split(/\s+/).map(Number), q = svg.getBoundingClientRect();
+    if (vb.length !== 4 || !q.width) return;
+    const k = vb[2] / q.width, caixa = document.createElement('div');
+    caixa.className = 'canto-linhas';
+    svg.querySelectorAll('.chantLine').forEach((linha, i) => {
+      const r = linha.getBoundingClientRect(), copia = svg.cloneNode(true);
+      copia.querySelectorAll('.chantLine').forEach((l, j) => { if (j !== i) l.remove(); });
+      copia.setAttribute('viewBox', [vb[0], vb[1] + (r.top - q.top) * k - 2, vb[2], r.height * k + 4].join(' '));
+      caixa.appendChild(copia);
+    });
+    fig.appendChild(caixa); fig.classList.add('impressa');
+  }
+  function limparImpressao() {
+    document.querySelectorAll('.canto-linhas').forEach(c => { c.parentNode.classList.remove('impressa'); c.remove(); });
+  }
+  let temaAntes;
+  function antesDeImprimir() {
+    const raiz = document.documentElement;
+    if (temaAntes === undefined) temaAntes = raiz.getAttribute('data-theme');
+    raiz.setAttribute('data-theme', 'light');   /* tinta escura no papel, também para quem usa a Vigília */
+    limparImpressao();
+    imprimindo = true;
+    document.querySelectorAll('.canto-box').forEach(box => {
+      const fig = box.querySelector('.canto-fig');
+      if (!box._peca || !fig) return;
+      fig.classList.remove('longe');
+      if (typeof exsurge !== 'undefined') tracar(box, true);
+      separarLinhas(fig);
+    });
+  }
+  function depoisDeImprimir() {
+    imprimindo = false;
+    limparImpressao();
+    if (temaAntes === undefined) return;
+    if (temaAntes === null) document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', temaAntes);
+    temaAntes = undefined;
+  }
+  if (typeof window !== 'undefined' && typeof document !== 'undefined' && window.addEventListener) {
+    estiloImpresso();
+    window.addEventListener('beforeprint', antesDeImprimir);
+    window.addEventListener('afterprint', depoisDeImprimir);
   }
 
   /* ---- Observadores: acham as caixas, desenham as visíveis, redesenham quando a largura ou o tema mudam ---- */

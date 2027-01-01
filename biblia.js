@@ -145,7 +145,7 @@ function bibCartaoHTML(D, plano, st, dias, pag) {
   }
   if (st.lido >= N) {
     return `<div class="folio stack" id="bibCartao" tabindex="-1"><span class="rubrica">Plano concluído</span><p>${esc(nomePlano)}: todas as leituras feitas. Deo gratias.</p>
-      <div class="row">${BIB.conf ? '<span class="small">Recomeçar do início?</span><button type="button" class="linkbtn" data-act="bibreset">Sim, recomeçar</button><button type="button" class="linkbtn" data-act="bibcancela">Cancelar</button>' : '<button type="button" class="linkbtn" data-act="bibconf">Recomeçar o plano</button>'}</div></div>`;
+      <div class="row">${st.ult === hoje && !BIB.conf ? '<button type="button" class="linkbtn" data-act="bibvolta">Desfazer a de hoje</button>' : ''}${BIB.conf ? '<span class="small">Recomeçar do início?</span><button type="button" class="linkbtn" data-act="bibreset">Sim, recomeçar</button><button type="button" class="linkbtn" data-act="bibcancela">Cancelar</button>' : '<button type="button" class="linkbtn" data-act="bibconf">Recomeçar o plano</button>'}</div></div>`;
   }
   const n = st.lido + 1, dia = dias[st.lido], feito = st.ult === hoje;
   const barra = `<div class="bar-prog" aria-hidden="true"><i style="width:${Math.round(st.lido / N * 100)}%"></i></div>`;

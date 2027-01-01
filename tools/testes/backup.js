@@ -29,7 +29,7 @@ const V = {
   'exPart': 'paciência', 'montfortInicio': '', 'novJose': '2026-12-02', 'ultimaConfissao': '2026-12-20', 'primeirasSextas': ['4 de dezembro de 2026', null, '6 de março de 2026'], 'primeirosSabados': [null], 'imitacao': { n: 25, d: '2026-12-22' }, 'rol': [{ n: '<b>José</b>', f: true, d: '2020-02-29' }, { n: 'Maria', f: false, d: '' }], 'rolHoje': false, 'roteiroOculto': ['ang', 'leitura'], 'caminhos': ['quaresma'], 'vsDica': true,
   'rosInt': ['Pela família', '', 'Por <i>Maria</i>', '', ''], 'tercoLugar': { d: '2026-12-22', set: 'gozosos', i: 21, t: 1766400000000 }, 'vsLugar': { d: '2026-12-22', i: 5, t: 1766400000000 }, 'coroaLugar': { d: '2026-12-22', i: 30, t: 1766400000000 }, 'ladLugar': { d: '2026-12-22', i: 12, t: 1766400000000 },
   'missaLugar': { h: '2026-12-22', d: '2026-12-27', id: 'm-evangelho', r: 0.25, modo: 'completa', t: 1766400000000 },
-  'trilha:interior': { ini: '2026-12-01', e: 1, c: 3, livre: 'cap. 4', fim: false }, 'biblia:ano': { ini: '2026-12-01', lido: 12 },
+  'trilha:interior': { ini: '2026-12-01', e: 1, c: 3, livre: 'cap. 4', fim: false, n: 1 }, 'biblia:ano': { ini: '2026-12-01', lido: 12 },
   'roteiro:2026-12-22': { 'nov-imaculada': true, terco: false }, 'pureza:2026-12-22': { a: true }, 'domingo:2026-12-27': { a: true }, 'medRes:2026-12-22': 'calar', 'exPartDia:2026-12-22': 'duas vezes'
 };
 const cheio = () => { const o = {}; Object.keys(V).forEach(k => { o['stp:' + k] = J(V[k]); }); o['stp:notas:corrompido'] = '[{"texto":'; return o; };

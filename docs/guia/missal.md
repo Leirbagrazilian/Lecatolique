@@ -74,7 +74,7 @@ Conclusão), mostradas por `ritoQuintaHTML` nos dois modos e no Índice; rubrica
 - **Prefácios que o DO não dá para 1962**: Apóstolos em 11/5 (RM 497), Comum em Corpus Christi (RM 482, 484, 498). Férias depois da Trindade: Missa `Pent01-0a`.
 - **Tabela de correções** (`tools/missal/correcoes.tsv`): por arquivo (`la-tempora`, `la-sancti`, `la-ordo`, `comemoracoes`), Missa e parte, com as palavras em volta e a fonte. As linhas valem na ordem. `gerar_comemoracoes.py` acha a tradução sem olhar os acentos. Linha que não acha o seu texto para o gerador: se a fonte mudar, rever a linha. Acento novo de leitura entra aqui, nunca por troca geral ("loquéris" e "lóqueris" existem os dois).
 - **Correções gerais do latim do DO** (`CORRECOES_TEXTO` em `gerar_missal.py`, valem também para as comemorações): cada uma tem a grafia certa no próprio DO ou na Vulgata dele (`horas/Help/vulgate.txt`, acentuada; é a segunda fonte para dúvida de leitura). Mudou o latim: mudar a chave em `traducao/linhas/*.tsv`.
-- **Tu e vós:** a Deus, na oração, sempre "vós"; quem fala com Jesus na narração do Evangelho, "tu".
+- **Tu e vós:** a Deus, na oração, sempre "vós"; quem fala com Jesus na narração do Evangelho, "tu". O Salmo 44 à virgem e a saudação do Anjo na narração também vão em "tu" (a oração Ave, Maria mantém "convosco").  
 - **Férias da semana de Corpus Christi** (`Pent02-1` a `-4`): Missa do 2º domingo (RM 299). **São Lourenço:** sem Credo (RM 476 b). **Vigílias** com texto do Comum dos Apóstolos ou de papas: prefácio comum.
 - Não feito: RM 438b (trocar a oração quando as duas são quase iguais).
 - Testes: `velas.js`, `comemoracoes.js`, `quinta-santa.js`, `nomes.js` (o latim, com `DO_REPO=<pasta do DO>`).

@@ -152,5 +152,12 @@ eq('abreviaturas únicas', new Set(m.BIB_LIVROS.map(l => l[0])).size, 73);
   if (mal.length) console.log(mal.join('\n'));
   eq('as frases dos períodos não citam ninguém', Object.values(m.BIB_PERIODOS).every(([n, f]) => !/["“”«»]/.test(f)), true);
 }
+/* "Li hoje" tocado sem querer no último dia ainda se desfaz */
+{
+  const fim = new Function('HOJE', 'iso', 'D', 'diff', 'esc', 'store', 'ehObj', 'isoOk', src + '\n' + srcB + '\nreturn ult => bibCartaoHTML(null, "ano", { ini: "2027-01-01", lido: 365, ult }, [], 0);')
+    (() => 0, () => '2027-12-31', () => 0, () => 0, String, { get: () => '' }, () => true, () => true);
+  eq('plano concluído hoje: há Desfazer', /data-act="bibvolta"/.test(fim('2027-12-31')), true);
+  eq('concluído em outro dia: só recomeçar', /data-act="bibvolta"/.test(fim('2027-12-30')), false);
+}
 console.log(falhas ? falhas + ' falha(s)' : 'tudo certo');
 process.exit(falhas ? 1 : 0);

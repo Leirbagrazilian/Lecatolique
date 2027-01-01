@@ -119,11 +119,11 @@ const FM_SUGESTOES = {
 /* ---------- Trilhas: um capítulo por dia, quando puder; nenhum contador de dias ---------- */
 const FM_ROMANOS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII'];
 const fmSeq = (n, f) => Array.from({ length: n }, (_, i) => f(i + 1));
-/* Filoteia: parte I = 22 capítulos, parte II = 19, parte III = 41. Confissões: 13 livros.
+/* Filoteia: parte I = 24 capítulos, parte II = 21, parte III = 41 (edição portuguesa de 1784, que segue a francesa). Confissões: 13 livros.
    Nos demais livros a divisão varia conforme a edição: um campo livre, "capítulo onde parei". */
 const FM_TRILHAS = [
   { id: 'interior', nome: 'Vida interior', desc: 'A Filoteia (partes I e II) e depois as Confissões.', etapas: [
-    { liv: 'filoteia', rot: 'Filoteia, partes I e II', caps: fmSeq(22, n => 'Filoteia, parte I, capítulo ' + n).concat(fmSeq(19, n => 'Filoteia, parte II, capítulo ' + n)) },
+    { liv: 'filoteia', rot: 'Filoteia, partes I e II', caps: fmSeq(24, n => 'Filoteia, parte I, capítulo ' + n).concat(fmSeq(21, n => 'Filoteia, parte II, capítulo ' + n)) },
     { liv: 'confissoes', rot: 'Confissões, de Santo Agostinho', caps: fmSeq(13, n => 'Confissões, livro ' + FM_ROMANOS[n - 1]) }] },
   { id: 'missa', nome: 'Missa', desc: 'O Banquete do Cordeiro e depois o Ordinário no Missal do app.', etapas: [
     { liv: 'banquete', rot: 'O Banquete do Cordeiro' },
@@ -137,6 +137,13 @@ const FM_TRILHAS = [
     { liv: 'desanimo', rot: 'Tratado do Desânimo' },
     { liv: 'filoteia', rot: 'Filoteia, parte III, capítulos 12 e 13', caps: ['Filoteia, parte III, capítulo 12', 'Filoteia, parte III, capítulo 13'] }] }
 ];
+/* Estado da trilha. Quem começou a "Vida interior" quando ela contava 22 capítulos na parte I (sem a marca `n`)
+   e já estava na parte II continua no mesmo capítulo: a posição anda os 2 que faltavam. */
+function fmLerTrilha(id) {
+  const st = store.get('trilha:' + id, null);
+  if (st && !st.n) { if (id === 'interior' && st.e === 0 && st.c >= 22) st.c += 2; st.n = 1; }
+  return st;
+}
 const fmEtapaOk = e => !e.liv || fmTem(e.liv);
 function fmProximaEtapa(tr, de) { for (let i = de; i < tr.etapas.length; i++) if (fmEtapaOk(tr.etapas[i])) return i; return -1; }
 /* Passa o estado da trilha à etapa seguinte disponível (ou ao fim) */
@@ -348,7 +355,7 @@ function fmEstanteHTML() {
     ${cat}</div>`;
 }
 function fmTrilhaHTML(tr) {
-  const st = store.get('trilha:' + tr.id, null);
+  const st = fmLerTrilha(tr.id);
   const ativa = st && typeof st === 'object' ? st : null;
   const lista = tr.etapas.map((e, i) => {
     const ok = fmEtapaOk(e);
@@ -537,9 +544,9 @@ function fmLigar(el) {
     if (act === 'estabrir') { FM.catalogo = true; return fmRedesenhar('#estCatalogo input'); }
     if (act === 'estfechar') { FM.catalogo = false; FM.msg = ''; return fmRedesenhar(); }
     if (act === 'estrem') { gravaEstante(fmEstante().filter(x => x.id !== id)); return fmRedesenhar(); }
-    if (act === 'trini') { const tr = trilha(id); store.set('trilha:' + id, { ini: iso(HOJE()), e: fmProximaEtapa(tr, 0), c: 0, livre: '', fim: false }); return fmRedesenhar(); }
+    if (act === 'trini') { const tr = trilha(id); store.set('trilha:' + id, { ini: iso(HOJE()), e: fmProximaEtapa(tr, 0), c: 0, livre: '', fim: false, n: 1 }); return fmRedesenhar(); }
     if (act === 'trli' || act === 'trvolta' || act === 'trfim') {
-      const tr = trilha(id), st = store.get('trilha:' + id, null); if (!tr || !st) return;
+      const tr = trilha(id), st = fmLerTrilha(id); if (!tr || !st) return;
       const et = tr.etapas[st.e];
       if (act === 'trvolta') st.c = Math.max(0, st.c - 1);
       else if (act === 'trli' && et && et.caps && st.c + 1 < et.caps.length) st.c++;
@@ -656,7 +663,7 @@ const COPIA_CHAVES = {
 const COPIA_FAMILIAS = {
   'trilha:': [s => FM_TRILHAS.some(t => t.id === s), (v, ig, s) => ehObj(v) && cpData(v.ini) !== undefined &&
     cpInt(v.e, FM_TRILHAS.find(t => t.id === s).etapas.length - 1) && cpInt(v.c, 999) && cpTexto(80)(v.livre) !== undefined && typeof v.fim === 'boolean'
-    ? { ini: v.ini, e: v.e, c: v.c, livre: v.livre, fim: v.fim } : undefined],
+    ? { ini: v.ini, e: v.e, c: v.c, livre: v.livre, fim: v.fim, ...(v.n === 1 ? { n: 1 } : {}) } : undefined],
   'biblia:': [s => BIB_PLANOS.some(p => p[0] === s), v => ehObj(v) && cpData(v.ini) !== undefined && cpInt(v.lido, 2000) && (v.ult === undefined || cpData(v.ult) !== undefined)
     ? (v.ult === undefined ? { ini: v.ini, lido: v.lido } : { ini: v.ini, lido: v.lido, ult: v.ult }) : undefined],
   'roteiro:': [s => isoOk(s), cpMarcas], 'pureza:': [s => isoOk(s), cpMarcas], 'domingo:': [s => isoOk(s), cpMarcas],
