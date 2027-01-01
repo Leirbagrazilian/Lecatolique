@@ -40,10 +40,23 @@ const Momentos = (() => {
     irPara(el.id);
   }
 
+  /* o momento desenhado; se o app fica aberto e a hora passa, refaz na volta ou no toque na aba, só com a tela no alto (quem está lendo fica) */
+  let desenhado = null;
+  const momentoAgora = () => { const L = diaLiturgico(HOJE()); return momentoDoHoje(new Date(), MISTERIOS[MISTERIO_DO_DIA[HOJE().getDay()]], L.tempo.id === 'pascoa' || L.tempo.id === 'pentecostes')[3]; };
+  function acertarHora() {
+    if (document.visibilityState !== 'visible' || vistaAtual !== 'oracoes' || scrollY > 200 || momentoAgora() === desenhado) return;
+    const a = document.activeElement;
+    if (document.querySelector('dialog[open]') || (typeof rez !== 'undefined' && rez) || (a && a.matches('input, textarea'))) return;
+    renderOracoes();
+  }
+  document.addEventListener('visibilitychange', acertarHora);
+  document.addEventListener('click', e => { if (e.target.closest('.bottombar a[href="#oracoes"]')) setTimeout(acertarHora, 0); });
+
   function desenhar(tela) {
     const alvo = novArg[0];
     const L = diaLiturgico(HOJE()), pascal = L.tempo.id === 'pascoa' || L.tempo.id === 'pentecostes';
     const mom = momentoDoHoje(new Date(), MISTERIOS[MISTERIO_DO_DIA[HOJE().getDay()]], pascal);
+    desenhado = mom[3];
     const atual = mom[3] === '#oracoes/manha' ? 'manha' : mom[3] === '#oracoes/angelus' ? 'angelus' : mom[3] === '#oracoes/completas' ? 'completas' : 'terco';
     (ABRIR[alvo] || []).forEach(d => DET_ABERTOS.add(d));
 

@@ -16,6 +16,7 @@ for (const f of ['marianasHTML', 'ladainhasHTML', 'mesaHTML', 'completasHTML']) 
 for (const a of ['manha', 'angelus', 'noite', 'completas', 'ladainhas', 'mesa', 'jaculatorias', 'sacerdotes', 'comunhao', 'deprofundis']) ok(new RegExp('\\b' + a + ': \\[').test(mom), 'sem destino: #oracoes/' + a);
 ok(mom.includes('data-terminei'), 'sem o botão Terminei');
 
+ok(/addEventListener\('visibilitychange', acertarHora\)/.test(mom) && /desenhado = mom\[3\]/.test(mom), 'a oração da hora acompanha o relógio quando se volta às Orações');
 const n = JSON.parse(ler('data/necessidades.json')), id = /^[a-z0-9-]+$/, vistos = new Set();
 ok(Array.isArray(n.grupos), 'necessidades: falta "grupos"');
 for (const g of n.grupos || []) {

@@ -35,5 +35,6 @@ eq(f.marcar('a chave', ['ave']), 'a chave', 'só início de palavra');
 eq(f.marcar('São José'.normalize('NFD'), ['sao', 'jose']).replace(/[\u0300-\u036f]/g, ''), '<mark>Sao</mark> <mark>Jose</mark>', 'texto decomposto');
 eq(f.marcar('<img onerror=x> & "a"', ['img']), '&lt;<mark>img</mark> onerror=x&gt; &amp; &quot;a&quot;', 'escapa');
 ok(!/<(?!\/?mark>)/.test(f.trecho('x '.repeat(80) + '<script>alert(1)</script> fim', ['alert'])), 'trecho escapado');
+ok(src.includes("'#v-formacao #mst-'") && ler('formacao.js').includes('id="mst-${esc(id)}"'), 'as fichas dos Mestres entram na busca e o destino existe');
 console.log(falhas ? falhas + ' falha(s)' : 'busca ok');
 process.exit(falhas ? 1 : 0);

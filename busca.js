@@ -3,7 +3,7 @@
    Nada do que se digita é guardado: o texto fica só na memória, para o Voltar. Tudo passa por esc(). */
 (function () {
   const GRUPOS = [['sec', 'Seções do app'], ['ora', 'Orações'], ['lad', 'Ladainhas'], ['fes', 'Santos e festas'], ['mis', 'Mistérios do Rosário'],
-    ['nov', 'Novenas'], ['via', 'Via Sacra'], ['dev', 'Devoções'], ['cat', 'Catecismo'], ['pre', 'Pregações']];
+    ['nov', 'Novenas'], ['via', 'Via Sacra'], ['dev', 'Devoções'], ['cat', 'Catecismo'], ['pre', 'Pregações'], ['mst', 'Mestres']];
   const POUCOS = 4, MUITOS = 40;
   const SECOES = [['#hoje', 'Hoje', 'dia litúrgico, roteiro do dia'], ['#missa', 'Missa', 'Missal de 1962, próprio, domingo em casa, comunhão espiritual'],
     ['#rosario', 'Rosário', 'terço, mistérios, meditação'], ['#oracoes', 'Orações', 'manhã, Angelus, noite, ladainhas, Completas, jaculatórias'],
@@ -100,6 +100,9 @@
       item('nov', n.nome, n.quando, n.intencao, { hash: '#novena/' + n.id });
       n.dias.forEach((d, i) => item('nov', n.nome + ', dia ' + (i + 1), '', d, { hash: '#novena/' + n.id + '/' + (i + 1) }));
     });
+    /* Formação > Mestres: abre a ficha */
+    FM_MESTRES.forEach(([, fichas]) => fichas.forEach(([id, nome, datas, vida, obras]) =>
+      item('mst', nome, datas, [vida, ...obras].join(' '), { hash: '#formacao/mestres', sel: '#v-formacao #mst-' + id })));
     /* devoções */
     const dev = (t, x, rub) => item('dev', t, '', x, { hash: '#devocoes', sel: '#v-devocoes .rubrica', rub, pai: '.folio, .secao' });
     item('dev', 'Via Sacra', '', 'As quatorze estações do caminho do Senhor. Stabat Mater.', { hash: '#devocoes/viasacra' });
