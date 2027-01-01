@@ -1,15 +1,1 @@
-{
- "l": 4,
- "c": 6,
- "t": "Pergunta o servo o que deve fazer antes da Comunhão",
- "ps": [
-  {
-   "v": "alma",
-   "p": "Senhor, quando considero a vossa excelência, e olho para a minha vileza, tremo e me confundo todo. Se não me chego a vós, fujo da vida; se me chego indignamente, cometo um grande crime. Que farei pois, ó meu Deus, que sois quem me protege nas minhas necessidades?"
-  },
-  {
-   "v": "alma",
-   "p": "Ensinai-me o caminho direito que devo seguir; e dai-me alguma prática breve que possa servir-me de regra para a santa Comunhão. Importa-me muito saber, como devo preparar o meu coração para receber utilmente este santo mistério, ou para oferecer-vos este mesmo sacrifício tão grande e tão divino com a piedade e reverência, que lhe são devidas."
-  }
- ]
-}
+{"l": 4, "c": 6, "t": "Pergunta o servo o que deve fazer antes da Comunhão", "ps": [{"v": "alma", "p": "Senhor, quando considero a vossa excelência, e olho para a minha vileza, tremo e me confundo todo. Se não me chego a vós, fujo da vida; se me chego indignamente, cometo um grande crime. Que farei pois, ó meu Deus, que sois quem me protege nas minhas necessidades?"}, {"v": "alma", "p": "Ensinai-me o caminho direito que devo seguir; e dai-me alguma prática breve que possa servir-me de regra para a Santa Comunhão. Importa-me muito saber, como devo preparar o meu coração para receber utilmente este santo mistério, ou para oferecer-vos este mesmo sacrifício tão grande e tão divino com a piedade e reverência, que lhe são devidas."}]}

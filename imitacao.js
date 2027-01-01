@@ -18,7 +18,7 @@ const Imitacao = (() => {
   const titulo = (l, c) => dados.indice.livros[l - 1].caps[c - 1] || onde(l, c);
   const capitulo = (l, c) => dados && dados.livros[l - 1].caps[c] || null;
   const volta = '<div><button type="button" class="linkbtn imi-volta" data-act="imivolta">‹ Voltar</button></div>';
-  const fonte = () => `<div class="fio" aria-hidden="true"><span>❦</span></div><p class="small muted">Tomás de Kempis. ${esc(dados.indice.fonte)}.</p>`;
+  const fonte = (falta) => `<div class="fio" aria-hidden="true"><span>❦</span></div><p class="small muted">Tomás de Kempis. ${esc(dados.indice.fonte)}.${falta ? ' O sinal […] marca uma linha que falta na edição.' : ''}</p>`;
 
   function sumarioHTML() {
     const h = doHoje();
@@ -53,6 +53,7 @@ const Imitacao = (() => {
     const corpo = d ? d.ps.map((p, i) => {
       const rubrica = p.v && p.v !== voz ? `<span class="rub imi-voz">${VOZ[p.v]}</span>` : '';
       if (p.v) voz = p.v;   /* parágrafo sem marca continua quem falava */
+      if (!p.v && /^Oração/.test(p.p) && p.p.length < 120) { voz = ''; return `<h3 class="par-h">${esc(p.p)}</h3>`; }   /* título de oração dentro do capítulo */
       return rubrica + `<p class="${i ? '' : ('grande' + capClasse(p.p))}">${esc(p.p)}</p>`;
     }).join('') : '<p class="muted">Este capítulo ainda não está no app.</p>';
     return `<article class="stack-lg imi" data-imi="${l}-${c}" aria-labelledby="imiTit">
@@ -61,7 +62,7 @@ const Imitacao = (() => {
       ${fimHTML(l, c)}
       <nav class="novlista" aria-label="Outros capítulos">${vizinho(l, c, -1)}${vizinho(l, c, 1)}</nav>
       <div><a class="btn" href="#formacao/imitacao">Sumário</a></div>
-      ${fonte()}</article>`;
+      ${fonte(d && d.ps.some(x => x.p.includes('[…]')))}</article>`;
   }
 
   function ligar(el) {

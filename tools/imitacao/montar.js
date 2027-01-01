@@ -33,7 +33,7 @@ CAPS.forEach((total, i) => {
   fs.writeFileSync(path.join(saida, l + '.json'), JSON.stringify({ l, caps }) + '\n');
   indice.push({ l, t: LIVROS[i], caps: titulos });
 });
-fs.writeFileSync(path.join(saida, 'indice.json'), JSON.stringify({ fonte: 'Tradução portuguesa publicada em Paris em 1848, com a grafia atualizada', livros: indice }) + '\n');
+fs.writeFileSync(path.join(saida, 'indice.json'), JSON.stringify({ fonte: 'Tradução portuguesa publicada em Paris em 1848, com a grafia atualizada e os erros de impressão corrigidos pelo latim', livros: indice }) + '\n');
 const tem = CAPS.reduce((a, b) => a + b, 0) - faltam.length;
 console.log('imitacao: ' + tem + ' capítulos montados' + (faltam.length ? ', faltam ' + faltam.length + ': ' + faltam.join(' ') : ', nenhum falta'));
 if (erros.length) { console.error(erros.join('\n')); process.exit(1); }
