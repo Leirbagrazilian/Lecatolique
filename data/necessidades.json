@@ -22,6 +22,14 @@
      "autor": "Sagrada Escritura",
      "fonte": "Salmo 89, v. 17, numeração da Vulgata; latim do Divinum Officium (MIT). Tradução de apoio do app.",
      "url": "https://github.com/DivinumOfficium/divinum-officium/blob/master/web/www/horas/Latin/Psalterium/Psalmorum/Psalm89.txt"
+    },
+    {
+     "id": "nec-mach-trabalho",
+     "t": "Antes de qualquer trabalho ou leitura",
+     "pt": "Deus misericordioso, para louvor e glória do vosso nome, eu vos peço me concedais que ardentemente deseje, com prudência investigue, em verdade conheça e perfeitamente cumpra tudo que for do vosso divino agrado. Amém.",
+     "autor": "São Tomás de Aquino",
+     "fonte": "Âncora de Salvação, do Pe. Mach, edição portuguesa do Pe. Manuel Ferreira Marnoco e Sousa, Porto e Braga, Chardron, 1880, p. 19–20. Grafia atualizada pelo app.",
+     "url": "https://archive.org/details/ancora-de-salvacao-padre-mach"
     }
    ]
   },
@@ -152,6 +160,38 @@
      "autor": "Sagrada Escritura",
      "fonte": "Salmo 127, numeração da Vulgata; latim do Divinum Officium (MIT). Tradução de apoio do app.",
      "url": "https://github.com/DivinumOfficium/divinum-officium/blob/master/web/www/horas/Latin/Psalterium/Psalmorum/Psalm127.txt"
+    },
+    {
+     "id": "nec-mach-sao-jose",
+     "t": "Lembrai-vos, a São José",
+     "pt": "Lembrai-vos, ó puríssimo Esposo de Maria Virgem, ó meu doce Protetor São José, que jamais se ouviu dizer, que alguém tivesse invocado a vossa proteção, e implorado o vosso socorro, e não fosse por vós consolado. Com esta confiança venho à vossa presença, a vós fervorosamente me recomendo. Oh! não desprezeis a minha súplica, Pai putativo do Redentor, mas dignai-vos acolhê-la piedosamente. Assim seja.",
+     "autor": "Devocionário tradicional",
+     "fonte": "Âncora de Salvação, do Pe. Mach, edição portuguesa do Pe. Manuel Ferreira Marnoco e Sousa, Porto e Braga, Chardron, 1880, p. 301. Grafia atualizada pelo app.",
+     "url": "https://archive.org/details/ancora-de-salvacao-padre-mach"
+    },
+    {
+     "id": "nec-mach-pais",
+     "t": "Por pai e mãe",
+     "pt": "Orando por meu pai e minha mãe cumpro, Senhor, um dos deveres que me haveis imposto. Ainda que a natureza não falasse em mim, vossa lei me manda que eu ame e respeite os meus pais, e lhes dê socorro e assistência em suas necessidades. Ó Deus misericordioso e terrível que abençoais os filhos por causa dos pais, e que muitas vezes castigais as culpas dos pais exercendo vossa justa ira sobre os filhos, permiti que eu vos dê graças pelas mercês que tendes feito a meus pais, e por eles vos peça perdão dos pecados que hajam cometido. Vós quereis que eu respeite neles a autoridade que sobre mim tendes, e que lhes seja devedor da vida que me destes; retribuí-lhes o que eu não posso pagar-lhes: recompensai-os dos incômodos e cuidados que eu lhes tenho custado. Conservai-os para consolação minha, concedei-lhes largos anos de vida, felizes e sossegados; partilhai com eles a bênção dos santos patriarcas, e fazei que eles abundem em toda a sorte de boas obras. Amém.",
+     "autor": "Devocionário tradicional",
+     "fonte": "Âncora de Salvação, do Pe. Mach, edição portuguesa do Pe. Manuel Ferreira Marnoco e Sousa, Porto e Braga, Chardron, 1880, p. 339–340. Grafia atualizada pelo app.",
+     "url": "https://archive.org/details/ancora-de-salvacao-padre-mach"
+    },
+    {
+     "id": "nec-mach-filhos",
+     "t": "De um pai ou de uma mãe pelos filhos",
+     "pt": "Deus e Senhor meu, vós sois o Criador e verdadeiro Pai de meus filhos; vossos são, e vós sois quem mos destes. Não sou eu quem os formei, nem lhes dei o espírito e a vida. Eu vo-los apresento; e reconheço que vos pertencem; eu os submeto, e a mim também com eles, a todas as ordens de vossa vontade e providência, pedindo-vos que os abençoeis abençoando-os eu em vosso nome. Não vos peço, Senhor, como Isaac, o orvalho do céu e a gordura da terra; se me atrevera a designar alguma coisa para sua vida temporal, pedir-vos-ia que não lhes désseis nem riquezas nem pobreza, mas somente o que é necessário para viver em honra mediana. Minha oração será mais cristã e vos agradará mais se eu buscar primeiramente, para eles e para mim, vosso reino e justiça, deixando a vosso cuidado o dar-lhes em acréscimo o que for de vossa vontade; e não vos peço senão a sabedoria cordata e um coração dócil. Não me atrevo tão pouco a pedir-vos para eles os primeiros lugares em vosso reino, porém vos peço lhes imprimais um verdadeiro horror ao pecado; que os afasteis de todo o mal; que os preserveis do contágio do mundo; que os formeis segundo o vosso Evangelho; que lhes infundais sentimentos nobres e cristãos; que lhes deis a simplicidade e sinceridade de filhos vossos, e os enchais de vosso amor. Não permitais que eu desminta com minha vida a voz de minha oração, nem que destrua por mau exemplo que dê a meus filhos, por meus conselhos indiscretos ou por minha negligência, as boas qualidades e virtuosos dotes que peço lhes concedais; fazei que eu os eduque na sabedoria, e em vosso santo temor; e ajuntai a todas estas graças a de lhes conceder largos e prósperos anos, de que façam bom uso para vosso serviço e salvação de suas almas. Tenha eu a consolação, Senhor, de os ver em torno do meu leito, como o patriarca Jacó, de lhes dar minha última bênção, e de os tornar a ver no céu em vossa companhia por toda a eternidade. Amém.",
+     "autor": "Devocionário tradicional",
+     "fonte": "Âncora de Salvação, do Pe. Mach, edição portuguesa do Pe. Manuel Ferreira Marnoco e Sousa, Porto e Braga, Chardron, 1880, p. 337–339. Grafia atualizada pelo app.",
+     "url": "https://archive.org/details/ancora-de-salvacao-padre-mach"
+    },
+    {
+     "id": "nec-mach-filho-afastado",
+     "t": "Por um filho que se afastou",
+     "pt": "Salvador e Redentor dos homens, que restituístes a uma inconsolável mãe o filho único cuja perda chorava, e que debaixo do símbolo de pai do filho pródigo quisestes mostrar vossa misericórdia para com os filhos que andam desencaminhados, chamai a vós o meu que se apartou da vereda da virtude, e caminha pela estrada da perdição. Alumiai-lhe o entendimento envolto nas trevas do erro, de vós esquecido e propenso a grandes desvarios; tocai-lhe o coração endurecido na culpa, dai-lhe lágrimas de compunção, para que chore o mal que fez, abra enfim os olhos à luz, se lance nos braços de vossa misericórdia, como outro Agostinho, e abrace os rigores da penitência, como a Madalena, a quem muitos pecados foram perdoados por ter amado muito. E se por culpa minha, se acha ele em tão infeliz estado, perdoai-lhe e a mim também, concedendo a ambos nós uma sincera dor de vos termos ofendido, a emenda para o futuro, e a graça de não vos tornarmos a ofender. Amém.",
+     "autor": "Devocionário tradicional",
+     "fonte": "Âncora de Salvação, do Pe. Mach, edição portuguesa do Pe. Manuel Ferreira Marnoco e Sousa, Porto e Braga, Chardron, 1880, p. 336–337. Grafia atualizada pelo app.",
+     "url": "https://archive.org/details/ancora-de-salvacao-padre-mach"
     }
    ]
   },
@@ -177,6 +217,38 @@
      "autor": "Liturgia romana",
      "fonte": "Missal Romano de 1962, coleta de São Camilo, 18 de julho (Divinum Officium, MIT). Tradução de apoio do app.",
      "url": "https://github.com/DivinumOfficium/divinum-officium/blob/master/web/www/missa/Latin/Sancti/07-18.txt"
+    },
+    {
+     "id": "nec-mach-agonizantes",
+     "t": "Pelos agonizantes, ao Sagrado Coração",
+     "pt": "Ó clementíssimo Jesus, que vos abrasais em tão ardente amor pelas almas, eu vos suplico pela agonia do vosso Santíssimo Coração, e pelas dores de vossa Mãe Imaculada, que purifiqueis em vosso precioso sangue todos os pecadores da terra, que estão em agonia e hoje mesmo têm de morrer. Amém.\n\nCoração agonizante de Jesus, tende piedade dos moribundos.",
+     "autor": "Devocionário tradicional",
+     "fonte": "Âncora de Salvação, do Pe. Mach, edição portuguesa do Pe. Manuel Ferreira Marnoco e Sousa, Porto e Braga, Chardron, 1880, p. 185. Grafia atualizada pelo app.",
+     "url": "https://archive.org/details/ancora-de-salvacao-padre-mach"
+    },
+    {
+     "id": "nec-mach-boa-morte-maria",
+     "t": "A Nossa Senhora, por uma boa morte",
+     "pt": "Ó Maria concebida sem mácula, orai por nós, que a vós nos acolhemos, ó refúgio dos pecadores, Mãe dos agonizantes, não nos desampareis na hora da nossa morte, mas alcançai-nos uma dor perfeita, uma contrição sincera, a remissão dos nossos pecados, uma digna recepção do santíssimo Viático, a fortaleza do Sacramento da extrema-unção para que possamos seguros apresentar-nos ante o trono do justo, mas também misericordioso Jesus, Deus e Redentor nosso. Assim seja.",
+     "autor": "Devocionário tradicional",
+     "fonte": "Âncora de Salvação, do Pe. Mach, edição portuguesa do Pe. Manuel Ferreira Marnoco e Sousa, Porto e Braga, Chardron, 1880, p. 382–383. Grafia atualizada pelo app.",
+     "url": "https://archive.org/details/ancora-de-salvacao-padre-mach"
+    },
+    {
+     "id": "nec-mach-boa-morte",
+     "t": "Súplicas para alcançar uma boa morte",
+     "pt": "Senhor Jesus Cristo, Deus de bondade, Pai de misericórdia, eu me apresento diante de vós com um coração humilhado, contrito e confuso; imploro a vossa misericórdia para a minha última hora, e para o que depois dela me espera.\n\nQuando os meus pés imóveis me advertirem, que a minha carreira neste mundo está próxima a terminar, ó misericordioso Jesus, tende piedade de mim.\n\nQuando minhas mãos trêmulas e entorpecidas não poderem já sustentar a vossa imagem crucificada, e a meu pesar a deixar cair sobre o leito de minhas dores, ó misericordioso Jesus, tende piedade de mim.\n\nQuando meus olhos ofuscados e turvos pelo horror da morte iminente, fixarem em vós vistas lânguidas e moribundas, ó misericordioso Jesus, tende piedade de mim.\n\nQuando meus lábios frios e trêmulos pronunciarem pela última vez o vosso nome adorável, ó misericordioso Jesus, tende piedade de mim.\n\nQuando minhas faces pálidas e lívidas inspirarem aos circunstantes a compaixão e o terror, e os meus cabelos banhados do suor da morte, arrepiando-se em minha cabeça, anunciarem estar próximo o meu fim, ó misericordioso Jesus, tende piedade de mim.\n\nQuando os meus ouvidos, próximos a cerrar-se para sempre aos discursos dos homens, se abrirem para escutar a vossa voz, que então pronunciará a irrevogável sentença, que fixará a minha sorte por toda a eternidade, ó misericordioso Jesus, tende piedade de mim.\n\nQuando a minha imaginação, agitada de horrendos e temerosos fantasmas, estiver submergida em mortais tristezas, e o meu espírito perturbado ao aspecto de minhas iniquidades, e pelo temor da vossa justiça, lutar contra o anjo das trevas, que quererá privar-me da consoladora vista de vossas misericórdias, e precipitar-me no abismo da desesperação, ó misericordioso Jesus, tende piedade de mim.\n\nQuando o meu débil coração oprimido das dores da enfermidade estiver tomado dos horrores da morte, e atenuado dos esforços, que houver feito contra os inimigos da minha salvação, ó misericordioso Jesus, tende piedade de mim.\n\nQuando eu derramar as minhas últimas lágrimas, sintomas de minha destruição, recebei-as em sacrifício expiatório, para que eu expire como uma vítima de penitência; e naquele terrível momento, ó misericordioso Jesus, tende piedade de mim.\n\nQuando os meus parentes e íntimos amigos, estando em torno de mim, se enternecerem ao ver o meu lastimoso estado, e por mim vos invocarem, ó misericordioso Jesus, tende piedade de mim.\n\nQuando tiver perdido o uso de todos os sentidos, e o mundo inteiro tiver desaparecido diante de mim, e eu jazer nas angústias da extrema agonia e nas aflições da morte, ó misericordioso Jesus, tende piedade de mim.\n\nQuando as últimas ânsias do coração forçarem a minha alma a sair do corpo, aceitai-as como filhas de uma santa impaciência de chegar a vós; e vós, ó misericordioso Jesus, tende piedade de mim.\n\nQuando esta alma por entre os meus lábios sair para sempre do mundo, e deixar meu corpo pálido, frio e sem vida, aceitai a destruição do meu ser como uma homenagem, que eu presto à vossa divina Majestade; e então, misericordioso Jesus, tende piedade de mim.\n\nFinalmente, quando minha alma comparecer na vossa presença, e vir pela primeira vez o resplendor imortal da vossa Majestade, não a expulseis da vossa vista; dignai-vos receber-me no seio de vossa misericórdia, para que eternamente cante os vossos louvores; misericordioso Jesus, tende piedade de mim.",
+     "autor": "Devocionário tradicional",
+     "fonte": "Âncora de Salvação, do Pe. Mach, edição portuguesa do Pe. Manuel Ferreira Marnoco e Sousa, Porto e Braga, Chardron, 1880, p. 577–581. Grafia atualizada pelo app.",
+     "url": "https://archive.org/details/ancora-de-salvacao-padre-mach"
+    },
+    {
+     "id": "nec-mach-boa-morte-oracao",
+     "t": "Para viver e morrer no amor de Deus",
+     "pt": "Ó Deus, que, condenando-nos à morte, nos ocultastes a hora e momento dela; fazei que, vivendo eu em justiça e santidade todos os dias da minha vida, possa merecer a graça de sair deste mundo no vosso santo amor. Pelos merecimentos de Nosso Senhor Jesus Cristo, que convosco vive e reina em unidade do Espírito Santo. Amém.",
+     "autor": "Devocionário tradicional",
+     "fonte": "Âncora de Salvação, do Pe. Mach, edição portuguesa do Pe. Manuel Ferreira Marnoco e Sousa, Porto e Braga, Chardron, 1880, p. 581. Grafia atualizada pelo app.",
+     "url": "https://archive.org/details/ancora-de-salvacao-padre-mach"
     }
    ]
   },
@@ -211,6 +283,14 @@
      "autor": "Sagrada Escritura",
      "fonte": "Salmo 102, v. 1-4, numeração da Vulgata; latim do Divinum Officium (MIT). Tradução de apoio do app.",
      "url": "https://github.com/DivinumOfficium/divinum-officium/blob/master/web/www/horas/Latin/Psalterium/Psalmorum/Psalm102.txt"
+    },
+    {
+     "id": "nec-mach-coracao",
+     "t": "Oferta ao Sagrado Coração de Jesus",
+     "pt": "Eu N., para ser-vos grato, e para reparar as minhas infidelidades, vos dou o meu coração, e inteiramente me consagro a vós, ó meu amável Jesus, e com o vosso auxílio proponho não pecar mais.",
+     "autor": "Devocionário tradicional",
+     "fonte": "Âncora de Salvação, do Pe. Mach, edição portuguesa do Pe. Manuel Ferreira Marnoco e Sousa, Porto e Braga, Chardron, 1880, p. 183. Grafia atualizada pelo app.",
+     "url": "https://archive.org/details/ancora-de-salvacao-padre-mach"
     }
    ]
   },

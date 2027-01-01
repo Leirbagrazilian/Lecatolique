@@ -8,7 +8,7 @@ const dados = JSON.parse(ler('data/sermoes.json')), ids = new Set();
 ok(Array.isArray(dados), 'sermoes.json é uma lista');
 for (const s of dados) {
   ok(/^[a-z0-9-]+$/.test(s.id || '') && !ids.has(s.id), 'id: ' + s.id); ids.add(s.id);
-  ok(s.t && s.autor && s.obra && s.fonte && /^Sermão /.test(s.obra), 'falta título, autor, obra ou fonte: ' + s.id);
+  ok(s.t && s.autor && s.obra && s.fonte && (/^Sermão /.test(s.obra) || /Bernardes/.test(s.autor)), 'falta título, autor, obra ou fonte: ' + s.id);
   ok(!s.url || /^https:\/\//.test(s.url), 'url sem https: ' + s.id);
   ok(Array.isArray(s.temas) && s.temas.length, 'sem assunto: ' + s.id);
   ok(s.minutos > 0, 'sem minutos: ' + s.id);

@@ -1,4 +1,4 @@
-/* Sermões para ler: trechos de sermões em domínio público, de data/sermoes.json (carregado sob demanda e no precache).
+/* Sermões e leituras antigas: trechos de Vieira e de Bernardes em domínio público, de data/sermoes.json (carregado sob demanda e no precache).
    Campos: id, t, autor, obra (o sermão de onde saiu o trecho), edicao, fonte, url, temas[] (ids de PREG_TEMAS), minutos,
    ps[]. Aparecem em Formação > Pregações, na Busca e, quando o sermão é do tempo litúrgico, em "Para ler hoje".
    A leitura usa a folha das pregações. */
@@ -15,7 +15,7 @@ const Sermoes = (() => {
   const eh = id => String(id || '').startsWith(PRE);
   const achar = id => (lista || []).find(s => PRE + s.id === id);
   const assunto = s => { const t = String((s.temas || [])[0] || 'Outros'), p = typeof PREG_TEMAS !== 'undefined' && PREG_TEMAS.find(x => x[0] === t); return p ? p[1] : t.charAt(0).toUpperCase() + t.slice(1); };
-  const trecho = s => s.obra ? 'Trecho do ' + s.obra : 'Trecho de sermão';
+  const trecho = s => !s.obra ? 'Trecho de sermão' : /^Sermão /.test(s.obra) ? 'Trecho do ' + s.obra : 'Trecho de “' + s.obra + '”';
   /* parágrafos muito longos (textos de 1655): quebra só em fim de frase, sem mudar palavra; "S. João" não é fim */
   function partir(p, alvo = 450) {
     const out = []; let ini = 0;
@@ -38,8 +38,8 @@ const Sermoes = (() => {
     lista.forEach(s => { const a = assunto(s); if (!grupos.has(a)) grupos.set(a, []); grupos.get(a).push(s); });
     const blocos = [...grupos.keys()].sort((a, b) => a.localeCompare(b, 'pt-BR')).map((a, i) =>
       detHTML('serm-' + i, a + ' (' + grupos.get(a).length + ')', `<div class="novlista">${grupos.get(a).map(linha).join('')}</div>`)).join('');
-    return `<div class="folio stack larga" id="sermoesBloco"><span class="rubrica">Sermões para ler</span>
-      <p class="muted">Trechos de sermões em domínio público, para ler aqui mesmo.</p><div>${blocos}</div></div>`;
+    return `<div class="folio stack larga" id="sermoesBloco"><span class="rubrica">Sermões e leituras antigas</span>
+      <p class="muted">Trechos do Pe. Antônio Vieira e do Pe. Manuel Bernardes, para ler aqui mesmo.</p><div>${blocos}</div></div>`;
   }
 
   function leituraHTML(id) {
