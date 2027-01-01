@@ -184,7 +184,7 @@ function abrirViaSacra(i) {
   box.id = 'vsBox'; box.className = 'viasacra'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Rezar a Via Sacra'); box.tabIndex = -1;
   box.innerHTML = `<div class="est-top"><div class="est-bar"><span class="est-rot" id="vsRot"></span><button class="est-lang" id="vsLangBtn" type="button"></button><button class="est-x" id="vsX" type="button" aria-label="Sair da Via Sacra">✕</button></div>
     <figure class="est-fig" id="vsFig"></figure></div>
-    <div class="est-meio"><div class="est-zona" id="vsZona" tabindex="0" aria-label="Texto da estação"></div><p class="est-dica" id="vsDica"></p>
+    <div class="est-meio"><div class="est-zona" id="vsZona" role="region" tabindex="0" aria-label="Texto da estação"></div><p class="est-dica" id="vsDica"></p>
     <div class="est-nav"><button class="est-seta" id="vsAnt" type="button" aria-label="Anterior">‹</button><div class="est-pts" id="vsPts" aria-hidden="true"></div><button class="est-seta" id="vsProx" type="button">›</button></div></div>
     <div class="est-sr" id="vsLive" aria-live="polite"></div>`;
   document.body.appendChild(box);

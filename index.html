@@ -926,7 +926,7 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
     <section class="view" id="v-busca" hidden></section>
   </main>
 
-  <footer><span class="cross" aria-hidden="true">✠</span><span>Sancta Maria, Mater Dei, ora pro nobis.</span></footer>
+  <footer><span class="cross" aria-hidden="true">✠</span><span lang="la">Sancta Maria, Mater Dei, ora pro nobis.</span></footer>
 </div>
 
 <nav class="bottombar" aria-label="Seções principais">
@@ -2391,7 +2391,7 @@ function renderHoje() {
         }).join('')}
         ${roteiro.length ? '' : '<p class="small muted">Nada escolhido para hoje.</p>'}
       </div>
-      ${NovenasTela.outrasHTML(novOutras)}
+      ${NovenasTela.outrasHTML(novOutras, nov1 && periodoDe('nov-' + nov1.n.id) !== pAtual ? nov1 : null)}
       <a class="alvo small" href="#preferencias/roteiro" aria-label="Ajustar a lista do que fazer hoje">Ajustar</a>
     </div>
     <dl class="dados"><dt>Intenção do dia</dt><dd>${esc(intencao)}${porQuem ? `<span id="hojeRol">. ${esc(porQuem)}</span>` : ''}</dd><dt>Devoção do dia</dt><dd>${DEVOCAO_SEMANA[dt.getDay()]}${diaDaCoroa(dt) ? '. <a class="alvo" href="#devocoes/coroa">Coroa das Sete Dores</a>' : ''}</dd><dt>Devoção do mês</dt><dd>${DEVOCAO_MES[dt.getMonth()]}${Devocionario.mesLinks(dt)}</dd></dl>
@@ -2738,7 +2738,7 @@ function abrirRezar(setId) {
   box.id = 'rezar'; box.className = 'rezar'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', coroa ? 'Rezar a Coroa das Sete Dores' : 'Rezar o terço');
   box.innerHTML = `<div class="rz-top"><div class="rz-bar"><span class="rz-mist" id="rzMist"></span><button class="rz-x" id="rzX" type="button" aria-label="Sair do modo Rezar">✕</button></div>
     <figure class="rz-fig" id="rzFig"></figure></div>
-    <div class="rz-zona" id="rzZona" role="button" tabindex="0" aria-label="Próxima conta"><div class="rz-cab"><h2 id="rzTit"></h2><p class="rz-ref" id="rzRef"></p></div><div class="beads" id="rzContas" aria-hidden="true"></div><div class="gstep" id="rzPasso"></div><div class="rz-txt" id="rzTxt"></div><p class="rz-dica" id="rzDica"></p></div>
+    <div class="rz-zona" id="rzZona" role="region" tabindex="0" aria-label="Oração"><div class="rz-cab"><h2 id="rzTit"></h2><p class="rz-ref" id="rzRef"></p></div><div class="beads" id="rzContas" aria-hidden="true"></div><div class="gstep" id="rzPasso"></div><div class="rz-txt" id="rzTxt"></div><p class="rz-dica" id="rzDica"></p></div>
     <div class="rz-sr" id="rzLive" aria-live="polite"></div>`;
   document.body.appendChild(box);
   const wrap = document.querySelector('.wrap'); if (wrap) wrap.inert = true;
@@ -2757,6 +2757,7 @@ function abrirRezar(setId) {
   try { history.pushState({ rezar: 1 }, ''); } catch (e) {}
   z.addEventListener('scroll', rolaRezar, { passive: true });
   pintarRezar(); if (coroa) oferecerCoroa(); else oferecerTerco(); carregarCreditos(); pedirWakeLock();
+  if (!box.contains(document.activeElement)) { box.tabIndex = -1; box.focus({ preventScroll: true }); }   /* o leitor de tela entra no diálogo */
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustarRezar);
 }
 /* Voltar do Android: abrir o Rezar empurra uma entrada no histórico (mesmo hash); voltar a fecha. */
@@ -3023,7 +3024,7 @@ function renderRosario() {
     ${heroHTML(diaLiturgico(HOJE()).cor, 'rosFig', `
         <div class="data">Santo Rosário</div>
         <h1>${set.nome}</h1>
-        <p><i>${set.la}</i></p>`)}
+        <p><i lang="la">${set.la}</i></p>`)}
     <div class="agora col">
       <button class="btn primario" type="button" id="rzIni">Rezar o terço</button>
       <div class="seg dias" role="group" aria-label="Dia da semana" id="rosDias">${DIAS.map((d, i) => `<button type="button" data-d="${i}" class="${i === hoje ? 'hoje-d' : ''}" aria-pressed="${i === rosDia}"${i === hoje ? ` aria-label="${d} (hoje)"` : ''}>${d.slice(0, 3)}</button>`).join('')}</div>
@@ -3114,9 +3115,9 @@ function renderCalendario() {
   for (let d = 1; d <= ndias; d++) {
     const dt = D(y, m + 1, d), L = diaLiturgico(dt), jt = jejumTradicional(dt);
     const gd = diaSantoDeGuarda(dt), nvs = novenasEm(dt);
-    const mk = [jt.jejum ? 'J' : '', L.temporas ? 'T' : '', L.vigilia ? 'V' : '', gd ? 'G' : '', nvs.length ? 'N' : ''].filter(Boolean).join(' ');
+    const mk = [jt.jejum ? 'J' : '', L.temporas ? 'T' : '', L.vigilia ? 'V' : '', gd ? 'G' : '', nvs.some(x => x.dia === 1) ? 'N' : ''].filter(Boolean).join(' ');
     const rotulo = d + ' de ' + MESES[m] + ': ' + L.titulo + (jt.jejum && jt.abst ? ', jejum e abstinência' : jt.jejum ? ', jejum' : jt.abst ? ', abstinência' : '') + (L.temporas ? ', Quatro Têmporas' : '') + (L.vigilia ? ', vigília' : '') + (gd ? ', dia santo de guarda' : '') + (nvs.length ? ', novena ' + nvs[0].n.curto : '');
-    cells.push(`<button type="button" data-d="${d}"${same(dt, hoje) ? ' aria-current="date"' : ''} class="${same(dt, hoje) ? 'today' : ''} ${same(dt, calSel) ? 'sel' : ''} ${dt.getDay() === 0 ? 'sun' : ''}" aria-label="${esc(rotulo)}"><span>${d}</span><span class="mk">${mk}</span><span class="bar" style="background:var(--lit-${L.cor})"></span></button>`);
+    cells.push(`<button type="button" data-d="${d}"${same(dt, hoje) ? ' aria-current="date"' : ''} class="${same(dt, hoje) ? 'today' : ''} ${same(dt, calSel) ? 'sel' : ''} ${dt.getDay() === 0 ? 'sun' : ''}" aria-pressed="${same(dt, calSel)}" aria-label="${esc(DIAS[dt.getDay()] + ', ' + rotulo)}"><span>${d}</span><span class="mk">${mk}</span><span class="bar" style="background:var(--lit-${L.cor})"></span></button>`);
   }
   const S = diaLiturgico(calSel), sjt = jejumTradicional(calSel), sgd = diaSantoDeGuarda(calSel), snv = novenasEm(calSel);
   const longe = !same(calSel, hoje) || y !== hoje.getFullYear() || m !== hoje.getMonth();
@@ -3130,7 +3131,7 @@ function renderCalendario() {
     ${longe ? '<div class="cal-voltar"><button class="linkbtn" type="button" id="cHoje">Voltar a hoje</button></div>' : ''}
     <div class="cal-duas">
     <div class="folio calfolio">
-      <div class="cal-scroll"><div class="cal" id="calGrid">${['D','S','T','Q','Q','S','S'].map(w => `<span class="wd">${w}</span>`).join('')}${cells.join('')}</div></div>
+      <div class="cal-scroll"><div class="cal" id="calGrid">${['D','S','T','Q','Q','S','S'].map(w => `<span class="wd" aria-hidden="true">${w}</span>`).join('')}${cells.join('')}</div></div>
     </div>
     <div class="folio caldia">
       <div class="cd-topo" data-cor="${S.cor}">
@@ -3150,7 +3151,7 @@ function renderCalendario() {
     </div>
     <div class="secao" id="calLeg">${detHTML('cal-leg', 'Cores e sinais do calendário', `<div class="legend">
         <span>${swatch('v')} violeta</span><span>${swatch('w')} branco</span><span>${swatch('g')} verde</span><span>${swatch('r')} vermelho</span><span>${swatch('p')} rosa</span><span>${swatch('n')} preto</span>
-        <span><b class="vr">J</b> jejum</span><span><b class="vr">T</b> Têmporas</span><span><b class="vr">V</b> vigília</span><span><b class="vr">G</b> dia santo de guarda</span><span><b class="vr">N</b> novena</span>
+        <span><b class="vr">J</b> jejum</span><span><b class="vr">T</b> Têmporas</span><span><b class="vr">V</b> vigília</span><span><b class="vr">G</b> dia santo de guarda</span><span><b class="vr">N</b> começa uma novena</span>
         <span><i class="lg-hoje" aria-hidden="true"></i> hoje</span><span><i class="lg-sel" aria-hidden="true"></i> selecionado</span>
       </div>`)}</div>
     <div class="secao stack">
@@ -3225,11 +3226,14 @@ function renderNovena() {
       ${nov.fontesDias ? `<p class="cred nov-fonte">${esc(nov.fontesDias[dia - 1])}</p>` : ''}
       <nav class="novdias" aria-label="Dias da novena">${nov.dias.map((_, i) => `<a href="#novena/${nov.id}/${i + 1}" aria-current="${i + 1 === dia}" aria-label="Dia ${i + 1}">${i + 1}</a>`).join('')}</nav></div>
     <div class="folio stack"><span class="rubrica">Orações</span>${segLang('novLang')}
-      ${nov.oracoes.map(o => o === 'veni' ? '<div id="novVeni">' + esqueletoHTML(3) + '</div>' : oracaoHTML(o)).join('')}
+      ${NovenasTela.oracoesHTML(nov.oracoes, o => o === 'veni' ? '<div id="novVeni">' + esqueletoHTML(3) + '</div>' : oracaoHTML(o))}
       ${NovenasTela.proprioHTML(nov.oracaoDia, LANG)}${NovenasTela.proprioHTML(nov.oracaoFinal, LANG)}
       ${nov.nota ? `<p class="cred nov-fonte">${esc(nov.nota)}</p>` : ''}
       <p class="small muted"><a class="alvo" href="#novena">Todas as novenas</a></p></div></div>`;
   ligarLang('novLang', renderNovena);
+  ligarDetalhes(el.firstElementChild);
+  /* trocar de dia não enche o Voltar: um toque em Voltar sai da novena */
+  el.querySelector('.novdias').addEventListener('click', e => { const a = e.target.closest('a'); if (a) { e.preventDefault(); location.replace(a.hash); } });
   pintarEstampas(el, (f, id, c) => {
     f.setAttribute('aria-label', 'Ver a gravura em tela cheia: ' + c.titulo);
     f.addEventListener('click', () => abrirVisor({ src: srcEstampa(id), titulo: c.titulo, cred: c, abridor: f }));
@@ -3327,8 +3331,8 @@ function parHTML(rows, lang, ctx) {
     const cel = (t, resp) => mk + esc(t).replace(/✠/g, '<span class="vr">✠</span>').replace(/ ([*†‡])/g, '\u00a0$1') + (resp ? ' <span class="resp">' + esc(resp) + '</span>' : '');
     const temLa = !!(la || lr);
     if (!temLa || lang === 'pt') return `<div class="par um"><div${cv}>${cel(pt, pr)}</div></div>`;
-    if (lang === 'la') return `<div class="par um"><div${cv}>${cel(la, lr)}</div></div>`;
-    return `<div class="par dois"><div${cv}>${cel(la, lr)}</div><div${cv}>${cel(pt, pr)}</div></div>`;
+    if (lang === 'la') return `<div class="par um"><div${cv} lang="la">${cel(la, lr)}</div></div>`;
+    return `<div class="par dois"><div${cv} lang="la">${cel(la, lr)}</div><div${cv}>${cel(pt, pr)}</div></div>`;
   }).join('');
 }
 /* Antífona mariana final das Completas, pelo tempo litúrgico (1962): Alma Redemptoris do Advento até a Noa e as Vésperas
@@ -3940,7 +3944,9 @@ function renderConsciencia() {
   if (store.get('veu', true) !== false && !veuAberto) {   /* véu: cobertura até um toque longo */
     el.innerHTML = `<h1 class="sr">Consciência</h1><span class="sr" id="veuDica">Para abrir, toque e segure, ou pressione Enter ou Espaço.</span><button type="button" class="veu" id="veu" aria-label="Toque e segure para abrir" aria-describedby="veuDica"><span class="cruz" aria-hidden="true">✠</span><span>Toque e segure para abrir</span></button>`;
     const v = $('#veu'); let tm = null;
-    const abrir = () => { clearTimeout(tm); veuAberto = true; renderConsciencia(); };
+    const abrir = () => { clearTimeout(tm); veuAberto = true; renderConsciencia(); focarTitulo(el); };
+    v.insertAdjacentHTML('afterend', '<button type="button" class="sr" id="veuSr">Abrir sem segurar (leitor de tela)</button>');
+    $('#veuSr').addEventListener('click', abrir);
     const parar = () => clearTimeout(tm);
     v.addEventListener('pointerdown', () => { parar(); tm = setTimeout(abrir, 600); });
     ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => v.addEventListener(t, parar));
@@ -4149,7 +4155,10 @@ function rota() {
 /* Botão "Mais" da barra inferior */
 (function () {
   const sheet = $('#maisSheet');
-  $('#maisBtn').addEventListener('click', () => sheet.showModal());
+  let aberta = 0;
+  $('#maisBtn').addEventListener('click', () => { aberta = performance.now(); sheet.showModal(); });
+  /* o segundo toque de um toque duplo no Mais cairia num item da folha */
+  sheet.addEventListener('click', e => { if (e.detail && performance.now() - aberta < 350) { e.preventDefault(); e.stopPropagation(); } }, true);
   $('#maisFechar').addEventListener('click', () => sheet.close());
   sheet.addEventListener('click', e => { const r = sheet.getBoundingClientRect(); if (e.clientY < r.top) sheet.close(); }); // toque fora da lista fecha
   /* com troca de tela, quem fecha a folha é a própria troca (rota), para a tela de trás não reaparecer no meio */
@@ -4174,7 +4183,7 @@ function rota() {
 
 /* Imagem opcional: se existir img/imaculada.jpg (uma pintura em domínio público), ela substitui o emblema no frontispício. */
 const IMG_IMACULADA = 'img/imaculada.jpg';
-const APP_VERSAO = 'stp-v55';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
+const APP_VERSAO = 'stp-v56';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
 let imgImaculadaOk = null;
 /* A sonda gerava um 404 a cada carregamento: o resultado negativo fica em store ('imgImaculada') junto com a versão do app e só é refeito depois de uma atualização. */
 (function () {
@@ -4267,6 +4276,7 @@ rota();
 <script src="toque.js"></script>
 <script src="iniciais.js"></script>
 <script src="acesso.js"></script>
+<script src="leitor.js"></script>
 <script src="luz.js"></script>
 <script src="arrasto.js"></script>
 </body>

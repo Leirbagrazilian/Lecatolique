@@ -31,9 +31,14 @@ const Momentos = (() => {
 
   const bloco = (det, titulo, icone, corpo) => `<details class="det or-det" data-det="${det}"${DET_ABERTOS.has(det) ? ' open' : ''}><summary class="com-ic">${ICONE(icone)}<span>${esc(titulo)}</span></summary><div class="det-corpo">${corpo}</div></details>`;
   const parte = (v, titulo, icone, corpo, det = 'or-' + v) => `<div class="or-bloco" id="or-${v}">${bloco(det, titulo, icone, corpo)}</div>`;
+  /* um bloco aberto por vez, sem que o tocado saia do lugar */
+  function fecharOutros(raiz, d) {
+    if (raiz) raiz.querySelectorAll('.or-bloco > details[open]').forEach(o => { if (o !== d && !o.contains(d)) o.open = false; });
+  }
   const abrir = d => { d.open = true; if (d.dataset.det) DET_ABERTOS.add(d.dataset.det); };
   /* abre o bloco e os que o envolvem, e leva a tela até ele */
   function mostrar(el) {
+    fecharOutros(el.closest('.view'), el.querySelector('details'));
     el.querySelectorAll(':scope > details').forEach(abrir);
     if (el.id === 'or-completas') el.querySelectorAll('[data-det="completas"]').forEach(abrir);   /* na hora delas, o bloco fica dentro do cartão */
     for (let d = el.closest('details'); d; d = d.parentElement.closest('details')) abrir(d);
@@ -122,6 +127,13 @@ const Momentos = (() => {
       d.querySelector('summary').focus({ preventScroll: true }); d.scrollIntoView({ block: 'start' });
     });
     ligarDetalhes(raiz);
+    raiz.addEventListener('click', e => {
+      const s = e.target.closest('summary'), d = s && s.parentElement;
+      if (!d || d.open || !d.parentElement.classList.contains('or-bloco')) return;
+      const y = s.getBoundingClientRect().top;
+      fecharOutros(raiz, d);
+      scrollBy({ top: s.getBoundingClientRect().top - y, behavior: 'instant' });
+    });
 
     /* atalhos do topo e #oracoes/<parte>; se os textos ainda não chegaram, volta ao lugar quando chegarem */
     let pend = null;

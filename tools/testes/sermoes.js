@@ -17,8 +17,9 @@ for (const s of dados) {
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const amostra = [{ id: 'um', t: 'Um <b>', autor: 'Autor', obra: 'Obra', fonte: 'Fonte', url: 'javascript:x', temas: ['advento'], minutos: 7, edicao: 'Texto (a página não indica a edição de origem)', ps: ['Texto <i> de exemplo.'] }];
 amostra[0].obra = 'Sermão do Advento';
-const S = new Function('esc', 'detHTML', 'capClasse', 'esqueletoHTML', 'diaLiturgico', 'diaDoAno', 'fetch', ler('sermoes.js') + 'return Sermoes;')(
+const S = new Function('esc', 'detHTML', 'capClasse', 'esqueletoHTML', 'diaLiturgico', 'diaDoAno', 'diff', 'datas', 'fetch', ler('sermoes.js') + 'return Sermoes;')(
   esc, (i, t, c) => t + c, () => '', () => '', d => ({ tempo: { id: d.getMonth() === 11 ? 'advento' : 'posPentecostes' } }), () => 3,
+  (a, b) => Math.round((b - a) / 864e5), y => ({ pentecostes: new Date(2027, 4, 16) }),
   () => Promise.resolve({ ok: true, json: () => Promise.resolve(amostra) }));
 S.carregar().then(() => {
   ok(S.blocoHTML().includes('Advento (1)') && S.blocoHTML().includes('Autor · 7 min'), 'lista por assunto, com autor e minutos');
@@ -26,6 +27,9 @@ S.carregar().then(() => {
   ok(h.includes('Texto &#60;i&#62;') && !h.includes('<i>'), 'texto escapado');
   ok(!h.includes('javascript:') && h.indexOf('Fonte') > h.indexOf('Texto'), 'fonte no fim, só https');
   ok(S.doTempo(new Date(2027, 11, 5)) && !S.doTempo(new Date(2027, 7, 5)), 'escolha pelo tempo litúrgico');
+  amostra[0].obra = 'Sermão da Dominga XIX depois do Pentecostes';
+  ok(S.doTempo(new Date(2027, 8, 27)) && !S.doTempo(new Date(2027, 8, 25)) && !S.doTempo(new Date(2027, 9, 3)), 'Dominga XIX só na sua semana');
+  amostra[0].obra = 'Sermão do Advento';
   ok(h.includes('Trecho do Sermão do Advento') && !h.includes('não indica'), 'diz que é trecho e não mostra edição sem indicação');
   for (const s of dados) for (const p of s.ps) {
     const partes = S.partir(p);

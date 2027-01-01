@@ -756,6 +756,8 @@ function renderMissa() {
     e.preventDefault(); if (mSoltar) mSoltar(); fIndice.close();
     const alvo = document.getElementById(a.dataset.alvo);
     if (alvo) alvo.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    const tit = alvo && alvo.querySelector('h2, summary');   /* o leitor de tela continua dali, e não do alto da página */
+    if (tit) { tit.setAttribute('tabindex', '-1'); tit.focus({ preventScroll: true }); }
   });
   /* Capitulares: no começo das partes maiores, em latim e em português, e só se o texto começar por letra.
      Linha que abre com marca (℣, ℟, S., M.) ou com rubrica entre parênteses fica de fora, e texto curto também. */

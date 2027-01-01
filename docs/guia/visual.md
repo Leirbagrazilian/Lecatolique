@@ -120,3 +120,8 @@ Detalhe do princípio 7, na íntegra. Onde a seção 3.4 disser outra coisa, val
 - **Letra grande nos menus** (`menus.css`): o passo de "Tamanho da letra" também aumenta barra de baixo, folha "Mais", faixa do topo e barra da Missa, por `--lm` (1,07 / 1,14 / 1,2) com teto em vw. Na barra da Missa em 320px fica em 14px (não há largura para crescer).
 - **Aviso falso do axe na Missa em Vigília** (`.vr` e capitular sobre `#cbc2ae`): o fundo é o passe-partout (`--mat`) da prancha `.prancha-ver.m-leve`; com `content-visibility:auto` o axe mede o texto fora da tela como se a prancha estivesse por baixo. Rolado até a vista, ou sem o `content-visibility`, não há aviso. Não mudar cor por isso.
 - **Ajustes de tablet** (`tablet.css`): numa grade de duas colunas, folha sozinha entre duas `.larga` também ocupa a linha toda (Catecismo: "Pergunta do dia" e "Buscar").
+
+### Leitor de tela (`leitor.js`)
+
+- Um `MutationObserver` acerta todas as telas antes da pintura: `lang="la"` em `.la`, `.mla`, `.canto-txt`; ℣ ℟ ✠ S. M. em `.vr` são ditos por extenso (o sinal fica `aria-hidden`), aos poucos, com o aparelho folgado, para não pesar na abertura da Missa; `span.rubrica` que abre seção vira título de nível 2; foco volta ao botão usado quando a tela se redesenha. Tela nova não precisa chamar nada.
+- Área de texto que se toca para avançar nunca é `role="button"`: o botão engole o texto. Use `role="region"` com nome, e botões de verdade para avançar e voltar.

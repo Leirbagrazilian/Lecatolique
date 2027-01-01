@@ -63,7 +63,7 @@ const ICONE = (() => {
     G: 'M6 1.500v9M1.500 6h9M4.500 1.250h3M4.500 10.750h3M1.250 4.500v3M10.750 4.500v3',            /* cruz: dia santo de guarda */
     N: 'M6.750 1c.25 2.250 2.750 3 2.750 6a3.500 3.500 0 0 1-7 0c0-1.600.75-2.600 1.500-3.400.25.800.600 1.150 1.100 1.400C4.950 3.300 5.500 2 6.750 1z'  /* chama: novena */
   };
-  const SINAIS = [['J', 'jejum'], ['T', 'Têmporas'], ['V', 'vigília'], ['G', 'dia santo de guarda'], ['N', 'novena']];
+  const SINAIS = [['J', 'jejum'], ['T', 'Têmporas'], ['V', 'vigília'], ['G', 'dia santo de guarda'], ['N', 'começa uma novena']];
   const APELIDO = { missa: 'calice', rosario: 'contas', oracoes: 'livro', hoje: 'sol' };
   const ICONE = (n, classe) => {
     n = APELIDO[n] || n; const d = D[n]; if (!d) return '';

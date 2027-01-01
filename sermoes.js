@@ -62,7 +62,9 @@ const Sermoes = (() => {
   const plano = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   function doTempo(dt) {
     const alvos = TEMPOS[diaLiturgico(dt).tempo.id] || [];
-    const c = (lista || []).filter(s => alvos.some(a => plano(s.obra).includes(a)));
+    /* "Dominga XIX depois do Pentecostes": só na semana desse domingo */
+    const n = diff(datas(dt.getFullYear()).pentecostes, dt), xix = n >= 133 && n < 140 ? ['dominga xix depois'] : [];
+    const c = (lista || []).filter(s => alvos.concat(xix).some(a => plano(s.obra).includes(a)));
     return c.length ? c[diaDoAno(dt) % c.length] : null;
   }
   /* Hoje: dentro de "Para ler hoje", depois do convite da pregação; sem cartão novo */

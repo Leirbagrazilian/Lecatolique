@@ -91,8 +91,8 @@
 [data-grau="despojado"] #v-devocoes .slot.on::before{background:var(--text-muted);border-color:var(--text-muted)}
 
 /* ---------- cabeçalho com estampa (Bíblia, Catecismo, Mestres) ---------- */
-.luz-cab{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:var(--s4);align-items:center}
-.luz-cab>.luz-txt{display:flex;flex-direction:column;gap:var(--s3);min-width:0}
+.luz-cab{display:flex!important;flex-direction:row;flex-wrap:wrap;gap:var(--s4);align-items:center}
+.luz-cab>.luz-txt{display:flex;flex-direction:column;gap:var(--s3);min-width:0;flex:1 1 8em}   /* letra grande em tela estreita: a gravura desce */
 .luz-cab>.estampa.grande{width:116px;height:152px;padding:6px;margin:4px}
 .luz-cab .cred{text-align:left}
 /* texto corrido: a gravura solta na margem, e as linhas a contornam, como num livro */

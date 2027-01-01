@@ -82,7 +82,7 @@ function abrirLadainha() {
     box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Rezar a ladainha');
     box.innerHTML = `<div class="est-top"><div class="est-bar"><span class="est-rot">Ladainha de Nossa Senhora</span><button class="est-lang" id="ladLang" type="button"></button><button class="est-x" id="ladX" type="button" aria-label="Sair da ladainha">✕</button></div>
       <figure class="est-fig" id="ladFig"></figure></div>
-      <div class="est-meio"><i class="lad-fio" id="ladFio" aria-hidden="true"></i><div class="est-zona" id="ladZona" tabindex="0" aria-label="Invocação"></div><p class="est-dica" id="ladDica"></p>
+      <div class="est-meio"><i class="lad-fio" id="ladFio" aria-hidden="true"></i><div class="est-zona" id="ladZona" role="region" tabindex="0" aria-label="Invocação"></div><p class="est-dica" id="ladDica"></p>
       <div class="est-nav"><button class="est-seta" id="ladAnt" type="button" aria-label="Anterior">‹</button><span class="lad-vao"></span><button class="est-seta lad-prox" id="ladProx" type="button">›</button></div></div>
       <div class="est-sr" id="ladLive" aria-live="polite"></div>`;
     document.body.appendChild(box);

@@ -8,3 +8,6 @@
 /* o título do bloco da hora, do mesmo tamanho dos outros (iniciais.css só alcança .folio>.rubrica) */
 #v-oracoes .or-momento>.stack>.rubrica{font-size:calc(36px * var(--ls,1));line-height:1.05}
 #orNec>.det{margin-left:var(--s4)}
+/* na hora das Completas: primeiro o botão; aberto o ofício, só ele */
+.or-momento details[data-det="completas"]:not([open]){display:none}
+.or-momento:has(details[data-det="completas"][open]) [data-rezar]{display:none}

@@ -22,6 +22,7 @@ Memória entre uma execução e outra do comando `salve-regina`. Atualizar no fi
 - **stp-v51** (pedido do dono): arrastar para o lado troca de seção na ordem da barra (`arrasto`); a Missa abre em partes (`aliviarMissa`), com a diagramação da primeira abertura pela metade; regras `::view-transition` presas a `html`.
 - **stp-v52** (o dono achou o arrasto da v51 "bugado"): a página fica parada e a seção vizinha entra por cima, do tamanho da janela; as telas da barra são desenhadas de antemão (`PRONTA`), e a primeira abertura da Missa cai pela metade em aparelho lento.
 - **stp-v53** (rodada só de conteúdo, com agentes de teologia, liturgia, doutrina e um Juiz): "Para entender esta Missa" (83 Missas) e homilias dos Padres (69, do Breviário); no Hoje, "O que quer dizer este dia", a Instrução de São Pio X sobre as festas (26 capítulos) e o Martirológio do ano inteiro; em Devoções, as 31 Visitas de Santo Afonso; em Orações, De profundis, um dia cristão, junto de quem está doente e preparação para a morte; na Confissão, passos, dúvidas e defeito dominante; atos antes e depois da Comunhão; no Catecismo, roteiros por assunto e listas para saber de cor. Corrigidos: Sábado Santo até a meia-noite (1955), abstinência e idades no Jejum, temas presos ao seu dia, avisos de 1905 no Catecismo, referências de temas que não existiam.
+- **stp-v54 a v56** (plano da noite): menu Mais em grade de ícones, tablet sem vazio e letra grande nos menus; Orações pela hora do dia, um bloco aberto por vez; 16 novenas (São Miguel, Carmo, Dores, Santo Antônio, Santa Teresinha, Rosário, Natividade, Cristo Rei); orações conforme a necessidade (9 grupos); caridade do mês; 8 trechos de Vieira para ler; Mestres com gravura, 5 fichas novas e "Comece por aqui"; leitor de tela (terço, Via Sacra, latim, marcas ℣ ℟ ✠, títulos, foco); revisão de português. Do crítico entraram: novena à vista à noite, orações de cor recolhidas na novena, chama do calendário só no dia em que a novena começa, Voltar que sai da novena, toque duplo no Mais.
 
 ## Recusado (não propor de novo)
 - Áudio do terço; notificação com o app fechado (exige servidor); login; versão para computador; sequências e contagem de dias perdidos; regras de jejum da CNBB; conteúdo da RCC.
@@ -36,7 +37,10 @@ Memória entre uma execução e outra do comando `salve-regina`. Atualizar no fi
 - Desligar plugins e conectores que o app não usa. Testar `codeburn` (medir) e `unslop-anything` (visual), ambos MIT.
 
 ## Pendente
-- **Conteúdo, próxima rodada:** caridade mês a mês (texto pronto, não entrou); latim do Ritual para os doentes (só havia OCR sem acentos); capítulos da Filoteia (22/19 no app; edições inglesas têm 24/21: conferir no exemplar); vigília da Assunção como jejum (Pio XII teria passado a obrigação para 7/12 em 1957: conferir em AAS 49).
+- **Conteúdo, próxima rodada:** latim do Ritual para os doentes (só havia OCR sem acentos); capítulos da Filoteia (22/19 no app; edições inglesas têm 24/21: conferir no exemplar); vigília da Assunção como jejum (Pio XII teria passado a obrigação para 7/12 em 1957: conferir em AAS 49).
+- **Do plano da noite, não entrou:** pregações do IBP, da Administração Apostólica e do Cristo Rei (os sites não abrem do ambiente de trabalho; não escrever resumo sem ler); sermões de Santo Afonso, Crisóstomo, Cura d'Ars e Bernardes (sem tradução antiga alcançável); gravura de 18 dos 26 mestres e das novenas do Carmo e de Santa Teresinha. Excluídos três trechos de Vieira (dureza sobre o inferno fora de contexto; um com corte; um com opinião sobre o fim da Encarnação).
+- **Conferir:** latim do Creator ineffabilis com um impresso (uma só fonte aberta, sem acentos); links da CCEL em Mestres (não abrem do ambiente de trabalho).
+- **Ideia do crítico não feita:** tirar os atalhos do alto de Orações, para a oração da hora subir.
 - **Textos sem fonte aberta à mão:** Imitação de Cristo em português, oração de Leão XIII a São José, "Lembrai-vos" na forma usual, Raccolta em português. Meditações de Santo Afonso (Herder, 1921-22): falta a data de morte do tradutor.
 - **Excluído de propósito:** lições 8 e 9 da Epifania e 7 de Ramos, por passagens contra os judeus.
 - Conferir num Missal impresso: Evangelho de 25/1, prefácio dos Papas (São Marcelo, 16/1; São Gregório VII, 25/5: Apóstolos ou Comum) e de Corpus Christi (Comum, pela rubrica).
@@ -49,6 +53,7 @@ Memória entre uma execução e outra do comando `salve-regina`. Atualizar no fi
 - Conferir num telefone real (iPhone e Android).
 
 ## Lições
+- O observador de `leitor.js` somava 160 ms à abertura da Missa (processador 4× mais lento): trabalho por elemento vai em `requestIdleCallback`, aos poucos. Medir a abertura sempre que entrar um `MutationObserver`.
 - `content-visibility` com `contain-intrinsic-size` lembra também a largura: usar só `contain-intrinsic-height`, e testar girar **depois de rolar a página inteira**.
 - Olhar o latim na tela, letra por letra, sempre que marcar `lang="la"`: a fonte muda o desenho e nenhum teste de texto percebe.
 - Cada subagente geral começava com cerca de 93 mil tokens, 48% de toda a entrada. O guia foi dividido em `docs/guia/` e há o agente `pesquisa`: medir se caiu.
