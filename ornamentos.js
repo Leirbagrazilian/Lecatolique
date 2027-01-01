@@ -220,9 +220,6 @@ const ORNA = (() => {
     });
     const veu = document.getElementById('veu');
     if (veu && !veu.querySelector('.orna-capa')) { veu.querySelector('.cruz').innerHTML = motivo('florao'); capa(veu); }
-    /* Orações: o índice de um livro. As Partituras entram na oitava linha, com o mesmo destino */
-    const ind = document.getElementById('orSaltos'), canto = ind && ind.parentElement.querySelector(':scope > a[href="#oracoes/canto"]');
-    if (canto) { canto.setAttribute('aria-label', canto.textContent.replace(/\s*›$/, '')); canto.textContent = 'Partituras'; canto.className = ''; ind.append(canto); }
     /* Via Sacra, abertura e fim: a vinheta em lugar da placa grande (as estações têm as suas gravuras) */
     const vs = document.getElementById('vsFig');
     if (vs) { const p0 = vs.dataset.k === 'placa0'; vs.parentElement.classList.toggle('orna-vs', p0); if (p0 && !vs.querySelector('.orna-vin')) vs.innerHTML = vinheta('viasacra'); }

@@ -84,7 +84,7 @@ Detalhe do princípio 7, na íntegra. Onde a seção 3.4 disser outra coisa, val
 - **Motivo do tempo** (`MOT`, 96x48; `motivoDe(L)`): no divisor do Hoje, no fim da Manhã e da Noite e no fecho de página. Advento, vara de Jessé; Natal, presépio; Epifania, estrela; Septuagésima e Quaresma, espinhos (Gn 3,18); Paixão, coroa de espinhos e cravos; Ramos, palmas; Páscoa, círio; Pentecostes, sete línguas de fogo; depois de Pentecostes, videira e espigas. A festa que dá nome ao dia vem antes: Nossa Senhora, lírio; mártires, palmas e coroa; defuntos, monograma de Cristo com alfa e ômega; Cristo Rei; Sagrado Coração. No máximo dois por tela.
 - **Moldura do topo** (`moldura(w,h,grau)`): 3ª e 4ª classe, filetes cruzados; 2ª classe e domingos, losango; 1ª classe, flor-de-lis e cruz. No roxo não há flor-de-lis e no preto fica a mais simples (`grauDe`). Fica fora do passe-partout e acompanha `ajustarTopo()`.
 - **Fechos:** ❦ da fonte virou florão desenhado; o fim do terço e da Coroa traz o monograma de Maria entre lírios. Entre duas orações, só um filete curto (sem ✠). O véu da Consciência é a capa de um livro, sem nada que diga o que há dentro.
-- **Índice de Orações** (`#orSaltos`): duas colunas com filetes (quatro a partir de 600px), linhas de 44px; as Partituras são a oitava linha.
+- **Orações** não tem índice no alto: a oração da hora vem na primeira tela, e as Partituras são o último item de "Para rezar" (`.or-link`).
 - Cor de fundo que uma peça precisa cobrir: `--orna-papel` (folha, estado vazio).
 
 ### 3.8 Acessibilidade e navegação (`acesso.js`, `acesso.css`)

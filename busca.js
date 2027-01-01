@@ -3,7 +3,7 @@
    Nada do que se digita é guardado: o texto fica só na memória, para o Voltar. Tudo passa por esc(). */
 (function () {
   const GRUPOS = [['sec', 'Seções do app'], ['ora', 'Orações'], ['lad', 'Ladainhas'], ['fes', 'Santos e festas'], ['mis', 'Mistérios do Rosário'],
-    ['nov', 'Novenas'], ['via', 'Via Sacra'], ['dev', 'Devoções'], ['cat', 'Catecismo'], ['pre', 'Pregações'], ['mst', 'Mestres']];
+    ['nov', 'Novenas'], ['via', 'Via Sacra'], ['dev', 'Devoções'], ['imi', 'Imitação de Cristo'], ['cat', 'Catecismo'], ['pre', 'Pregações'], ['mst', 'Mestres']];
   const POUCOS = 4, MUITOS = 40;
   const SECOES = [['#hoje', 'Hoje', 'dia litúrgico, roteiro do dia'], ['#missa', 'Missa', 'Missal de 1962, próprio, domingo em casa, comunhão espiritual'],
     ['#rosario', 'Rosário', 'terço, mistérios, meditação'], ['#oracoes', 'Orações', 'manhã, Angelus, noite, ladainhas, Completas, jaculatórias'],
@@ -141,6 +141,7 @@
     }
     if (d.cat) d.cat.forEach(e => item('cat', e.pergunta || e.domanda, 'Catecismo de São Pio X · nº ' + e.n, e.domanda,
       { hash: '#formacao/catecismo', sel: '#v-formacao #catLista .cat-q', rub: 'nº ' + e.n, antes: () => irCatecismo(e) }));
+    if (d.imi) d.imi.forEach(c => item('imi', c.t, c.onde, c.texto, { hash: c.hash }));
     if (d.serm) d.serm.forEach(s => item('pre', s.t, Sermoes.quem(s), [s.obra || '', Sermoes.assunto(s), ...s.ps].join(' '), { hash: Sermoes.rota(s) }));
     if (d.preg) d.preg.forEach(e => item('pre', e.t, e.a, e.a, { hash: pregRota(e) }));
     /* de vida.json só o que está em Orações: o da Consciência fica fora, por discrição */
@@ -166,10 +167,10 @@
   /* Monta o índice: primeiro o que já está na memória, depois o que vem dos arquivos (todos no precache). */
   function indexar() {
     if (carga && feitoDia === iso(HOJE()) && !falhou) return;
-    feitoDia = iso(HOJE()); falhou = false; itens = []; DADOS = {}; pendentes = 7;
+    feitoDia = iso(HOJE()); falhou = false; itens = []; DADOS = {}; pendentes = 8;
     locais();
     const um = (nome, p) => p.then(x => { DADOS[nome] = x; deFora({ [nome]: x }); }).catch(() => { falhou = true; }).then(() => { pendentes--; atualizar(); });
-    carga = Promise.all([um('oracoes', carregarOracoes()), um('cat', carregarCatecismo()), um('preg', carregarPregacoes()), um('serm', Sermoes.carregar()), um('via', carregarViaSacra()), um('vida', window.Vida.carregar()), um('nec', fetch('data/necessidades.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }))]);
+    carga = Promise.all([um('oracoes', carregarOracoes()), um('cat', carregarCatecismo()), um('preg', carregarPregacoes()), um('serm', Sermoes.carregar()), um('imi', Imitacao.carregar().then(() => Imitacao.todos())), um('via', carregarViaSacra()), um('vida', window.Vida.carregar()), um('nec', fetch('data/necessidades.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }))]);
   }
 
   /* ---------- tela ---------- */
@@ -196,7 +197,7 @@
   function resultadosHTML() {
     const r = buscar();
     achados = [];
-    if (!r) return { html: '<p class="small muted">Escreva ao menos duas letras. Procura em orações, ladainhas, novenas, mistérios, santos e festas, Catecismo, pregações, devoções, Via Sacra e seções do app.</p>', n: '' };
+    if (!r) return { html: '<p class="small muted">Escreva ao menos duas letras. Procura em orações, ladainhas, novenas, mistérios, santos e festas, Imitação de Cristo, Catecismo, pregações, devoções, Via Sacra e seções do app.</p>', n: '' };
     const total = r.grupos.reduce((s, g) => s + g.r.length, 0);
     const aviso = pendentes ? esqueletoHTML(3) : falhou ? '<p class="small muted">Parte do conteúdo não pôde ser carregada. Abra o app uma vez com internet para guardá-la.</p>' : '';
     if (!total) return { html: aviso + (pendentes ? '' : vazioHTML('Nada encontrado', 'Tente outra palavra ou só o começo dela.')), n: pendentes ? '' : 'Nada encontrado' };

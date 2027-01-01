@@ -66,13 +66,11 @@ const ACESSO = (() => {
   /* As partes de uma página: as folhas e seções com título. A Missa fica de fora: já tem o Índice dela. */
   function partes() {
     const s = vista(); if (!s || s.id === 'v-missa') return [];
-    const rotulos = {};
-    s.querySelectorAll('#orSaltos [data-ir]').forEach(b => { rotulos['or-' + b.dataset.ir] = b.textContent.trim(); });
     const achadas = [];
     s.querySelectorAll('.folio, .secao').forEach(el => {
       if (!el.getClientRects().length || achadas.some(p => p.el.contains(el))) return;
       const h = el.querySelector(':scope > .rubrica, :scope > h2, :scope > h3, :scope > * > .rubrica, :scope > * > h2');
-      const nome = rotulos[el.id] || (h && h.textContent.trim().replace(/\s+/g, ' '));
+      const nome = h && h.textContent.trim().replace(/\s+/g, ' ');
       if (nome) achadas.push({ el, nome });
     });
     return achadas;

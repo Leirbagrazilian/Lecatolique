@@ -11,3 +11,13 @@
 /* na hora das Completas: primeiro o botão; aberto o ofício, só ele */
 .or-momento details[data-det="completas"]:not([open]){display:none}
 .or-momento:has(details[data-det="completas"][open]) [data-rezar]{display:none}
+/* no alto: a abertura, o idioma (discreto) e logo a oração da hora */
+#v-oracoes #langOr{align-self:center;justify-self:center;width:min(100%,360px)}
+#v-oracoes #langOr button{font-size:15px;padding-inline:.5em}
+/* tela baixa (320 e deitado): sai a vinheta e encurta o espaço, para a oração começar já na primeira tela */
+@media (max-height:700px){#v-oracoes .abertura svg{display:none}#v-oracoes .stack-lg{gap:var(--s4)}#v-oracoes .stack-lg>.folio.or-momento{padding-top:var(--s3)}}
+/* Partituras: um item da lista, com a cara dos blocos */
+.or-link{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:var(--s2) 0;border-top:var(--bw) solid var(--border);color:var(--text);text-decoration:none;font-family:var(--f-display);font-weight:600;font-size:var(--t-lg);line-height:var(--lh-tight)}
+.or-link svg.ic{--ic-a:var(--text-accent);flex:none;width:22px;height:22px}
+.or-link .or-seta{margin-left:auto;color:var(--text-link);font-family:var(--f-text);font-weight:400}
+.or-link:active{background:var(--surface-pressed)}

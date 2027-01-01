@@ -83,7 +83,6 @@ const ICONE = (() => {
     if (velho) velho.outerHTML = ICONE(nome); else { el.insertAdjacentHTML(onde || 'afterbegin', ICONE(nome)); el.classList.add('com-ic'); }
   };
   const MAIS = { busca: 'lupa', 'devocoes/viasacra': 'calvario', caminho: 'concha', calendario: 'calendario', novena: 'chama', jejum: 'cinzas', devocoes: 'coracao', consciencia: 'chaves', caderno: 'caderno', formacao: 'pena', biblia: 'biblia', preferencias: 'ajustes', caminho: 'concha' };
-  const ORAR = { manha: 'estrela', angelus: 'sino', noite: 'lua', completas: 'vela', jaculatorias: 'dardo', ladainhas: 'rosa', mesa: 'pao' };
   const PARTE = {
     'm-introito': 'altar', 'm-gloria': 'estrela', 'm-coleta': 'estante', 'm-epistola': 'pergaminho', 'm-evangelho': 'evangelho', 'm-credo': 'trindade', 'm-lavapes': 'jarro', 'm-ofertorio': 'galhetas',
     'm-prefacio': 'campainha', 'm-canon': 'hostia', 'm-pater': 'pao', 'm-agnus': 'fracao', 'm-comunhao': 'ciborio', 'm-conclusao': 'bencao', 'm-trasladacao': 'lampada',
@@ -98,8 +97,6 @@ const ICONE = (() => {
     todos('#maisSheet .mais-lista a', a => por(a, MAIS[a.hash.slice(1)]));
   }
   function telas() {
-    todos('#orSaltos button[data-ir]', b => por(b, b.dataset.ir === 'angelus' && /Regina/.test(b.textContent) ? 'coroa' : ORAR[b.dataset.ir]));
-    por(document.querySelector('#orSaltos>a[href="#oracoes/canto"]'), 'neuma');
     todos('#mIndice a[data-alvo]', a => por(a, PARTE[a.dataset.alvo] || (a.dataset.alvo === 'm-rito' ? rito(a.textContent) : '')));
     /* Hoje */
     por(document.getElementById('bibAtalho'), 'biblia');

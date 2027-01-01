@@ -406,12 +406,13 @@ function fmImitacaoHTML() {
   const c = imitacaoDoDia(HOJE()), op = (n, sel) => Array.from({ length: n }, (_, i) => `<option value="${i + 1}"${i + 1 === sel ? ' selected' : ''}>${i + 1}</option>`).join('');
   return `<div class="folio stack larga"><span class="rubrica">Imitação de Cristo</span><p class="muted small">O capítulo que o Hoje mostra. Se você já está adiante, escolha aqui.</p>
     <div class="row"><label class="field" for="imiLivro"><span>Livro</span><select id="imiLivro" data-ch="imilivro">${op(IMITACAO.length, c.livro)}</select></label>
-    <label class="field" for="imiCapitulo"><span>Capítulo</span><select id="imiCapitulo" data-ch="imicap">${op(IMITACAO[c.livro - 1], c.cap)}</select></label></div></div>`;
+    <label class="field" for="imiCapitulo"><span>Capítulo</span><select id="imiCapitulo" data-ch="imicap">${op(IMITACAO[c.livro - 1], c.cap)}</select></label></div>
+    <div class="row"><a class="btn" href="${Imitacao.rota(c.livro, c.cap)}">Ler o capítulo</a><a class="btn" href="#formacao/imitacao">Sumário</a></div></div>`;
 }
 function fmLeiturasHTML() {
   const e = estadoDeVida(), sug = e ? FM_SUGESTOES[e] : null;
   return fmEstanteHTML() +
-    (sug ? `<div class="folio stack larga"><span class="rubrica">Sugestões para o seu estado de vida</span><ul class="list">${sug.map(s => `<li><span>${esc(s)}</span></li>`).join('')}</ul><p class="small muted">Só indicações de leitura; o app não traz o texto dos livros.</p></div>` : '') +
+    (sug ? `<div class="folio stack larga"><span class="rubrica">Sugestões para o seu estado de vida</span><ul class="list">${sug.map(s => `<li><span>${esc(s)}</span></li>`).join('')}</ul><p class="small muted">Só indicações de leitura; destes livros, o app traz o texto apenas da Imitação de Cristo.</p></div>` : '') +
     fmImitacaoHTML() +
     `<div class="fio" aria-hidden="true"><span>❦</span></div><span class="rubrica">Trilhas de leitura</span><p class="muted small">Um capítulo por dia, quando puder. Pode parar e retomar sem culpa.</p>` +
     FM_TRILHAS.map(fmTrilhaHTML).join('') + `<div class="fio" aria-hidden="true"><span>❦</span></div>` + fmBibliaHTML();
@@ -448,9 +449,9 @@ const FM_MESTRE_LINHA = {
 };
 /* "Comece por aqui": leitura fácil para um leigo */
 const FM_COMECE = [
-  ['sales', 'Escreveu a Filoteia para quem vive no mundo, em capítulos curtos.'],
-  ['afonso', 'Escreveu para o povo, de modo simples; as Visitas cabem em poucos minutos.'],
-  ['vianney', 'Não pede leitura difícil: basta uma boa biografia para ver um pároco santo.']
+  ['sales', 'Filoteia, para quem vive no mundo.'],
+  ['afonso', 'As Visitas, simples e curtas.'],
+  ['vianney', 'Uma boa biografia do Cura d\'Ars.']
 ];
 /* gravuras reaproveitadas de img/santos; as demais vêm de img/mestres (mesmo id do mestre) */
 const FM_MESTRE_SANTOS = { agostinho: 'santo-agostinho', teresa: 'santa-teresa', inacio: 'santo-inacio' };
@@ -465,15 +466,17 @@ function fmMestreCreditos() {
   FM_MESTRE_PEDIDO = true;
   Promise.all([lerCreditos('img/santos/creditos.json'), lerCreditos('img/mestres/creditos.json')]).then(([s, m]) => {
     FM_MESTRE_PEDIDO = false;
-    if (!s || !m) return;   /* sem os créditos, a lista fica com o ornamento */
+    if (!s || !m) return;   /* sem os créditos, a lista fica com as iniciais */
     FM_MESTRE_CRED = Object.assign({}, s, m);
     if (vistaAtual === 'formacao' && store.get('fmParte', 'catecismo') === 'mestres') renderFormacao();
   });
 }
-const FM_MESTRE_ORNA = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 7l13 13-13 13L7 20zM20 14v12M14 20h12"/></svg>';
-function fmMestreFig(id) {
-  const g = fmMestreGravura(id);
-  return `<span class="mst-fig">${g ? `<img src="${esc(g.src)}" alt="" loading="lazy" decoding="async">` : FM_MESTRE_ORNA}</span>`;
+/* sem gravura, a inicial do nome (sem o tratamento) ocupa o lugar, sem moldura: a lista fica alinhada */
+const fmInicial = nome => String(nome || '').replace(/^(São|Santo|Santa|Pe\.|Dom) /, '').charAt(0);
+const fmMestreLetra = letra => `<b class="mst-letra" aria-hidden="true">${esc(letra)}</b>`;
+function fmMestreFig(id, nome) {
+  const g = fmMestreGravura(id), l = fmInicial(nome);
+  return `<span class="mst-fig" data-l="${esc(l)}">${g ? `<img src="${esc(g.src)}" alt="" loading="lazy" decoding="async">` : fmMestreLetra(l)}</span>`;
 }
 
 /* ---------- Mestres e Pregações: HTML ---------- */
@@ -481,7 +484,7 @@ function fmMestresHTML() {
   fmMestreCreditos();
   const ficha = ([id, nome, datas, vida, obras, comeco, dir, links, textos]) => {
     const g = fmMestreGravura(id);
-    return `<details class="folio ficha mst" id="mst-${esc(id)}"><summary>${fmMestreFig(id)}<span class="mst-txt"><span class="nome">${esc(nome)}</span><span class="small muted">${esc(datas)}</span><span class="small mst-linha">${esc(FM_MESTRE_LINHA[id] || '')}</span></span></summary>
+    return `<details class="folio ficha mst" id="mst-${esc(id)}"><summary>${fmMestreFig(id, nome)}<span class="mst-txt"><span class="nome">${esc(nome)}</span><span class="small muted">${esc(datas)}</span><span class="small mst-linha">${esc(FM_MESTRE_LINHA[id] || '')}</span></span></summary>
     <div class="stack">${g ? `<figure class="mst-estampa"><img src="${esc(g.src)}" alt="${esc(g.c.titulo || nome)}" loading="lazy" decoding="async"><figcaption class="small muted">${esc([g.c.artista, g.c.titulo, g.c.data].filter(Boolean).join(', '))}</figcaption></figure>` : ''}<p>${esc(vida)}</p>
       <p class="small"><b>Obras:</b> ${obras.map(esc).join('; ')}.</p>
       <p class="small"><b>Por onde começar:</b> ${esc(comeco)}</p>
@@ -489,13 +492,14 @@ function fmMestresHTML() {
       ${links || textos ? `<div class="links small">${(links || []).map(([l, q]) => `<a href="${yt(q)}" target="_blank" rel="noopener">${esc(l)}</a>`).join('')}${(textos || []).map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join('')}</div>` : ''}</div></details>`;
   };
   const todos = FM_MESTRES.reduce((a, [, l]) => a.concat(l), []);
-  const comece = FM_COMECE.map(([id, porque]) => { const m = todos.find(x => x[0] === id); return m ? `<li><button type="button" data-act="mestre" data-id="${esc(id)}">${fmMestreFig(id)}<span class="mst-txt"><span class="nome">${esc(m[1])}</span><span class="small muted">${esc(porque)}</span></span></button></li>` : ''; }).join('');
+  const comece = FM_COMECE.map(([id, porque]) => { const m = todos.find(x => x[0] === id); return m ? `<li><button type="button" data-act="mestre" data-id="${esc(id)}"><span class="mst-txt"><span class="nome">${esc(m[1])}</span><span class="small muted">${esc(porque)}</span></span><span class="mst-seta" aria-hidden="true">›</span></button></li>` : ''; }).join('');
   return `<p class="muted">Fichas curtas, redigidas pelo app, sem citações. Toque no nome para abrir.</p>` +
     `<div class="folio larga mst-comece"><span class="rubrica">Comece por aqui</span><ul>${comece}</ul></div>` +
     FM_MESTRES.map(([g, lista]) => `<span class="rubrica">${esc(g)}</span>${lista.map(ficha).join('')}`).join('');
 }
 function renderFormacao() {
   const el = document.getElementById('v-formacao');
+  if (novArg && novArg[0] === 'imitacao') return Imitacao.render(el, novArg[1]);   /* imitacao.js: sumário e capítulo */
   pregAntes(novArg);
   if (novArg && novArg[0] && FM_PARTES.some(p => p[0] === novArg[0])) { store.set('fmParte', novArg[0]); if (!PG.id) { history.replaceState(null, '', '#formacao'); window.scrollTo(0, 0); } novArg = []; }   /* um texto aberto conserva o endereço, para o Voltar do telefone */
   let parte = store.get('fmParte', 'catecismo'); if (!FM_PARTES.some(p => p[0] === parte)) parte = 'catecismo';
@@ -504,6 +508,7 @@ function renderFormacao() {
     <div class="seg" role="group" aria-label="Parte" id="fmSeg">${FM_PARTES.map(([v, l]) => `<button type="button" data-act="parte" data-v="${v}" aria-pressed="${parte === v}">${l}</button>`).join('')}</div></div>${corpo}</div>`;
   if (!FM.ligado) { FM.ligado = true; fmLigar(el); ligarDetalhes(el); }
   if (parte === 'pregacoes') pregDepois();
+  Imitacao.voltando();
   if (parte === 'catecismo' && !CAT && !FM.catErro) {
     carregarCatecismo().then(() => { FM.catErro = false; if (vistaAtual === 'formacao' && store.get('fmParte', 'catecismo') === 'catecismo') renderFormacao(); })
       .catch(() => { FM.catErro = true; if (vistaAtual === 'formacao') renderFormacao(); });
@@ -514,7 +519,7 @@ function fmLigar(el) {
   /* gravura que não veio (sem internet): o ornamento toma o lugar; na ficha aberta, a figura some */
   el.addEventListener('error', e => {
     const i = e.target; if (!i || i.tagName !== 'IMG') return;
-    if (i.parentElement.className === 'mst-fig') i.parentElement.innerHTML = FM_MESTRE_ORNA;
+    if (i.parentElement.className === 'mst-fig') i.parentElement.innerHTML = fmMestreLetra(i.parentElement.dataset.l);
     else if (i.parentElement.className === 'mst-estampa') i.parentElement.remove();
   }, true);
   const gravaEstante = arr => store.set('estante', arr);

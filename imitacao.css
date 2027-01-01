@@ -1,0 +1,6 @@
+/* Imitação de Cristo (imitacao.js): a folha de leitura; a voz de cada parte vai numa rubrica */
+.imi h2{scroll-margin-top:72px}
+.imi-volta{margin-left:-6px}
+.imi-texto p{text-wrap:pretty}
+.imi-voz{display:block;margin-bottom:calc(-1 * var(--s2))}
+.imi-n{color:var(--text-muted)}

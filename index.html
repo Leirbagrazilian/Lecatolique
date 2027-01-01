@@ -323,7 +323,7 @@ button.estampa{cursor:zoom-in;-webkit-tap-highlight-color:transparent}
 .nov-cabeca>.stack{flex:1;min-width:0}
 .nov-cabeca h1{font-size:clamp(28px,8vw,40px);line-height:1.08}
 .folio.novlista{padding-block:var(--s2)}
-.estampa.nov-orna{color:var(--gold);font-size:28px}
+.estampa.nov-orna{color:var(--gold);font-size:28px;background:none;border-color:transparent}   /* sem gravura, sem moldura */
 .nov-grupo{gap:var(--s2)}
 .view .nov-fonte{text-align:left;overflow-wrap:anywhere}
 /* Jejum: cada regra com o seu nome em rubrica, separada por filete */
@@ -820,9 +820,6 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 #v-missa .stack-lg>.mbloco,#v-missa .stack-lg>.folio,#v-oracoes .stack-lg>.folio,#v-rosario .aberto,#v-jejum .folio.aberto,#v-formacao .folio.aberto{background:none;box-shadow:none;border-radius:0;padding:var(--s6) 0 0;border-top:var(--bw) solid var(--border)}
 #v-oracoes .stack-lg>.folio>.rubrica,#v-missa .stack-lg>.folio>.rubrica,#v-rosario .aberto>.rubrica{font-size:31px;line-height:1.08}
 #v-oracoes .prayer h3{font-size:var(--t-lg)}
-.saltos{display:flex;flex-wrap:wrap;gap:var(--s2)}
-.saltos button{min-height:var(--tap);padding:0 14px;border:0;border-radius:999px;background:var(--surface-raised);color:var(--text);font:inherit;font-size:var(--t-sm);font-weight:500;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.saltos button:active{background:var(--surface-pressed)}
 .dados{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px var(--s4);margin:0;font-size:var(--t-sm)}
 .det[data-det=caridade]>summary{font-family:var(--f-body);font-size:var(--t-sm);font-weight:500;color:var(--text-muted)}
 .dados dt{color:var(--text-muted)}.dados dd{margin:0;font-weight:500;overflow-wrap:anywhere}
@@ -851,6 +848,7 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 <link rel="stylesheet" href="novus.css">
 <link rel="stylesheet" href="biblia.css">
 <link rel="stylesheet" href="mestres.css">
+<link rel="stylesheet" href="imitacao.css">
 <link rel="stylesheet" href="toque.css">
 <link rel="stylesheet" href="icones.css">
 <link rel="stylesheet" href="iniciais.css">
@@ -980,6 +978,7 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 <script src="gravuras.js"></script>
 <script src="biblia.js"></script>
 <script src="pregacoes.js"></script>
+<script src="imitacao.js"></script>
 <script src="sermoes.js"></script>
 <script src="caminhos.js"></script>
 <script src="completas.js"></script>
@@ -2344,7 +2343,7 @@ function renderHoje() {
     const sub = subx || (id === 'meditacao' ? '15 min' : id === 'terco' ? mist.nome : id === 'leitura' ? `Livro ${imi.livro}, capítulo ${imi.cap}` : '');
     const abre = (dest, mais) => `<a href="${dest}"${mais || ''} aria-label="Abrir: ${esc(t)}">abrir</a>`;
     const hh = id === 'terco' ? '<a href="#rosario">abrir</a>' : id === 'oferecimento' ? abre('#oracoes/manha') : id === 'sacerdotes' ? abre('#oracoes/sacerdotes')
-      : id === 'exame' ? abre('#oracoes/noite') : id === 'meditacao' ? abre('#hoje', ' data-ir="hMed"') : h;
+      : id === 'leitura' ? abre(Imitacao.rota(imi.livro, imi.cap)) : id === 'exame' ? abre('#oracoes/noite') : id === 'meditacao' ? abre('#hoje', ' data-ir="hMed"') : h;
     return `<label for="r-${id}"><input type="checkbox" id="r-${id}" data-id="${id}" aria-label="${esc(t + (sub ? ': ' + sub : ''))}" ${marcados[id] ? 'checked' : ''}><span class="t">${esc(t)}${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</span><span class="h">${hh}</span></label>`;
   };
   $('#v-hoje').innerHTML = `

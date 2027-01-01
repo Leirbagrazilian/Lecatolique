@@ -1,6 +1,6 @@
 /* Tela Orações: no alto, a oração da hora, aberta; o resto em blocos recolhidos.
    index.html só chama Momentos.desenhar (renderOracoes). Textos: ORACOES, data/oracoes.json e data/necessidades.json.
-   Blocos: <div id="or-X"> com um <details> dentro; os atalhos, o Hoje e a busca abrem o bloco e caem nele. */
+   Blocos: <div id="or-X"> com um <details> dentro; o Hoje e a busca abrem o bloco e caem nele. */
 const Momentos = (() => {
   /* #oracoes/<parte> → blocos que precisam estar abertos */
   const ABRIR = { manha: ['or-manha'], angelus: ['or-angelus'], noite: ['or-noite'], completas: ['completas'], necessidades: ['or-necessidades'],
@@ -93,8 +93,7 @@ const Momentos = (() => {
     tela.innerHTML = `
   <div class="stack-lg">
     <div class="stack">${aberturaHTML('oracoes', 'Orações', 'O ritmo do dia')}
-      <nav class="saltos" id="orSaltos" aria-label="Ir para">${[['manha', 'Manhã'], ['angelus', pascal ? 'Regina Caeli' : 'Angelus'], ['noite', 'Noite'], ['completas', 'Completas'], ['jaculatorias', 'Jaculatórias'], ['ladainhas', 'Ladainhas'], ['mesa', 'Bênção da mesa']].map(([v, l]) => `<button type="button" data-ir="${v}">${l}</button>`).join('')}</nav>
-      ${segLang('langOr')}<a class="alvo" href="#oracoes/canto">Partituras do canto gregoriano ›</a></div>
+      ${segLang('langOr')}</div>
     ${momento}
     <div class="folio stack larga"><span class="rubrica">Ao longo do dia</span><div>${['manha', 'angelus', 'noite', 'completas'].filter(v => v !== atual).map(doDia).join('')}</div></div>
     <div class="folio stack larga"><span class="rubrica">Para rezar</span><div>
@@ -106,6 +105,7 @@ const Momentos = (() => {
       ${parte('jaculatorias', 'Jaculatórias', 'dardo', `<p class="small muted">Orações curtas, para repetir ao longo do dia.</p><ul class="jac">${JACULATORIAS.map(j => `<li>${esc(j)}</li>`).join('')}</ul>`)}
       ${parte('ladainhas', 'Ladainhas', 'rosa', `<div id="orLadainhas">${espera}</div>`)}
       ${parte('mesa', 'Bênção da mesa', 'pao', `<div id="orMesa">${espera}</div>`, 'mesa')}
+      <div class="or-bloco"><a class="or-link" href="#oracoes/canto">${ICONE('neuma')}<span>Partituras do canto gregoriano</span><span class="or-seta" aria-hidden="true">›</span></a></div>
     </div></div>
     <p class="small muted">As indulgências seguem hoje o <i>Enchiridion Indulgentiarum</i>; as contagens em dias da antiga <i>Raccolta</i> são históricas.
       Latim: Divinum Officium (licença MIT) e Wikisource latina (domínio público). Português: tradução de apoio do app.</p>
@@ -135,10 +135,9 @@ const Momentos = (() => {
       scrollBy({ top: s.getBoundingClientRect().top - y, behavior: 'instant' });
     });
 
-    /* atalhos do topo e #oracoes/<parte>; se os textos ainda não chegaram, volta ao lugar quando chegarem */
+    /* #oracoes/<parte>; se os textos ainda não chegaram, volta ao lugar quando chegarem */
     let pend = null;
     const ir = v => { const el = q('#or-' + v); if (!el || el.hidden) return; mostrar(el); if (!ORAC) pend = v; };
-    q('#orSaltos').addEventListener('click', e => { const b = e.target.closest('button[data-ir]'); if (b) ir(b.dataset.ir); });
     q('[data-rezar]')?.addEventListener('click', () => ir('completas'));
     if (alvo) {
       novArg = []; history.replaceState(null, '', '#oracoes');

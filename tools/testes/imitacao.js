@@ -23,5 +23,21 @@ ok('desmarcar no mesmo dia desfaz', des.n === 0 && des.d === '' && nome(m.imiAtu
 ok('desfazer o primeiro capítulo volta a I,1', nome(m.imiAtual(m.imiMarcar(r, false, '2027-03-01'), '2027-03-01')) === '1,1');
 ok('desmarcar em outro dia não mexe', m.imiMarcar(r, false, '2027-03-02') === r);
 ok('escolher livro e capítulo leva o Hoje até lá', [[1, 1], [1, 25], [2, 1], [3, 59], [4, 18]].every(([l, c]) => nome(m.imiAtual(m.imiEscolher(l, c), dias[0])) === l + ',' + c));
+/* o texto (data/imitacao/, gerado por tools/imitacao/montar.js) bate com as fontes de tools/imitacao/cap/ */
+const raiz = path.join(__dirname, '..', '..'), lerJSON = (...p) => JSON.parse(fs.readFileSync(path.join(raiz, ...p), 'utf8'));
+const indice = lerJSON('data', 'imitacao', 'indice.json'), livros = [1, 2, 3, 4].map(l => lerJSON('data', 'imitacao', l + '.json'));
+const fontes = fs.readdirSync(path.join(raiz, 'tools', 'imitacao', 'cap')).filter(f => /^[1-4]-\d\d\.json$/.test(f));
+const montados = livros.reduce((a, b) => a + Object.keys(b.caps).length, 0);
+ok('índice com os quatro livros e o lugar de cada capítulo', indice.livros.length === 4 && indice.livros.every((b, i) => b.t && b.caps.length === m.IMITACAO[i]));
+ok('um capítulo montado por fonte', montados === fontes.length, montados + ' × ' + fontes.length);
+const ruins = fontes.filter(f => {
+  const d = lerJSON('tools', 'imitacao', 'cap', f), x = livros[d.l - 1] && livros[d.l - 1].caps[d.c];
+  return !x || f !== d.l + '-' + String(d.c).padStart(2, '0') + '.json' || indice.livros[d.l - 1].caps[d.c - 1] !== x.t || x.ps.length !== d.ps.filter(p => p.p.trim()).length
+    || x.ps.some(p => !['', 'cristo', 'alma'].includes(p.v) || !p.p) || /\.$/.test(x.t);
+});
+ok('cada capítulo: título no índice, parágrafos e vozes', !ruins.length, ruins.join(' '));
+if (montados < 114) console.log('aviso: ainda faltam ' + (114 - montados) + ' capítulos');
+const Imitacao = new Function('IMITACAO', fs.readFileSync(path.join(raiz, 'imitacao.js'), 'utf8') + '\nreturn Imitacao;')(m.IMITACAO);
+ok('rota e leitura do endereço', Imitacao.rota(3, 59) === '#formacao/imitacao/3-59' && Imitacao.ler('3-59').cap === 59 && ['', '5-1', '1-26', '2-0', '1-1x'].every(a => Imitacao.ler(a) === null));
 console.log(falhas ? falhas + ' falha(s)' : 'imitacao ok');
 process.exit(falhas ? 1 : 0);

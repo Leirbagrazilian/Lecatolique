@@ -41,11 +41,6 @@
 @media (max-height:520px){.rz-fim .orn .orna-mot{width:88px;height:44px}.orna-fim{width:124px}}
 
 /* Orações: índice de livro, duas colunas com filetes */
-#orSaltos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s5);margin-top:var(--s2);border-top:var(--bw) solid var(--border)}
-#orSaltos>:is(button,a){display:flex;align-items:center;min-height:var(--tap);padding:var(--s1) 0;border:0;border-bottom:var(--bw) solid var(--border);border-radius:0;background:none;color:var(--text);font-family:var(--f-display);font-size:21px;font-weight:600;line-height:1.1;text-align:left;text-decoration:none}
-#orSaltos>:is(button,a):active{background:var(--surface-pressed)}
-@media (max-width:359px){#orSaltos{column-gap:var(--s4)}#orSaltos>:is(button,a){font-size:19px}}
-@media (min-width:600px){#orSaltos{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* entre uma oração e outra, só um filete curto: o ornamento fica para o fim da Manhã e da Noite */
 :is(#v-oracoes,#v-rosario) .fio:not(.orna-tempo){justify-content:center}
 :is(#v-oracoes,#v-rosario) .fio:not(.orna-tempo)>span{display:none}
