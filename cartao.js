@@ -356,7 +356,7 @@
     if (pref && !pref.hidden && pref.querySelector('#prefTema') && !pref.querySelector('#prefLetra')) {
       const folioTema = pref.querySelector('#prefTema').closest('.folio');
       folioTema.insertAdjacentHTML('afterend', `<div class="folio stack"><span class="rubrica">Tamanho do texto</span>
-        <p class="muted">Vale para a Missa, as orações, o terço e o Catecismo. Os menus e as barras ficam como estão.</p>
+        <p class="muted">Vale para a Missa, as orações, o terço e o Catecismo. Os menus e as barras também crescem, um pouco menos.</p>
         ${letraHTML('prefLetra')}
         <p class="letra-amostra">À vossa proteção recorremos, santa Mãe de Deus; não desprezeis as nossas súplicas em nossas necessidades.</p></div>`);
       ligarLetra(pref.querySelector('#prefLetra'));

@@ -113,3 +113,10 @@ Detalhe do princípio 7, na íntegra. Onde a seção 3.4 disser outra coisa, val
 - `touch-action: pan-y` no `.wrap` deixa a rolagem com o navegador. Caixa com `overflow:auto` que não corre de verdade precisa repetir a regra (foi o caso de `.cal-scroll`). Área nova pode sair com `data-sem-arrasto`.
 - Regra `::view-transition-*` sempre presa a `html`: sozinha, o navegador a testa em cada elemento da página.
 - Classe nova no `<html>` durante o gesto refaz o estilo da página inteira: pôr na barra. O espaço sob a faixa do topo é `--folga-top`.
+
+### 3.11 Menus (`menus.css`)
+
+- **Folha "Mais":** grade de ícones de traço com nome, em grupos curtos ("O ano da Igreja", "Rezar", "Vida interior", "Estudo"); Buscar em largura inteira no alto, Preferências embaixo. Tudo à vista em 390x844; a partir de 600px os grupos vão em duas colunas; em 320 e deitado pode rolar. Item novo: `li` no `index.html` e o ícone no mapa `MAIS` de `icones.js` (chave = o hash inteiro, ex.: `devocoes/viasacra`).
+- **Letra grande nos menus** (`menus.css`): o passo de "Tamanho da letra" também aumenta barra de baixo, folha "Mais", faixa do topo e barra da Missa, por `--lm` (1,07 / 1,14 / 1,2) com teto em vw. Na barra da Missa em 320px fica em 14px (não há largura para crescer).
+- **Aviso falso do axe na Missa em Vigília** (`.vr` e capitular sobre `#cbc2ae`): o fundo é o passe-partout (`--mat`) da prancha `.prancha-ver.m-leve`; com `content-visibility:auto` o axe mede o texto fora da tela como se a prancha estivesse por baixo. Rolado até a vista, ou sem o `content-visibility`, não há aviso. Não mudar cor por isso.
+- **Ajustes de tablet** (`tablet.css`): numa grade de duas colunas, folha sozinha entre duas `.larga` também ocupa a linha toda (Catecismo: "Pergunta do dia" e "Buscar").

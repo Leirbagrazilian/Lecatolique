@@ -82,7 +82,7 @@ const ICONE = (() => {
     const velho = el.querySelector(':scope>svg');
     if (velho) velho.outerHTML = ICONE(nome); else { el.insertAdjacentHTML(onde || 'afterbegin', ICONE(nome)); el.classList.add('com-ic'); }
   };
-  const MAIS = { busca: 'lupa', calendario: 'calendario', novena: 'chama', jejum: 'cinzas', devocoes: 'coracao', consciencia: 'chaves', caderno: 'caderno', formacao: 'pena', biblia: 'biblia', preferencias: 'ajustes', caminho: 'concha' };
+  const MAIS = { busca: 'lupa', 'devocoes/viasacra': 'calvario', caminho: 'concha', calendario: 'calendario', novena: 'chama', jejum: 'cinzas', devocoes: 'coracao', consciencia: 'chaves', caderno: 'caderno', formacao: 'pena', biblia: 'biblia', preferencias: 'ajustes', caminho: 'concha' };
   const ORAR = { manha: 'estrela', angelus: 'sino', noite: 'lua', completas: 'vela', jaculatorias: 'dardo', ladainhas: 'rosa', mesa: 'pao' };
   const PARTE = {
     'm-introito': 'altar', 'm-gloria': 'estrela', 'm-coleta': 'estante', 'm-epistola': 'pergaminho', 'm-evangelho': 'evangelho', 'm-credo': 'trindade', 'm-lavapes': 'jarro', 'm-ofertorio': 'galhetas',
@@ -95,7 +95,7 @@ const ICONE = (() => {
   function fixos() {
     for (const [h, n] of [['hoje', 'sol'], ['missa', 'calice'], ['rosario', 'contas'], ['oracoes', 'livro']]) por(document.querySelector(`.bottombar a[href="#${h}"]`), n);
     por(document.getElementById('maisBtn'), 'mais');
-    todos('#maisSheet .mais-lista a', a => por(a, MAIS[a.hash.slice(1).split('/')[0]]));
+    todos('#maisSheet .mais-lista a', a => por(a, MAIS[a.hash.slice(1)]));
   }
   function telas() {
     todos('#orSaltos button[data-ir]', b => por(b, b.dataset.ir === 'angelus' && /Regina/.test(b.textContent) ? 'coroa' : ORAR[b.dataset.ir]));

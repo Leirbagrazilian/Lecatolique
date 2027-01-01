@@ -1,0 +1,10 @@
+/* Tablet (>= 768px): ajustes de disposição sobre a grade de duas colunas do index.html. Só layout.
+   Carregado depois dos outros .css. */
+@media (min-width:768px){
+  /* Formação > Catecismo: "Pergunta do dia" e "Buscar" ficavam só na coluna da esquerda, entre folhas de largura inteira */
+  #v-formacao>.stack-lg>.folio:has(>.cab-idioma),#v-formacao>.stack-lg>.folio:has(#catBusca){grid-column:1/-1}
+  /* Mestres: as fichas seguem em pares; a última não toma a linha inteira, deixando um vão ao lado da anterior */
+  #v-formacao>.stack-lg>details.folio.ficha:not(.larga):last-of-type{grid-column:auto}
+  /* e o primeiro par de cada grupo começa alinhado, com o mesmo filete duplo nas duas colunas */
+  #v-formacao .rubrica+.ficha+.ficha{border-top:3px double var(--border);margin-top:calc(-1 * var(--s5))}
+}

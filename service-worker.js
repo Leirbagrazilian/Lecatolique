@@ -3,14 +3,14 @@
    A versão nova só passa a valer quando a pessoa toca em "atualizar", mesmo que o service worker novo já tenha ativado.
    Gravuras: cache próprio, sem número de versão; data/gravuras.json diz quais existem e quais mudaram.
    Ao mudar qualquer arquivo do app, aumente VERSAO para forçar a atualização. */
-const VERSAO = 'stp-v53';   /* manter igual a APP_VERSAO no index.html (tools/testes/precache.js confere) */
+const VERSAO = 'stp-v54';   /* manter igual a APP_VERSAO no index.html (tools/testes/precache.js confere) */
 const CACHE_GRAVURAS = 'stp-gravuras';   /* igual em gravuras.js */
 const CACHE_ESTADO = 'stp-estado';       /* guarda qual versão está em uso */
 const APP = ['./', './index.html', './toque.js', './arrasto.js', './arrasto.css', './toque.css', './missal.js', './novus.js', './novus.css', './novus-dados.js', './formacao.js', './biblia.js', './biblia.css', './pregacoes.js', './cartao.js', './cartao.css', './canto.js', './caminhos.js', './completas.js', './caminhos.css', './gravuras.js', './busca.js', './busca.css', './ladainha.js', './coroa.js', './vida.js', './data/vida.json', './data/coroa.json', './ladainha.css', './manifest.json', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png', './icons/icon-maskable-512.png', './icons/atalho-missa.png', './icons/atalho-rosario.png', './icons/atalho-oracoes.png', './icons/atalho-calendario.png', './icones.js', './icones.css', './iniciais.js', './iniciais.css', './ornamentos.js', './ornamentos.css', './acesso.js', './acesso.css', './movimento.js', './movimento.css',
   './martirologio.js', './devocionario.js', './data/visitas.json', './data/comunhao.json', './data/deprofundis.json', './data/martirologio/01.json', './data/martirologio/02.json', './data/martirologio/03.json', './data/martirologio/04.json', './data/martirologio/05.json', './data/martirologio/06.json', './data/martirologio/07.json', './data/martirologio/08.json', './data/martirologio/09.json', './data/martirologio/10.json', './data/martirologio/11.json', './data/martirologio/12.json', './data/martirologio/movel.json', './festas.js', './data/festas.json', './data/roteiros.json',
   './data/missal/la-tempora.json', './data/missal/la-sancti.json', './data/missal/la-ordo.json',
   './data/missal/kalendarium.json', './data/missal/ordinario.json', './data/missal/pt-tempora.json', './data/missal/pt-sancti.json', './data/missal/comemoracoes.json', './data/entender.json', './data/homilias.json', './data/homilias-indice.json', './data/oracoes.json', './data/completas.json', './data/catecismo.json', './data/pregacoes.json', './data/biblia.json', './data/canto.json', './data/viasacra.json', './data/caminhos.json',
-  './luz.js', './luz.css',
+  './luz.js', './luz.css', './menus.css', './tablet.css',
   './data/gravuras.json', './img/misterios/creditos.json', './img/tempos/creditos.json', './img/santos/creditos.json', './img/viasacra/creditos.json', './img/ladainha/creditos.json',
   './vendor/exsurge.min.js',   /* desenhador das partituras (310 KB, 95 KB comprimido): no precache de propósito, ver CLAUDE.md > Canto */
   './fonts/eb-garamond-latin.woff2', './fonts/eb-garamond-latin-ext.woff2', './fonts/eb-garamond-italic-latin.woff2', './fonts/eb-garamond-italic-latin-ext.woff2', './fonts/eb-garamond-marcas.woff2',

@@ -728,17 +728,7 @@ dialog.sheet li:last-child a{border-bottom:0}
 dialog.sheet li a span{grid-column:1;font-style:italic;font-weight:400;font-size:var(--t-sm);color:var(--text-muted)}
 dialog.sheet li a[aria-current="page"]{color:var(--text-accent)}
 /* Mais: duas seções em grade e as Preferências numa linha */
-.mais-lista h2{font-size:var(--t-sm);font-family:var(--f-text);font-weight:500;color:var(--text-muted);margin:var(--s4) 0 var(--s2);line-height:1.2}
-dialog.sheet .mais-lista ul{display:grid;grid-template-columns:minmax(0,1fr);column-gap:var(--s5)}
-.mais-lista h2{padding-bottom:var(--s2);border-bottom:3px double var(--border);margin-bottom:0}
-dialog.sheet .mais-lista li a{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:14px;align-items:center;align-content:center;height:100%;min-height:58px;padding:8px 6px;border:0;border-bottom:var(--bw) solid var(--border);border-radius:0;background:transparent;font-family:var(--f-display);font-weight:600;font-size:22px;line-height:1.1;transition:background-color var(--dur) var(--ease)}
-dialog.sheet .mais-lista li a svg{grid-row:1/span 2}
-dialog.sheet .mais-lista li.busca-linha{grid-column:1/-1}
-.achado{position:relative;scroll-margin-top:var(--s4)}
-.achado::before{content:"";position:absolute;left:-10px;top:0;bottom:0;width:3px;background:var(--dia-marca)}
-dialog.sheet .mais-lista li a span{grid-column:2;font-family:var(--f-text);font-style:normal;font-weight:400;font-size:15px;line-height:1.25}
-dialog.sheet .mais-lista li a[aria-current="page"]{color:var(--text);background:var(--surface-raised);box-shadow:inset 3px 0 0 var(--dia-marca)}
-@media (min-width:600px){dialog.sheet .mais-lista ul{grid-template-columns:1fr 1fr}}
+/* Menu "Mais": menus.css */
 dialog.sheet .opt-row{display:flex;flex-direction:column;gap:var(--s3);padding-block:var(--s3)}
 /* Missal */
 .mlatim{color:var(--text-muted);font-style:italic}
@@ -862,6 +852,8 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
 <link rel="stylesheet" href="luz.css">
 <link rel="stylesheet" href="movimento.css">
 <link rel="stylesheet" href="arrasto.css">
+<link rel="stylesheet" href="menus.css">
+<link rel="stylesheet" href="tablet.css">
 </head>
 <body>
 
@@ -943,21 +935,32 @@ html:has(#mSlim){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 40px + v
   <div class="sheet-head"><span class="titsec">Outras seções</span><button type="button" class="linkbtn" id="maisFechar">Fechar</button></div>
   <div class="mais-lista">
     <ul>
-      <li class="busca-linha"><a href="#busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500l6 6"/></svg>Buscar <span>no app inteiro</span></a></li>
+      <li class="busca-linha"><a href="#busca">Buscar <span>no app inteiro</span></a></li>
     </ul>
     <h2>O ano da Igreja</h2>
     <ul class="ano">
-      <li><a href="#calendario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h17v15h-17zM3.5 10h17M8 3v4.5M16 3v4.5M12 12v6M9.5 14.2h5"/></svg>Calendário <span>tempos e festas de 1962</span></a></li>
-      <li><a href="#jejum"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5h18c0 4.500-3.500 7.500-9 7.500s-9-3-9-7.500zM8 21h8M12 8.500v-5M9.800 5.500h4.400"/></svg>Jejum <span>jejum, abstinência e penitência</span></a></li>
+      <li><a href="#calendario">Calendário</a></li>
+      <li><a href="#novena">Novenas</a></li>
+      <li><a href="#jejum">Jejum</a></li>
     </ul>
-    <h2>Vida interior e estudo</h2>
+    <h2>Rezar</h2>
     <ul>
-      <li><a href="#devocoes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500C6 16 4 13.300 4 10.500 4 8.300 5.700 7 7.500 7c2 0 3.500 1.300 4.500 3 1-1.700 2.500-3 4.500-3C18.300 7 20 8.300 20 10.500c0 2.800-2 5.500-8 10zM12 6.500V2M10 3.800h4"/></svg>Devoções <span>consagração, primeiras sextas e sábados</span></a></li>
-      <li><a href="#consciencia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 10.500h5v10h-5zM7 20.500h10M12 10.500V8.500M12 8c-1.800-1.500-1.500-3.200 0-5 1.500 1.800 1.800 3.500 0 5z"/></svg>Consciência <span>exame e pureza</span></a></li>
-      <li><a href="#caderno"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 3.500h13v17h-13zM8.500 3.500v17M11.500 8.500h4.500M11.500 12h4.500"/></svg>Caderno <span>notas para o confessor</span></a></li>
-      <li><a href="#formacao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 4h4v16.500h-4zM8.500 6.500h4v14h-4zM13.200 6.800l3.700-1.200 4 14-3.700 1.200zM4.500 8h4M8.500 10h4"/></svg>Formação <span>mestres, leituras e catecismo</span></a></li>
-      <li><a href="#biblia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.500h12.500A1.500 1.500 0 0 1 19 5v15H6.500A1.500 1.500 0 0 1 5 18.500zM5 18.500A1.500 1.500 0 0 1 6.500 17H19M12 6.500v6M9.500 9h5"/></svg>Bíblia em um ano <span>leitura diária, sem pressa</span></a></li>
-      <li class="linha"><a href="#preferencias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 7h9M16.500 7h4M3.500 17h4M11.500 17h9M12.500 5h4v4h-4zM7.500 15h4v4h-4z"/></svg>Preferências <span>estado de vida, tema e discrição</span></a></li>
+      <li><a href="#devocoes">Devoções</a></li>
+      <li><a href="#devocoes/viasacra">Via Sacra</a></li>
+      <li><a href="#caminho">Caminhos</a></li>
+    </ul>
+    <h2>Vida interior</h2>
+    <ul>
+      <li><a href="#consciencia">Consciência</a></li>
+      <li><a href="#caderno">Caderno</a></li>
+    </ul>
+    <h2>Estudo</h2>
+    <ul>
+      <li><a href="#formacao">Formação</a></li>
+      <li><a href="#biblia">Bíblia em um ano</a></li>
+    </ul>
+    <ul class="pe">
+      <li class="linha"><a href="#preferencias">Preferências <span>estado de vida, tema e discrição</span></a></li>
     </ul>
   </div>
 </dialog>
@@ -4208,7 +4211,7 @@ function rota() {
 
 /* Imagem opcional: se existir img/imaculada.jpg (uma pintura em domínio público), ela substitui o emblema no frontispício. */
 const IMG_IMACULADA = 'img/imaculada.jpg';
-const APP_VERSAO = 'stp-v53';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
+const APP_VERSAO = 'stp-v54';   /* manter igual a VERSAO do service-worker.js (tools/testes/precache.js confere) */
 let imgImaculadaOk = null;
 /* A sonda gerava um 404 a cada carregamento: o resultado negativo fica em store ('imgImaculada') junto com a versão do app e só é refeito depois de uma atualização. */
 (function () {

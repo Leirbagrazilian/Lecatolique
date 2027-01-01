@@ -1,0 +1,47 @@
+/* Menus: a folha "Mais" em grade e, mais abaixo, a letra grande nas barras e menus. Só tokens.
+   Carregado depois dos outros .css. */
+
+/* ---- Folha "Mais": grade de ícones com nome, em grupos curtos ---- */
+dialog.sheet#maisSheet{max-height:92vh;max-height:92dvh}
+#maisSheet .sheet-head{margin-bottom:0}
+#maisSheet .mais-lista h2{font-family:var(--f-text);font-size:var(--t-sm);font-weight:500;line-height:1.2;color:var(--text-muted);margin:var(--s3) 0 var(--s1);padding-bottom:var(--s1);border-bottom:var(--bw) solid var(--border)}
+dialog.sheet#maisSheet .mais-lista ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s1)}
+dialog.sheet#maisSheet .mais-lista li a{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;height:100%;min-height:72px;padding:var(--s2) 2px 6px;border:0;border-radius:var(--radius-control);
+  text-align:center;font-size:15px;font-weight:500;line-height:1.15}
+#maisSheet .mais-lista li a span{display:none}
+#maisSheet .mais-lista li a svg{flex:none}
+dialog.sheet#maisSheet .mais-lista li a[aria-current="page"]{color:var(--text);background:var(--surface-raised);box-shadow:inset 0 3px 0 var(--dia-marca)}
+/* Buscar no alto e Preferências embaixo, em largura inteira */
+dialog.sheet#maisSheet .mais-lista li.busca-linha,dialog.sheet#maisSheet .mais-lista li.linha{grid-column:1/-1}
+dialog.sheet#maisSheet .mais-lista li:is(.busca-linha,.linha) a{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:0 var(--s3);min-height:var(--tap);padding:var(--s2) var(--s3);text-align:left}
+dialog.sheet#maisSheet .mais-lista li.busca-linha a{border:var(--bw) solid var(--border-strong)}
+#maisSheet .mais-lista li:is(.busca-linha,.linha) a span{display:inline;font-size:var(--t-xs);font-weight:400;font-style:italic;color:var(--text-muted)}
+#maisSheet .mais-lista .pe{margin-top:var(--s3);padding-top:var(--s2);border-top:var(--bw) solid var(--border)}
+/* Tablet e deitado: os grupos lado a lado em duas colunas */
+@media (min-width:600px){
+  #maisSheet .mais-lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s5);align-content:start}
+  #maisSheet .mais-lista>ul:first-child,#maisSheet .mais-lista>.pe{grid-column:1/-1}
+  #maisSheet .mais-lista>h2:nth-of-type(odd){grid-column:1}
+  #maisSheet .mais-lista>h2:nth-of-type(even){grid-column:2}
+  #maisSheet .mais-lista>h2:nth-of-type(1),#maisSheet .mais-lista>h2:nth-of-type(2){grid-row:2}
+  #maisSheet .mais-lista>h2:nth-of-type(1)+ul{grid-column:1;grid-row:3}
+  #maisSheet .mais-lista>h2:nth-of-type(2)+ul{grid-column:2;grid-row:3}
+  #maisSheet .mais-lista>h2:nth-of-type(3),#maisSheet .mais-lista>h2:nth-of-type(4){grid-row:4}
+  #maisSheet .mais-lista>h2:nth-of-type(3)+ul{grid-column:1;grid-row:5}
+  #maisSheet .mais-lista>h2:nth-of-type(4)+ul{grid-column:2;grid-row:5}
+  #maisSheet .mais-lista>.pe{grid-row:6}
+}
+
+/* ---- Letra grande nas barras e nos menus ----
+   O passo de "Tamanho da letra" também os aumenta, com menos força que o texto de leitura (--lm) e um teto em vw
+   para nada quebrar nem ser cortado em 320px. */
+html[data-letra="1"]{--lm:1.07}
+html[data-letra="2"]{--lm:1.14}
+html[data-letra="3"]{--lm:1.2}
+html[data-letra] .bottombar :is(a,button){font-size:min(calc(15px * var(--lm)),5.2vw)}
+html[data-letra] .top .brand{font-size:min(calc(23px * var(--lm)),7.6vw)}
+html[data-letra] #maisSheet{--t-xs:calc(14px * var(--lm));--t-sm:calc(16px * var(--lm));--t-lg:calc(23px * var(--lm));font-size:var(--t-sm)}
+html[data-letra] #maisSheet .sheet-head :is(.titsec,.linkbtn){font-size:var(--t-lg)}
+html[data-letra] #maisSheet .sheet-head .linkbtn{font-size:var(--t-sm)}
+html[data-letra] #maisSheet .mais-lista li a{font-size:min(calc(15px * var(--lm)),5vw)}
+html[data-letra] #mThumb .thumb-in :is(.seg button,.btn:not(.ac-mtopo)){font-size:max(14px,min(calc(15px * var(--lm)),4.1vw))}
