@@ -4,3 +4,5 @@
 .imi-texto p{text-wrap:pretty}
 .imi-voz{display:block;margin-bottom:calc(-1 * var(--s2))}
 .imi-n{color:var(--text-muted)}
+/* tablet e telefone deitado: coluna de leitura no meio, sem metade da página vazia */
+@media (min-width:700px){.imi{max-width:40rem;margin-inline:auto}}

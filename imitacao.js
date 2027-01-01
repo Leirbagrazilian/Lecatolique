@@ -23,7 +23,7 @@ const Imitacao = (() => {
   function sumarioHTML() {
     const h = doHoje();
     return `<div class="stack-lg imi" data-imi="">
-      <div class="stack">${volta}<span class="rubrica">Tomás de Kempis</span><h2 id="imiTit" tabindex="-1">Imitação de Cristo</h2></div>
+      <div class="stack">${volta}<span class="rubrica">Tomás de Kempis</span><h2 id="imiTit" role="heading" aria-level="1" tabindex="-1">Imitação de Cristo</h2></div>
       <div>${dados.indice.livros.map(b => `<details class="det"${(abertos ? abertos[b.l - 1] : b.l === h.livro) ? ' open' : ''}><summary><span>Livro ${ROM[b.l - 1]}</span></summary><div class="det-corpo"><p class="muted">${esc(b.t)}.</p>
         <div class="novlista">${b.caps.map((_, i) => { const c = i + 1, hoje = b.l === h.livro && c === h.cap;
           return `<a href="${rota(b.l, c)}"><span><span class="imi-n">${c}.</span> ${esc(titulo(b.l, c))}${hoje ? ' <span class="small muted">(o capítulo do Hoje)</span>' : ''}</span><span aria-hidden="true">›</span></a>`; }).join('')}</div></div></details>`).join('')}</div>
@@ -53,11 +53,11 @@ const Imitacao = (() => {
     const corpo = d ? d.ps.map((p, i) => {
       const rubrica = p.v && p.v !== voz ? `<span class="rub imi-voz">${VOZ[p.v]}</span>` : '';
       if (p.v) voz = p.v;   /* parágrafo sem marca continua quem falava */
-      if (!p.v && /^Oração/.test(p.p) && p.p.length < 120) { voz = ''; return `<h3 class="par-h">${esc(p.p)}</h3>`; }   /* título de oração dentro do capítulo */
+      if (!p.v && /^Oração/.test(p.p) && p.p.length < 120) { voz = ''; return `<h3 class="par-h" role="heading" aria-level="2">${esc(p.p)}</h3>`; }   /* título de oração dentro do capítulo */
       return rubrica + `<p class="${i ? '' : ('grande' + capClasse(p.p))}">${esc(p.p)}</p>`;
     }).join('') : '<p class="muted">Este capítulo ainda não está no app.</p>';
     return `<article class="stack-lg imi" data-imi="${l}-${c}" aria-labelledby="imiTit">
-      <div class="stack">${volta}<span class="rubrica">Imitação de Cristo · ${onde(l, c)}</span><h2 id="imiTit" tabindex="-1">${esc(titulo(l, c))}</h2></div>
+      <div class="stack">${volta}<span class="rubrica">Imitação de Cristo · ${onde(l, c)}</span><h2 id="imiTit" role="heading" aria-level="1" tabindex="-1">${esc(titulo(l, c))}</h2></div>
       <div class="stack imi-texto">${corpo}</div>
       ${fimHTML(l, c)}
       <nav class="novlista" aria-label="Outros capítulos">${vizinho(l, c, -1)}${vizinho(l, c, 1)}</nav>
