@@ -18,7 +18,7 @@ const Imitacao = (() => {
   const titulo = (l, c) => dados.indice.livros[l - 1].caps[c - 1] || onde(l, c);
   const capitulo = (l, c) => dados && dados.livros[l - 1].caps[c] || null;
   const volta = '<div><button type="button" class="linkbtn imi-volta" data-act="imivolta">‹ Voltar</button></div>';
-  const fonte = (falta) => `<div class="fio" aria-hidden="true"><span>❦</span></div><p class="small muted">Tomás de Kempis. ${esc(dados.indice.fonte)}.${falta ? ' O sinal […] marca uma linha que falta na edição.' : ''}</p>`;
+  const fonte = (falta) => `<p class="small muted">Tomás de Kempis. ${esc(dados.indice.fonte)}.${falta ? ' O sinal […] marca uma linha que falta na edição.' : ''}</p>`;
 
   function sumarioHTML() {
     const h = doHoje();
